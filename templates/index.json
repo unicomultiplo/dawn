@@ -144,6 +144,54 @@
         "line_thickness": 1
       }
     },
+    "multicolumn_wWHAJb": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_LdyctV": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/amebe-extra-vergine-oliera-di-design-in-vetro-a-forma-di-madonna-200-ml-4.webp",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": "https://www.unicoemultiplo.com/products/kikkerland-sunburst-porta-foto-memo-a-raggi-di-sole"
+          }
+        },
+        "column_r7gR4e": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>EXTRA VERGINE – STUDIO AMEBE</p><h1><strong>Divinamente originale.</strong></h1><p>Non la solita oliera. La figura della Madonna si trasforma in un oggetto di design sorprendente, tra tradizione italiana, cultura pop e ironia.</p><p>Un'idea regalo per chi ama distinguersi.</p><p></p>",
+            "link_label": "Scopri Extra Vergine →",
+            "link": "https://www.unicoemultiplo.com/products/amebe-extra-vergine-oliera-di-design-in-vetro-a-forma-di-madonna-200-ml"
+          }
+        }
+      },
+      "block_order": [
+        "column_LdyctV",
+        "column_r7gR4e"
+      ],
+      "custom_css": [
+        "@media screen and (min-width: 990px) {.multicolumn-list {align-items: center; }}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 2,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
     "multicolumn_CUbU6b": {
       "type": "multicolumn",
       "blocks": {
@@ -223,54 +271,6 @@
       "type": "separator",
       "settings": {
         "line_thickness": 1
-      }
-    },
-    "multicolumn_wWHAJb": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_LdyctV": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/amebe-extra-vergine-oliera-di-design-in-vetro-a-forma-di-madonna-200-ml-4.webp",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/products/kikkerland-sunburst-porta-foto-memo-a-raggi-di-sole"
-          }
-        },
-        "column_r7gR4e": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>EXTRA VERGINE – STUDIO AMEBE</p><h1><strong>Divinamente originale.</strong></h1><p>Non la solita oliera. La figura della Madonna si trasforma in un oggetto di design sorprendente, tra tradizione italiana, cultura pop e ironia.</p><p>Un'idea regalo per chi ama distinguersi.</p><p></p>",
-            "link_label": "Scopri Extra Vergine →",
-            "link": "https://www.unicoemultiplo.com/products/amebe-extra-vergine-oliera-di-design-in-vetro-a-forma-di-madonna-200-ml"
-          }
-        }
-      },
-      "block_order": [
-        "column_LdyctV",
-        "column_r7gR4e"
-      ],
-      "custom_css": [
-        "@media screen and (min-width: 990px) {.multicolumn-list {align-items: center; }}"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 2,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 20,
-        "padding_bottom": 20
       }
     },
     "separator_ERKEr6": {
@@ -921,9 +921,9 @@
     "rich_text_6hi9nr",
     "featured_collection_6FgbJX",
     "separator_UazLhC",
+    "multicolumn_wWHAJb",
     "multicolumn_CUbU6b",
     "separator_zH6Qpr",
-    "multicolumn_wWHAJb",
     "separator_ERKEr6",
     "rich_text_T6YApy",
     "collage_dNW4nf",
