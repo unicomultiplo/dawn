@@ -11,7 +11,7 @@ anything here, replace the instruction — see
 ## The loop
 
 ```sh
-npm run dev                      # 1. start the preview (background it) — ~10-30s
+npm run dev                      # 1. start the preview (background it)
 npm run shot -- /products/doiy-sweetie-mug   # 2. screenshot a page
 # 3. read the PNG it prints, edit liquid/css, re-run step 2 (no restart needed)
 ```
@@ -27,41 +27,70 @@ for when the simple loop isn't enough.
 npm run dev
 ```
 
-Serves the working tree at **http://127.0.0.1:9292** with hot reload, rendered
-against the real store's products, collections, metafields and settings.
+Serves the working tree at **http://127.0.0.1:\<port\>** with hot reload, rendered
+against the real store's products, collections, metafields and settings. The main
+checkout uses port 9292; `node scripts/checkout.mjs` prints this checkout's port,
+URL and browser session.
 
-Under the hood it uploads to a **development theme**: hidden from the admin theme
-list, not counted against the 20-theme limit, deleted automatically after ~7 days
-idle. **It never touches the live theme** — safe to run against production.
+`scripts/dev.mjs` first runs `theme push -e production -d -c <checkout-name>`, which
+creates or reuses a **hidden development theme named after the checkout** (`main`,
+or the worktree's directory name), then runs `theme dev --theme <id> --port <port>`.
+It refuses any theme whose role isn't `development`. Dev themes are hidden from the
+admin, don't count toward the 20-theme limit, and expire after ~7 days idle.
+**Customers never see it.** The share link is printed (`?preview_theme_id=`).
 
 **Running it as an agent:**
 
 - Start it with your harness's background-run option. Wait for the
-  `127.0.0.1:9292` line in the output before browsing. First start takes ~10–30 s.
-- The port is fixed, so URLs are predictable. Deep-link straight to the page under
-  test — don't navigate from the homepage.
+  `127.0.0.1:<port>` line in the output before browsing.
+- The first start in a checkout uploads the whole theme (~1–2 min); later starts
+  only sync diffs.
+- The port is fixed per checkout, so URLs are predictable. Deep-link straight to
+  the page under test — don't navigate from the homepage.
 - Liquid, CSS and JS edits are picked up automatically. **Do not restart between
   edits.**
 - Restart after `{% schema %}` changes — section rendering can get out of sync,
   and a stale render is not worth debugging.
+- **Never run `theme dev --theme <id>` yourself.** Without a TTY it skips the
+  live-theme confirmation; `npm run dev` is the guarded entry point.
+- Previews load the store's analytics and GTM, so agent previews can register as
+  visits.
+
+### Worktrees
+
+Several checkouts can preview side by side: each has its own dev theme, port
+(worktrees get a fixed one in 9300–9899 derived from their name) and browser session
+(`uem` in main, `uem-<name>` elsewhere). `npm run shot` and `npm run browser` pick
+them up automatically.
+
+```sh
+npm run wt -- new <name>      # fetch, worktree from origin/main, symlink node_modules + .env
+npm run wt:init               # only the symlinks, for worktrees made by other tools
+npm run wt -- list
+npm run wt -- rm <name>       # closes its browser session, removes the worktree (branch kept)
+```
+
+The main checkout needs `npm install` once; worktrees never do. `wt rm` does not
+delete the remote dev theme (it expires on its own). To delete it now:
+`npm run shopify -- theme delete -e production --theme <name> --force`.
 
 ### Auth
 
-**Just run it first.** The CLI caches its session in
-`~/.config/shopify-cli-kit-nodejs/` (not `~/.config/shopify/` — don't use that
-path's absence as evidence you're logged out). On a machine that has been used
-before, `npm run dev` starts with no prompt.
+**Just run it first.** The CLI caches its login in
+`~/Library/Preferences/shopify-cli-kit-nodejs/`, and it expires. If a command prints
+a `User verification code` and an `accounts.shopify.com/activate-with-code` link,
+give the user that link; the command continues once they approve.
 
-Only if it tries to open a browser for OAuth do you need a human, one time:
+To avoid that prompt, a human adds a Theme Access token once:
 
 > Shopify admin → Apps → Theme Access → Add user → copy the emailed `shptka_…`
-> token → put it in `.env` as `SHOPIFY_CLI_THEME_TOKEN=shptka_…`
+> token → put it in the **main checkout's** `.env` as `SHOPIFY_CLI_THEME_TOKEN=shptka_…`
 
 `.env` is gitignored and loaded automatically by the npm scripts
-(`--env-file-if-exists`). See `.env.example`. That token also covers CI and any
-truly headless run.
+(`--env-file-if-exists`); worktrees share it through the symlink. See
+`.env.example`. The token also covers CI and any truly headless run.
 
-While you're blocked on that, `npm run shot -- <path> --live` inspects the
+While you're blocked on auth, `npm run shot -- <path> --live` inspects the
 published storefront — useful for "what does it look like today?", useless for
 checking your own edit.
 
@@ -98,7 +127,7 @@ npm run shot -- /cart --live                       # live cart, no dev server
 Output filenames derive from the path, so desktop and mobile shots of the same
 page don't overwrite each other. `.screenshots/` is gitignored.
 
-If it reports `Nothing listening on 127.0.0.1:9292`, start the dev server.
+If it reports `Nothing listening on 127.0.0.1:<port>`, start the dev server.
 If Chrome fails to launch: `npm run browser:setup` (downloads Chrome for Testing
 to `~/.agent-browser/`, ~184 MB, once per machine). Diagnose with
 `npm run browser:doctor`.
@@ -113,12 +142,12 @@ to `~/.agent-browser/`, ~184 MB, once per machine). Diagnose with
 npm run browser -- <command>
 ```
 
-This is `agent-browser` pinned to the session name `uem`, so cookies and the
+This is `agent-browser` pinned to this checkout's session name (`uem` in main), so cookies and the
 accepted cookie consent persist across calls — and across separate shell
 invocations. The browser stays alive between commands via a daemon.
 
 ```sh
-npm run browser -- open http://127.0.0.1:9292/products/<handle>
+npm run browser -- open http://127.0.0.1:<port>/products/<handle>   # your checkout's port
 npm run browser -- snapshot -i          # accessibility tree, interactive only, gives @e1 refs
 npm run browser -- click @e4            # click by ref from the snapshot
 npm run browser -- find role button click --name "Aggiungi al carrello"
@@ -145,22 +174,11 @@ Full command list: `npx agent-browser --help`, or
 npm run browser -- find role button click --name "Accetta"
 ```
 
-The `uem` session persists that consent, so it only happens once per machine.
+The session persists that consent, so it only happens once per machine.
 `npm run shot` does it automatically.
 
 **A WhatsApp widget sits bottom-right** on every page and will appear in
 full-page screenshots. It's an app embed, not theme code.
-
-**Shogun pages may not reflect your edits.** If a page renders empty, doubled, or
-ignores your change, check for `<template id="shogun-variant-body">`:
-
-```sh
-npm run browser -- eval "!!document.getElementById('shogun-variant-body')"
-```
-
-`true` means Shogun replaced the theme's markup and your `sections/*.liquid` edit
-cannot show up. Test on a resource without `shogun.*` metafields.
-See [ARCHITECTURE.md D2](ARCHITECTURE.md#d2--shogun-is-the-page-builder-of-record).
 
 **Some third-party app scripts and analytics misbehave through the local proxy.**
 Console noise from them is expected and not your bug.
@@ -261,9 +279,9 @@ renders the real ones, so nav looks correct locally.
 
 | Script | What it does | Touches the store? |
 | --- | --- | --- |
-| `npm run dev` | local hot-reloading preview | hidden dev theme only |
-| `npm run dev:sync` | same, plus pulls theme-editor changes into local files | hidden dev theme only |
-| `npm run dev:open` | same as `dev`, opens a browser | hidden dev theme only |
+| `npm run dev` | hot-reloading preview on this checkout's hidden dev theme | hidden dev theme only |
+| `npm run wt -- new\|list\|rm <name>` | create, list, remove worktrees | no |
+| `npm run wt:init` | symlink `node_modules` and `.env` into a worktree | no |
 | `npm run shot` | screenshot a page for review | no |
 | `npm run browser` | drive the browser directly | no |
 | `npm run browser:setup` | download Chrome for Testing (once per machine) | no |

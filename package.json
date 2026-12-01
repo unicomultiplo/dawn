@@ -10,9 +10,7 @@
     "prepare": "node scripts/setup-remotes.mjs",
     "setup:remotes": "node scripts/setup-remotes.mjs",
     "shopify": "node --env-file-if-exists=.env node_modules/@shopify/cli/bin/run.js",
-    "dev": "npm run shopify -- theme dev -e production",
-    "dev:sync": "npm run shopify -- theme dev -e production --theme-editor-sync",
-    "dev:open": "npm run shopify -- theme dev -e production --open",
+    "dev": "node scripts/dev.mjs",
     "preview": "npm run shopify -- theme share -e production",
     "push": "npm run shopify -- theme push -e production --unpublished",
     "pull": "npm run shopify -- theme pull -e production",
@@ -21,10 +19,12 @@
     "check:fix": "npm run shopify -- theme check --auto-correct",
     "themes": "npm run shopify -- theme list -e production",
     "logout": "npm run shopify -- auth logout",
-    "browser": "agent-browser --session-name uem",
+    "browser": "node scripts/browser.mjs",
     "browser:setup": "agent-browser install",
     "browser:doctor": "agent-browser doctor",
-    "shot": "node scripts/shot.mjs"
+    "shot": "node scripts/shot.mjs",
+    "wt": "node scripts/wt.mjs",
+    "wt:init": "node scripts/wt.mjs init"
   },
   "devDependencies": {
     "@shopify/cli": "^3.94.3",

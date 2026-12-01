@@ -56,7 +56,13 @@ on every sync. Repo-local tooling (`package.json`, `shopify.theme.toml`,
 `.shopifyignore`, `AGENTS.md`, `CLAUDE.md`, `docs/`, `scripts/`) lives at paths
 Dawn does not use, for the same reason.
 
-### D2 — Shogun is the page builder of record
+### D2 — Shogun leftovers (no longer used)
+
+**Superseded 2026-12-01:** the store owner confirmed Shogun is **not used**. The
+code below is still wired in and still runs, so it is dead weight rather than a
+feature. Same for the GemPages layouts (`layout/theme.gem*.liquid`) and PageFly
+metafield reads. Removing them is a cleanup task (see §3), not something to do in
+passing. The description is kept because the snippet still executes on every page.
 
 `snippets/shogun-content-handler.liquid` is `{% include %}`d as **line 1** of
 `layout/theme.liquid` and `layout/password.liquid`, before `<!doctype html>`.
@@ -286,9 +292,8 @@ done
 Encoded in `package.json` (commit `70703b36`):
 
 - `npm run push` is always `--unpublished`.
-- `npm run dev` uploads to a **hidden development theme** — invisible in the admin
-  theme list, not counted against the 20-theme limit, auto-deleted after ~7 days
-  idle. Safe against production.
+- `npm run dev` serves a **hidden development theme** — one per checkout, see
+  [D15](#d15--one-hidden-development-theme-per-checkout). Safe against production.
 - **No script publishes.** Publishing is the admin UI, or an explicit
   `npm run shopify -- theme push -e production --theme <id>` after confirming with
   the store owner.
@@ -302,7 +307,7 @@ Encoded in `package.json` (commit `70703b36`):
 | Rule | Scope | Reason |
 | --- | --- | --- |
 | `LiquidHTMLSyntaxError` | `sections/header.liquid` | dynamic tag names (`<sticky-header>` vs `<div>`) via Liquid inside the opening tag — valid Shopify Liquid the parser can't handle |
-| `ContentForHeaderModification` | `snippets/shogun-content-handler.liquid` | see [D2](#d2--shogun-is-the-page-builder-of-record) |
+| `ContentForHeaderModification` | `snippets/shogun-content-handler.liquid` | see [D2](#d2--shogun-leftovers-no-longer-used) |
 | `ValidSchema` | `sections/email-signup-banner.liquid` | `templates` is a valid schema key that theme-check flags as unknown |
 | `MatchingTranslations`, `TemplateLength` | global | disabled |
 
@@ -333,9 +338,29 @@ script; `npm run setup:remotes` re-applies them by hand. Both are idempotent.
 `git merge upstream/main`, `gh pr list --repo Shopify/dawn`. Only writes are
 blocked, because Dawn syncs depend on fetching.
 
+### D15 — One hidden development theme per checkout
+
+`npm run dev` (`scripts/dev.mjs`) runs `theme push -e production -d -c <checkout-name>`
+and then `theme dev --theme <id> --port <port>`. The name is `main` for the main
+checkout, else the worktree's directory name.
+
+- **Why per checkout:** the CLI keeps one dev theme per machine and store in
+  `~/Library/Preferences/shopify-cli-development-theme-config-nodejs`, so worktrees
+  would overwrite each other's preview. `--development-context` (`-c`) gives one per name.
+- **Why the role guard:** `theme dev --theme <id>` skips the live-theme confirmation
+  when stdout is not a TTY, which is always true for agents. `dev.mjs` refuses any
+  theme whose role isn't `development`, so a wrong id can't write to live.
+- **Ports and sessions** come from the same checkout name (`scripts/checkout.mjs`):
+  9292 and `uem` for main, 9300–9899 and `uem-<name>` for worktrees.
+- **Why production, not a dev store:** a dev store was tried and dropped; copying the
+  catalog to it was too slow. Dev themes on production are Shopify's standard workflow
+  and render real data.
+
 ---
 
 ## 3. Known drift & cleanup backlog
+
+0. Shogun, GemPages and PageFly are unused (D2) but their snippets, layouts and metafield reads still ship. Removing them needs a check that no live template or page still selects a `theme.gem*` / `theme.shogun.landing` layout.
 
 Not decisions — accumulated debt. Verified present as of 2026-07-26.
 
@@ -394,6 +419,8 @@ assets/      flat, no build step. base.css (global + brand tokens),
              component-*.css, section-*.css, template-*.css, ~90 icon-*.svg
              global.js + per-feature JS loaded by the section that needs it
 templates/   85 + 7 customer. JSON = merchandising, theme-editor owned
+scripts/     dev.mjs (npm run dev), checkout.mjs (port/session per checkout), wt.mjs
+             (worktrees), shot.mjs, browser.mjs, setup-remotes.mjs. Never uploaded
 config/      settings_data.json (all design settings), settings_schema.json
 locales/     30 buyer + 21 schema. en.default.json is default; it.json has the overrides
 ```

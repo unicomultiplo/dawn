@@ -16,7 +16,7 @@ fork of [Dawn](https://github.com/Shopify/dawn) 15.5.0. Italian storefront,
 
 Plain Liquid + CSS + JS. **No build step, no bundler, no preprocessor** — files
 upload to Shopify as-is. All tooling is local to this repo; run `npm install`
-once after cloning.
+once in the main checkout after cloning.
 
 Three docs, in the order you'll want them:
 
@@ -46,14 +46,19 @@ upstream stays allowed — Dawn syncs need it. See
 **Never publish to live.** No npm script does, deliberately. Publishing happens in
 the Shopify admin, or via an explicit
 `npm run shopify -- theme push -e production --theme <id>` — and only after
-confirming with the user. `npm run dev` and `npm run push` are safe; they use a
-hidden development theme and an unpublished theme respectively.
+confirming with the user. `npm run dev` and `npm run push` are safe: `dev` uses one
+hidden development theme per checkout, `push` an unpublished theme.
 
 **`npm run pull` overwrites local files** with whatever is on the live theme.
 Confirm before running it, especially on a dirty tree.
 
-**Don't edit auto-generated app files.** `snippets/shogun-*.liquid` are owned by
-Shogun and will be overwritten. Same for anything else marked auto-generated.
+**Shogun, GemPages and PageFly are not used.** Their files (`snippets/shogun-*`,
+`layout/theme.gem*`, `layout/theme.shogun.landing`) are leftovers. Don't build on them
+([D2](docs/ARCHITECTURE.md#d2--shogun-leftovers-no-longer-used)).
+
+**Run `theme dev` only through `npm run dev`.** With `--theme <id>` and no TTY (always
+the case for agents) the CLI skips its live-theme confirmation and writes straight
+to the live theme; `npm run dev` refuses any theme that isn't a development theme.
 
 **Don't reformat Dawn files you aren't otherwise changing.** 34 files already
 differ from upstream by whitespace alone, and each one is a permanent merge
@@ -81,20 +86,34 @@ merchandising data, not code.
 The short version — full detail in [`docs/PREVIEW.md`](docs/PREVIEW.md):
 
 ```sh
-npm run dev                                   # background it; wait for the 127.0.0.1:9292 line
+npm run dev                                   # background it; wait for the 127.0.0.1:<port> line
 npm run shot -- /products/doiy-sweetie-mug    # writes a PNG, prints the path
 ```
+
+Each checkout has its own port and browser session (main: 9292); `node scripts/checkout.mjs`
+prints them, and `shot`/`browser` use them automatically. The first `dev` in a
+checkout uploads the whole theme (~1–2 min); later starts only sync diffs.
 
 Then **look at the PNG**, edit, and re-run `npm run shot`. Liquid/CSS/JS hot-reload;
 no restart needed. Add `--mobile`, `--full`, or `--dark` as needed.
 
 Don't claim a design change works because the code looks right. Screenshot it.
 
-**On auth:** just run `npm run dev` — the CLI session is usually already cached
-and it starts without a prompt. Only if it tries to open a browser for OAuth do
-you need the user to add a Theme Access token to `.env`
-([details](docs/PREVIEW.md#auth)). Meanwhile `npm run shot -- <path> --live`
-inspects the published site.
+**On auth:** just run `npm run dev`. If it prints a `User verification code` and an
+`accounts.shopify.com/activate-with-code` link, give the link to the user; it
+continues once approved ([details](docs/PREVIEW.md#auth)). Meanwhile
+`npm run shot -- <path> --live` inspects the published site.
+
+---
+
+## Parallel work / worktrees
+
+- `npm run wt -- new <name>` creates `../shopify-theme.worktrees/<name>` from `origin/main`,
+  with `node_modules` and `.env` symlinked from the main checkout. Never `npm install` in a worktree.
+- Worktrees made by other tools (Claude `EnterWorktree`, Paseo): run `npm run wt:init` once.
+- Then `npm run dev` there: own hidden dev theme, own port, own browser session.
+- `npm run wt -- list`; `npm run wt -- rm <name>` (git refuses dirty trees; the branch is kept).
+- Details: [PREVIEW.md](docs/PREVIEW.md#worktrees), [ARCHITECTURE.md D15](docs/ARCHITECTURE.md#d15--one-hidden-development-theme-per-checkout).
 
 ---
 

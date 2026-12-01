@@ -1,10 +1,8 @@
 # Unico e Multiplo — Shopify theme
 
-**Read [`AGENTS.md`](AGENTS.md) first.** It is the operating manual for this repo:
-what the theme is, the rules, how to preview your work, and how to keep the docs
-current. Everything there applies to you.
+@AGENTS.md
 
-Then, as needed:
+That is the operating manual for this repo; everything in it applies to you. Then, as needed:
 
 - [`docs/PREVIEW.md`](docs/PREVIEW.md) — running the theme and seeing your changes
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — why the theme is built this way
@@ -25,10 +23,18 @@ npm run shot -- /products/doiy-sweetie-mug    # then Read the PNG it prints
 ```
 
 Start `npm run dev` with `run_in_background: true` and wait for the
-`127.0.0.1:9292` line before browsing. Don't foreground it — it never exits.
+`127.0.0.1:<port>` line before browsing (`node scripts/checkout.mjs` prints the
+port). The first start uploads the whole theme (~1–2 min). Don't foreground it — it
+never exits.
 
 For an iterative design task, make several edits, then take one screenshot, rather
 than screenshotting after every line. Hot reload means the server keeps up.
+
+## Worktrees
+
+`npm run wt -- new <name>` makes one with `node_modules` and `.env` symlinked. After
+`EnterWorktree` (it uses `.claude/worktrees/`), run `npm run wt:init` instead. Then
+`npm run dev` there; never `npm install`.
 
 ## Parallelism
 
@@ -48,7 +54,7 @@ undocumented constraint do.
 
 ## Permissions
 
-`npm run dev`, `npm run shot`, `npm run browser` and `npm run check` are all safe
-and reversible — they never touch the live theme. `npm run pull`,
-`npm run push`, `npm run preview` and anything with `theme push` reach the store;
-confirm those with the user first.
+`npm run shot`, `npm run browser` and `npm run check` are safe. `npm run dev` writes
+a hidden development theme on the production store (never live), so it is safe too.
+`npm run pull`, `npm run push`, `npm run preview` and anything with `theme push`
+need confirmation from the user first.

@@ -14,13 +14,13 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { root, session, baseUrl, port } from './checkout.mjs';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = root;
 const BIN = resolve(ROOT, 'node_modules/.bin/agent-browser');
-const SESSION = 'uem';
+const SESSION = session;
 
-const LOCAL_BASE = 'http://127.0.0.1:9292';
+const LOCAL_BASE = baseUrl;
 const LIVE_BASE = 'https://unicoemultiplo.com';
 
 const VIEWPORTS = {
@@ -75,8 +75,8 @@ if (!flags.has('--live')) {
     () => false,
   );
   if (!reachable) {
-    console.error(`✗ Nothing listening on ${LOCAL_BASE}`);
-    console.error('  Start the preview first:  npm run dev   (background it; wait for the 127.0.0.1:9292 line)');
+    console.error(`✗ Nothing listening on port ${port} (${LOCAL_BASE})`);
+    console.error(`  Start the preview first:  npm run dev   (background it; wait for the 127.0.0.1:${port} line)`);
     process.exit(1);
   }
 }
