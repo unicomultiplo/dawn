@@ -1,0 +1,213 @@
+---
+name: Unico e Multiplo
+description: Italian design and homeware store; a welcoming table of objects and gift ideas.
+colors:
+  ink: "#121212"
+  paper: "#ffffff"
+  linen-grey: "#f3f3f3"
+  night-black: "#000000"
+  logo-yellow: "#f4cf5f"
+  campaign-steel-blue: "#598db2"
+  campaign-red: "#cc0033"
+typography:
+  display:
+    fontFamily: "Roboto, sans-serif"
+    fontSize: "4rem"
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: "0.06rem"
+  headline:
+    fontFamily: "Roboto, sans-serif"
+    fontSize: "2.4rem"
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: "0.06rem"
+  title:
+    fontFamily: "Roboto, sans-serif"
+    fontSize: "1.8rem"
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: "0.06rem"
+  body:
+    fontFamily: "Roboto, sans-serif"
+    fontSize: "1.6rem"
+    fontWeight: 400
+    lineHeight: 1.8
+    letterSpacing: "0.06rem"
+  label:
+    fontFamily: "Roboto, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: "0.1rem"
+rounded:
+  none: "0px"
+  card: "2px"
+  control: "6px"
+  pill: "40px"
+spacing:
+  section: "16px"
+  grid: "20px"
+  page-max: "1400px"
+components:
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.control}"
+    padding: "0 30px"
+    height: "45px"
+    typography: "{typography.label}"
+  button-secondary:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "0 30px"
+    height: "45px"
+    typography: "{typography.label}"
+  input:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    height: "45px"
+  product-card:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+  badge:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+  announcement-bar:
+    backgroundColor: "{colors.night-black}"
+    textColor: "{colors.paper}"
+---
+
+# Design System: Unico e Multiplo
+
+<!-- Values come from config/settings_data.json (theme editor) and Dawn's assets/base.css. Sizes are in rem on Dawn's 62.5% root: 1.6rem = 16px. -->
+
+## Overview
+
+**Creative North Star: "The Gift Table"**
+
+The store is a generous table laid with objects and ideas. The tablecloth is plain: white surfaces, near-black ink, one sans-serif family. The colour comes from what is laid on it. Seletti, Bitossi and Brandani pieces are loud, patterned and handmade, and the large product and lifestyle photography carries the palette. The interface's job is to welcome and guide (occasions, recipients, budgets), not to decorate.
+
+Density is relaxed, Dawn-standard: a 1400px page width, 16px between sections, 20px grid gutters, and full-bleed editorial banners between product rows. The friendliness lives in small things: softly rounded buttons and fields, pill-shaped badges, and the warm yellow "o" of the logo.
+
+The table is re-laid every season. Campaign bands (Black Friday, Natale, San Valentino) bring their own colours. The table itself (header, type, controls, cards) stays the same underneath them.
+
+**Key Characteristics:**
+- White and near-black chrome; colour comes from products, photography and campaigns.
+- A single sans-serif family (Roboto 400) for everything, with Dawn's open letter-spacing.
+- Softly rounded controls (6px) and pill badges; near-square cards and square media.
+- Flat: no shadows anywhere.
+- Black is the action colour; the logo yellow is the only brand accent.
+
+## Colors
+
+A neutral tablecloth with one warm brand accent; every other colour is seasonal merchandising.
+
+### Primary
+- **Ink** (`ink`): text, primary buttons, filled navigation pills (e.g. "BLACK FRIDAY") and the quick-link button rows on collections. Primary actions are ink on paper. Black is the brand's action colour.
+
+### Secondary
+- **Logo Yellow** (`logo-yellow`): the brand's one accent, from the "o" of the logo. It is used as a section background for promo bands and as a button colour in its own scheme. Use it sparingly, as a moment of warmth, never as body chrome.
+
+### Neutral
+- **Paper** (`paper`): the default background of pages, cards, the header and the cart drawer.
+- **Linen Grey** (`linen-grey`): quiet alternate sections and the footer.
+- **Night Black** (`night-black`): the announcement bar and inverted feature sections.
+
+### Campaign colours (merchandising, not brand)
+- **Campaign Red** (`campaign-red`): Black Friday and Natale bands, such as the red strip under the header.
+- **Campaign Steel Blue** (`campaign-steel-blue`): the button colour in the product and collection card scheme. It reads as an accent, but it is a merchandising choice made in the theme editor.
+
+The theme editor holds about 20 colour schemes (`config/settings_data.json` → `color_schemes`). Many are one-off campaign schemes (burgundy `#930e40`/`#b25578`, dark green `#2b4743`, charcoal `#434343`). They belong to the season that created them and are not part of the system.
+
+### Named Rules
+**The Tablecloth Rule.** Chrome stays paper, ink and linen grey. Any other colour on screen should come from a product, a photograph, the logo yellow or a running campaign.
+
+**The Seasonal Guest Rule.** Campaign colours live inside a section's colour scheme and leave with the season. Never promote a campaign colour into the header, base type or default controls.
+
+## Typography
+
+**Display Font:** Roboto (with system sans-serif fallback), weight 400
+**Body Font:** Roboto, weight 400
+
+**Character:** One plain, friendly grotesque in a single regular weight. Hierarchy comes from size alone, never from weight or a second family. The serif "multiplo" in the logo is a logo asset, not a typeface for the site.
+
+### Hierarchy
+- **Display** (400, 30px mobile / 40px desktop, line-height 1.3): page titles: product names, collection titles, banner headlines. Hero banners use the larger Dawn display sizes (40–62px).
+- **Headline** (400, 20px / 24px, 1.3): section headings ("Il Blog U&M", "I brand che definiscono il tuo stile").
+- **Title** (400, 17px / 18px, 1.3): card titles, drawer and modal titles.
+- **Body** (400, 15px mobile / 16px desktop, line-height 1.8, letter-spacing 0.06rem): descriptions, collection intros, editorial text. Keep lines to about 70ch.
+- **Label** (400, 15px, letter-spacing 0.1rem): buttons, navigation, form labels. Menu items appear in capitals because the merchant writes them that way in the admin menu; no CSS forces uppercase.
+
+### Named Rules
+**The One Voice Rule.** One family and one weight. If something needs more emphasis, make it larger or give it more space, not bold. The exception is `<strong>` inside merchant-written copy.
+
+## Layout
+
+The page width is 1400px (`page_width`), with Dawn's 5rem side padding on desktop and 1.5rem on mobile. Sections are separated by 16px (`spacing_sections`), and product grids use 20px gaps (`spacing_grid_horizontal`, `spacing_grid_vertical`). Collections show 4 columns on desktop and 2 on mobile. Product pages use Dawn's split layout: media on the left, details on the right.
+
+The header has the logo at top left and search, account and cart icons at top right, with a dropdown menu on its own row underneath. A black announcement bar with a carousel sits above it. Editorial image banners run full-width between product rows.
+
+Section spacing and composition on editor-managed templates belong to the merchant. New sections must offer padding settings rather than hard-code spacing.
+
+## Elevation & Depth
+
+The system is completely flat. Every shadow setting in the theme editor (buttons, inputs, cards, media, popups, drawers) is at or near 0% opacity. Depth comes from colour-scheme changes between sections and from 1px borders: media at 5% opacity, popups and drawers at 10%.
+
+### Named Rules
+**The Flat Table Rule.** Nothing floats. Separate things with a change of scheme, a hairline border or space, never a shadow.
+
+## Shapes
+
+The shape language is soft at the edges and square at the centre. Controls (buttons, inputs, variant pills, quantity selectors) have gently rounded 6px corners, and badges are full pills (40px). This is the friendly note the system relies on. Product cards are almost square (2px), and media, collection cards, blog cards, text boxes and popups are square (0). Media keeps a faint 1px border at 5% opacity.
+
+### Named Rules
+**The Soft Hands Rule.** Anything you touch (buttons, fields, pills, badges) gets rounded corners. Anything you look at (photos, cards, banners) stays square.
+
+## Components
+
+### Buttons
+Friendly, solid and plain.
+- **Shape:** gently rounded (6px), 1px border at full opacity, minimum height 45px, horizontal padding 30px.
+- **Primary:** ink background with paper label, e.g. "Aggiungi al carrello", which spans the full width of the product form.
+- **Secondary:** paper background, ink label, 1px ink outline. Used for the hero "Scopri la collezione →" on photographs.
+- **Hover / Focus:** Dawn's default border thickening on hover; focus uses Dawn's 2px outline ring with offset.
+- Labels often end with an arrow ("→") to signal moving forward to a collection or article.
+
+### Chips / Quick links
+- **Style:** rows of ink buttons near the top of a collection ("Natale con Seletti", "Idee regalo sotto 50€") act as the occasion, brand and budget shortcuts. Their 6px radius is the same as primary buttons.
+
+### Badges
+- **Style:** pill (40px), paper background, ink text, top right of the card image. Sale badges show a percentage ("-10%"), and sale and sold-out badges use the same scheme.
+
+### Cards / Containers
+- **Product card:** "card" style, paper background, 2px corners, no border, no shadow, no image padding, left-aligned text, vendor shown.
+- **Collection and blog cards:** square, with no border or shadow. Blog cards use the "standard" style, with text below the image.
+
+### Inputs / Fields
+- **Style:** 1px ink border at full opacity, 6px radius, paper background, 45px tall. The quantity selector uses the same shape.
+- **Focus:** Dawn's focus ring.
+
+### Navigation
+- **Desktop:** dropdown menu in capitalised labels, ink at reduced opacity, with an underline on the active item. A campaign item may appear as a filled ink pill ("BLACK FRIDAY").
+- **Mobile:** Dawn's menu drawer.
+- **Announcement bar:** night black, a carousel with arrows, social icons on the left.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** keep chrome on paper, ink and linen grey, and let products and photography bring the colour.
+- **Do** use logo yellow (`#f4cf5f`) as the single brand accent, for warmth in promo bands and small moments.
+- **Do** use 6px corners on anything interactive and pill shapes on badges.
+- **Do** build new sections on Dawn's colour-scheme and padding settings so the merchant can recolour and re-space them for each campaign.
+- **Do** guide shoppers with occasion, recipient and budget shortcuts, styled as ink buttons.
+
+### Don't:
+- **Don't** add shadows. The system is flat.
+- **Don't** introduce a second typeface or bold display weights. Hierarchy comes from size.
+- **Don't** use campaign red, steel blue or other one-off scheme colours outside a campaign section.
+- **Don't** round photographs or cards beyond 2px.
