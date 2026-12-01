@@ -101,6 +101,20 @@ ab(['find', 'role', 'button', 'click', '--name', 'Accetta']);
 // Let lazy images and section JS settle before capturing.
 ab(['wait', '1200']);
 
+// Reveal-on-scroll (settings.animations_reveal_on_scroll) keeps every section
+// below the fold at opacity 0 until it scrolls into view, so a --full capture
+// photographs a mostly blank page. Scroll to the bottom to fire the observers
+// and load lazy images, then strip any trigger that still hasn't fired.
+if (flags.has('--full')) {
+  ab(['eval', '(() => { window.scrollTo(0, document.body.scrollHeight); return 1; })()']);
+  ab(['wait', '800']);
+  ab([
+    'eval',
+    "(() => { document.querySelectorAll('.scroll-trigger--offscreen').forEach((el) => el.classList.remove('scroll-trigger--offscreen')); window.scrollTo(0, 0); return 1; })()",
+  ]);
+  ab(['wait', '400']);
+}
+
 const shot = ab(['screenshot', ...(flags.has('--full') ? ['--full'] : []), out]);
 if (shot.status !== 0) {
   console.error(shot.stderr || shot.stdout);

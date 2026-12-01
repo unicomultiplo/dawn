@@ -3681,6 +3681,6 @@ h3,
 }
 
 /* Joins the two linen-grey homepage blocks; custom_css is at Shopify's 500-char cap and can't reach the wrapper. */
-[id$="__multicolumn_CUbU6b"] {
+.section[id$="__multicolumn_CUbU6b"] {
   margin-top: 0;
 }
