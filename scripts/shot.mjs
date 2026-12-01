@@ -106,9 +106,10 @@ ab(['wait', '1200']);
 // photographs a mostly blank page. Scroll to the bottom to fire the observers
 // and load lazy images, then disable the reveal animation so the stitched capture isn't mid-fade.
 if (flags.has('--full')) {
-  for (let i = 0; i < 20; i++) {
-    ab(['eval', '(() => { window.scrollBy(0, window.innerHeight); return 1; })()']);
+  for (let i = 0; i < 80; i++) {
+    const r = ab(['eval', '(() => { window.scrollBy(0, window.innerHeight); return window.scrollY + window.innerHeight >= document.body.scrollHeight; })()']);
     ab(['wait', '250']);
+    if (r.stdout.includes('true')) break;
   }
   ab(['eval', '(() => { window.scrollTo(0, 0); return 1; })()']);
   ab(['wait', '800']);
