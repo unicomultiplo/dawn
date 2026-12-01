@@ -243,6 +243,9 @@ slider-component.slider-component-full-width {
 
 .slider-counter.caption {
   font-size: 1.2rem;
+}
+
+.slider-counter {
   display: flex;
   justify-content: center;
   min-width: 4.4rem;
