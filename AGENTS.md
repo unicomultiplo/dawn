@@ -111,6 +111,9 @@ continues once approved ([details](docs/PREVIEW.md#auth)). Meanwhile
 - `npm run wt -- new <name>` creates `../shopify-theme.worktrees/<name>` from `origin/main`,
   with `node_modules` and `.env` symlinked from the main checkout. Never `npm install` in a worktree.
 - Worktrees made by other tools (Claude `EnterWorktree`, Paseo): run `npm run wt:init` once.
+  In a Paseo worktree (under `~/.paseo/`), `npm run check` reports 2 `ContentForHeaderModification` errors on the
+  ignored `snippets/shogun-content-handler.liquid`: `.theme-check.yml` ignores don't match there. Those two are the
+  only accepted difference from CI; any other error is real.
 - Then `npm run dev` there: own hidden dev theme, own port, own browser session.
 - `npm run wt -- list`; `npm run wt -- rm <name>` (git refuses dirty trees; the branch is kept).
 - Details: [PREVIEW.md](docs/PREVIEW.md#worktrees), [ARCHITECTURE.md D15](docs/ARCHITECTURE.md#d15--one-hidden-development-theme-per-checkout).
