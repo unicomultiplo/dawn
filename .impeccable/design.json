@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: Unico e Multiplo",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "primary", "displayName": "Ink", "tonalRamp": ["#121212", "#2a2a2a", "#444444", "#626262", "#858585", "#ababab", "#d2d2d2", "#f0f0f0"] },
+      "logo-yellow": { "role": "secondary", "displayName": "Logo Yellow", "tonalRamp": ["#4a3a0c", "#7a6015", "#a8851f", "#d3a92e", "#f4cf5f", "#f8dd8c", "#fbeab8", "#fdf6e0"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "tonalRamp": ["#1a1a1a", "#3d3d3d", "#666666", "#8f8f8f", "#b8b8b8", "#dedede", "#f3f3f3", "#ffffff"] },
+      "linen-grey": { "role": "neutral", "displayName": "Linen Grey", "tonalRamp": ["#1f1f1f", "#404040", "#666666", "#8c8c8c", "#b3b3b3", "#d6d6d6", "#f3f3f3", "#fafafa"] },
+      "night-black": { "role": "neutral", "displayName": "Night Black", "tonalRamp": ["#000000", "#1c1c1c", "#383838", "#555555", "#777777", "#9c9c9c", "#c6c6c6", "#ededed"] },
+      "campaign-red": { "role": "campaign", "displayName": "Campaign Red", "tonalRamp": ["#3d000f", "#66001a", "#930326", "#cc0033", "#e2405f", "#ee7d93", "#f6b6c3", "#fce6eb"] },
+      "campaign-steel-blue": { "role": "campaign", "displayName": "Campaign Steel Blue", "tonalRamp": ["#17293a", "#24405a", "#355d80", "#598db2", "#7ea8c6", "#a4c2d8", "#cbdcea", "#ecf3f8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles: product names, collection titles, banner headlines. 30px mobile / 40px desktop." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings. 20px / 24px." },
+      "title": { "displayName": "Title", "purpose": "Card, drawer and modal titles. 17px / 18px." },
+      "body": { "displayName": "Body", "purpose": "Descriptions and editorial text. 15px mobile / 16px desktop, ~70ch." },
+      "label": { "displayName": "Label", "purpose": "Buttons, navigation, form labels." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "duration-short", "value": "100ms", "purpose": "Micro state changes." },
+      { "name": "duration-default", "value": "200ms", "purpose": "Default hover and state transitions." },
+      { "name": "duration-medium", "value": "300ms", "purpose": "Drawers and menus." },
+      { "name": "duration-long", "value": "500ms", "purpose": "Reveal-on-scroll and larger transitions." },
+      { "name": "ease-out-slow", "value": "cubic-bezier(0, 0, 0.3, 1)", "purpose": "Slide-in reveals (reveal on scroll is enabled)." }
+    ],
+    "breakpoints": [
+      { "name": "small", "value": "750px" },
+      { "name": "large", "value": "990px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink on paper; the default action, e.g. Aggiungi al carrello.",
+      "html": "<button class=\"ds-btn-primary\">Aggiungi al carrello</button>",
+      "css": ".ds-btn-primary { font-family: Roboto, sans-serif; font-size: 15px; letter-spacing: 0.1rem; background: #121212; color: #ffffff; min-height: 45px; padding: 0 30px; border: 1px solid #121212; border-radius: 6px; cursor: pointer; transition: box-shadow 100ms ease; } .ds-btn-primary:hover { box-shadow: 0 0 0 1px #121212; } .ds-btn-primary:focus-visible { outline: 2px solid rgba(18,18,18,0.5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper with ink outline; used on photography, e.g. Scopri la collezione.",
+      "html": "<button class=\"ds-btn-secondary\">Scopri la collezione →</button>",
+      "css": ".ds-btn-secondary { font-family: Roboto, sans-serif; font-size: 15px; letter-spacing: 0.1rem; background: #ffffff; color: #121212; min-height: 45px; padding: 0 30px; border: 1px solid #121212; border-radius: 6px; cursor: pointer; transition: box-shadow 100ms ease; } .ds-btn-secondary:hover { box-shadow: 0 0 0 1px #121212; } .ds-btn-secondary:focus-visible { outline: 2px solid rgba(18,18,18,0.5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Quick Link Row",
+      "kind": "chip",
+      "refersTo": "button-primary",
+      "description": "Occasion, brand and budget shortcuts at the top of a collection.",
+      "html": "<div class=\"ds-quicklinks\"><a class=\"ds-quicklink\" href=\"#\">Natale con Seletti</a><a class=\"ds-quicklink\" href=\"#\">Idee regalo sotto 50€</a><a class=\"ds-quicklink\" href=\"#\">Idee regalo sotto 100€</a></div>",
+      "css": ".ds-quicklinks { display: flex; flex-wrap: wrap; gap: 5px; } .ds-quicklink { font-family: Roboto, sans-serif; font-size: 15px; letter-spacing: 0.1rem; background: #121212; color: #ffffff; text-decoration: none; padding: 13px 25px; border-radius: 6px; } .ds-quicklink:hover { background: #2a2a2a; } .ds-quicklink:focus-visible { outline: 2px solid rgba(18,18,18,0.5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "1px ink stroke, 6px radius, 45px tall.",
+      "html": "<input class=\"ds-input\" type=\"email\" placeholder=\"Email\">",
+      "css": ".ds-input { font-family: Roboto, sans-serif; font-size: 16px; letter-spacing: 0.04rem; height: 45px; padding: 0 15px; background: #ffffff; color: #121212; border: 1px solid #121212; border-radius: 6px; } .ds-input:hover { box-shadow: 0 0 0 1px #121212; } .ds-input:focus-visible { outline: 2px solid rgba(18,18,18,0.5); outline-offset: 3px; }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "Flat, near-square card with pill sale badge, vendor and price.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-media\"><span class=\"ds-badge\">-10%</span></div><div class=\"ds-card-body\"><div class=\"ds-card-vendor\">SELETTI</div><div class=\"ds-card-title\">Hybrid Brocca</div><div class=\"ds-card-price\">€54,00 EUR</div></div></div>",
+      "css": ".ds-card { width: 260px; background: #ffffff; color: #121212; border-radius: 2px; overflow: hidden; font-family: Roboto, sans-serif; } .ds-card-media { position: relative; aspect-ratio: 1; background: #f3f3f3; } .ds-badge { position: absolute; top: 10px; right: 10px; background: #ffffff; color: #121212; border: 1px solid rgba(18,18,18,0.1); border-radius: 40px; padding: 3px 12px; font-size: 12px; letter-spacing: 0.1rem; } .ds-card-body { padding: 12px 0; } .ds-card-vendor { font-size: 12px; letter-spacing: 0.13rem; color: rgba(18,18,18,0.75); } .ds-card-title { font-size: 17px; letter-spacing: 0.06rem; margin: 4px 0; } .ds-card-title:hover { text-decoration: underline; text-underline-offset: 3px; } .ds-card-price { font-size: 16px; letter-spacing: 0.1rem; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "Capitalised dropdown menu; campaign item as a filled ink pill.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">CUCINA &amp; TAVOLA</a><a href=\"#\" class=\"ds-active\">IDEE REGALO</a><a href=\"#\" class=\"ds-nav-pill\">BLACK FRIDAY</a><a href=\"#\">IL BLOG</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 8px; align-items: center; font-family: Roboto, sans-serif; font-size: 13px; letter-spacing: 0.1rem; background: #ffffff; padding: 8px 0; } .ds-nav a { color: rgba(18,18,18,0.75); text-decoration: none; padding: 12px; } .ds-nav a:hover { color: #121212; text-decoration: underline; text-underline-offset: 3px; } .ds-nav a.ds-active { color: #121212; text-decoration: underline; text-underline-offset: 3px; } .ds-nav a.ds-nav-pill { background: #121212; color: #ffffff; } .ds-nav a:focus-visible { outline: 2px solid rgba(18,18,18,0.5); outline-offset: 2px; }"
+    },
+    {
+      "name": "Announcement Bar",
+      "kind": "custom",
+      "refersTo": "announcement-bar",
+      "description": "Night-black carousel above the header.",
+      "html": "<div class=\"ds-announce\"><span>‹</span><span>Spedizione gratuita da €79</span><span>›</span></div>",
+      "css": ".ds-announce { display: flex; justify-content: center; gap: 100px; align-items: center; background: #000000; color: #ffffff; font-family: Roboto, sans-serif; font-size: 13px; letter-spacing: 0.1rem; padding: 10px 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Gift Table",
+    "overview": "The store is a generous table laid with objects and ideas. The tablecloth is plain: white surfaces, near-black ink, one sans-serif family. The colour comes from what is laid on it. Seletti, Bitossi and Brandani pieces are loud, patterned and handmade, and the large product and lifestyle photography carries the palette. The interface's job is to welcome and guide (occasions, recipients, budgets), not to decorate.\n\nDensity is relaxed, Dawn-standard: a 1400px page width, 16px between sections, 20px grid gutters, and full-bleed editorial banners between product rows. The friendliness lives in small things: softly rounded buttons and fields, pill-shaped badges, and the warm yellow \"o\" of the logo.\n\nThe table is re-laid every season. Campaign bands (Black Friday, Natale, San Valentino) bring their own colours. The table itself (header, type, controls, cards) stays the same underneath them.",
+    "keyCharacteristics": [
+      "White and near-black chrome; colour comes from products, photography and campaigns.",
+      "A single sans-serif family (Roboto 400) for everything, with Dawn's open letter-spacing.",
+      "Softly rounded controls (6px) and pill badges; near-square cards and square media.",
+      "Flat: no shadows anywhere.",
+      "Black is the action colour; the logo yellow is the only brand accent."
+    ],
+    "rules": [
+      { "name": "The Tablecloth Rule", "body": "Chrome stays paper, ink and linen grey. Any other colour on screen should come from a product, a photograph, the logo yellow or a running campaign.", "section": "colors" },
+      { "name": "The Seasonal Guest Rule", "body": "Campaign colours live inside a section's colour scheme and leave with the season. Never promote a campaign colour into the header, base type or default controls.", "section": "colors" },
+      { "name": "The One Voice Rule", "body": "One family and one weight. If something needs more emphasis, make it larger or give it more space, not bold. The exception is <strong> inside merchant-written copy.", "section": "typography" },
+      { "name": "The Flat Table Rule", "body": "Nothing floats. Separate things with a change of scheme, a hairline border or space, never a shadow.", "section": "elevation" },
+      { "name": "The Soft Hands Rule", "body": "Anything you touch (buttons, fields, pills, badges) gets rounded corners. Anything you look at (photos, cards, banners) stays square.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do keep chrome on paper, ink and linen grey, and let products and photography bring the colour.",
+      "Do use logo yellow (#f4cf5f) as the single brand accent, for warmth in promo bands and small moments.",
+      "Do use 6px corners on anything interactive and pill shapes on badges.",
+      "Do build new sections on Dawn's colour-scheme and padding settings so the merchant can recolour and re-space them for each campaign.",
+      "Do guide shoppers with occasion, recipient and budget shortcuts, styled as ink buttons."
+    ],
+    "donts": [
+      "Don't add shadows. The system is flat.",
+      "Don't introduce a second typeface or bold display weights. Hierarchy comes from size.",
+      "Don't use campaign red, steel blue or other one-off scheme colours outside a campaign section.",
+      "Don't round photographs or cards beyond 2px."
+    ]
+  }
+}
