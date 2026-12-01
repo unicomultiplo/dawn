@@ -104,15 +104,19 @@ ab(['wait', '1200']);
 // Reveal-on-scroll (settings.animations_reveal_on_scroll) keeps every section
 // below the fold at opacity 0 until it scrolls into view, so a --full capture
 // photographs a mostly blank page. Scroll to the bottom to fire the observers
-// and load lazy images, then strip any trigger that still hasn't fired.
+// and load lazy images, then disable the reveal animation so the stitched capture isn't mid-fade.
 if (flags.has('--full')) {
-  ab(['eval', '(() => { window.scrollTo(0, document.body.scrollHeight); return 1; })()']);
+  for (let i = 0; i < 20; i++) {
+    ab(['eval', '(() => { window.scrollBy(0, window.innerHeight); return 1; })()']);
+    ab(['wait', '250']);
+  }
+  ab(['eval', '(() => { window.scrollTo(0, 0); return 1; })()']);
   ab(['wait', '800']);
   ab([
     'eval',
-    "(() => { document.querySelectorAll('.scroll-trigger--offscreen').forEach((el) => el.classList.remove('scroll-trigger--offscreen')); window.scrollTo(0, 0); return 1; })()",
+    "(() => { const s = document.createElement('style'); s.textContent = '.scroll-trigger { opacity: 1 !important; transform: none !important; animation: none !important; }'; document.head.append(s); return 1; })()",
   ]);
-  ab(['wait', '400']);
+  ab(['wait', '500']);
 }
 
 const shot = ab(['screenshot', ...(flags.has('--full') ? ['--full'] : []), out]);
