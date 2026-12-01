@@ -2282,7 +2282,7 @@ input[type='checkbox'] {
   text-align: center;
   padding: 1rem 0;
   margin: 0;
-  letter-spacing: 0.1rem;
+  letter-spacing: 0.05em;
   min-height: 3.8rem;
 }
 
@@ -3663,4 +3663,19 @@ sometimes directly sometimes on hover.
 .underlined-link:hover, .customer a:hover, .inline-richtext a:hover {
   color: currentColor !important;
   text-decoration: underline;
+}
+h1,
+h2,
+h3,
+.h0,
+.h1,
+.h2,
+.h3,
+.multicolumn-card__info h3 {
+  text-wrap: balance;
+}
+
+.rich-text__text {
+  max-width: 70ch;
+  text-wrap: pretty;
 }
