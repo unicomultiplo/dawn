@@ -31,7 +31,7 @@
             "table_url": "shopify://pages/la-tavola-di-natale",
             "fallback_color": "#CC0033",
             "text_color": "#FFFFFF",
-            "accent_color": "#000000",
+            "accent_color": "#FFFFFF",
             "button_color": "#000000",
             "button_text_color": "#FFFFFF",
             "button_hover_color": "#CC0033",
@@ -58,14 +58,14 @@
         "link_list_bqHJzH": {
           "type": "link_list",
           "settings": {
-            "heading": "<strong>Assistenza clienti</strong>",
+            "heading": "Assistenza clienti",
             "menu": "footer"
           }
         },
         "link_list_AArWxN": {
           "type": "link_list",
           "settings": {
-            "heading": "<strong>Design e Concept Store</strong>",
+            "heading": "Design e Concept Store",
             "menu": "design-e-concept-store"
           }
         },

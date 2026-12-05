@@ -16,7 +16,7 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/Bitossi-home-cestino-tutto-frutti.jpg",
-            "image_overlay_opacity": 30,
+            "image_overlay_opacity": 40,
             "heading": "La frutta più bella? Quella che non si mangia!&nbsp;",
             "heading_size": "h1",
             "subheading": "Ciliegie, limoni e dettagli intrecciati a mano: con Tutti Frutti di Bitossi Home, anche i piccoli accessori diventano protagonisti della tavola.&nbsp;",
@@ -114,15 +114,15 @@
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
         "collection": "illuminazione-luci-addobbi-alberi-natale",
-        "products_to_show": 23,
-        "title": "",
+        "products_to_show": 12,
+        "title": "Addobbi di Natale",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "columns_desktop": 6,
+        "columns_desktop": 5,
         "enable_desktop_slider": true,
-        "full_width": true,
+        "full_width": false,
         "show_view_all": true,
         "view_all_style": "outline",
         "color_scheme": "scheme-1",
@@ -136,6 +136,16 @@
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
+      }
+    },
+    "custom_liquid_Qk7Lnr": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div class=\"page-width\">\n  <nav class=\"home-quick-links\" aria-label=\"Scorciatoie\">\n    <a href=\"/collections/idee-regalo-natale\" class=\"button button--primary button--small\">Natale</a>\n    <a href=\"/collections/idee-regalo-economiche\" class=\"button button--primary button--small\">Sotto €50</a>\n    <a href=\"/collections/idee-regalo-regali-sotto-100-euro\" class=\"button button--primary button--small\">Sotto €100</a>\n    <a href=\"/collections/idee-regalo-regali-per-lei\" class=\"button button--primary button--small\">Per lei</a>\n    <a href=\"/collections/idee-regalo-regali-per-lui\" class=\"button button--primary button--small\">Per lui</a>\n    <a href=\"/collections/idee-regalo-per-genitori\" class=\"button button--primary button--small\">Genitori</a>\n  </nav>\n</div>\n<style>\n  .home-quick-links { display: flex; gap: .8rem; padding: .6rem; margin: 1rem -.6rem; overflow-x: auto; scrollbar-width: none; }\n  .home-quick-links a { flex: none; }\n</style>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
     "separator_UazLhC": {
@@ -163,7 +173,7 @@
           "settings": {
             "title": "",
             "text": "<p>EXTRA VERGINE – STUDIO AMEBE</p><h1><strong>Divinamente originale</strong></h1><p>Non la solita oliera. La figura della Madonna si trasforma in un oggetto di design sorprendente, tra tradizione italiana, cultura pop e ironia.</p><p>Un'idea regalo per chi ama distinguersi.</p><p></p>",
-            "link_label": "Scopri Extra Vergine →",
+            "link_label": "Scopri Extra Vergine",
             "link": "https://www.unicoemultiplo.com/products/amebe-extra-vergine-oliera-di-design-in-vetro-a-forma-di-madonna-200-ml"
           }
         }
@@ -190,7 +200,7 @@
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 20,
-        "padding_bottom": 20
+        "padding_bottom": 36
       }
     },
     "multicolumn_CUbU6b": {
@@ -228,6 +238,7 @@
         },
         "column_XkYfGh": {
           "type": "column",
+          "disabled": true,
           "settings": {
             "title": "Regalare per stupire",
             "text": "<p>Idee, storie e ispirazioni per scegliere un regalo che lasci il segno.</p>",
@@ -243,11 +254,6 @@
         "column_XkYfGh"
       ],
       "custom_css": [
-        ".multicolumn-list__item:last-child {background: #f3f3f3; display: flex; flex-direction: column; justify-content: flex-end;}",
-        ".multicolumn-list__item:last-child .multicolumn-card {background: transparent;}",
-        ".multicolumn-list__item:last-child .multicolumn-card__info a {color: #000; text-decoration: none;}",
-        ".multicolumn-list__item:last-child .multicolumn-card h3 {color: #000; font-weight: bold;}",
-        ".multicolumn-list__item:last-child .multicolumn-card__info {display: flex; flex-direction: column;}",
         "a {text-decoration: none;}"
       ],
       "name": "t:sections.multicolumn.presets.name",
@@ -256,28 +262,16 @@
         "heading_size": "h1",
         "image_width": "full",
         "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 2,
+        "button_label": "Scopri il blog",
+        "button_link": "https://www.unicoemultiplo.com/blogs/regalare-per-stupire?utm_source=homepage&utm_medium=banner&utm_campaign=articoli-natale&utm_content=blog-regalare-per-stupire",
+        "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "padding_top": 20,
-        "padding_bottom": 0
-      }
-    },
-    "separator_zH6Qpr": {
-      "type": "separator",
-      "settings": {
-        "line_thickness": 1
-      }
-    },
-    "separator_ERKEr6": {
-      "type": "separator",
-      "settings": {
-        "line_thickness": 1
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "rich_text_T6YApy": {
@@ -316,7 +310,7 @@
         "content_alignment": "center",
         "color_scheme": "",
         "full_width": true,
-        "padding_top": 0,
+        "padding_top": 56,
         "padding_bottom": 0
       }
     },
@@ -478,7 +472,7 @@
         "title": "",
         "heading_size": "h2",
         "image_width": "full",
-        "image_ratio": "adapt",
+        "image_ratio": "square",
         "button_label": "",
         "button_link": "",
         "columns_desktop": 6,
@@ -575,12 +569,6 @@
         "padding_bottom": 0
       }
     },
-    "separator_HKUMQy": {
-      "type": "separator",
-      "settings": {
-        "line_thickness": 1
-      }
-    },
     "rich_text_3WWRXG": {
       "type": "rich-text",
       "blocks": {
@@ -607,7 +595,7 @@
         "content_alignment": "center",
         "color_scheme": "",
         "full_width": true,
-        "padding_top": 0,
+        "padding_top": 56,
         "padding_bottom": 0
       }
     },
@@ -681,7 +669,7 @@
         "heading_size": "h1",
         "image_width": "full",
         "image_ratio": "square",
-        "button_label": "Esplora i brand ->",
+        "button_label": "Esplora i brand",
         "button_link": "shopify://pages/i-nostri-brand",
         "columns_desktop": 5,
         "column_alignment": "center",
@@ -691,13 +679,6 @@
         "swipe_on_mobile": true,
         "padding_top": 4,
         "padding_bottom": 0
-      }
-    },
-    "separator_MQPw9D": {
-      "type": "separator",
-      "name": "Separator Line",
-      "settings": {
-        "line_thickness": 1
       }
     },
     "rich_text_f8tWty": {
@@ -726,7 +707,7 @@
         "content_alignment": "center",
         "color_scheme": "scheme-1",
         "full_width": true,
-        "padding_top": 0,
+        "padding_top": 56,
         "padding_bottom": 0
       }
     },
@@ -740,7 +721,7 @@
             "title": "",
             "text": "<p>Regali per colleghi: idee originali per ogni occasione e budget<strong> →</strong></p>",
             "link_label": "",
-            "link": ""
+            "link": "/blogs/regalare-per-stupire/regali-per-colleghi-idee-originali-per-ogni-occasione-e-budget"
           }
         },
         "column_NJdaY8": {
@@ -750,7 +731,7 @@
             "title": "",
             "text": "<p>Cosa chiedere a Natale? Idee per una wishlist che ti somiglia<strong> →</strong></p>",
             "link_label": "",
-            "link": "shopify://blogs/regalare-per-stupire/cosa-regalare-per-una-casa-nuova"
+            "link": "/blogs/regalare-per-stupire/cosa-chiedere-a-natale"
           }
         },
         "column_JyzPxx": {
@@ -860,7 +841,7 @@
       ],
       "custom_css": [
         ".multicolumn {max-width: 60em; margin: 0 auto;}",
-        ".multicolumn-card__info h3 {font-size: 0.9em; font-weight: 600;}",
+        ".multicolumn-card__info h3 {font-size: 0.9em;}",
         ".multicolumn-card__info p {font-size: 0.85em;}"
       ],
       "settings": {
@@ -906,11 +887,8 @@
         "paragraph_7FqTVq",
         "email_form_EtXRTJ"
       ],
-      "custom_css": [
-        ".newsletter__wrapper {background-color: rgba(var(--color-foreground), 0.1) !important;}"
-      ],
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "full_width": true,
         "padding_top": 52,
         "padding_bottom": 52
@@ -919,23 +897,20 @@
   },
   "order": [
     "slideshow_dUd4mz",
+    "custom_liquid_Qk7Lnr",
     "rich_text_6hi9nr",
     "featured_collection_6FgbJX",
     "separator_UazLhC",
     "multicolumn_wWHAJb",
     "multicolumn_CUbU6b",
-    "separator_zH6Qpr",
-    "separator_ERKEr6",
     "rich_text_T6YApy",
     "collage_dNW4nf",
     "separator_jwXVJA",
     "rich_text_7Vggwn",
     "multicolumn_pyNBEg",
     "multicolumn_9TN369",
-    "separator_HKUMQy",
     "rich_text_3WWRXG",
     "multicolumn_w64iw4",
-    "separator_MQPw9D",
     "rich_text_f8tWty",
     "multicolumn_ftmdQK",
     "separator_RxMG4P",

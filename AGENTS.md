@@ -74,6 +74,12 @@ runs on every push.
 **Chrome UI uses `<span>`, not `<h2>`/`<h3>`.** Deliberate SEO convention — see
 [ARCHITECTURE.md D3](docs/ARCHITECTURE.md#d3--seo-heading-hierarchy-chrome-uses-span-not-h2h3).
 
+**Decisions ship in the PR that makes them.** Record each durable decision in that same PR: storefront look in
+`DESIGN.md` (Layout, Do's and Don'ts), code or structure in `docs/ARCHITECTURE.md` §2 as a `D<n>`, and a result
+the user corrected as the rule that would have prevented it. List them in the PR under "Decisions". Merging
+approves them: later work follows them, and changing one means editing it in place in a PR that says so. Read
+`DESIGN.md` before visual work and ARCHITECTURE §2 before structural work.
+
 **Theme-editor files change under you.** `config/`, `templates/*.json` and
 `sections/*-group.json` are written by merchants in the Shopify admin and land
 here as commits titled `Update from Shopify for theme Main`. Treat them as
@@ -111,6 +117,9 @@ continues once approved ([details](docs/PREVIEW.md#auth)). Meanwhile
 - `npm run wt -- new <name>` creates `../shopify-theme.worktrees/<name>` from `origin/main`,
   with `node_modules` and `.env` symlinked from the main checkout. Never `npm install` in a worktree.
 - Worktrees made by other tools (Claude `EnterWorktree`, Paseo): run `npm run wt:init` once.
+  In a Paseo worktree (under `~/.paseo/`), `npm run check` reports 2 `ContentForHeaderModification` errors on the
+  ignored `snippets/shogun-content-handler.liquid`: `.theme-check.yml` ignores don't match there. Those two are the
+  only accepted difference from CI; any other error is real.
 - Then `npm run dev` there: own hidden dev theme, own port, own browser session.
 - `npm run wt -- list`; `npm run wt -- rm <name>` (git refuses dirty trees; the branch is kept).
 - Details: [PREVIEW.md](docs/PREVIEW.md#worktrees), [ARCHITECTURE.md D15](docs/ARCHITECTURE.md#d15--one-hidden-development-theme-per-checkout).

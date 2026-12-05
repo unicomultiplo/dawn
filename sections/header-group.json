@@ -24,6 +24,7 @@
         },
         "announcement_fjGnw4": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "Ti diamo il benvenuto nel nostro negozio",
             "link": ""
@@ -86,21 +87,10 @@
         "padding_top": 20,
         "padding_bottom": 20
       }
-    },
-    "custom_liquid_aPfCxT": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<div style=\"display:block!important; width:100%; height:40px; min-height:40px; background:#cc0033!important;\" aria-hidden=\"true\">&nbsp;</div>",
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
     }
   },
   "order": [
     "announcement-bar",
-    "header",
-    "custom_liquid_aPfCxT"
+    "header"
   ]
 }

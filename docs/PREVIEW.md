@@ -112,7 +112,7 @@ prints the path plus any console errors. **Read the PNG** — that's the point.
 | *(none)* | desktop, 1440×900 |
 | `--mobile` | 390×844 |
 | `--tablet` | 820×1180 |
-| `--full` | full page, not just the viewport |
+| `--full` | full page, not just the viewport (scrolls first so reveal-on-scroll sections are visible) |
 | `--dark` | emulate `prefers-color-scheme: dark` |
 | `--live` | hit `https://unicoemultiplo.com` instead of localhost |
 | `--out path.png` | explicit output path |
