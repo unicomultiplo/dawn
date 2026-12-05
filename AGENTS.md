@@ -74,6 +74,12 @@ runs on every push.
 **Chrome UI uses `<span>`, not `<h2>`/`<h3>`.** Deliberate SEO convention — see
 [ARCHITECTURE.md D3](docs/ARCHITECTURE.md#d3--seo-heading-hierarchy-chrome-uses-span-not-h2h3).
 
+**Decisions ship in the PR that makes them.** Record each durable decision in that same PR: storefront look in
+`DESIGN.md` (Layout, Do's and Don'ts), code or structure in `docs/ARCHITECTURE.md` §2 as a `D<n>`, and a result
+the user corrected as the rule that would have prevented it. List them in the PR under "Decisions". Merging
+approves them: later work follows them, and changing one means editing it in place in a PR that says so. Read
+`DESIGN.md` before visual work and ARCHITECTURE §2 before structural work.
+
 **Theme-editor files change under you.** `config/`, `templates/*.json` and
 `sections/*-group.json` are written by merchants in the Shopify admin and land
 here as commits titled `Update from Shopify for theme Main`. Treat them as

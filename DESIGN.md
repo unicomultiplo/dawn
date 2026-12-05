@@ -154,6 +154,8 @@ The header has the logo at top left and search, account and cart icons at top ri
 
 Section spacing and composition on editor-managed templates belong to the merchant. New sections must offer padding settings rather than hard-code spacing.
 
+On the homepage, vertical rhythm comes from section padding, not separators: chapter headings (rich-text sections) take 56px top padding. `spacing_sections` stays at 16px because it also spaces collection and product pages.
+
 ## Elevation & Depth
 
 The system is completely flat. Every shadow setting in the theme editor (buttons, inputs, cards, media, popups, drawers) is at or near 0% opacity. Depth comes from colour-scheme changes between sections and from 1px borders: media at 5% opacity, popups and drawers at 10%.
@@ -205,9 +207,12 @@ Friendly, solid and plain.
 - **Do** use 6px corners on anything interactive and pill shapes on badges.
 - **Do** build new sections on Dawn's colour-scheme and padding settings so the merchant can recolour and re-space them for each campaign.
 - **Do** guide shoppers with occasion, recipient and budget shortcuts, styled as ink buttons.
+- **Do** alternate surfaces between neighbouring bands: a linen-grey section is followed by a paper one. Two grey sections in a row show the 16px section gap as a white stripe.
 
 ### Don't:
 - **Don't** add shadows. The system is flat.
 - **Don't** introduce a second typeface or bold display weights. Hierarchy comes from size.
 - **Don't** use campaign red, steel blue or other one-off scheme colours outside a campaign section.
 - **Don't** round photographs or cards beyond 2px.
+- **Don't** put a text-only tile in an image grid. Move its link to the section button, so every tile has an image.
+- **Don't** type "→" into a label where Dawn already draws an arrow icon.
