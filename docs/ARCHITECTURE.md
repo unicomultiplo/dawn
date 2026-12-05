@@ -356,6 +356,17 @@ checkout, else the worktree's directory name.
   catalog to it was too slow. Dev themes on production are Shopify's standard workflow
   and render real data.
 
+### D16 — Seasonal header items are settings plus a colour scheme
+
+- **Menu item:** `sections/header.liquid` has `campaign_menu_handle` (text) and `campaign_menu_color_scheme`.
+  The dropdown and drawer snippets add `header__menu-item--campaign color-<scheme>` to the matching top-level
+  item's label `<span>`; `base.css` gives it the 6px pill. Shopify menus have no per-link attributes, so the
+  handle is the only hook. One item at a time; the mega menu is not wired.
+- **Campaign line:** a `custom-liquid` section after `header` in `sections/header-group.json`, painted by its own
+  colour scheme. Its div needs inline `display:block`: Dawn's `div:empty { display: none }` hides an empty one.
+- **Why not custom CSS:** the theme-editor CSS loads after `<head>` styles, so per-handle rules there win over
+  theme CSS and drift out of sync with the menu each season.
+
 ---
 
 ## 3. Known drift & cleanup backlog

@@ -1107,6 +1107,13 @@
         "menu_color_scheme": {
           "label": "Menu color scheme"
         },
+        "campaign_menu_handle": {
+          "label": "Highlighted menu item",
+          "info": "Handle of the top-level menu item to highlight, e.g. natale-2026. Empty = none."
+        },
+        "campaign_menu_color_scheme": {
+          "label": "Highlighted item color scheme"
+        },
         "sticky_header_type": {
           "label": "Sticky header",
           "options__1": {

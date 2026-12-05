@@ -119,7 +119,7 @@ A neutral tablecloth with one warm brand accent; every other colour is seasonal 
 - **Night Black** (`night-black`): the announcement bar and inverted feature sections.
 
 ### Campaign colours (merchandising, not brand)
-- **Campaign Red** (`campaign-red`): Black Friday and Natale bands, such as the red strip under the header.
+- **Campaign Red** (`campaign-red`): Black Friday and Natale bands, such as the 4px red line under the header and the highlighted menu item.
 - **Campaign Steel Blue** (`campaign-steel-blue`): the button colour in the product and collection card scheme. It reads as an accent, but it is a merchandising choice made in the theme editor.
 
 The theme editor holds about 20 colour schemes (`config/settings_data.json` → `color_schemes`). Many are one-off campaign schemes (burgundy `#930e40`/`#b25578`, dark green `#2b4743`, charcoal `#434343`). They belong to the season that created them and are not part of the system.
@@ -195,7 +195,8 @@ Friendly, solid and plain.
 - **Focus:** Dawn's focus ring.
 
 ### Navigation
-- **Desktop:** dropdown menu in capitalised labels, ink at reduced opacity, with an underline on the active item. A campaign item may appear as a filled ink pill ("BLACK FRIDAY").
+- **Desktop:** dropdown menu in capitalised labels, ink at reduced opacity, with an underline on the active item. One campaign item ("NATALE 2026") is a 6px-corner pill painted only behind its label, at the same height as its siblings. The merchant picks it with the header's `campaign_menu_handle` and paints it with `campaign_menu_color_scheme`. The mobile drawer gets the same pill.
+- **Campaign line:** a 4px line in a campaign colour sits right under the header. It is not sticky and scrolls away; the header's grey separator stays. It is a `custom-liquid` section in the header group, so the merchant recolours or hides it in the editor.
 - **Mobile:** Dawn's menu drawer.
 - **Announcement bar:** night black, a carousel with arrows, social icons on the left.
 
@@ -216,3 +217,8 @@ Friendly, solid and plain.
 - **Don't** round photographs or cards beyond 2px.
 - **Don't** put a text-only tile in an image grid. Move its link to the section button, so every tile has an image.
 - **Don't** type "→" into a label where Dawn already draws an arrow icon.
+
+## Decisions
+
+- **The 4px campaign line returns, reversing #10.** #10 removed the empty 40px red stripe under the header; the user then asked for a thin line in its place. It is 4px, not sticky, and uses a colour scheme rather than a hard-coded colour.
+- **The campaign menu item is a header setting plus a colour scheme**, not per-handle custom CSS. Only the label is painted, with 6px corners.

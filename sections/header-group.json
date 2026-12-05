@@ -67,9 +67,7 @@
         "mobile.mega-menu__list {display: flex; flex-wrap: wrap;}",
         ".mega-menu__list > li {width: 10em;}",
         ".list-menu__item {font-size: 1.3rem;}",
-        ".list-menu__item .icon-caret {top: calc(50% - 0.4rem);}",
-        "a[href*=\"offerte-e-promo\"] {color: #000000 !important; position: relative; z-index: 1;}",
-        "a[href*=\"offerte-e-promo\"] {background-color: #f4cf5f !important; color: #000000 !important; border-radius: 2px;}"
+        ".list-menu__item .icon-caret {top: calc(50% - 0.4rem);}"
       ],
       "settings": {
         "logo_position": "top-left",
@@ -80,6 +78,8 @@
         "show_line_separator": true,
         "color_scheme": "scheme-1",
         "menu_color_scheme": "scheme-1",
+        "campaign_menu_handle": "natale-2026",
+        "campaign_menu_color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336",
         "enable_country_selector": false,
         "enable_language_selector": false,
         "enable_customer_avatar": true,
@@ -87,10 +87,20 @@
         "padding_top": 20,
         "padding_bottom": 20
       }
+    },
+    "campaign-line": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style=\"display:block;height:4px\" aria-hidden=\"true\"></div>",
+        "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
     "announcement-bar",
-    "header"
+    "header",
+    "campaign-line"
   ]
 }
