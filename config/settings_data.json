@@ -582,7 +582,10 @@
       ".collection .media--transparent {background-color: var(--product-background-color);}",
       ".collection .media--transparent img {mix-blend-mode: multiply;}",
       ".collection .card__content,.collection .card__information {padding-left: 0px;}",
-      "#HeaderMenu-black-friday,#HeaderDrawer-black-friday {color: #fff !important; background-color: #000 !important;}"
+      "#HeaderMenu-black-friday,#HeaderDrawer-black-friday {color: #fff !important; background-color: #000 !important;}",
+      "#HeaderMenu-natale-2026 span,#HeaderMenu-natale-2026 {color: #fff !important; background: var(--highlight-christmas);}",
+      "#HeaderMenu-natale-2026 span {border-radius: 20px; padding: 6px 15px 4px 15px; margin: -5px;}",
+      "#HeaderDrawer-natale-2026 {color: #fff !important; background: var(--highlight-christmas);}"
     ]
   }
 }
