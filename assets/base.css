@@ -2870,11 +2870,11 @@ details[open] > .header__menu-item .icon-caret {
 }
 
 /* Label-only pill. Vertical negative margins cancel the padding so the row keeps its sibling
-   height; the horizontal pad is added to the row, so gaps to neighbours stay even. */
+   height (0.45/0.35: caps sit high in the line box, this centres them); the horizontal pad is added to the row, so gaps to neighbours stay even. */
 .header__menu-item--campaign {
   display: inline-block;
-  padding: 0.4rem 1rem;
-  margin: -0.4rem 0.4rem -0.4rem 0;
+  padding: 0.45rem 1rem 0.35rem;
+  margin: -0.45rem 0.4rem -0.35rem 0;
   border-radius: 6px;
   background-color: rgb(var(--color-background));
   color: rgb(var(--color-foreground));
