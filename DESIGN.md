@@ -154,6 +154,8 @@ The header has the logo at top left and search, account and cart icons at top ri
 
 Section spacing and composition on editor-managed templates belong to the merchant. New sections must offer padding settings rather than hard-code spacing.
 
+Brand pages (the collections under the "Brand" menu: Seletti, knIndustrie, Bitossi Home, Brandani) are directories of collection tiles, not product grids: the shopper picks a line first. Brabantia, with few lines, is the exception and shows its filtered product grid under a quick-link row. Each collection appears once per page.
+
 On the homepage, vertical rhythm comes from section padding, not separators: chapter headings (rich-text sections) take 56px top padding. `spacing_sections` stays at 16px because it also spaces collection and product pages.
 
 ## Elevation & Depth
@@ -215,4 +217,5 @@ Friendly, solid and plain.
 - **Don't** use campaign red, steel blue or other one-off scheme colours outside a campaign section.
 - **Don't** round photographs or cards beyond 2px.
 - **Don't** put a text-only tile in an image grid. Move its link to the section button, so every tile has an image.
-- **Don't** type "→" into a label where Dawn already draws an arrow icon.
+- **Don't** type "→" or "➝" into a label or heading where Dawn already draws an arrow icon.
+- **Don't** leave empty slots in a tile row: a collection list's desktop columns match its tile count when it has fewer tiles than columns.

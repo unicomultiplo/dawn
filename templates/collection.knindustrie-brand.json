@@ -26,7 +26,7 @@
         "heading_b7dGBj": {
           "type": "heading",
           "settings": {
-            "heading": "&nbsp;Il Natale prende posto&nbsp;",
+            "heading": "Il Natale prende posto",
             "heading_size": "h1"
           }
         },
@@ -184,7 +184,7 @@
           "type": "column",
           "settings": {
             "title": "",
-            "text": "<p>KnIndustrie firma collezioni dove il design incontra la vita in cucina. Dalle pentole agli accessori per la tavola, ogni oggetto nasce dal dialogo con chef e designer, unendo estetica, funzionalità e sperimentazione.</p>",
+            "text": "<p>knIndustrie firma collezioni dove il design incontra la vita in cucina. Dalle pentole agli accessori per la tavola, ogni oggetto nasce dal dialogo con chef e designer, unendo estetica, funzionalità e sperimentazione.</p>",
             "link_label": "",
             "link": ""
           }
@@ -204,7 +204,7 @@
         "column_thtXjU"
       ],
       "settings": {
-        "title": "Le Collezioni KnIndustrie",
+        "title": "Le Collezioni knIndustrie",
         "heading_size": "h0",
         "image_width": "third",
         "image_ratio": "square",
@@ -305,7 +305,7 @@
         "title": "",
         "heading_size": "h1",
         "image_ratio": "square",
-        "columns_desktop": 5,
+        "columns_desktop": 3,
         "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -406,7 +406,7 @@
         "title": "",
         "heading_size": "h1",
         "image_ratio": "square",
-        "columns_desktop": 5,
+        "columns_desktop": 4,
         "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -543,25 +543,18 @@
           "settings": {
             "collection": "knindustrie-catalogo-prodotti-piero-lissoni"
           }
-        },
-        "featured_collection_RRmtey": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "knindustrie-catalogo-prodotti-schoenhuber-franchi"
-          }
         }
       },
       "block_order": [
         "featured_collection_ahDXBp",
         "featured_collection_tN9VCY",
-        "featured_collection_PY7BXe",
-        "featured_collection_RRmtey"
+        "featured_collection_PY7BXe"
       ],
       "settings": {
         "title": "Collaborazioni",
         "heading_size": "h1",
         "image_ratio": "square",
-        "columns_desktop": 5,
+        "columns_desktop": 3,
         "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -577,7 +570,7 @@
           "type": "column",
           "settings": {
             "title": "",
-            "text": "<h3>Linee accattivanti, funzionali ed eco-friendly</h3><p>Il catalogo KnIndustrie raccoglie oggetti per la cucina e la tavola che uniscono estetica, praticità e attenzione all’ambiente.<br/>Gli utensili diventano protagonisti con le loro linee accattivanti; non solo sono belli, ma anche funzionali e spesso eco-friendly. Perfetti anche come idea regalo.</p>",
+            "text": "<h3>Linee accattivanti, funzionali ed eco-friendly</h3><p>Il catalogo knIndustrie raccoglie oggetti per la cucina e la tavola che uniscono estetica, praticità e attenzione all’ambiente.<br/>Gli utensili diventano protagonisti con le loro linee accattivanti; non solo sono belli, ma anche funzionali e spesso eco-friendly. Perfetti anche come idea regalo.</p>",
             "link_label": "",
             "link": ""
           }
@@ -597,7 +590,7 @@
         "column_PxePj3"
       ],
       "settings": {
-        "title": "Catalogo KnIndustrie: articoli per la tavola e la cucina",
+        "title": "Catalogo knIndustrie: articoli per la tavola e la cucina",
         "heading_size": "h0",
         "image_width": "third",
         "image_ratio": "square",
@@ -622,12 +615,6 @@
             "collection": "knindustrie-catalogo-prodotti-piatti"
           }
         },
-        "featured_collection_cQf8XH": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "knindustrie-catalogo-prodotti-posate"
-          }
-        },
         "featured_collection_BxLdjD": {
           "type": "featured_collection",
           "settings": {
@@ -649,7 +636,6 @@
       },
       "block_order": [
         "featured_collection_UFKpqm",
-        "featured_collection_cQf8XH",
         "featured_collection_BxLdjD",
         "featured_collection_Ve3KKf",
         "featured_collection_brYEAY"
@@ -658,7 +644,7 @@
         "title": "",
         "heading_size": "h0",
         "image_ratio": "square",
-        "columns_desktop": 5,
+        "columns_desktop": 4,
         "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -670,12 +656,6 @@
     "collection_list_pekHrY": {
       "type": "collection-list",
       "blocks": {
-        "featured_collection_xqbBjc": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "knindustrie-catalogo-prodotti-coltelli-be-knife"
-          }
-        },
         "featured_collection_ThyLH7": {
           "type": "featured_collection",
           "settings": {
@@ -696,7 +676,6 @@
         }
       },
       "block_order": [
-        "featured_collection_xqbBjc",
         "featured_collection_ThyLH7",
         "featured_collection_TY9Gnq",
         "featured_collection_LcHyEx"
@@ -705,7 +684,7 @@
         "title": "",
         "heading_size": "h1",
         "image_ratio": "square",
-        "columns_desktop": 4,
+        "columns_desktop": 3,
         "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -727,13 +706,13 @@
         "text_KayAnn": {
           "type": "text",
           "settings": {
-            "text": "<p>Le offerte di KnIndustrie sono imperdibili! Questa azienda, specializzata e leader nella produzione di utensili per cucinare, cuocere e presentare il cibo in tavola, diventa ancora più irresistibile grazie a promozioni che non capitano tutti i giorni.</p>"
+            "text": "<p>Le offerte di knIndustrie sono imperdibili! Questa azienda, specializzata e leader nella produzione di utensili per cucinare, cuocere e presentare il cibo in tavola, diventa ancora più irresistibile grazie a promozioni che non capitano tutti i giorni.</p>"
           }
         },
         "button_rd4LDW": {
           "type": "button",
           "settings": {
-            "button_label": "Offerte, promo e saldi KnIndustrie",
+            "button_label": "Offerte, promo e saldi knIndustrie",
             "button_link": "shopify://collections/knindustrie-catalogo-prodotti-offerte",
             "button_style_secondary": false,
             "button_label_2": "",
