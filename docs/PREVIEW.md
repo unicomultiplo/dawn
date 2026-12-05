@@ -142,9 +142,11 @@ to `~/.agent-browser/`, ~184 MB, once per machine). Diagnose with
 npm run browser -- <command>
 ```
 
-This is `agent-browser` pinned to this checkout's session name (`uem` in main), so cookies and the
-accepted cookie consent persist across calls — and across separate shell
-invocations. The browser stays alive between commands via a daemon.
+This is `agent-browser` pinned to this checkout's session (`uem` in main): `--session` gives each
+checkout its own browser, `--session-name` persists cookies and the accepted cookie consent across
+calls. Both are needed — with `--session-name` alone every checkout drove one shared browser, so
+parallel agents got each other's pages. The browser stays alive between commands via a daemon.
+Two agents in the *same* checkout still share it: run their browser commands one at a time.
 
 ```sh
 npm run browser -- open http://127.0.0.1:<port>/products/<handle>   # your checkout's port
@@ -182,6 +184,11 @@ full-page screenshots. It's an app embed, not theme code.
 
 **Some third-party app scripts and analytics misbehave through the local proxy.**
 Console noise from them is expected and not your bug.
+
+**`impeccable detect <url>` times out against the dev server** (30 s navigation wait, page never
+settles). Save the rendered DOM and scan the file instead; stylesheet warnings are expected and make
+colour/type-scale rules unreliable:
+`npm run -s browser -- eval "document.documentElement.outerHTML" | python3 -c "import sys,json;print(json.load(sys.stdin))" > /tmp/page.html`.
 
 **Checkout runs on Shopify's real checkout**, outside the proxy. You cannot
 preview checkout changes locally, and you should not place test orders.

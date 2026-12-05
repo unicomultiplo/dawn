@@ -240,7 +240,7 @@
           "type": "column",
           "settings": {
             "image": "shopify://shop_images/seletti-natale-christmas-gift-idee-regalo.webp",
-            "title": "<strong>Idee Regalo </strong>➝",
+            "title": "<strong>Idee Regalo</strong>",
             "text": "<p>Oggetti che custodiscono significati e stile.</p>",
             "link_label": "",
             "link": "shopify://collections/oggetto-decorativo-regalo-seletti"
@@ -250,7 +250,7 @@
           "type": "column",
           "settings": {
             "image": "shopify://shop_images/Seletti-Kintsugi-1.jpg",
-            "title": "<strong>Kintsugi </strong>➝",
+            "title": "<strong>Kintsugi</strong>",
             "text": "<p>Per una tavola elegante ma non banale.</p>",
             "link_label": "",
             "link": "shopify://collections/seletti-catalogo-prodotti-kintsugi"
@@ -260,7 +260,7 @@
           "type": "column",
           "settings": {
             "image": "shopify://shop_images/Seletti-Hybrid-1.webp",
-            "title": "<strong>Hybrid </strong>➝",
+            "title": "<strong>Hybrid</strong>",
             "text": "<p>Per una tavola scenografica.</p>",
             "link_label": "",
             "link": "shopify://collections/seletti-catalogo-prodotti-hybrid"
@@ -270,7 +270,7 @@
           "type": "column",
           "settings": {
             "image": "shopify://shop_images/seletti-toiletpaper-snakes.webp",
-            "title": "<strong>Toiletpaper </strong>➝",
+            "title": "<strong>Toiletpaper</strong>",
             "text": "<p>Per chi ama rompere le regole.</p>",
             "link_label": "",
             "link": "shopify://collections/seletti-catalogo-prodotti-toiletpaper"
@@ -280,7 +280,7 @@
           "type": "column",
           "settings": {
             "image": "shopify://shop_images/designer-marcantonio-loveinbloom-natale-corretta.gif",
-            "title": "<strong>Love in Bloom </strong>➝",
+            "title": "<strong>Love in Bloom</strong>",
             "text": "<p>Per sorprendere, anche quando pensi di non avere idee.</p>",
             "link_label": "",
             "link": "shopify://collections/love-in-bloom-seletti"
@@ -290,7 +290,7 @@
           "type": "column",
           "settings": {
             "image": "shopify://shop_images/07839-new-bic-lamp-green.jpg",
-            "title": "<strong>NEW! BIC Lamp </strong>➝",
+            "title": "<strong>NEW! BIC Lamp</strong>",
             "text": "<p>Per dare carattere a qualsiasi ambiente.</p>",
             "link_label": "",
             "link": "shopify://collections/seletti-catalogo-prodotti-seletti-marcantonio-monkey-lamp"
@@ -920,7 +920,7 @@
         "title": "",
         "heading_size": "h0",
         "image_ratio": "square",
-        "columns_desktop": 5,
+        "columns_desktop": 4,
         "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -1028,7 +1028,7 @@
         "title": "LIGHTING - Oggetti Luce",
         "heading_size": "h1",
         "image_ratio": "square",
-        "columns_desktop": 5,
+        "columns_desktop": 4,
         "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -1051,38 +1051,17 @@
           "settings": {
             "collection": "cuscini-seletti"
           }
-        },
-        "featured_collection_DWb3hi": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "specchi-seletti"
-          }
-        },
-        "featured_collection_9Ttgmt": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "vasi-seletti"
-          }
-        },
-        "featured_collection_kr6qtH": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "outdoor-seletti"
-          }
         }
       },
       "block_order": [
         "featured_collection_UQtEpz",
-        "featured_collection_rLH9YK",
-        "featured_collection_DWb3hi",
-        "featured_collection_9Ttgmt",
-        "featured_collection_kr6qtH"
+        "featured_collection_rLH9YK"
       ],
       "settings": {
         "title": "FURNITURE - Arredo",
         "heading_size": "h1",
         "image_ratio": "square",
-        "columns_desktop": 5,
+        "columns_desktop": 2,
         "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",

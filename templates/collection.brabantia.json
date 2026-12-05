@@ -20,55 +20,11 @@
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
       }
     },
-    "multicolumn_MxLddP": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_pqxUGY": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h4><a href=\"/collections/brabantia-pattumiere-e-cestini\" title=\"Pattumiere e Cestini Brabantia\">Pattumiere e Cestini</a></h4><h4></h4>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_gPeEtt": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h4><a href=\"/collections/stendibiancheria-e-portabiancheria-brabantia\" title=\"Stendibiancheria e Portabiancheria Brabantia\">Stendibiancheria e Portabiancheria</a></h4>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_rpy7eJ": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p></p><h4><a href=\"/collections/brabantia-brabantia-make-take\" title=\"Brabantia Make & Take\">Make&Take</a></h4>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_pqxUGY",
-        "column_gPeEtt",
-        "column_rpy7eJ"
-      ],
+    "custom_liquid_quicklinks": {
+      "type": "custom-liquid",
       "settings": {
-        "title": "Scopri tutte le Collezioni Brabantia",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 4,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
+        "custom_liquid": "<div class=\"page-width\">\n  <nav class=\"quick-links\" aria-label=\"Collezioni Brabantia\">\n    <a href=\"/collections/brabantia-pattumiere-e-cestini\" class=\"button button--primary button--small\">Pattumiere e Cestini</a>\n    <a href=\"/collections/stendibiancheria-e-portabiancheria-brabantia\" class=\"button button--primary button--small\">Stendibiancheria e Portabiancheria</a>\n    <a href=\"/collections/brabantia-brabantia-make-take\" class=\"button button--primary button--small\">Make&amp;Take</a>\n  </nav>\n</div>\n<style>\n  .quick-links { display:flex; flex-wrap:wrap; gap:.5rem; }\n  @media (max-width: 749px) { .quick-links a { width:100%; justify-content:center; } }\n</style>",
+        "color_scheme": "scheme-1",
         "padding_top": 20,
         "padding_bottom": 20
       }
@@ -96,7 +52,7 @@
   },
   "order": [
     "banner",
-    "multicolumn_MxLddP",
+    "custom_liquid_quicklinks",
     "product-grid"
   ]
 }

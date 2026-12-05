@@ -354,7 +354,7 @@
         "title": "",
         "heading_size": "h1",
         "image_ratio": "portrait",
-        "columns_desktop": 5,
+        "columns_desktop": 3,
         "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -441,7 +441,7 @@
         "title": "",
         "heading_size": "h2",
         "image_ratio": "portrait",
-        "columns_desktop": 5,
+        "columns_desktop": 2,
         "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -543,12 +543,6 @@
           "settings": {
             "collection": "altarini-bitossi-home"
           }
-        },
-        "featured_collection_ncAWH8": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "the-club-bitossi-home"
-          }
         }
       },
       "block_order": [
@@ -556,14 +550,13 @@
         "featured_collection_VeQF7q",
         "featured_collection_geLJwk",
         "featured_collection_TLLPRz",
-        "featured_collection_B3jnga",
-        "featured_collection_ncAWH8"
+        "featured_collection_B3jnga"
       ],
       "settings": {
         "title": "",
         "heading_size": "h2",
         "image_ratio": "portrait",
-        "columns_desktop": 6,
+        "columns_desktop": 5,
         "color_scheme": "",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -603,7 +596,7 @@
         "title": "",
         "heading_size": "h2",
         "image_ratio": "portrait",
-        "columns_desktop": 6,
+        "columns_desktop": 3,
         "color_scheme": "",
         "show_view_all": false,
         "columns_mobile": "2",
@@ -794,7 +787,7 @@
         "title": "",
         "heading_size": "h0",
         "image_ratio": "square",
-        "columns_desktop": 5,
+        "columns_desktop": 3,
         "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
