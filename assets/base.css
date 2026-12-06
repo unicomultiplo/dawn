@@ -2837,27 +2837,33 @@ details[open] > .header__submenu {
   color: rgb(var(--color-foreground));
 }
 
-/* Underline is a 2px background line that draws in from the left; text-decoration can't animate
-   its length. Hover/focus, the open dropdown and the current page all show the full line. */
-.header__menu-item:not(.header__menu-item--campaign) span {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
-  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  /* The span is a flex item, so the padding that lowers the line is cancelled to keep row height. */
-  padding-bottom: 0.3rem;
-  margin-bottom: -0.3rem;
+/* Top-level items are 6px-corner tint targets, same height and corners as the campaign pill.
+   Vertical margins make up the usual 1.2rem padding so the row keeps its height; horizontal
+   padding is offset by a small margin so label positions don't move. */
+.header__inline-menu .list-menu--inline > li > .header__menu-item,
+.header__inline-menu .list-menu--inline > li > header-menu > details > .header__menu-item {
+  padding: 0.45rem 1rem 0.35rem;
+  margin: 0.75rem 0.2rem 0.85rem;
+  border-radius: 6px;
+  transition: background-color var(--duration-short) ease;
 }
 
-.header__menu-item:not(.header__menu-item--campaign):hover span,
-.header__menu-item:not(.header__menu-item--campaign):focus-visible span,
-details[open] > .header__menu-item:not(.header__menu-item--campaign) span,
-.header__menu-item:not(.header__menu-item--campaign) .header__active-menu-item {
-  background-size: 100% 2px;
+.header__inline-menu .list-menu--inline > li > header-menu > details > .header__menu-item {
+  padding-right: 2.5rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .header__menu-item span {
-    transition: none;
-  }
+.header__menu-item:not(.header__menu-item--campaign):hover,
+.header__menu-item:not(.header__menu-item--campaign):focus-visible {
+  background-color: rgba(var(--color-foreground), 0.06);
+}
+
+details[open] > .header__menu-item:not(.header__menu-item--campaign),
+.header__menu-item:not(.header__menu-item--campaign):has(.header__active-menu-item) {
+  background-color: rgba(var(--color-foreground), 0.1);
+}
+
+.header__menu-item--campaign:hover {
+  filter: brightness(0.92);
 }
 
 details[open] > .header__menu-item .icon-caret {
@@ -2868,8 +2874,8 @@ details[open] > .header__menu-item .icon-caret {
   color: rgb(var(--color-foreground));
 }
 
-/* Pill on the whole desktop item (label + caret). Vertical margins make up the item's usual 1.2rem
-   padding so the row keeps its sibling height; 0.45/0.35 centres the caps in the line box. */
+/* Pill on the whole desktop item (label + caret); geometry comes from the top-level rule above.
+   0.45/0.35 vertical padding centres the caps in the line box. */
 .header__menu-item--campaign {
   border-radius: 6px;
   background-color: rgb(var(--color-background));
@@ -2878,8 +2884,6 @@ details[open] > .header__menu-item .icon-caret {
 
 .header__menu-item.header__menu-item--campaign,
 details[open] > .header__menu-item.header__menu-item--campaign {
-  padding: 0.45rem 2.7rem 0.35rem 1rem;
-  margin: 0.75rem 0.2rem 0.85rem;
   color: rgb(var(--color-foreground));
   text-decoration: none;
 }
@@ -2944,7 +2948,7 @@ span.header__menu-item--campaign {
 }
 
 .header__submenu .header__menu-item:hover {
-  background-color: rgba(var(--color-foreground), 0.05);
+  background-color: rgba(var(--color-foreground), 0.06);
 }
 
 .header__menu-item .icon-caret {

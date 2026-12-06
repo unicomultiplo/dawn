@@ -197,7 +197,7 @@ Friendly, solid and plain.
 ### Navigation
 - **Desktop:** dropdown menu in capitalised labels, ink at reduced opacity, with an underline on the active item. One campaign item ("NATALE 2026") is a 6px-corner pill painted only behind its label, at the same height as its siblings. The merchant picks it with the header's `campaign_menu_handle` and paints it with `campaign_menu_color_scheme`. The mobile drawer gets the same pill.
 - **Campaign line:** a 6px line in a campaign colour sits right under the header. It is not sticky and scrolls away; the header's grey separator stays. It is a `custom-liquid` section in the header group, so the merchant recolours or hides it in the editor.
-- **Menu states:** a 2px line draws in under the label from the left on hover and focus, and stays on the open dropdown's item and the current page. Dropdown rows tint to 5% ink on hover instead of underlining. The campaign pill never underlines.
+- **Menu states:** items are 6px-corner targets that tint to 6% ink on hover and focus, and to 10% for the open dropdown and the current page. Dropdown rows and the mobile drawer rows use the same tint and corners (drawer rows are inset 10px from the edges). There are no underlines. The campaign pill darkens slightly on hover instead of tinting.
 - **Mobile:** Dawn's menu drawer.
 - **Announcement bar:** night black, a carousel with arrows, social icons on the left.
 
