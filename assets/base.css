@@ -2837,21 +2837,27 @@ details[open] > .header__submenu {
   color: rgb(var(--color-foreground));
 }
 
-.header__menu-item span {
-  transition: text-decoration var(--duration-short) ease;
+/* Underline is a 1px background line that draws in from the left; text-decoration can't animate
+   its length. Hover/focus, the open dropdown and the current page all show the full line. */
+.header__menu-item:not(.header__menu-item--campaign) span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  /* The span is a flex item, so the padding that lowers the line is cancelled to keep row height. */
+  padding-bottom: 0.3rem;
+  margin-bottom: -0.3rem;
 }
 
-.header__menu-item:hover span {
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
+.header__menu-item:not(.header__menu-item--campaign):hover span,
+.header__menu-item:not(.header__menu-item--campaign):focus-visible span,
+details[open] > .header__menu-item:not(.header__menu-item--campaign) span,
+.header__menu-item:not(.header__menu-item--campaign) .header__active-menu-item {
+  background-size: 100% 1px;
 }
 
-details[open] > .header__menu-item {
-  text-decoration: underline;
-}
-
-details[open]:hover > .header__menu-item {
-  text-decoration-thickness: 0.2rem;
+@media (prefers-reduced-motion: reduce) {
+  .header__menu-item span {
+    transition: none;
+  }
 }
 
 details[open] > .header__menu-item .icon-caret {
@@ -2859,14 +2865,7 @@ details[open] > .header__menu-item .icon-caret {
 }
 
 .header__active-menu-item {
-  transition: text-decoration-thickness var(--duration-short) ease;
   color: rgb(var(--color-foreground));
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
-}
-
-.header__menu-item:hover .header__active-menu-item {
-  text-decoration-thickness: 0.2rem;
 }
 
 /* Pill on the whole desktop item (label + caret). Vertical margins make up the item's usual 1.2rem
@@ -2940,8 +2939,12 @@ span.header__menu-item--campaign {
   padding: 0.8rem 2rem;
 }
 
+.header__submenu .header__menu-item {
+  transition: background-color var(--duration-short) ease;
+}
+
 .header__submenu .header__menu-item:hover {
-  text-decoration-line: underline;
+  background-color: rgba(var(--color-foreground), 0.05);
 }
 
 .header__menu-item .icon-caret {
