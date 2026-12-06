@@ -2924,26 +2924,32 @@ span.header__menu-item--campaign {
   z-index: -1;
 }
 
+/* Panel: sized to its longest label (the 20rem default wrapped "Idee regalo per casa e cucina") and
+   concentric with the 6px row tiles: 6px padding + 6px tile = 12px panel corner. */
 .header__submenu.list-menu {
-  padding: 1rem 0;
+  padding: 0.6rem;
+  width: max-content;
+  min-width: 22rem;
+  max-width: 32rem;
+  border-radius: 12px;
 }
 
 .header__submenu .header__submenu {
   background-color: rgba(var(--color-foreground), 0.03);
-  padding: 1rem 0;
-  margin: 1rem 0;
+  padding: 0.4rem;
+  margin: 0.2rem 0 0.6rem;
+  border-radius: 6px;
 }
 
 .header__submenu .header__menu-item:after {
   right: 2rem;
 }
 
+/* 1rem sides put row text within 1px of the trigger label above it. */
 .header__submenu .header__menu-item {
   justify-content: space-between;
-  padding: 0.8rem 2rem;
-}
-
-.header__submenu .header__menu-item {
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
   transition: background-color var(--duration-short) ease;
 }
 
