@@ -165,10 +165,10 @@ The system is completely flat. Every shadow setting in the theme editor (buttons
 
 ## Shapes
 
-The shape language is soft at the edges and square at the centre. Controls (buttons, inputs, variant pills, quantity selectors) have gently rounded 6px corners, and badges are full pills (40px). This is the friendly note the system relies on. Product cards are almost square (2px), and media, collection cards, blog cards, text boxes and popups are square (0). Media keeps a faint 1px border at 5% opacity.
+The shape language is soft at the edges and square at the centre. Controls (buttons, inputs, variant pills, quantity selectors) have gently rounded 6px corners, and badges are full pills (40px). This is the friendly note the system relies on. Product cards are almost square (2px), and media, collection cards, blog cards and text boxes are square (0). Menu popups (the header dropdown) are the exception: they hold rounded row tiles, so the panel takes a concentric 12px corner. Other popups stay square until they are restyled. Media keeps a faint 1px border at 5% opacity.
 
 ### Named Rules
-**The Soft Hands Rule.** Anything you touch (buttons, fields, pills, badges) gets rounded corners. Anything you look at (photos, cards, banners) stays square.
+**The Soft Hands Rule.** Anything you touch (buttons, fields, pills, badges) gets rounded corners. Anything you look at (photos, cards, banners) stays square. A menu panel counts as a touch surface: its corner is the row tile's 6px plus the panel padding.
 
 ## Components
 
@@ -197,7 +197,7 @@ Friendly, solid and plain.
 ### Navigation
 - **Desktop:** dropdown menu in capitalised labels, ink at reduced opacity, with an underline on the active item. One campaign item ("NATALE 2026") is a 6px-corner pill painted only behind its label, at the same height as its siblings. The merchant picks it with the header's `campaign_menu_handle` and paints it with `campaign_menu_color_scheme`. The mobile drawer gets the same pill.
 - **Campaign line:** a 6px line in a campaign colour sits right under the header. It is not sticky and scrolls away; the header's grey separator stays. It is a `custom-liquid` section in the header group, so the merchant recolours or hides it in the editor.
-- **Menu states:** items are 6px-corner targets that tint to 6% ink on hover and focus, and to 10% for the open dropdown and the current page. The dropdown panel is flat (1px border, no shadow), sized to its longest label (22–32rem), with square corners like every popup, holding 6px row tiles. Nested groups expand in place (animated where the browser supports it) as full-width rows indented one step, with no background slab. Dropdown rows and the mobile drawer rows use the same tint and corners (drawer rows and the submenu back button are inset 10px from the edges; drawer submenus stay drill-in screens, which suit touch). There are no underlines. The campaign pill darkens slightly on hover instead of tinting.
+- **Menu states:** items are 6px-corner targets that tint to 6% ink on hover and focus, and to 10% for the open dropdown and the current page. The dropdown panel is flat (1px border, no shadow), sized to its longest label (22–32rem), with a 12px corner concentric to the 6px row tiles inside it. Nested groups expand in place (animated where the browser supports it) as full-width rows indented one step, with no background slab. Dropdown rows and the mobile drawer rows use the same tint and corners (drawer rows and the submenu back button are inset 10px from the edges; drawer submenus stay drill-in screens, which suit touch). There are no underlines. The campaign pill darkens slightly on hover instead of tinting.
 - **Mobile:** Dawn's menu drawer.
 - **Announcement bar:** night black, a carousel with arrows, social icons on the left.
 
@@ -215,7 +215,7 @@ Friendly, solid and plain.
 - **Don't** add shadows. The system is flat.
 - **Don't** introduce a second typeface or bold display weights. Hierarchy comes from size.
 - **Don't** use campaign red, steel blue or other one-off scheme colours outside a campaign section.
-- **Don't** round photographs or cards beyond 2px.
+- **Don't** round photographs or cards beyond 2px. Only menu panels may use the 12px concentric corner.
 - **Don't** put a text-only tile in an image grid. Move its link to the section button, so every tile has an image.
 - **Don't** type "→" into a label where Dawn already draws an arrow icon.
 
@@ -223,3 +223,5 @@ Friendly, solid and plain.
 
 - **The 6px campaign line returns, reversing #10.** #10 removed the empty 40px red stripe under the header; the user then asked for a thin line in its place. It is 6px (first tried at 4px, which read as a hairline), not sticky, and uses a colour scheme rather than a hard-coded colour.
 - **The campaign menu item is a header setting plus a colour scheme**, not per-handle custom CSS. Only the label is painted, with 6px corners.
+- **The header menu is tint tiles, not underlines.** Top-level items, dropdown rows and drawer rows share one 6px tile with 6% hover and 10% open/current tints. Reversing Dawn's underline is deliberate and applies to every menu state.
+- **Menu popups take a 12px corner** (concentric to the 6px tiles); other popups stay square.

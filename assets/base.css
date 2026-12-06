@@ -2925,12 +2925,13 @@ span.header__menu-item--campaign {
 }
 
 /* Panel: sized to its longest label (the 20rem default wrapped "Idee regalo per casa e cucina").
-   Corner stays the popup setting (square): the system rounds what you touch, not containers. */
+   12px corner = 6px padding + 6px row tile (concentric). Menu popups only; see DESIGN.md Shapes. */
 .header__submenu.list-menu {
   padding: 0.6rem;
   width: max-content;
   min-width: 22rem;
   max-width: 32rem;
+  border-radius: 12px;
 }
 
 /* Nested group: no slab. Its rows run the full panel width like any other row, indented one step,
