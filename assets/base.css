@@ -2843,7 +2843,7 @@ details[open] > .header__submenu {
 .header__inline-menu .list-menu--inline > li > .header__menu-item,
 .header__inline-menu .list-menu--inline > li > header-menu > details > .header__menu-item {
   padding: 0.75rem 1.2rem 0.65rem;
-  margin: 0.45rem 0 0.55rem;
+  margin: 0.45rem 0.3rem 0.55rem;
   border-radius: 6px;
   transition: background-color var(--duration-short) ease;
 }
@@ -2889,8 +2889,8 @@ details[open] > .header__menu-item.header__menu-item--campaign {
 }
 
 /* margin, not top: the header's section custom CSS sets top with an id-scoped selector that wins.
-   The shorter pill needs the caret 1px lower to look centred. */
-.header__menu-item--campaign .icon-caret {
+   The shorter targets need the caret 1px lower to look centred; same for every top-level caret. */
+.header__inline-menu .list-menu--inline > li > header-menu > details > summary > .icon-caret {
   margin-top: 0.1rem;
 }
 

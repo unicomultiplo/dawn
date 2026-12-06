@@ -150,7 +150,7 @@ The theme editor holds about 20 colour schemes (`config/settings_data.json` → 
 
 The page width is 1400px (`page_width`), with Dawn's 5rem side padding on desktop and 1.5rem on mobile. Sections are separated by 16px (`spacing_sections`), and product grids use 20px gaps (`spacing_grid_horizontal`, `spacing_grid_vertical`). Collections show 4 columns on desktop and 2 on mobile. Product pages use Dawn's split layout: media on the left, details on the right.
 
-The header has the logo at top left and search, account and cart icons at top right, with a dropdown menu on its own row underneath. A black announcement bar with a carousel sits above it. Editorial image banners run full-width between product rows.
+The header has the logo (180px wide on desktop, so it doesn't outweigh the 13px menu) at top left and search, account and cart icons at top right, with a dropdown menu on its own row underneath. A black announcement bar with a carousel sits above it. Editorial image banners run full-width between product rows.
 
 Section spacing and composition on editor-managed templates belong to the merchant. New sections must offer padding settings rather than hard-code spacing.
 
