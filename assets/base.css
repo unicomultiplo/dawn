@@ -2842,14 +2842,14 @@ details[open] > .header__submenu {
    padding is offset by a small margin so label positions don't move. */
 .header__inline-menu .list-menu--inline > li > .header__menu-item,
 .header__inline-menu .list-menu--inline > li > header-menu > details > .header__menu-item {
-  padding: 0.45rem 1rem 0.35rem;
-  margin: 0.75rem 0.2rem 0.85rem;
+  padding: 0.75rem 1.2rem 0.65rem;
+  margin: 0.45rem 0 0.55rem;
   border-radius: 6px;
   transition: background-color var(--duration-short) ease;
 }
 
 .header__inline-menu .list-menu--inline > li > header-menu > details > .header__menu-item {
-  padding-right: 2.5rem;
+  padding-right: 2.7rem;
 }
 
 .header__menu-item:not(.header__menu-item--campaign):hover,
@@ -2875,7 +2875,7 @@ details[open] > .header__menu-item .icon-caret {
 }
 
 /* Pill on the whole desktop item (label + caret); geometry comes from the top-level rule above.
-   0.45/0.35 vertical padding centres the caps in the line box. */
+   0.75/0.65 vertical padding centres the caps in the line box. */
 .header__menu-item--campaign {
   border-radius: 6px;
   background-color: rgb(var(--color-background));
