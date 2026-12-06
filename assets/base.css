@@ -2869,20 +2869,33 @@ details[open] > .header__menu-item .icon-caret {
   text-decoration-thickness: 0.2rem;
 }
 
-/* Label-only pill. Vertical negative margins cancel the padding so the row keeps its sibling
-   height (0.45/0.35: caps sit high in the line box, this centres them); the horizontal pad is added to the row, so gaps to neighbours stay even. */
+/* Pill on the whole desktop item (label + caret). Vertical margins make up the item's usual 1.2rem
+   padding so the row keeps its sibling height; 0.45/0.35 centres the caps in the line box. */
 .header__menu-item--campaign {
-  display: inline-block;
-  padding: 0.45rem 1rem 0.35rem;
-  margin: -0.45rem 0.4rem -0.35rem 0;
   border-radius: 6px;
   background-color: rgb(var(--color-background));
   color: rgb(var(--color-foreground));
 }
 
-/* Drawer: pull the pill left so its text lines up with the other labels. */
-.menu-drawer__menu-item .header__menu-item--campaign {
-  margin: 0 0 0 -1rem;
+.header__menu-item.header__menu-item--campaign,
+details[open] > .header__menu-item.header__menu-item--campaign {
+  padding: 0.45rem 2.7rem 0.35rem 1rem;
+  margin: 0.75rem 0.2rem 0.85rem;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+/* The campaign pill never underlines: the active/hover underline is unreadable on it. */
+.header__menu-item--campaign span {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Drawer: the pill wraps the label only; pulled left so its text lines up with the other labels. */
+span.header__menu-item--campaign {
+  display: inline-block;
+  padding: 0.45rem 1rem 0.35rem;
+  margin: -0.45rem 0 -0.35rem -1rem;
 }
 
 .header__submenu {
