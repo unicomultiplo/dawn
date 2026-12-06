@@ -2837,10 +2837,10 @@ details[open] > .header__submenu {
   color: rgb(var(--color-foreground));
 }
 
-/* Underline is a 1px background line that draws in from the left; text-decoration can't animate
+/* Underline is a 2px background line that draws in from the left; text-decoration can't animate
    its length. Hover/focus, the open dropdown and the current page all show the full line. */
 .header__menu-item:not(.header__menu-item--campaign) span {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
   transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   /* The span is a flex item, so the padding that lowers the line is cancelled to keep row height. */
   padding-bottom: 0.3rem;
@@ -2851,7 +2851,7 @@ details[open] > .header__submenu {
 .header__menu-item:not(.header__menu-item--campaign):focus-visible span,
 details[open] > .header__menu-item:not(.header__menu-item--campaign) span,
 .header__menu-item:not(.header__menu-item--campaign) .header__active-menu-item {
-  background-size: 100% 1px;
+  background-size: 100% 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
