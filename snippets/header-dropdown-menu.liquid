@@ -14,7 +14,7 @@
             <details id="Details-HeaderMenu-{{ forloop.index }}">
               <summary
                 id="HeaderMenu-{{ link.handle }}"
-                class="header__menu-item list-menu__item link focus-inset"
+                class="header__menu-item list-menu__item link focus-inset{% if link.handle == section.settings.campaign_menu_handle and link.handle != blank %} header__menu-item--campaign color-{{ section.settings.campaign_menu_color_scheme }}{% endif %}"
               >
                 <span
                   {%- if link.child_active %}
@@ -83,7 +83,7 @@
           <a
             id="HeaderMenu-{{ link.handle }}"
             href="{{ link.url }}"
-            class="header__menu-item list-menu__item link link--text focus-inset"
+            class="header__menu-item list-menu__item link link--text focus-inset{% if link.handle == section.settings.campaign_menu_handle and link.handle != blank %} header__menu-item--campaign color-{{ section.settings.campaign_menu_color_scheme }}{% endif %}"
             {% if link.current %}
               aria-current="page"
             {% endif %}

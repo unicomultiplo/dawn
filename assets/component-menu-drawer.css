@@ -105,13 +105,15 @@ details[open].menu-opening > .menu-drawer__submenu {
 }
 
 .menu-drawer__menu-item {
-  padding: 1.1rem 3rem;
+  margin: 0 1rem;
+  padding: 1.1rem 2rem;
+  border-radius: 6px;
   text-decoration: none;
   font-size: 1.8rem;
 }
 
 .menu-drawer summary.menu-drawer__menu-item {
-  padding-right: 5.2rem;
+  padding-right: 4.2rem;
 }
 
 .menu-drawer__menu-item--active,
@@ -120,11 +122,12 @@ details[open].menu-opening > .menu-drawer__submenu {
 .menu-drawer__menu-item:hover,
 .menu-drawer__close-button:hover {
   color: rgb(var(--color-foreground));
-  background-color: rgba(var(--color-foreground), 0.04);
+  background-color: rgba(var(--color-foreground), 0.06);
 }
 
+.menu-drawer__menu-item--active,
 .menu-drawer__menu-item--active:hover {
-  background-color: rgba(var(--color-foreground), 0.08);
+  background-color: rgba(var(--color-foreground), 0.1);
 }
 
 .js .menu-drawer__menu-item .icon-caret {
@@ -134,7 +137,7 @@ details[open].menu-opening > .menu-drawer__submenu {
 .menu-drawer__menu-item > .svg-wrapper {
   width: 15px;
   position: absolute;
-  right: 3rem;
+  right: 2rem;
   top: 50%;
   transform: translateY(-50%);
 }
@@ -156,13 +159,14 @@ details[open].menu-opening > .menu-drawer__submenu {
 }
 
 .menu-drawer__close-button {
-  margin-top: 1.5rem;
-  padding: 1.2rem 2.6rem 1.2rem 3rem;
+  margin: 1.5rem 1rem 0.2rem;
+  padding: 1.1rem 2rem;
+  border-radius: 6px;
   text-decoration: none;
   display: flex;
   align-items: center;
   font-size: 1.4rem;
-  width: 100%;
+  width: calc(100% - 2rem);
   background-color: transparent;
   font-family: var(--font-body-family);
   font-style: var(--font-body-style);

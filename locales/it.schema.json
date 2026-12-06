@@ -987,6 +987,13 @@
         "menu_color_scheme": {
           "label": "Schema di colori del menu"
         },
+        "campaign_menu_handle": {
+          "label": "Voce di menu evidenziata",
+          "info": "Handle della voce di menu di primo livello da evidenziare, es. natale-2026. Vuoto = nessuna."
+        },
+        "campaign_menu_color_scheme": {
+          "label": "Schema di colori della voce evidenziata"
+        },
         "enable_customer_avatar": {
           "label": "Avatar account cliente",
           "info": "Visibile solo quando i clienti hanno effettuato l'accesso con Shop. [Gestisci account cliente](/admin/settings/customer_accounts)"

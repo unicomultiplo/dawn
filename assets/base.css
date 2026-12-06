@@ -2837,21 +2837,33 @@ details[open] > .header__submenu {
   color: rgb(var(--color-foreground));
 }
 
-.header__menu-item span {
-  transition: text-decoration var(--duration-short) ease;
+/* Top-level items are 6px-corner tint targets, same height and corners as the campaign pill.
+   Vertical margins make up the usual 1.2rem padding so the row keeps its height; horizontal
+   padding is offset by a small margin so label positions don't move. */
+.header__inline-menu .list-menu--inline > li > .header__menu-item,
+.header__inline-menu .list-menu--inline > li > header-menu > details > .header__menu-item {
+  padding: 0.75rem 1.2rem 0.65rem;
+  margin: 0.45rem 0.3rem 0.55rem;
+  border-radius: 6px;
+  transition: background-color var(--duration-short) ease;
 }
 
-.header__menu-item:hover span {
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
+.header__inline-menu .list-menu--inline > li > header-menu > details > .header__menu-item {
+  padding-right: 2.7rem;
 }
 
-details[open] > .header__menu-item {
-  text-decoration: underline;
+.header__menu-item:not(.header__menu-item--campaign):hover,
+.header__menu-item:not(.header__menu-item--campaign):focus-visible {
+  background-color: rgba(var(--color-foreground), 0.06);
 }
 
-details[open]:hover > .header__menu-item {
-  text-decoration-thickness: 0.2rem;
+details[open] > .header__menu-item:not(.header__menu-item--campaign),
+.header__menu-item:not(.header__menu-item--campaign):has(.header__active-menu-item) {
+  background-color: rgba(var(--color-foreground), 0.1);
+}
+
+.header__menu-item--campaign:hover {
+  filter: brightness(0.92);
 }
 
 details[open] > .header__menu-item .icon-caret {
@@ -2859,14 +2871,40 @@ details[open] > .header__menu-item .icon-caret {
 }
 
 .header__active-menu-item {
-  transition: text-decoration-thickness var(--duration-short) ease;
   color: rgb(var(--color-foreground));
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
 }
 
-.header__menu-item:hover .header__active-menu-item {
-  text-decoration-thickness: 0.2rem;
+/* Pill on the whole desktop item (label + caret); geometry comes from the top-level rule above.
+   0.75/0.65 vertical padding centres the caps in the line box. */
+.header__menu-item--campaign {
+  border-radius: 6px;
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+}
+
+.header__menu-item.header__menu-item--campaign,
+details[open] > .header__menu-item.header__menu-item--campaign {
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+/* margin, not top: the header's section custom CSS sets top with an id-scoped selector that wins.
+   The shorter targets need the caret 1px lower to look centred; same for every top-level caret. */
+.header__inline-menu .list-menu--inline > li > header-menu > details > summary > .icon-caret {
+  margin-top: 0.1rem;
+}
+
+/* The campaign pill never underlines: the active/hover underline is unreadable on it. */
+.header__menu-item--campaign span {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Drawer: the pill wraps the label only; pulled left so its text lines up with the other labels. */
+span.header__menu-item--campaign {
+  display: inline-block;
+  padding: 0.45rem 1rem 0.35rem;
+  margin: -0.45rem 0 -0.35rem -1rem;
 }
 
 .header__submenu {
@@ -2886,27 +2924,72 @@ details[open] > .header__menu-item .icon-caret {
   z-index: -1;
 }
 
+/* Panel: sized to its longest label (the 20rem default wrapped "Idee regalo per casa e cucina").
+   12px corner = 6px padding + 6px row tile (concentric). Menu popups only; see DESIGN.md Shapes. */
 .header__submenu.list-menu {
-  padding: 1rem 0;
+  padding: 0.6rem;
+  width: max-content;
+  min-width: 22rem;
+  max-width: 32rem;
+  border-radius: 12px;
 }
 
+/* Nested group: no slab. Its rows run the full panel width like any other row, indented one step,
+   and the open group's own row keeps the plain hover tint, so only the flipped caret marks it. */
 .header__submenu .header__submenu {
-  background-color: rgba(var(--color-foreground), 0.03);
-  padding: 1rem 0;
-  margin: 1rem 0;
+  margin: 0 0 0.4rem;
+  padding: 0;
+}
+
+.header__submenu .header__submenu .header__menu-item {
+  padding-left: 2rem;
+}
+
+/* Current page in a dropdown: same 10% tint as the top level, not Dawn's underline. */
+.header__submenu .list-menu__item--active,
+.header__submenu .list-menu__item--active:hover {
+  text-decoration: none;
+  color: rgb(var(--color-foreground));
+  background-color: rgba(var(--color-foreground), 0.1);
+}
+
+.header__submenu details[open] > .header__menu-item:not(:hover) {
+  background-color: transparent;
+  color: rgb(var(--color-foreground));
+}
+
+@supports selector(::details-content) {
+  .header__submenu details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.25s var(--ease-out-slow),
+      content-visibility 0.25s allow-discrete;
+  }
+
+  .header__submenu details[open]::details-content {
+    block-size: auto;
+  }
+
+  .header__submenu {
+    interpolate-size: allow-keywords;
+  }
 }
 
 .header__submenu .header__menu-item:after {
   right: 2rem;
 }
 
+/* 1rem sides put row text within 1px of the trigger label above it. */
 .header__submenu .header__menu-item {
   justify-content: space-between;
-  padding: 0.8rem 2rem;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  transition: background-color var(--duration-short) ease;
 }
 
 .header__submenu .header__menu-item:hover {
-  text-decoration-line: underline;
+  background-color: rgba(var(--color-foreground), 0.06);
 }
 
 .header__menu-item .icon-caret {
