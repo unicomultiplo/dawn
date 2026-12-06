@@ -2885,6 +2885,12 @@ details[open] > .header__menu-item.header__menu-item--campaign {
   text-decoration: none;
 }
 
+/* margin, not top: the header's section custom CSS sets top with an id-scoped selector that wins.
+   The shorter pill needs the caret 1px lower to look centred. */
+.header__menu-item--campaign .icon-caret {
+  margin-top: 0.1rem;
+}
+
 /* The campaign pill never underlines: the active/hover underline is unreadable on it. */
 .header__menu-item--campaign span {
   text-decoration: none;
