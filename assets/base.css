@@ -2945,6 +2945,14 @@ span.header__menu-item--campaign {
   padding-left: 2rem;
 }
 
+/* Current page in a dropdown: same 10% tint as the top level, not Dawn's underline. */
+.header__submenu .list-menu__item--active,
+.header__submenu .list-menu__item--active:hover {
+  text-decoration: none;
+  color: rgb(var(--color-foreground));
+  background-color: rgba(var(--color-foreground), 0.1);
+}
+
 .header__submenu details[open] > .header__menu-item:not(:hover) {
   background-color: transparent;
   color: rgb(var(--color-foreground));
