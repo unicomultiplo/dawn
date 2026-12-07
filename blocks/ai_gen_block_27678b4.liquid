@@ -110,15 +110,23 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: {{ block.settings.button_padding_vertical }}px {{ block.settings.button_padding_horizontal }}px;
-    border-radius: {{ settings.buttons_radius }}px;
-    border: {{ settings.buttons_border_thickness }}px solid;
+    min-height: 40px;
+    padding: 0 {{ block.settings.button_padding_horizontal }}px;
+    border-radius: var(--buttons-radius);
+    border: var(--buttons-border-width) solid;
     font-size: {{ block.settings.button_text_size }}px;
+    font-weight: var(--font-button-weight);
+    letter-spacing: 0;
     line-height: 1.2;
     text-decoration: none;
     text-align: center;
     transition: opacity .2s ease;
+  }
+
+  @media (pointer: coarse) {
+    .ai-designer-info-{{ ai_gen_id }}__button {
+      min-height: 44px;
+    }
   }
 
   .ai-designer-info-{{ ai_gen_id }}__button:hover,

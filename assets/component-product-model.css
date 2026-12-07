@@ -6,8 +6,13 @@
   display: flex;
 }
 
+.button.product__xr-button {
+  --button-border-color: rgba(var(--color-foreground), 0.25);
+}
+
 .button.product__xr-button:hover {
-  box-shadow: none;
+  --button-border-color: rgba(var(--color-foreground), 0.25);
+  background: rgba(var(--color-foreground), 0.12);
 }
 
 .product__xr-button[data-shopify-xr-hidden] {

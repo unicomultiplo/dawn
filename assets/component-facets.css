@@ -599,9 +599,13 @@ button.facets__button {
   text-decoration: none;
 }
 
+/* Two classes: .button.button--tertiary would otherwise make the pill's border transparent. */
+.active-facets__button-inner.button--tertiary {
+  --button-border-color: rgb(var(--color-foreground));
+}
+
 span.active-facets__button-inner {
   color: rgb(var(--color-foreground));
-  box-shadow: 0 0 0 0.1rem rgb(var(--color-foreground));
   border-radius: 2.6rem;
   font-size: 1rem;
   min-height: 0;
@@ -661,15 +665,15 @@ span.active-facets__button-inner:after {
 }
 
 .active-facets__button:hover .active-facets__button-inner {
-  box-shadow: 0 0 0 0.2rem rgb(var(--color-foreground));
+  background-color: rgba(var(--color-foreground), 0.06);
 }
 
 .active-facets__button--light .active-facets__button-inner {
-  box-shadow: 0 0 0 0.1rem rgba(var(--color-foreground), 0.2);
+  --button-border-color: rgba(var(--color-foreground), 0.2);
 }
 
 .active-facets__button--light:hover .active-facets__button-inner {
-  box-shadow: 0 0 0 0.2rem rgba(var(--color-foreground), 0.4);
+  --button-border-color: rgba(var(--color-foreground), 0.4);
 }
 
 a.active-facets__button:focus-visible {
@@ -688,20 +692,10 @@ a.active-facets__button.focused {
   box-shadow: none;
 }
 
-a.active-facets__button:focus-visible .active-facets__button-inner {
-  box-shadow:
-    0 0 0 0.1rem rgba(var(--color-foreground), 0.2),
-    0 0 0 0.2rem rgb(var(--color-background)),
-    0 0 0 0.4rem rgb(var(--color-foreground));
-  outline: none;
-}
-
+a.active-facets__button:focus-visible .active-facets__button-inner,
 a.active-facets__button.focused .active-facets__button-inner {
-  box-shadow:
-    0 0 0 0.1rem rgba(var(--color-foreground), 0.2),
-    0 0 0 0.2rem rgb(var(--color-background)),
-    0 0 0 0.4rem rgb(var(--color-foreground));
-  outline: none;
+  outline: 0.3rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0;
 }
 
 .active-facets__button .svg-wrapper {

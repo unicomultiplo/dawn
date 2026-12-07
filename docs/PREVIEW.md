@@ -155,9 +155,18 @@ npm run browser -- get text .price
 npm run browser -- errors               # JS errors
 npm run browser -- console              # console output
 npm run browser -- set viewport 390 844
+npm run browser -- set viewport 1440 900 2   # 3rd arg = device scale: 2× for 1px border/hover checks
+npm run browser -- hover '.button'          # then screenshot to see the hover state
 npm run browser -- eval "document.querySelectorAll('.card').length"
 npm run browser -- close
 ```
+
+`npm run browser` passes `--session-name`, which only keeps cookies apart; agents running in parallel share one
+browser and steal each other's tab. Give each its own with `node_modules/.bin/agent-browser --session <name> …`.
+
+`impeccable detect <url>` times out against `npm run dev` (the page never goes network-idle). Scan a running
+Chrome instead: launch it with `--remote-debugging-port=<p>`, open the page, then
+`.claude/skills/impeccable/scripts/impeccable detect --json --cdp <p> --target <url part>`.
 
 `snapshot` before `click` — refs (`@e1`, `@e2`) come from the most recent
 snapshot. `--annotate` on a screenshot overlays those same numbers on the image,

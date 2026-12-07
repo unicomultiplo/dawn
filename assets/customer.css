@@ -388,8 +388,17 @@
 .activate button[name='decline'],
 .addresses li > button,
 .addresses form button[type] {
+  --button-border-color: rgba(var(--color-link), 0.25);
   background-color: rgba(var(--color-background), var(--alpha-button-background));
   color: rgb(var(--color-link));
+}
+
+/* Paper buttons take the outline-button hover; base.css's ink hover would darken them under ink text. */
+.customer.activate button[name='decline']:hover,
+.customer.addresses li > button:hover,
+.customer.addresses form button[type]:hover {
+  --button-border-color: rgba(var(--color-link), 0.25);
+  background-color: rgba(var(--color-link), 0.06);
 }
 
 @media only screen and (min-width: 750px) {
@@ -666,6 +675,12 @@
   .addresses li > button:first-of-type {
     margin-top: 3rem;
   }
+}
+
+/* The form is a stretching flex row: without this, Cancel (no top margin) grows to Update's
+   margin + height. */
+.addresses form button {
+  align-self: flex-end;
 }
 
 .addresses form button:first-of-type {
