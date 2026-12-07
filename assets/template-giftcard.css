@@ -93,16 +93,19 @@ h2,
   justify-content: center;
   align-items: center;
   text-align: center;
-  border: none;
-  padding: 1.5rem 3rem;
+  /* Mirrors base.css's button system: this template is {% layout none %} and never loads base.css. */
+  border: var(--buttons-border-width) solid rgb(var(--color-button));
+  border-radius: var(--buttons-radius);
+  padding: 0 2.4rem;
   text-decoration: none;
   background-color: rgb(var(--color-button));
-  box-shadow: 0 0 0 0.1rem rgb(var(--color-button));
   color: rgb(var(--color-button-label));
-  min-width: 12rem;
-  height: auto;
-  font-size: 1.5rem;
-  letter-spacing: 0.1rem;
+  min-width: 8rem;
+  min-height: 4rem;
+  font-size: 1.4rem;
+  font-weight: var(--font-button-weight);
+  letter-spacing: 0;
+  transition: background-color 100ms ease, border-color 100ms ease;
   line-height: calc(1 + 0.2 / var(--font-body-scale));
 }
 
@@ -111,12 +114,14 @@ h2,
 }
 
 .button:hover {
-  box-shadow: 0 0 0 0.2rem rgb(var(--color-button));
+  background-color: color-mix(in srgb, rgb(var(--color-button)) 85%, rgb(var(--color-button-label)));
+  background-color: oklch(from rgb(var(--color-button)) calc(l + (0.5 - l) * 0.3) c h);
+  border-color: transparent;
 }
 
 .button--secondary {
   color: rgb(var(--color-secondary-button-label));
-  box-shadow: 0 0 0 0.1rem rgb(var(--color-secondary-button-label));
+  border-color: rgba(var(--color-secondary-button-label), 0.25);
   background-color: transparent;
 }
 
@@ -125,7 +130,8 @@ h2,
 }
 
 .button--secondary:hover {
-  box-shadow: 0 0 0 0.2rem rgb(var(--color-secondary-button-label));
+  background-color: rgba(var(--color-secondary-button-label), 0.06);
+  border-color: rgba(var(--color-secondary-button-label), 0.25);
 }
 
 @media (forced-colors: active) {
@@ -247,7 +253,7 @@ h2,
 }
 
 .gift-card__buttons > .button {
-  display: block;
+  display: flex;
   margin: 1rem 0;
 }
 

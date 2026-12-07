@@ -93,19 +93,21 @@
 
   .ai-natale-hero-{{ ai_gen_id }}__button {
     display: inline-flex;
-    min-height: 48px;
+    min-height: 40px;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    padding: 12px 22px;
+    padding: 0 24px;
     border: 1px solid {{ block.settings.button_color }};
     background: {{ block.settings.button_color }};
     color: {{ block.settings.button_text_color }};
     font-size: 14px;
-    font-weight: 400;
-    border-radius: 6px;
+    font-weight: var(--font-button-weight);
+    letter-spacing: 0;
+    border-radius: var(--buttons-radius);
     line-height: 1.25;
     text-decoration: none;
+    transition: background-color var(--duration-short) ease, border-color var(--duration-short) ease;
   }
 
   .ai-natale-hero-{{ ai_gen_id }}__button:hover {
@@ -117,6 +119,12 @@
   .ai-natale-hero-{{ ai_gen_id }}__button:focus-visible {
     outline: 2px solid {{ block.settings.accent_color }};
     outline-offset: 4px;
+  }
+
+  @media (pointer: coarse) {
+    .ai-natale-hero-{{ ai_gen_id }}__button {
+      min-height: 44px;
+    }
   }
 
   @media screen and (max-width: 600px) {

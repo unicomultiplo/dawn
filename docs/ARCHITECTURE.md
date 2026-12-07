@@ -367,6 +367,22 @@ checkout, else the worktree's directory name.
 - **Why not custom CSS:** the theme-editor CSS loads after `<head>` styles, so per-handle rules there win over
   theme CSS and drift out of sync with the menu each season.
 
+### D17 — Buttons draw a real border, coloured by `--button-border-color`
+
+- `.button` (and Dawn's customer/challenge/unbranded-payment buttons) has a real `border` coloured by
+  `--button-border-color`; Dawn's box-shadow ring on `::after` is gone. Its 1.3px spread rendered unevenly at
+  6px corners and thickened on hover. Don't reintroduce `::after` rings; to restyle a button's border, set the
+  variable (e.g. the active-filter pills in `component-facets.css`).
+- Hover/press rules use `:where()` so they stay at two classes, and only primary hover sets the variable.
+  Secondary and tertiary hover change only the background, so component rules can still recolour a border.
+- **Buttons live outside `.button` too; a button change must cover all of these:** bare `<button>`s under
+  `.customer` (account pages, login-only; `customer.css` paints some paper and gives them their own hover),
+  `button.shopify-payment-button__button--unbranded` (Buy it now, `section-main-product.css`),
+  `templates/gift_card.liquid` and `layout/password.liquid` (own variable blocks; gift card never loads
+  `base.css`, so `template-giftcard.css` mirrors the system), and `blocks/ai_gen_block_*.liquid` (own CSS built
+  on `--buttons-radius` / `--font-button-weight`, each with its own `pointer: coarse` 44px rule). Check them with a computed-style sweep of every
+  `.button, .customer button, [class*="__button"]` at rest and on hover, not by eye on a few pages.
+
 ---
 
 ## 3. Known drift & cleanup backlog
@@ -382,6 +398,7 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 3. **Rewind leftovers**: `snippets/rewind_menu_backup_do_not_delete.liquid` + `templates/page.rewind_menu_backup_do_not_delete.liquid`.
 4. `sections/payment-methods.liquid` — **0 uses**.
 5. `{% capture content_for_body %}` in `shogun-content-handler.liquid` is never output — dead code from an older Shogun version.
+19. `--buttons-border-offset` and `--buttons-radius-outset` are still emitted by `layout/theme.liquid` (and `password.liquid`, the Gem/Shogun layouts; `templates/gift_card.liquid` emits the first) but nothing reads them since D17.
 
 **Correctness**
 

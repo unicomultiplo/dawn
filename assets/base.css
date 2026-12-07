@@ -1222,18 +1222,28 @@ button.shopify-payment-button__button--unbranded {
   --shadow-blur-radius: var(--buttons-shadow-blur-radius);
   --shadow-opacity: var(--buttons-shadow-opacity);
   --shadow-visible: var(--buttons-shadow-visible);
-  --border-offset: var(--buttons-border-offset); /* reduce radius edge artifacts */
-  --border-opacity: calc(1 - var(--buttons-border-opacity));
-  border-radius: var(--buttons-radius-outset);
+  /* A real border, not Dawn's box-shadow ring on ::after: its 1.3px spread rendered unevenly
+     around the corners and grew a pixel on hover. Primary's border matches its fill. */
+  --button-border-color: rgba(var(--color-button), var(--alpha-button-background));
+  border: var(--buttons-border-width) solid var(--button-border-color);
+  border-radius: var(--buttons-radius);
   position: relative;
+}
+
+.button.button--secondary {
+  --button-border-color: rgba(var(--color-button-text), 0.25);
+}
+
+.button.button--tertiary {
+  --button-border-color: transparent;
 }
 
 .button,
 .shopify-challenge__button,
 .customer button,
 button.shopify-payment-button__button--unbranded {
-  min-width: calc(12rem + var(--buttons-border-width) * 2);
-  min-height: calc(4.5rem + var(--buttons-border-width) * 2);
+  min-width: calc(8rem + var(--buttons-border-width) * 2);
+  min-height: calc(3.8rem + var(--buttons-border-width) * 2);
 }
 
 .button,
@@ -1242,14 +1252,15 @@ button.shopify-payment-button__button--unbranded {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  border: 0;
-  padding: 0 3rem;
+  padding: 0 2.4rem;
   cursor: pointer;
   font: inherit;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   text-decoration: none;
   color: rgb(var(--color-button-text));
-  transition: box-shadow var(--duration-short) ease;
+  transition:
+    background-color var(--duration-short) ease,
+    border-color var(--duration-short) ease;
   -webkit-appearance: none;
   appearance: none;
   background-color: rgba(var(--color-button), var(--alpha-button-background));
@@ -1266,58 +1277,92 @@ button.shopify-payment-button__button--unbranded {
   bottom: 0;
   left: 0;
   z-index: -1;
-  border-radius: var(--buttons-radius-outset);
+  border-radius: var(--buttons-radius);
   box-shadow: var(--shadow-horizontal-offset) var(--shadow-vertical-offset) var(--shadow-blur-radius)
     rgba(var(--color-shadow), var(--shadow-opacity));
 }
 
-.button:after,
-.shopify-challenge__button:after,
-.customer button:after,
-.shopify-payment-button__button--unbranded:after {
-  content: '';
-  position: absolute;
-  top: var(--buttons-border-width);
-  right: var(--buttons-border-width);
-  bottom: var(--buttons-border-width);
-  left: var(--buttons-border-width);
-  z-index: 1;
-  border-radius: var(--buttons-radius);
-  box-shadow:
-    0 0 0 calc(var(--buttons-border-width) + var(--border-offset)) rgba(var(--color-button-text), var(--border-opacity)),
-    0 0 0 var(--buttons-border-width) rgba(var(--color-button), var(--alpha-button-background));
-  transition: box-shadow var(--duration-short) ease;
+/* Hover and press tint the fill, like the header menu tiles; the border never changes width.
+   :where() keeps these at two classes so component rules can still restyle a button. */
+.button:where(:not([disabled], .button--secondary, .button--tertiary)):hover,
+.shopify-challenge__button:hover,
+.shopify-payment-button__button--unbranded:hover,
+.customer button:where(:not(.button--secondary, .button--tertiary)):hover {
+  --button-border-color: color-mix(in srgb, rgb(var(--color-button)) 85%, rgb(var(--color-button-text)));
+  background-color: var(--button-border-color);
 }
 
-.button:not([disabled]):hover::after,
-.shopify-challenge__button:hover::after,
-.customer button:hover::after,
-.shopify-payment-button__button--unbranded:hover::after {
-  --border-offset: 1.3px;
-  box-shadow:
-    0 0 0 calc(var(--buttons-border-width) + var(--border-offset)) rgba(var(--color-button-text), var(--border-opacity)),
-    0 0 0 calc(var(--buttons-border-width) + 1px) rgba(var(--color-button), var(--alpha-button-background));
+.button:where(:not([disabled], .button--secondary, .button--tertiary)):active,
+.shopify-challenge__button:active,
+.shopify-payment-button__button--unbranded:active,
+.customer button:where(:not(.button--secondary, .button--tertiary)):active {
+  --button-border-color: color-mix(in srgb, rgb(var(--color-button)) 75%, rgb(var(--color-button-text)));
+  background-color: var(--button-border-color);
 }
 
-.button--secondary:after {
-  --border-opacity: var(--buttons-border-opacity);
+/* Pull the fill's lightness toward the middle: ink lightens, steel blue, yellow and white darken,
+   so the label's contrast never drops (mixing in a white label washed out coloured buttons).
+   In @supports because an unsupported value inside a custom property blanks the fill. */
+@supports (color: oklch(from red l c h)) {
+  .button:where(:not([disabled], .button--secondary, .button--tertiary)):hover,
+  .shopify-challenge__button:hover,
+  .shopify-payment-button__button--unbranded:hover,
+  .customer button:where(:not(.button--secondary, .button--tertiary)):hover {
+    --button-border-color: oklch(from rgb(var(--color-button)) calc(l + (0.5 - l) * 0.3) c h);
+  }
+
+  .button:where(:not([disabled], .button--secondary, .button--tertiary)):active,
+  .shopify-challenge__button:active,
+  .shopify-payment-button__button--unbranded:active,
+  .customer button:where(:not(.button--secondary, .button--tertiary)):active {
+    --button-border-color: oklch(from rgb(var(--color-button)) calc(l + (0.5 - l) * 0.45) c h);
+  }
+}
+
+.button:where(.button--tertiary):where(:not([disabled])):hover {
+  background-color: rgba(var(--color-button-text), 0.06);
+}
+
+.button:where(.button--tertiary):where(:not([disabled])):active {
+  background-color: rgba(var(--color-button-text), 0.1);
+}
+
+/* Secondary is shadcn's outline button without its shadow: clear fill and a light border;
+   25%, not lighter: at 15% it read as a caption beside ink buttons. */
+.button.button--secondary {
+  background-color: transparent;
+}
+
+.button:where(.button--secondary):where(:not([disabled])):hover {
+  background-color: rgba(var(--color-button-text), 0.06);
+}
+
+.button:where(.button--secondary):where(:not([disabled])):active {
+  background-color: rgba(var(--color-button-text), 0.1);
+}
+
+/* Over a photo (banner without its text box) a 6% tint disappears, so keep the outline there. */
+.banner--desktop-transparent .button.button--secondary {
+  --button-border-color: rgba(var(--color-button-text), var(--buttons-border-opacity));
+  background-color: transparent;
+}
+
+.banner--desktop-transparent .button.button--secondary:not([disabled]):hover {
+  background-color: rgba(var(--color-button-text), 0.1);
 }
 
 .button:focus-visible,
-.button:focus,
 .button.focused,
-.shopify-payment-button__button--unbranded:focus-visible,
-.shopify-payment-button__button--unbranded:focus {
-  outline: 0;
-  box-shadow:
-    0 0 0 0.3rem rgb(var(--color-background)),
-    0 0 0 0.5rem rgba(var(--color-foreground), 0.5),
-    0 0 0.5rem 0.4rem rgba(var(--color-foreground), 0.3);
+.shopify-payment-button__button--unbranded:focus-visible {
+  outline: 0.3rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0;
+  box-shadow: none;
 }
 
 .button:focus:not(:focus-visible):not(.focused),
 .shopify-payment-button__button--unbranded:focus:not(:focus-visible):not(.focused) {
-  box-shadow: inherit;
+  outline: 0;
+  box-shadow: none;
 }
 
 .button::selection,
@@ -1330,8 +1375,9 @@ button.shopify-payment-button__button--unbranded {
 .button-label,
 .shopify-challenge__button,
 .customer button {
-  font-size: 1.5rem;
-  letter-spacing: 0.1rem;
+  font-size: 1.4rem;
+  font-weight: var(--font-button-weight);
+  letter-spacing: 0;
   line-height: calc(1 + 0.2 / var(--font-body-scale));
 }
 
@@ -1343,18 +1389,35 @@ button.shopify-payment-button__button--unbranded {
 }
 
 .button--small {
-  padding: 1.2rem 2.6rem;
+  min-height: calc(3.4rem + var(--buttons-border-width) * 2);
+  padding: 0 1.6rem;
+}
+
+/* Main actions (add to cart, checkout) get the largest target. */
+.button--full-width,
+.cart__checkout-button,
+button.shopify-payment-button__button--unbranded {
+  min-height: calc(4.2rem + var(--buttons-border-width) * 2);
+}
+
+/* 44px touch targets on phones and tablets; the compact sizes are for precise mice only. */
+@media (pointer: coarse) {
+  .button,
+  .shopify-challenge__button,
+  .customer button {
+    min-height: calc(4.2rem + var(--buttons-border-width) * 2);
+  }
 }
 
 /* Shopify Accelerated Checkout */
 
 shopify-accelerated-checkout {
-  --shopify-accelerated-checkout-button-border-radius: var(--buttons-radius-outset);
+  --shopify-accelerated-checkout-button-border-radius: var(--buttons-radius);
   --shopify-accelerated-checkout-button-box-shadow: var(--shadow-horizontal-offset) var(--shadow-vertical-offset) var(--shadow-blur-radius)
   rgba(var(--color-shadow), var(--shadow-opacity));
 }
 shopify-accelerated-checkout-cart {
-  --shopify-accelerated-checkout-button-border-radius: var(--buttons-radius-outset);
+  --shopify-accelerated-checkout-button-border-radius: var(--buttons-radius);
   --shopify-accelerated-checkout-button-box-shadow: var(--shadow-horizontal-offset) var(--shadow-vertical-offset) var(--shadow-blur-radius)
   rgba(var(--color-shadow), var(--shadow-opacity));
 }
@@ -3618,20 +3681,6 @@ details-disclosure > details {
   .animate--hover-vertical-lift .customer button:not([disabled]):active,
   .animate--hover-vertical-lift .shopify-payment-button__button:active {
     transform: translateY(0);
-  }
-
-  .animate--hover-vertical-lift .button:not([disabled]):hover:after,
-  .animate--hover-vertical-lift .customer button:not([disabled]):hover:after,
-  .animate--hover-vertical-lift .shopify-payment-button__button:not([disabled]):hover:after {
-    --border-offset: 0.3px; /* Default is 1.3px as defined above in this file. This removes 1px to prevent the border from growing on buttons when this effect is on.  */
-    box-shadow:
-      0 0 0 calc(var(--buttons-border-width) + var(--border-offset))
-        rgba(var(--color-button-text), var(--border-opacity)),
-      0 0 0 var(--buttons-border-width) rgba(var(--color-button), var(--alpha-button-background));
-  }
-
-  .animate--hover-vertical-lift .button:not([disabled]).button--secondary:hover:after {
-    --border-offset: 0px; /* Prevent the border from growing on buttons when this effect is on. */
   }
 }
 

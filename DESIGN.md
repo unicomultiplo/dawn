@@ -44,6 +44,7 @@ rounded:
   none: "0px"
   card: "2px"
   control: "6px"
+  button: "8px"
   pill: "40px"
 spacing:
   section: "16px"
@@ -53,16 +54,29 @@ components:
   button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-    rounded: "{rounded.control}"
-    padding: "0 30px"
-    height: "45px"
+    rounded: "{rounded.button}"
+    padding: "0 24px"
+    height: "40px"
     typography: "{typography.label}"
   button-secondary:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0 30px"
-    height: "45px"
+    rounded: "{rounded.button}"
+    padding: "0 24px"
+    height: "40px"
+    typography: "{typography.label}"
+  button-small:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.button}"
+    padding: "0 16px"
+    height: "36px"
+    typography: "{typography.label}"
+  button-main-action:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.button}"
+    height: "44px"
     typography: "{typography.label}"
   input:
     backgroundColor: "{colors.paper}"
@@ -99,7 +113,7 @@ The table is re-laid every season. Campaign bands (Black Friday, Natale, San Val
 **Key Characteristics:**
 - White and near-black chrome; colour comes from products, photography and campaigns.
 - A single sans-serif family (Roboto 400) for everything, with Dawn's open letter-spacing.
-- Softly rounded controls (6px) and pill badges; near-square cards and square media.
+- Softly rounded controls (8px buttons, 6px fields and menu tiles) and pill badges; near-square cards and square media.
 - Flat: no shadows anywhere.
 - Black is the action colour; the logo yellow is the only brand accent.
 
@@ -134,17 +148,17 @@ The theme editor holds about 20 colour schemes (`config/settings_data.json` → 
 **Display Font:** Roboto (with system sans-serif fallback), weight 400
 **Body Font:** Roboto, weight 400
 
-**Character:** One plain, friendly grotesque in a single regular weight. Hierarchy comes from size alone, never from weight or a second family. The serif "multiplo" in the logo is a logo asset, not a typeface for the site.
+**Character:** One plain, friendly grotesque in a regular weight, with medium (500) reserved for button labels. Hierarchy comes from size alone, never from weight or a second family. The serif "multiplo" in the logo is a logo asset, not a typeface for the site.
 
 ### Hierarchy
 - **Display** (400, 30px mobile / 40px desktop, line-height 1.3): page titles: product names, collection titles, banner headlines. Hero banners use the larger Dawn display sizes (40–62px).
 - **Headline** (400, 20px / 24px, 1.3): section headings ("Il Blog U&M", "I brand che definiscono il tuo stile").
 - **Title** (400, 17px / 18px, 1.3): card titles, drawer and modal titles.
 - **Body** (400, 15px mobile / 16px desktop, line-height 1.8, letter-spacing 0.06rem): descriptions, collection intros, editorial text. Keep lines to about 70ch.
-- **Label** (400, 15px, letter-spacing 0.1rem): buttons, navigation, form labels. Menu items appear in capitals because the merchant writes them that way in the admin menu; no CSS forces uppercase.
+- **Label** (400, 15px, letter-spacing 0.1rem): navigation and form labels. Buttons use 14px, medium (500), with normal tracking. Menu items appear in capitals because the merchant writes them that way in the admin menu; no CSS forces uppercase.
 
 ### Named Rules
-**The One Voice Rule.** One family and one weight. If something needs more emphasis, make it larger or give it more space, not bold. The exception is `<strong>` inside merchant-written copy.
+**The One Voice Rule.** One family and one weight for text; button labels alone take medium (500). If something needs more emphasis, make it larger or give it more space, not bold. The exception is `<strong>` inside merchant-written copy.
 
 ## Layout
 
@@ -165,7 +179,7 @@ The system is completely flat. Every shadow setting in the theme editor (buttons
 
 ## Shapes
 
-The shape language is soft at the edges and square at the centre. Controls (buttons, inputs, variant pills, quantity selectors) have gently rounded 6px corners, and badges are full pills (40px). This is the friendly note the system relies on. Product cards are almost square (2px), and media, collection cards, blog cards and text boxes are square (0). Menu popups (the header dropdown) are the exception: they hold rounded row tiles, so the panel takes a concentric 12px corner. Other popups stay square until they are restyled. Media keeps a faint 1px border at 5% opacity.
+The shape language is soft at the edges and square at the centre. Buttons have 8px corners; other controls (inputs, variant pills, quantity selectors) have 6px, and badges are full pills (40px). This is the friendly note the system relies on. Product cards are almost square (2px), and media, collection cards, blog cards and text boxes are square (0). Menu popups (the header dropdown) are the exception: they hold rounded row tiles, so the panel takes a concentric 12px corner. Other popups stay square until they are restyled. Media keeps a faint 1px border at 5% opacity.
 
 ### Named Rules
 **The Soft Hands Rule.** Anything you touch (buttons, fields, pills, badges) gets rounded corners. Anything you look at (photos, cards, banners) stays square. A menu panel counts as a touch surface: its corner is the row tile's 6px plus the panel padding.
@@ -174,14 +188,18 @@ The shape language is soft at the edges and square at the centre. Controls (butt
 
 ### Buttons
 Friendly, solid and plain.
-- **Shape:** gently rounded (6px), 1px border at full opacity, minimum height 45px, horizontal padding 30px.
+- **Shape:** shadcn's large size: 8px corners, 40px tall with 24px side padding. Shortcut chips (`button--small`) are 36px with 16px; full-width main actions (add to cart, checkout) are 44px. On touch screens every button is at least 44px. (36px everywhere read too small for a shop.) Label 14px medium (500), normal tracking.
 - **Primary:** ink background with paper label, e.g. "Aggiungi al carrello", which spans the full width of the product form.
-- **Secondary:** paper background, ink label, 1px ink outline. Used for the hero "Scopri la collezione →" on photographs.
-- **Hover / Focus:** Dawn's default border thickening on hover; focus uses Dawn's 2px outline ring with offset.
+- **Secondary:** shadcn's outline button without its shadow: clear fill, ink label, 1px border at 25% of the label colour (at 15% it read as a caption next to ink buttons). Over a photo (a banner without its text box) the border goes to full opacity, because a light edge disappears on an image.
+- **Tertiary:** no border and no fill; used for small icon actions such as the cart's remove button.
+- **Paper buttons** (account pages' Modifica / Elimina / Annulla, the 3D-model button) behave as secondary: 25% border, tint on hover. A light fill never takes the primary hover.
+- **Border:** a real CSS border on the button, never Dawn's box-shadow ring, so it stays an even 1px all the way round the corners and never changes width.
+- **Hover / Press:** the fill tints, the border stays put. Primary moves its fill's lightness 30% (press: 45%) toward the middle, so ink lightens while steel blue, yellow and white darken and the label never loses contrast; secondary goes from clear to 6% (press: 10%); tertiary goes from none to 6% (press: 10%).
+- **Focus:** a 3px ring at 50% of the foreground colour, flush with the button (no offset, no glow). 25% looked softer but failed 3:1.
 - Labels often end with an arrow ("→") to signal moving forward to a collection or article.
 
 ### Chips / Quick links
-- **Style:** rows of ink buttons near the top of a collection ("Natale con Seletti", "Idee regalo sotto 50€") act as the occasion, brand and budget shortcuts. Their 6px radius is the same as primary buttons.
+- **Style:** rows of ink buttons near the top of a collection ("Natale con Seletti", "Idee regalo sotto 50€") act as the occasion, brand and budget shortcuts. They share the primary buttons' 8px corners and 36px height.
 
 ### Badges
 - **Style:** pill (40px), paper background, ink text, top right of the card image. Sale badges show a percentage ("-10%"), and sale and sold-out badges use the same scheme.
@@ -206,18 +224,19 @@ Friendly, solid and plain.
 ### Do:
 - **Do** keep chrome on paper, ink and linen grey, and let products and photography bring the colour.
 - **Do** use logo yellow (`#f4cf5f`) as the single brand accent, for warmth in promo bands and small moments.
-- **Do** use 6px corners on anything interactive and pill shapes on badges.
+- **Do** use 8px corners on buttons, 6px on fields and menu tiles, and pill shapes on badges.
 - **Do** build new sections on Dawn's colour-scheme and padding settings so the merchant can recolour and re-space them for each campaign.
 - **Do** guide shoppers with occasion, recipient and budget shortcuts, styled as ink buttons.
 - **Do** alternate surfaces between neighbouring bands: a linen-grey section is followed by a paper one. Two grey sections in a row show the 16px section gap as a white stripe.
 
 ### Don't:
 - **Don't** add shadows. The system is flat.
-- **Don't** introduce a second typeface or bold display weights. Hierarchy comes from size.
+- **Don't** introduce a second typeface, bold display weights, or medium weight outside button labels. Hierarchy comes from size.
 - **Don't** use campaign red, steel blue or other one-off scheme colours outside a campaign section.
 - **Don't** round photographs or cards beyond 2px. Only menu panels may use the 12px concentric corner.
 - **Don't** put a text-only tile in an image grid. Move its link to the section button, so every tile has an image.
 - **Don't** type "→" into a label where Dawn already draws an arrow icon.
+- **Don't** hand-style a link or a custom block as a button. Use the `button` / `button--secondary` classes, or in a custom block the `--buttons-radius`, `--buttons-border-width` and `--font-button-weight` variables, so it follows the next change too.
 
 ## Decisions
 
@@ -225,3 +244,4 @@ Friendly, solid and plain.
 - **The campaign menu item is a header setting plus a colour scheme**, not per-handle custom CSS. Only the label is painted, with 6px corners.
 - **The header menu is tint tiles, not underlines.** Top-level items, dropdown rows and drawer rows share one 6px tile with 6% hover and 10% open/current tints. Reversing Dawn's underline is deliberate and applies to every menu state.
 - **Menu popups take a 12px corner** (concentric to the 6px tiles); other popups stay square.
+- **Buttons follow shadcn, within the store's rules.** 40px (shadcn large; 36px read too small), 8px corners, medium (500) labels, an outline secondary and a soft focus ring; hover and press tint the fill. Medium is the one exception to the one-weight rule, and buttons the one exception to 6px. No shadow on the outline button (shadows stay banned). The border is a real 1px CSS border because Dawn's 1.3px box-shadow ring drew uneven edges around the corners.
