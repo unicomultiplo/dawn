@@ -351,7 +351,7 @@ main:has(> .shopify-section cart-items) > .cart__footer-wrapper:last-child .cart
 /* The order summary is a panel on the cart template only. */
 .cart__footer-wrapper .cart__footer {
   background: rgba(var(--color-foreground), 0.04);
-  border-radius: 0.2rem;
+  border-radius: var(--radius-panel);
   padding: 3.2rem;
 }
 

@@ -1,0 +1,138 @@
+{%- comment -%}
+  Fields of the new and edit address forms. The ids are what customer.js finds the selects by:
+  suffix is 'New' for the new address form and '_<address id>' for an edit form.
+{%- endcomment -%}
+<div class="field">
+  <input
+    class="field__input"
+    type="text"
+    id="AddressFirstName{{ suffix }}"
+    name="address[first_name]"
+    value="{{ form.first_name }}"
+    autocomplete="given-name"
+    placeholder="{{ 'customer.addresses.first_name' | t }}"
+  >
+  <label class="field__label" for="AddressFirstName{{ suffix }}">{{ 'customer.addresses.first_name' | t }}</label>
+</div>
+<div class="field">
+  <input
+    class="field__input"
+    type="text"
+    id="AddressLastName{{ suffix }}"
+    name="address[last_name]"
+    value="{{ form.last_name }}"
+    autocomplete="family-name"
+    placeholder="{{ 'customer.addresses.last_name' | t }}"
+  >
+  <label class="field__label" for="AddressLastName{{ suffix }}">{{ 'customer.addresses.last_name' | t }}</label>
+</div>
+<div class="field address-form__full">
+  <input
+    class="field__input"
+    type="text"
+    id="AddressCompany{{ suffix }}"
+    name="address[company]"
+    value="{{ form.company }}"
+    autocomplete="organization"
+    placeholder="{{ 'customer.addresses.company' | t }}"
+  >
+  <label class="field__label" for="AddressCompany{{ suffix }}">{{ 'customer.addresses.company' | t }}</label>
+</div>
+<div class="field address-form__full">
+  <input
+    class="field__input"
+    type="text"
+    id="AddressAddress1{{ suffix }}"
+    name="address[address1]"
+    value="{{ form.address1 }}"
+    autocomplete="address-line1"
+    placeholder="{{ 'customer.addresses.address1' | t }}"
+  >
+  <label class="field__label" for="AddressAddress1{{ suffix }}">{{ 'customer.addresses.address1' | t }}</label>
+</div>
+<div class="field address-form__full">
+  <input
+    class="field__input"
+    type="text"
+    id="AddressAddress2{{ suffix }}"
+    name="address[address2]"
+    value="{{ form.address2 }}"
+    autocomplete="address-line2"
+    placeholder="{{ 'customer.addresses.address2' | t }}"
+  >
+  <label class="field__label" for="AddressAddress2{{ suffix }}">{{ 'customer.addresses.address2' | t }}</label>
+</div>
+<div class="field">
+  <input
+    class="field__input"
+    type="text"
+    id="AddressCity{{ suffix }}"
+    name="address[city]"
+    value="{{ form.city }}"
+    autocomplete="address-level2"
+    placeholder="{{ 'customer.addresses.city' | t }}"
+  >
+  <label class="field__label" for="AddressCity{{ suffix }}">{{ 'customer.addresses.city' | t }}</label>
+</div>
+<div class="field">
+  <input
+    class="field__input"
+    type="text"
+    id="AddressZip{{ suffix }}"
+    name="address[zip]"
+    value="{{ form.zip }}"
+    autocapitalize="characters"
+    autocomplete="postal-code"
+    placeholder="{{ 'customer.addresses.zip' | t }}"
+  >
+  <label class="field__label" for="AddressZip{{ suffix }}">{{ 'customer.addresses.zip' | t }}</label>
+</div>
+<div class="field address-form__select address-form__country">
+  <select
+    class="field__input"
+    id="AddressCountry{{ suffix }}"
+    name="address[country]"
+    {% if suffix != 'New' %}
+      data-address-country-select
+      data-form-id="{{ form.id }}"
+    {% endif %}
+    {%- comment -%} Option values are English names; a new address starts in Italy, where most customers ship. {%- endcomment -%}
+    data-default="{{ form.country | default: 'Italy' }}"
+    autocomplete="country"
+  >
+    {{ all_country_option_tags }}
+  </select>
+  <label class="field__label" for="AddressCountry{{ suffix }}">{{ 'customer.addresses.country' | t }}</label>
+  <span class="svg-wrapper">
+    {{- 'icon-caret.svg' | inline_asset_content -}}
+  </span>
+</div>
+<div id="AddressProvinceContainer{{ suffix }}" class="field address-form__select" style="display: none">
+  <select
+    class="field__input"
+    id="AddressProvince{{ suffix }}"
+    name="address[province]"
+    data-default="{{ form.province }}"
+    autocomplete="address-level1"
+  ></select>
+  <label class="field__label" for="AddressProvince{{ suffix }}">{{ 'customer.addresses.province' | t }}</label>
+  <span class="svg-wrapper">
+    {{- 'icon-caret.svg' | inline_asset_content -}}
+  </span>
+</div>
+<div class="field address-form__full">
+  <input
+    class="field__input"
+    type="tel"
+    id="AddressPhone{{ suffix }}"
+    name="address[phone]"
+    value="{{ form.phone }}"
+    autocomplete="tel"
+    placeholder="{{ 'customer.addresses.phone' | t }}"
+  >
+  <label class="field__label" for="AddressPhone{{ suffix }}">{{ 'customer.addresses.phone' | t }}</label>
+</div>
+<div class="address-form__default address-form__full">
+  {{ form.set_as_default_checkbox }}
+  <label for="address_default_address_{{ form.id | default: 'new' }}">{{ 'customer.addresses.set_default' | t }}</label>
+</div>

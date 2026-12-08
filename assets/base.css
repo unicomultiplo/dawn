@@ -611,6 +611,9 @@ details > * {
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   /* Shared by every drawer's backdrop (cart, filters, menu), always over the foreground colour. */
   --drawer-backdrop-opacity: 0.5;
+  /* The tool (panels, cards, menu popups) is soft; catalogue and editorial media stay square. */
+  --radius-panel: 1.2rem;
+  --radius-thumb: 0.6rem;
   --duration-extra-long: 600ms;
   --duration-extra-longer: 750ms;
   --duration-extended: 3s;
@@ -3045,7 +3048,7 @@ span.header__menu-item--campaign {
   width: max-content;
   min-width: 22rem;
   max-width: 32rem;
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
 }
 
 /* Nested group: no slab. Its rows run the full panel width like any other row, indented one step,
