@@ -82,7 +82,8 @@ components:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    height: "45px"
+    padding: "0 16px"
+    height: "44px"
   product-card:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -209,8 +210,12 @@ Friendly, solid and plain.
 - **Collection and blog cards:** square, with no border or shadow. Blog cards use the "standard" style, with text below the image.
 
 ### Inputs / Fields
-- **Style:** 1px ink border at full opacity, 6px radius, paper background, 45px tall. The quantity selector uses the same shape.
-- **Focus:** Dawn's focus ring.
+- **Style:** the outline button's border: a real 1px border at 25% of the text colour, 6px radius, paper background, 44px tall (the main-action height), 16px side padding. Dawn's floating label stays inside the field. Text fields, selects, the cart note, price filters, search, newsletter and account forms all share it.
+- **Hover / Focus:** hover darkens the border to 45%, never thickening it. Focus turns it ink and adds the buttons' 3px ring at 50%, drawn on the whole field, so a field's own buttons (search, newsletter arrow, steppers) sit inside it; those buttons show a small inset ring when they hold keyboard focus.
+- **Quantity:** the same field, with − and + as ghost buttons inset 4px that tint 6% on hover and 10% on press, like the menu tiles. The number is regular weight with tabular figures.
+- **Selects:** same field, 16px ink text, caret 16px in from the border. Sort-by selects are the exception: borderless inline text with the caret flush right.
+- **States:** disabled fades the field to 60% with a 15% border; an invalid field (`aria-invalid`) keeps the ink border at rest, with the message and icon below saying why (the palette has no error colour). Autofilled fields stay on the scheme background, and the date picker icon sits at 60% until hovered.
+- **Checkboxes:** a 16px box with a 4px corner and an ink border; checked fills ink with a paper tick; keyboard focus puts the 3px ring on the box. Filters, the gift-card recipient toggle and the address "default" checkbox all share it; other native checkboxes and radios take the ink accent colour.
 
 ### Navigation
 - **Desktop:** dropdown menu in capitalised labels, ink at reduced opacity, with an underline on the active item. One campaign item ("NATALE 2026") is a 6px-corner pill painted only behind its label, at the same height as its siblings. The merchant picks it with the header's `campaign_menu_handle` and paints it with `campaign_menu_color_scheme`. The mobile drawer gets the same pill.
@@ -244,4 +249,5 @@ Friendly, solid and plain.
 - **The campaign menu item is a header setting plus a colour scheme**, not per-handle custom CSS. Only the label is painted, with 6px corners.
 - **The header menu is tint tiles, not underlines.** Top-level items, dropdown rows and drawer rows share one 6px tile with 6% hover and 10% open/current tints. Reversing Dawn's underline is deliberate and applies to every menu state.
 - **Menu popups take a 12px corner** (concentric to the 6px tiles); other popups stay square.
+- **Fields follow the outline button.** A real 1px border at 25%, ink plus a 3px 50% ring on focus, 44px tall. Floating labels stay (the user chose a restyle over moving labels above the field). 25% is below 3:1 for the boundary; the label inside the field identifies it.
 - **Buttons follow shadcn, within the store's rules.** 40px (shadcn large; 36px read too small), 8px corners, medium (500) labels, an outline secondary and a soft focus ring; hover and press tint the fill. Medium is the one exception to the one-weight rule, and buttons the one exception to 6px. No shadow on the outline button (shadows stay banned). The border is a real 1px CSS border because Dawn's 1.3px box-shadow ring drew uneven edges around the corners.

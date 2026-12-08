@@ -99,6 +99,12 @@
   width: 10px;
 }
 
+/* Sort selects are borderless text, so their caret stays flush right. */
+.facet-filters__field .select .svg-wrapper,
+.mobile-facets__sort .select .svg-wrapper {
+  right: 0;
+}
+
 .facet-filters button {
   margin-left: 2.5rem;
 }
@@ -538,6 +544,44 @@
 
 .facet-checkbox > input[type='checkbox']:checked ~ .svg-wrapper > .icon-checkmark {
   visibility: visible;
+}
+
+/* Checkbox: rounded box drawn by CSS (the SVG rect's stroke was half clipped), ink fill when checked. */
+.facet-checkbox > svg,
+.mobile-facets__label > svg {
+  box-sizing: border-box;
+  border: 0.1rem solid rgb(var(--color-foreground));
+  border-radius: 0.4rem;
+  transition: background-color var(--duration-short) ease;
+}
+
+.facet-checkbox > svg rect,
+.mobile-facets__label > svg rect {
+  stroke: none;
+}
+
+.facet-checkbox > input[type='checkbox']:checked ~ svg,
+.mobile-facets__label > input[type='checkbox']:checked ~ svg {
+  background-color: rgb(var(--color-foreground));
+}
+
+.facet-checkbox > input[type='checkbox']:checked ~ .svg-wrapper,
+.mobile-facets__label > input[type='checkbox']:checked ~ .icon-checkmark {
+  color: rgb(var(--color-background));
+  z-index: 3;
+}
+
+.facet-checkbox > input[type='checkbox']:focus-visible ~ svg,
+.mobile-facets__label > input[type='checkbox']:focus-visible ~ svg {
+  outline: 0.3rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0;
+}
+
+/* The ring is on the drawn box; the native input sits underneath and must not draw its own. */
+.facet-checkbox > input[type='checkbox']:focus-visible,
+.mobile-facets__label > input[type='checkbox']:focus-visible {
+  outline: 0;
+  box-shadow: none;
 }
 
 @media screen and (forced-colors: active) {

@@ -100,7 +100,7 @@ cart-items {
   height: 100%;
   position: relative;
   border-radius: var(--inputs-radius);
-  padding: 1rem 2rem;
+  padding: 1.2rem 1.6rem;
 }
 
 .cart__note .text-area {
