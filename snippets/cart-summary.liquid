@@ -1,0 +1,88 @@
+{% comment %}
+  Summary rows, total and tax note shared by the cart drawer and /cart.
+  Usage: {% render 'cart-summary', compact: true %}
+  compact (drawer): subtotal only when a discount makes it differ from the total, and the shipping
+  row only when no free-shipping bar already says it.
+{% endcomment %}
+{%- assign threshold = settings.free_shipping_threshold | times: 100 -%}
+{%- assign has_discounts = false -%}
+{%- if cart.cart_level_discount_applications.size > 0 -%}
+  {%- assign has_discounts = true -%}
+{%- endif -%}
+{%- assign show_subtotal = true -%}
+{%- assign show_shipping = true -%}
+{%- if compact -%}
+  {%- assign show_subtotal = has_discounts -%}
+  {%- if threshold > 0 -%}
+    {%- assign show_shipping = false -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if show_subtotal or show_shipping -%}
+<div class="cart-summary">
+  {%- if show_subtotal -%}
+  <div class="cart-summary__row">
+    <span>{{ 'sections.cart.subtotal' | t }}</span>
+    <span>{{ cart.items_subtotal_price | money }}</span>
+  </div>
+  {%- endif -%}
+
+  {%- for discount in cart.cart_level_discount_applications -%}
+    <div class="cart-summary__row">
+      <span class="cart-summary__discount">
+        {{- 'icon-discount.svg' | inline_asset_content -}}
+        {{ discount.title | escape }}
+      </span>
+      <span>-{{ discount.total_allocated_amount | money }}</span>
+    </div>
+  {%- endfor -%}
+
+  {%- if show_shipping -%}
+  <div class="cart-summary__row">
+    <span>{{ 'sections.cart.shipping' | t }}</span>
+    <span>
+      {%- if threshold > 0 and cart.total_price >= threshold -%}
+        {{ 'sections.cart.shipping_free' | t }}
+      {%- elsif threshold > 0 -%}
+        {%- assign threshold_money = threshold | money -%}
+        {{ 'sections.cart.shipping_free_from' | t: amount: threshold_money }}
+      {%- else -%}
+        {{ 'sections.cart.shipping_at_checkout' | t }}
+      {%- endif -%}
+    </span>
+  </div>
+  {%- endif -%}
+</div>
+{%- endif -%}
+
+<div class="totals" role="status">
+  <span class="totals__total">{{ 'sections.cart.headings.total' | t }}</span>
+  <p class="totals__total-value">{{ cart.total_price | money }}</p>
+</div>
+
+<small class="tax-note caption-large rte">
+  {%- if cart.duties_included and cart.taxes_included -%}
+    {%- if shop.shipping_policy.body == blank -%}
+      {{ 'sections.cart.duties_and_taxes_included_shipping_at_checkout_without_policy' | t }}
+    {%- else -%}
+      {{ 'sections.cart.duties_and_taxes_included_shipping_at_checkout_with_policy_html' | t: link: shop.shipping_policy.url }}
+    {%- endif -%}
+  {%- elsif cart.duties_included == false and cart.taxes_included -%}
+    {%- if shop.shipping_policy.body == blank -%}
+      {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}
+    {%- else -%}
+      {{ 'sections.cart.taxes_included_shipping_at_checkout_with_policy_html' | t: link: shop.shipping_policy.url }}
+    {%- endif -%}
+  {%- elsif cart.duties_included and cart.taxes_included == false -%}
+    {%- if shop.shipping_policy.body == blank -%}
+      {{ 'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+    {%- else -%}
+      {{ 'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html' | t: link: shop.shipping_policy.url }}
+    {%- endif -%}
+  {%- elsif cart.duties_included == false and cart.taxes_included == false -%}
+    {%- if shop.shipping_policy.body == blank -%}
+      {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+    {%- else -%}
+      {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_with_policy_html' | t: link: shop.shipping_policy.url }}
+    {%- endif -%}
+  {%- endif -%}
+</small>

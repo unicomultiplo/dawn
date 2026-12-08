@@ -609,6 +609,8 @@ details > * {
   /* Drawers and their drill-in panels: fast start, soft landing. */
   --duration-drawer: 280ms;
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Shared by every drawer's backdrop (cart, filters, menu), always over the foreground colour. */
+  --drawer-backdrop-opacity: 0.5;
   --duration-extra-long: 600ms;
   --duration-extra-longer: 750ms;
   --duration-extended: 3s;
@@ -2708,7 +2710,7 @@ textarea {
   width: 100%;
   display: block;
   position: absolute;
-  background: rgba(var(--color-foreground), 0.5);
+  background: rgba(var(--color-foreground), var(--drawer-backdrop-opacity));
   opacity: 0;
   visibility: hidden;
   transition:

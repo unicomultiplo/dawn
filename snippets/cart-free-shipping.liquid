@@ -1,0 +1,27 @@
+{% comment %}
+  Free-shipping progress for the cart drawer and /cart. Hidden when the setting is blank or 0.
+  Usage: {% render 'cart-free-shipping' %}
+{% endcomment %}
+{%- assign threshold = settings.free_shipping_threshold | times: 100 -%}
+{%- if threshold > 0 and cart != empty -%}
+  {%- assign progress = cart.total_price | times: 100 | divided_by: threshold | at_most: 100 -%}
+  {%- if cart.total_price >= threshold -%}
+    {%- assign shipping_text = 'sections.cart.free_shipping_reached' | t -%}
+  {%- else -%}
+    {%- assign remaining = threshold | minus: cart.total_price | money -%}
+    {%- assign shipping_text = 'sections.cart.free_shipping_remaining' | t: amount: remaining -%}
+  {%- endif -%}
+  <div class="cart-shipping{% if cart.total_price >= threshold %} cart-shipping--reached{% endif %}">
+    <p class="cart-shipping__text">{{ shipping_text }}</p>
+    <div
+      class="cart-shipping__track"
+      role="progressbar"
+      aria-label="{{ shipping_text | escape }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ progress }}"
+    >
+      <span class="cart-shipping__fill" style="width: {{ progress }}%"></span>
+    </div>
+  </div>
+{%- endif -%}

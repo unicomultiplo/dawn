@@ -63,6 +63,7 @@
       {%- endif -%}
       <div class="drawer__header">
         <span class="drawer__heading">{{ 'sections.cart.title' | t }}</span>
+        <span class="drawer__count">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
         <button
           class="drawer__close"
           type="button"
@@ -74,6 +75,7 @@
           </span>
         </button>
       </div>
+      {%- render 'cart-free-shipping' -%}
       <cart-drawer-items
         view-event-payload="{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}"
         view-event-trigger="manual"
@@ -178,7 +180,7 @@
                                 {{ item.final_price | money }}
                               </strong>
                             </div>
-                          {%- else -%}
+                          {%- elsif item.quantity > 1 -%}
                             <div class="product-option">
                               {{ item.original_price | money }}
                             </div>
@@ -488,11 +490,12 @@
         </form>
       </cart-drawer-items>
       <div class="drawer__footer">
+        <div class="drawer__footer-scroll">
         {%- if settings.show_cart_note -%}
-          <details id="Details-CartDrawer">
+          <details id="Details-CartDrawer"{% if cart.note != blank %} open{% endif %}>
             <summary>
               <span class="summary__title">
-                {{ 'sections.cart.note' | t }}
+                {{ 'sections.cart.add_note' | t }}
                 {{- 'icon-caret.svg' | inline_asset_content -}}
               </span>
             </summary>
@@ -501,6 +504,7 @@
               <textarea
                 id="CartDrawer-Note"
                 class="text-area text-area--resize-vertical field__input"
+                rows="3"
                 name="note"
                 placeholder="{{ 'sections.cart.note' | t }}"
               >{{ cart.note }}</textarea>
@@ -508,73 +512,15 @@
           </details>
         {%- endif -%}
 
-        <!-- Start blocks -->
-        <!-- Subtotals -->
-
-        <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
-          <div>
-            {%- if cart.cart_level_discount_applications.size > 0 -%}
-              <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
-                {%- for discount in cart.cart_level_discount_applications -%}
-                  <li class="discounts__discount discounts__discount--end">
-                    {{- 'icon-discount.svg' | inline_asset_content -}}
-                    {{ discount.title | escape }}
-                    (-{{ discount.total_allocated_amount | money }})
-                  </li>
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
-          </div>
-
-          <div class="totals" role="status">
-            <span class="totals__total">{{ 'sections.cart.estimated_total' | t }}</span>
-            <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
-          </div>
-
-          <small class="tax-note caption-large rte">
-            {%- if cart.duties_included and cart.taxes_included -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.duties_and_taxes_included_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.duties_and_taxes_included_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- elsif cart.duties_included == false and cart.taxes_included -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.taxes_included_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- elsif cart.duties_included and cart.taxes_included == false -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- elsif cart.duties_included == false and cart.taxes_included == false -%}
-              {%- if shop.shipping_policy.body == blank -%}
-                {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
-              {%- else -%}
-                {{
-                  'sections.cart.taxes_at_checkout_shipping_at_checkout_with_policy_html'
-                  | t: link: shop.shipping_policy.url
-                }}
-              {%- endif -%}
-            {%- endif -%}
-          </small>
+        <div class="cart-drawer__footer">
+          {%- render 'cart-summary', compact: true -%}
+        </div>
         </div>
 
-        <!-- CTAs -->
-
-        <div class="cart__ctas" {{ block.shopify_attributes }}>
+        <div class="cart__ctas">
+          <a href="{{ routes.cart_url }}" class="button button--secondary">
+            {{ 'sections.cart.view_cart' | t }}
+          </a>
           <button
             type="submit"
             id="CartDrawer-Checkout"
