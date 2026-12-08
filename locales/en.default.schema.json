@@ -330,6 +330,10 @@
         "show_cart_note": {
           "label": "Cart note"
         },
+        "free_shipping_threshold": {
+          "label": "Free shipping threshold",
+          "info": "Cart total in euros for free shipping. Shows a progress bar in the cart; leave empty or 0 to hide it."
+        },
         "cart_drawer": {
           "header": "Cart drawer",
           "collection": {

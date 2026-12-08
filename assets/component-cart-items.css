@@ -1,18 +1,57 @@
+.cart-continue .svg-wrapper {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-right: 0.8rem;
+  transform: rotate(180deg);
+}
+
+.cart-continue {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.4rem;
+}
+
+@media (pointer: coarse) {
+  .cart-continue {
+    min-height: 4.4rem;
+  }
+}
+
 cart-items .title-wrapper-with-link {
-  margin-top: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  margin: 0 0 3.2rem;
+}
+
+cart-items .title-wrapper-with-link .title {
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.cart-items__count {
+  margin-left: 0.8rem;
+  font-size: 1.6rem;
+  opacity: 0.7;
+}
+
+@media screen and (min-width: 750px) {
+  cart-items .title-wrapper-with-link {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  cart-items .title-wrapper-with-link .title {
+    font-size: 4rem;
+  }
 }
 
 .cart-items td,
 .cart-items th {
   padding: 0;
   border: none;
-}
-
-.cart-items th {
-  text-align: left;
-  padding-bottom: 1.8rem;
-  opacity: 0.85;
-  font-weight: normal;
 }
 
 .cart-item__quantity-wrapper {
@@ -32,41 +71,21 @@ cart-items .title-wrapper-with-link {
   align-items: flex-start;
 }
 
-.cart-item__nested-line .cart-item__image-container {
-  min-width: calc(10rem / var(--font-body-scale));
-  justify-content: right;
-  img {
-    width: 60%;
-  }
-}
-
 .cart-item__image-container:after {
   content: none;
 }
 
-.cart-item__image {
-  height: auto;
-  max-width: calc(10rem / var(--font-body-scale));
-}
-
-@media screen and (min-width: 750px) {
-  .cart-item__image {
-    max-width: 100%;
-  }
-}
-
 .cart-item__details {
-  font-size: 1.6rem;
-  line-height: calc(1 + 0.4 / var(--font-body-scale));
+  font-size: 1.4rem;
+  line-height: 1.4;
 }
 
 .cart-item__details > * {
   margin: 0;
-  max-width: 30rem;
 }
 
 .cart-item__details > * + * {
-  margin-top: 0.6rem;
+  margin-top: 0.4rem;
 }
 
 .cart-item__media {
@@ -92,9 +111,15 @@ cart-items .title-wrapper-with-link {
 .cart-item__title {
   align-items: flex-start;
   display: flex;
-  font-size: calc(var(--font-heading-scale) * 1.5rem);
+  font-size: 1.5rem;
   gap: 0.6rem;
-  line-height: calc(1 + 0.3 / max(1, var(--font-heading-scale)));
+  line-height: 1.35;
+}
+
+.cart-item__title .cart-item__name {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 .cart-item__title .cart-item__name {
@@ -363,7 +388,7 @@ cart-items .title-wrapper-with-link {
 }
 
 .cart-item__discounted-prices .cart-item__old-price {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
 }
 
 .cart-item__old-price {
@@ -375,28 +400,26 @@ cart-items .title-wrapper-with-link {
 }
 
 .product-option {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.7);
   word-break: break-word;
-  line-height: calc(1 + 0.5 / var(--font-body-scale));
-}
-
-.cart-item cart-remove-button {
-  display: flex;
-  margin-left: 1rem;
-}
-
-@media screen and (min-width: 750px) and (max-width: 989px) {
-  .cart-item cart-remove-button {
-    width: 4.5rem;
-    height: 4.5rem;
-  }
+  line-height: 1.4;
 }
 
 cart-remove-button .button {
-  min-width: calc(4.5rem / var(--font-body-scale));
-  min-height: 4.5rem;
+  min-width: 3.6rem;
+  min-height: 3.6rem;
   padding: 0;
-  margin: 0 0.1rem 0.1rem 0;
+  margin: 0;
+  border-radius: var(--inputs-radius);
+  color: rgba(var(--color-foreground), 0.6);
+}
+
+@media (pointer: coarse) {
+  cart-remove-button .button {
+    min-width: 4.4rem;
+    min-height: 4.4rem;
+  }
 }
 
 cart-remove-button .button:before,
@@ -404,15 +427,9 @@ cart-remove-button .button:after {
   content: none;
 }
 
-cart-remove-button .button:not([disabled]):hover {
+cart-remove-button .button:not([disabled]):hover,
+cart-remove-button .button:focus-visible {
   color: rgb(var(--color-foreground));
-}
-
-@media screen and (min-width: 750px) {
-  cart-remove-button .button {
-    min-width: 3.5rem;
-    min-height: 3.5rem;
-  }
 }
 
 cart-remove-button .icon-remove {
@@ -421,19 +438,9 @@ cart-remove-button .icon-remove {
 }
 
 .cart-item .loading__spinner {
-  top: 0;
-  left: auto;
-  right: auto;
-  bottom: 0;
-  padding: 0;
-}
-
-@media screen and (min-width: 750px) {
-  .cart-item .loading__spinner {
-    right: 0;
-    padding-top: 4.5rem;
-    bottom: auto;
-  }
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
 }
 
 .cart-item .loading__spinner:not(.hidden) ~ * {
@@ -476,149 +483,326 @@ cart-remove-button .icon-remove {
   margin: 0;
 }
 
-.cart-items thead th {
-  text-transform: uppercase;
+.cart-item__details .caption-with-letter-spacing {
+  font-size: 1.2rem;
+  color: rgba(var(--color-foreground), 0.7);
+  opacity: 1;
 }
 
-@media screen and (max-width: 749px) {
-  .cart-items,
-  .cart-items thead,
-  .cart-items tbody {
-    display: block;
-    width: 100%;
+/* One row layout for /cart and the drawer: thumb | details | price, with the remove button
+   pinned top right. The table stays in the DOM for screen readers and cart.js. */
+.cart-items,
+.cart-items tbody {
+  display: block;
+  width: 100%;
+}
+
+.cart-items thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.cart-item {
+  --cart-thumb: 8rem;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--cart-thumb) minmax(0, 1fr) auto;
+  column-gap: 1.6rem;
+  align-items: start;
+  padding: 2rem 0;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.1);
+}
+
+.cart-item:first-child {
+  border-top: 0;
+}
+
+.cart-item > td {
+  padding: 0;
+}
+
+/* Clears the remove button, which sits over this column's top-right corner. */
+.cart-item > td.cart-item__details {
+  padding-right: 3.6rem;
+}
+
+@media screen and (min-width: 750px) {
+  cart-items .cart-item {
+    column-gap: 2.4rem;
+  }
+}
+
+.cart-item__media {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.cart-item__image-container,
+.cart-item__media > .cart-item__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.05);
+  border-radius: 0.2rem;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.cart-item__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.cart-item__media > .cart-item__image {
+  height: auto;
+  border-radius: 0.2rem;
+}
+
+.cart-item__details {
+  grid-column: 2 / 4;
+  grid-row: 1;
+}
+
+/* Contents, so the stepper and the error are separate grid items: the error can span the row instead of wrapping in the stepper's column. */
+.cart-item__quantity,
+.cart-item quantity-popover,
+.cart-item__quantity-wrapper {
+  display: contents;
+}
+
+.cart-item .quantity-popover-container {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  margin-top: 1.2rem;
+}
+
+.cart-item__error {
+  grid-column: 2 / 4;
+  grid-row: 3;
+}
+
+.cart-item__error:has(.cart-item__error-text:not(:empty)) {
+  margin-top: 0.8rem;
+}
+
+.cart-item__totals {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: center;
+  margin-top: 1.2rem;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-item__totals .price {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.cart-item__price-wrapper > * {
+  text-align: right;
+}
+
+.cart-item__totals .cart-item__discounted-prices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  margin: 0;
+}
+
+.cart-item__totals .cart-item__discounted-prices dd {
+  margin: 0;
+}
+
+.cart-item quantity-popover {
+  position: static;
+}
+
+.cart-item .quantity-popover-container {
+  padding: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cart-item cart-remove-button {
+  position: absolute;
+  top: 1.2rem;
+  right: -0.8rem;
+  display: flex;
+}
+
+.cart-item .quantity {
+  width: 11.2rem;
+  max-width: 100%;
+  min-height: 3.6rem;
+}
+
+.cart-item .quantity__button {
+  width: 2.8rem;
+}
+
+.cart-item .quantity__input {
+  font-size: 1.4rem;
+}
+
+@media (pointer: coarse) {
+  .cart-item .quantity {
+    min-height: 4.4rem;
   }
 
-  .cart-items thead tr {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.2);
-    margin-bottom: 4rem;
+  .cart-item .quantity__button {
+    width: 3.2rem;
+  }
+}
+
+@media (pointer: coarse) and (min-width: 750px) {
+  .cart-item .quantity {
+    width: 13.2rem;
   }
 
-  .cart-item {
-    display: grid;
-    grid-template: repeat(2, auto) / repeat(4, 1fr);
-    gap: 1.5rem;
-    margin-bottom: 3.5rem;
+  .cart-item .quantity__button {
+    width: 3.6rem;
   }
+}
 
-  .cart-item:has(+ .cart-item__nested-line) {
-    margin-bottom: 1.5rem;
+/* The stepper needs about 11rem beside the price: a smaller thumb on phone drawers, then price under the stepper. */
+@media screen and (max-width: 399px) {
+  .cart-drawer .cart-item {
+    --cart-thumb: 7.2rem;
+
+    column-gap: 1.2rem;
   }
+}
 
-  .cart-item:last-child {
-    margin-bottom: 0;
-  }
-
-  .cart-item__media {
-    grid-row: 1 / 3;
-  }
-
-  .cart-item__details {
+@media screen and (max-width: 349px) {
+  .cart-item .quantity-popover-container {
     grid-column: 2 / 4;
   }
 
-  .cart-item__quantity {
-    grid-column: 2 / 5;
-  }
-
-  .cart-item__quantity-wrapper {
-    flex-wrap: wrap;
+  .cart-item__error {
+    grid-row: 4;
   }
 
   .cart-item__totals {
-    display: flex;
+    grid-column: 2 / 4;
+    grid-row: 3;
+    margin-top: 0.8rem;
+  }
+
+  .cart-item__totals .cart-item__discounted-prices {
     align-items: flex-start;
+  }
+
+  .cart-item__price-wrapper > * {
+    text-align: left;
+  }
+}
+
+/* Page rows only; the drawer keeps the 8rem stacked layout above. */
+cart-items .cart-item {
+  --cart-thumb: 9.6rem;
+
+  padding: 2rem 0;
+}
+
+cart-items .cart-item:first-child {
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.1);
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px), screen and (min-width: 1200px) {
+  /* Below 1200 the panel leaves the list under 55rem: rows keep the stacked layout. Rows are separate grids: fixed tracks are what line quantities and totals up across rows. */
+  cart-items .cart-item {
+    --cart-qty: 11.2rem;
+
+    grid-template-columns: var(--cart-thumb) minmax(0, 1fr) var(--cart-qty) 10rem 4.4rem;
+    align-items: center;
+    padding: 2.4rem 0;
+  }
+
+  cart-items .cart-item__quantity,
+  cart-items .cart-item quantity-popover,
+  cart-items .cart-item__quantity-wrapper {
+    display: contents;
+  }
+
+  cart-items .cart-item__media {
+    grid-row: 1;
+  }
+
+  cart-items .cart-item > td.cart-item__details {
+    grid-column: 2;
+    padding-right: 0;
+  }
+
+  cart-items .cart-item .quantity-popover-container {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  cart-items .cart-item__totals {
+    grid-column: 4;
+    grid-row: 1;
+    margin-top: 0;
+    font-size: 1.6rem;
+  }
+
+  cart-items .cart-item__totals .price {
+    font-size: 1.6rem;
+  }
+
+  cart-items .cart-item cart-remove-button {
+    position: static;
+    grid-column: 5;
+    grid-row: 1;
     justify-content: flex-end;
   }
-}
 
-@media screen and (min-width: 750px) {
-  .cart-items {
-    border-spacing: 0;
-    border-collapse: separate;
-    box-shadow: none;
-    width: 100%;
-    display: table;
+  cart-items cart-remove-button .button {
+    min-width: 4.4rem;
+    min-height: 4.4rem;
   }
 
-  .cart-items th {
-    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  cart-items .cart-item__error {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
   }
 
-  .cart-items thead th:first-child {
-    width: 50%;
+  cart-items .cart-item__error:has(.cart-item__error-text:not(:empty)) {
+    margin-top: 0.8rem;
   }
 
-  .cart-items th + th {
-    padding-left: 4rem;
-  }
-
-  .cart-items td {
-    vertical-align: top;
-    padding-top: 4rem;
-  }
-
-  .cart-items .cart-item__nested-line td {
-    padding-top: 1rem;
-  }
-
-  .cart-item {
-    display: table-row;
-  }
-
-  .cart-item > td + td {
-    padding-left: 4rem;
-  }
-
-  .cart-item__details {
-    width: 35rem;
-  }
-
-  .cart-item__media {
-    width: 10rem;
-  }
-
-  .cart-item__price-wrapper > *:only-child:not(.cart-item__discounted-prices) {
-    margin-top: 1rem;
-  }
-
-  .cart-item__error {
-    margin-left: 0.3rem;
+  cart-items .cart-item__title {
+    font-size: 1.6rem;
   }
 }
 
-@media screen and (min-width: 990px) {
-  .cart-item .cart-item__quantity,
-  .cart-items .cart-items__heading--wide {
-    padding-left: 6rem;
-  }
 
-  .cart-item__details {
-    width: 50rem;
-  }
-
-  .cart-items thead th:first-child {
-    width: 60%;
+@media screen and (min-width: 1200px) {
+  cart-items .cart-item {
+    --cart-thumb: 12rem;
   }
 }
 
-@media screen and (min-width: 750px) {
-  .cart-items .cart-items__heading--quantity,
-  .cart-item .cart-item__quantity,
-  .cart-item__quantity--info quantity-popover > * {
-    padding-left: 5rem;
-  }
-
-  .cart-item .cart-item__quantity--info,
-  .cart-item__quantity--info .cart-item__quantity-wrapper,
-  .cart-item__quantity--info .cart-items__info {
-    padding-left: 0;
+@media screen and (min-width: 750px) and (pointer: coarse) {
+  cart-items .cart-item {
+    --cart-qty: 13.2rem;
   }
 }
 
-@media screen and (max-width: 989px) {
-  .cart-items .quantity-popover__info-button {
-    padding-left: 0;
-  }
+cart-items .cart-item:last-child {
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.1);
 }

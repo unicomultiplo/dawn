@@ -802,7 +802,7 @@ a.active-facets__button.focused .active-facets__button-inner {
 /* Keyed to menu-opening, not [open]: Dawn's script keeps [open] for 400ms after closing starts,
    which left the backdrop up after the sheet had gone. */
 .menu-opening .mobile-facets {
-  background-color: rgba(var(--color-foreground), 0.5);
+  background-color: rgba(var(--color-foreground), var(--drawer-backdrop-opacity));
 }
 
 .mobile-facets__disclosure {

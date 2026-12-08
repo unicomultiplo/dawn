@@ -7,26 +7,30 @@
   height: 100%;
   display: flex;
   justify-content: flex-end;
-  background-color: rgba(var(--color-foreground), 0.5);
-  transition: visibility var(--duration-default) ease;
+  background-color: rgba(var(--color-foreground), 0);
+  /* The backdrop fades with the slide; a fixed tint held until visibility flipped read as lagging behind. */
+  transition:
+    visibility var(--duration-drawer) var(--ease-drawer),
+    background-color var(--duration-drawer) var(--ease-drawer);
 }
 
 .drawer.active {
   visibility: visible;
+  background-color: rgba(var(--color-foreground), var(--drawer-backdrop-opacity));
 }
 
 .drawer__inner {
   height: 100%;
-  width: 40rem;
-  max-width: calc(100vw - 3rem);
-  padding: 0 1.5rem;
-  border: 0.1rem solid rgba(var(--color-foreground), 0.2);
+  width: 37.5rem;
+  max-width: calc(100vw - 5rem);
+  padding: 0 2.4rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.1);
   border-right: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform var(--duration-default) ease;
+  transition: transform var(--duration-drawer) var(--ease-drawer);
 }
 
 .drawer__inner-empty {
@@ -70,38 +74,61 @@ cart-drawer:not(.is-empty) .cart-drawer__collection {
 
 .drawer__header {
   position: relative;
-  padding: 1.5rem 0;
+  padding: 2rem 4.8rem 1.2rem 0;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .drawer__heading {
-  margin: 0 0 1rem;
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.3;
+  color: rgb(var(--color-foreground));
+}
+
+.drawer__count {
+  font-size: 1.4rem;
+  color: rgba(var(--color-foreground), 0.7);
 }
 
 .drawer__close {
   display: inline-block;
   padding: 0;
-  min-width: 4.4rem;
-  min-height: 4.4rem;
-  box-shadow: 0 0 0 0.2rem rgba(var(--color-button), 0);
+  width: 4rem;
+  height: 4rem;
   position: absolute;
-  top: 10px;
-  right: -10px;
-  color: rgb(var(--color-foreground));
+  top: 1.6rem;
+  right: -0.8rem;
+  color: rgba(var(--color-foreground), 0.75);
   background-color: transparent;
   border: none;
+  border-radius: 0.6rem;
   cursor: pointer;
 }
 
+.drawer__close:hover {
+  color: rgb(var(--color-foreground));
+  background-color: rgba(var(--color-foreground), 0.06);
+}
+
+.drawer__close:active {
+  background-color: rgba(var(--color-foreground), 0.1);
+}
+
+.drawer__close:focus-visible {
+  outline: 0.3rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0;
+  box-shadow: none;
+}
+
 .cart-drawer__warnings .drawer__close {
-  right: 5px;
+  right: 1.5rem;
 }
 
 .drawer__close .svg-wrapper {
-  height: 2rem;
-  width: 2rem;
+  height: 1.8rem;
+  width: 1.8rem;
 }
 
 .drawer__contents {
@@ -111,32 +138,74 @@ cart-drawer:not(.is-empty) .cart-drawer__collection {
 }
 
 .drawer__footer {
-  border-top: 0.1rem solid rgba(var(--color-foreground), 0.2);
-  padding: 1.5rem 0;
+  flex-shrink: 0;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.1);
+  padding: 0.8rem 0 1.6rem;
+}
+
+/* Scrolls on short screens so the buttons below stay pinned; the side padding holds the note row's 1.4rem bleed. */
+.drawer__footer-scroll {
+  margin: 0 -1.4rem;
+  padding: 0 1.4rem;
+  max-height: 38dvh;
+  overflow-y: auto;
+}
+
+.drawer__footer .cart__note .text-area {
+  max-height: 12rem;
 }
 
 cart-drawer-items.is-empty + .drawer__footer {
   display: none;
 }
 
-.drawer__footer > details {
-  margin-top: -1.5rem;
-  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.2);
-}
-
 .drawer__footer > details[open] {
-  padding-bottom: 1.5rem;
+  padding-bottom: 1.2rem;
 }
 
 .drawer__footer summary {
   display: flex;
-  position: relative;
-  line-height: 1;
-  padding: 1.5rem 2.8rem 1.5rem 0;
+  align-items: center;
+  width: fit-content;
+  min-height: 3.6rem;
+  font-size: 1.4rem;
+  /* A ghost button sized to its label; the negative margin keeps the text on the content edge. */
+  margin-left: -1.2rem;
+  padding: 0 1.2rem;
+  border-radius: 0.6rem;
+  transition: background-color var(--duration-short) ease;
 }
 
-.drawer__footer > details + .cart-drawer__footer {
-  padding-top: 1.5rem;
+@media (pointer: coarse) {
+  .drawer__footer summary {
+    min-height: 4.4rem;
+  }
+
+  .drawer__close {
+    top: 1.4rem;
+    right: -1rem;
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+}
+
+.drawer__footer summary .summary__title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.drawer__footer summary:hover {
+  background-color: rgba(var(--color-foreground), 0.06);
+}
+
+.drawer__footer summary .icon-caret {
+  position: static;
+}
+
+.drawer__footer summary:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 0.2rem rgba(var(--color-foreground), 0.5);
 }
 
 cart-drawer {
@@ -179,147 +248,43 @@ cart-drawer {
   width: 100%;
 }
 
-.cart-drawer thead {
-  display: inline-table;
-  width: 100%;
-}
-
 cart-drawer-items {
   overflow: auto;
   flex: 1;
+  min-height: 0;
+  /* Room for the remove button's overhang and focus ring, which would otherwise scroll sideways. */
+  margin: 0 -1rem;
+  padding: 0 1rem;
+  /* Vertical only: scrollbar widths differ per browser, and any shortfall would add a sideways scrollbar. */
+  overflow-x: hidden;
 }
 
-@media screen and (max-height: 650px) {
-  cart-drawer-items {
-    overflow: visible;
-  }
-
-  .drawer__inner {
-    overflow: scroll;
-  }
+.cart-drawer .cart__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
 }
 
-.cart-drawer .cart-item {
-  display: grid;
-  grid-template: repeat(2, auto) / repeat(4, 1fr);
-  gap: 1rem;
-  margin-bottom: 0;
-}
-
-.cart-drawer .cart-item:last-child {
-  margin-bottom: 1rem;
-}
-
-.cart-drawer .cart-item__media {
-  grid-row: 1 / 3;
-}
-
-.cart-drawer .cart-item__image {
-  max-width: 100%;
-}
-
-.cart-drawer .cart-item__nested-line .cart-item__image {
-  max-width: 60%;
-  float: right;
-}
-
-.cart-drawer .cart-items thead {
-  margin-bottom: 0.5rem;
-}
-
-.cart-drawer .cart-items thead th:first-child,
-.cart-drawer .cart-items thead th:last-child {
-  width: 0;
-  padding: 0;
-}
-
-.cart-drawer .cart-items thead th:nth-child(2) {
-  width: 50%;
-  padding-left: 0;
-}
-
-.cart-drawer .cart-items thead tr {
-  display: table-row;
-  margin-bottom: 0;
-}
-
-.cart-drawer .cart-items th {
-  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
-}
-
-.cart-drawer .cart-item:last-child {
-  margin-bottom: 1.5rem;
-}
-
-.cart-drawer .cart-item .loading__spinner {
-  right: 5px;
-  padding-top: 2.5rem;
-}
-
-.cart-drawer .cart-items td {
-  padding-top: 1.7rem;
-}
-
-.cart-drawer .cart-items .cart-item__nested-line td:not(.cart-item__quantity) {
-  padding-top: 1rem;
-}
-
-.cart-drawer .cart-item > td + td {
-  padding-left: 1rem;
-}
-
-.cart-drawer .cart-item__details {
+.cart-drawer .cart__ctas .button {
+  flex: 1 1 auto;
+  min-height: 4.4rem;
   width: auto;
-  grid-column: 2 / 4;
+  min-width: 0;
+  margin: 0;
+  padding: 0 1.6rem;
+  white-space: nowrap;
 }
 
-.cart-drawer .cart-item__totals {
-  pointer-events: none;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
+/* Not equal halves as in the filter drawer: "Vai al pagamento" wraps in half of a 340px sheet. */
+.cart-drawer .cart__ctas .button--secondary {
+  flex: 0 0 auto;
 }
 
-.cart-drawer.cart-drawer .cart-item__price-wrapper > *:only-child {
-  margin-top: 0;
-}
-
-.cart-drawer .cart-item__price-wrapper .cart-item__discounted-prices {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.cart-drawer .unit-price {
-  margin-top: 0.6rem;
-}
-
-.cart-drawer .cart-items .cart-item__quantity {
-  padding-top: 0;
-  grid-column: 2 / 5;
-}
-
-@media screen and (max-width: 749px) {
-  .cart-drawer .cart-item cart-remove-button {
-    margin-left: 0;
+/* Below ~370px the pair no longer fits on one line: stack two full-width buttons instead of a ragged wrap. */
+@media screen and (max-width: 369px) {
+  .cart-drawer .cart__ctas .button--secondary {
+    flex: 1 1 100%;
   }
-}
-
-.cart-drawer__footer > * + * {
-  margin-top: 1rem;
-}
-
-.cart-drawer .totals {
-  justify-content: space-between;
-}
-
-.cart-drawer .price {
-  line-height: 1;
-}
-
-.cart-drawer .tax-note {
-  margin: 1.2rem 0 2rem auto;
-  text-align: left;
 }
 
 .cart-drawer .product-option dd {
@@ -332,6 +297,10 @@ cart-drawer-items {
 
 .cart-drawer .cart__checkout-button {
   max-width: none;
+}
+
+.cart-drawer .cart-shipping {
+  padding-bottom: 1.6rem;
 }
 
 .drawer__footer .cart__dynamic-checkout-buttons {
@@ -382,14 +351,6 @@ cart-drawer-items::-webkit-scrollbar-thumb {
   border-radius: 100px;
 }
 
-cart-drawer-items::-webkit-scrollbar-track-piece {
-  margin-top: 31px;
-}
-
-.cart-drawer .quantity-popover-container {
-  padding: 0;
-}
-
 .cart-drawer .quantity-popover__info.global-settings-popup {
   transform: translateY(0);
   top: 100%;
@@ -399,16 +360,6 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   margin-top: 0.8rem;
 }
 
-.cart-drawer .quantity-popover__info + .cart-item__error {
-  margin-top: 0.2rem;
-}
-
-@media screen and (min-width: 750px) {
-  .cart-drawer .cart-item__quantity--info quantity-popover > * {
-    padding-left: 0;
-  }
-
-  .cart-drawer .cart-item__error {
-    margin-left: 0;
-  }
+.drawer__footer details[open] > summary {
+  margin-bottom: 0.8rem;
 }

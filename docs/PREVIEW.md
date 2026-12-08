@@ -236,7 +236,7 @@ Which URL to open, and which file to edit.
 | Collection / PLP | `/collections/cucina-e-tavola-piatti` | `sections/main-collection-product-grid.liquid`, `sections/main-collection-banner.liquid`, `assets/template-collection.css` |
 | Filters / facets | `/collections/seletti` | `snippets/facets.liquid`, `assets/component-facets.css`, `assets/facets.js` |
 | Cart page | `/cart` | `sections/main-cart-items.liquid`, `assets/component-cart-items.css` |
-| Cart drawer | any page, then add to cart | `snippets/cart-drawer.liquid`, `assets/component-cart-drawer.css` |
+| Cart drawer | with items in the cart, any page then `eval "document.querySelector('#cart-icon-bubble').click()"` (add to cart does not always open it at 390px) | `snippets/cart-drawer.liquid`, `assets/component-cart-drawer.css` |
 | Header / nav / mega menu | any page | `sections/header.liquid`, `snippets/header-mega-menu.liquid`, `sections/header-group.json` |
 | Footer | any page | `sections/footer.liquid`, `assets/section-footer.css`, `sections/footer-group.json` |
 | Search | `/search?q=piatti` | `sections/main-search.liquid`; predictive: `sections/predictive-search.liquid` |
