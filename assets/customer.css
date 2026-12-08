@@ -756,15 +756,23 @@ li[data-address] > h2 {
   height: 1.6rem;
   margin-right: 1rem;
   vertical-align: -0.2rem;
-  border: 0.1rem solid rgb(var(--color-foreground));
+  border: 0.1rem solid rgba(var(--color-foreground), 0.25);
   border-radius: 0.4rem;
   background-color: rgb(var(--color-background));
   cursor: pointer;
-  transition: background-color var(--duration-short) ease;
+  transition:
+    background-color var(--duration-short) ease,
+    border-color var(--duration-short) ease;
+}
+
+.addresses input[type='checkbox']:hover,
+.addresses input[type='checkbox']:has(+ label:hover) {
+  border-color: rgba(var(--color-foreground), 0.45);
 }
 
 .addresses input[type='checkbox']:checked {
   background-color: rgb(var(--color-foreground));
+  border-color: rgb(var(--color-foreground));
 }
 
 .addresses input[type='checkbox']:checked::before {
@@ -777,6 +785,7 @@ li[data-address] > h2 {
 }
 
 .addresses input[type='checkbox']:focus-visible {
+  border-color: rgb(var(--color-foreground));
   outline: 0.3rem solid rgba(var(--color-foreground), 0.5);
   outline-offset: 0;
   box-shadow: none;

@@ -606,6 +606,9 @@ details > * {
   --duration-announcement-bar: 250ms;
   --duration-medium: 300ms;
   --duration-long: 500ms;
+  /* Drawers and their drill-in panels: fast start, soft landing. */
+  --duration-drawer: 280ms;
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-extra-long: 600ms;
   --duration-extra-longer: 750ms;
   --duration-extended: 3s;
@@ -2696,7 +2699,8 @@ textarea {
   margin-right: -1.2rem;
 }
 
-.header__icon--menu[aria-expanded='true']::before {
+/* Always drawn and faded, so it leaves with the sliding drawer instead of vanishing when closing starts. */
+.header__icon--menu::before {
   content: '';
   top: 100%;
   left: 0;
@@ -2705,6 +2709,16 @@ textarea {
   display: block;
   position: absolute;
   background: rgba(var(--color-foreground), 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-drawer) var(--ease-drawer),
+    visibility var(--duration-drawer) var(--ease-drawer);
+}
+
+.header__icon--menu[aria-expanded='true']::before {
+  opacity: 1;
+  visibility: visible;
 }
 
 .header__icon--account shop-user-avatar {

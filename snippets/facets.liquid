@@ -449,7 +449,7 @@
     data-breakpoint="mobile"
   >
     <details class="mobile-facets__disclosure disclosure-has-popup">
-      <summary class="mobile-facets__open-wrapper focus-offset">
+      <summary class="mobile-facets__open-wrapper">
         <span class="mobile-facets__open{% if filter_type == 'drawer' and enable_filtering == false %} medium-hide large-up-hide{% endif %}">
           <span class="svg-wrapper">
             {{- 'icon-filter.svg' | inline_asset_content -}}
@@ -468,6 +468,22 @@
               {{ 'products.facets.filter_button' | t }}
             {%- endif -%}
           </span>
+          {%- liquid
+            # Counts go here: facets.js re-renders .mobile-facets__open on change, never the drawer's summary rows.
+            assign active_filter_count = 0
+            for filter in results.filters
+              if filter.type == 'price_range'
+                if filter.min_value.value != null or filter.max_value.value != null
+                  assign active_filter_count = active_filter_count | plus: 1
+                endif
+              else
+                assign active_filter_count = active_filter_count | plus: filter.active_values.size
+              endif
+            endfor
+          -%}
+          {%- if enable_filtering and active_filter_count > 0 -%}
+            <span class="mobile-facets__open-count">{{ active_filter_count }}</span>
+          {%- endif -%}
         </span>
         <span tabindex="0" class="mobile-facets__close">
           <span class="svg-wrapper">
@@ -534,7 +550,7 @@
                           <div>
                             <span>{{ filter.label | escape }}</span>
                             <span class="mobile-facets__arrow">
-                              {{- 'icon-arrow.svg' | inline_asset_content -}}
+                              {{- 'icon-caret.svg' | inline_asset_content -}}
                             </span>
                           </div>
                         </summary>
@@ -547,7 +563,7 @@
                             aria-expanded="true"
                             type="button"
                           >
-                            {{- 'icon-arrow.svg' | inline_asset_content -}}
+                            {{- 'icon-caret.svg' | inline_asset_content -}}
                             <span>{{ filter.label | escape }}</span>
                             {%- if filter.operator == 'AND' -%}
                               <span class="facets__and-helptext">
@@ -580,7 +596,8 @@
 
                               {%- capture text_value -%}
                                 <span class="facet-checkbox__text" aria-hidden="true">
-                                  <span class="facet-checkbox__text-label">{{- value.label | escape }}</span> ({{- value.count -}})
+                                  <span class="facet-checkbox__text-label">{{- value.label | escape }}</span>
+                                  <span class="mobile-facets__value-count">{{- value.count -}}</span>
                                 </span>
                                 <span class="visually-hidden">
                                   {{- value.label | escape }} (
@@ -652,7 +669,7 @@
 
                           <div class="mobile-facets__footer gradient">
                             <facet-remove class="mobile-facets__clear-wrapper">
-                              <a href="{{ filter.url_to_remove }}" class="mobile-facets__clear underlined-link">
+                              <a href="{{ filter.url_to_remove }}" class="mobile-facets__clear button button--secondary">
                                 {{- 'products.facets.clear' | t -}}
                               </a>
                             </facet-remove>
@@ -676,7 +693,7 @@
                           <div>
                             <span>{{ filter.label | escape }}</span>
                             <span class="mobile-facets__arrow">
-                              {{- 'icon-arrow.svg' | inline_asset_content -}}
+                              {{- 'icon-caret.svg' | inline_asset_content -}}
                             </span>
                           </div>
                         </summary>
@@ -689,8 +706,8 @@
                             aria-expanded="true"
                             type="button"
                           >
-                            {{- 'icon-arrow.svg' | inline_asset_content -}}
-                            {{ filter.label | escape }}
+                            {{- 'icon-caret.svg' | inline_asset_content -}}
+                            <span>{{ filter.label | escape }}</span>
                           </button>
 
                           {%- assign max_price_amount = filter.range_max | money | strip_html | escape -%}
@@ -703,7 +720,7 @@
                           </price-range>
                           <div class="mobile-facets__footer">
                             <facet-remove class="mobile-facets__clear-wrapper">
-                              <a href="{{ filter.url_to_remove }}" class="mobile-facets__clear underlined-link">
+                              <a href="{{ filter.url_to_remove }}" class="mobile-facets__clear button button--secondary">
                                 {{- 'products.facets.clear' | t -}}
                               </a>
                             </facet-remove>
@@ -759,7 +776,7 @@
 
               <div class="mobile-facets__footer">
                 <facet-remove class="mobile-facets__clear-wrapper">
-                  <a href="{{ results_url }}" class="mobile-facets__clear underlined-link">
+                  <a href="{{ results_url }}" class="mobile-facets__clear button button--secondary">
                     {{- 'products.facets.clear_all' | t -}}
                   </a>
                 </facet-remove>
