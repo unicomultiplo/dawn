@@ -287,6 +287,10 @@
     "search_input": {
       "name": "Search behavior",
       "settings": {
+        "search_menu": {
+          "label": "Search shortcuts menu",
+          "info": "Links shown as chips under the search field"
+        },
         "predictive_search_enabled": {
           "label": "Search suggestions"
         },

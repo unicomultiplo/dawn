@@ -17,9 +17,9 @@
     {%- endif -%}
     {%- if predictive_search.resources.queries.size > 0 or predictive_search.resources.collections.size > 0 -%}
       <div>
-        <h2 id="predictive-search-queries" class="predictive-search__heading text-body caption-with-letter-spacing">
+        <span id="predictive-search-queries" class="predictive-search__heading">
           {{- 'templates.search.suggestions' | t -}}
-        </h2>
+        </span>
         <ul
           id="predictive-search-results-queries-list"
           class="predictive-search__results-list list-unstyled"
@@ -33,10 +33,11 @@
               role="option"
               aria-selected="false"
             >
-              <a href="{{ query.url }}" class="predictive-search__item link link--text" tabindex="-1">
+              <a href="{{ query.url }}" class="predictive-search__item predictive-search__item--query link link--text" tabindex="-1">
+                <span class="svg-wrapper predictive-search__item-icon">{{- 'icon-search.svg' | inline_asset_content -}}</span>
                 <div class="predictive-search__item-content predictive-search__item-content--centered">
                   <p
-                    class="predictive-search__item-heading predictive-search__item-query-result h5"
+                    class="predictive-search__item-heading predictive-search__item-query-result"
                     aria-label="{{ query.text }}"
                   >
                     {{ query.styled_text }}
@@ -54,7 +55,7 @@
             >
               <a href="{{ collection.url }}" class="predictive-search__item link link--text" tabindex="-1">
                 <div class="predictive-search__item-content predictive-search__item-content--centered">
-                  <p class="predictive-search__item-heading h5">{{ collection.title | escape }}</p>
+                  <p class="predictive-search__item-heading">{{ collection.title | escape }}</p>
                 </div>
               </a>
             </li>
@@ -64,12 +65,12 @@
     {%- endif -%}
     {%- if predictive_search.resources.articles.size > 0 or predictive_search.resources.pages.size > 0 -%}
       <div class="predictive-search__pages-wrapper">
-        <h2
+        <span
           id="predictive-search-pages-desktop"
-          class="predictive-search__heading text-body caption-with-letter-spacing"
-        >
+          class="predictive-search__heading"
+          >
           {{- 'templates.search.pages' | t -}}
-        </h2>
+        </span>
         <ul
           id="predictive-search-results-pages-list-desktop"
           class="predictive-search__results-list list-unstyled"
@@ -85,7 +86,7 @@
             >
               <a href="{{ page.url }}" class="predictive-search__item link link--text" tabindex="-1">
                 <div class="predictive-search__item-content predictive-search__item-content--centered">
-                  <p class="predictive-search__item-heading h5">{{ page.title | escape }}</p>
+                  <p class="predictive-search__item-heading">{{ page.title | escape }}</p>
                 </div>
               </a>
             </li>
@@ -99,7 +100,7 @@
             >
               <a href="{{ article.url }}" class="predictive-search__item link link--text" tabindex="-1">
                 <div class="predictive-search__item-content predictive-search__item-content--centered">
-                  <p class="predictive-search__item-heading h5">{{ article.title | escape }}</p>
+                  <p class="predictive-search__item-heading">{{ article.title | escape }}</p>
                 </div>
               </a>
             </li>
@@ -119,7 +120,7 @@
           <div>
             <span
               id="predictive-search-products"
-              class="predictive-search__heading text-body caption-with-letter-spacing"
+              class="predictive-search__heading"
             >
               {{- 'templates.search.products' | t -}}
             </span>
@@ -147,18 +148,18 @@
                           class="predictive-search__image"
                           src="{{ product.featured_media | image_url: width: 150 }}"
                           alt="{{ product.featured_media.alt | escape }}"
-                          width="50"
-                          height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
+                          width="56"
+                          height="56"
                         >
                       {%- endif -%}
                       <div class="predictive-search__item-content{% unless settings.predictive_search_show_vendor or settings.predictive_search_show_price %} predictive-search__item-content--centered{% endunless %}">
                         {%- if settings.predictive_search_show_vendor -%}
                           <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
-                          <div class="predictive-search__item-vendor caption-with-letter-spacing">
+                          <div class="predictive-search__item-vendor ">
                             {{ product.vendor }}
                           </div>
                         {%- endif -%}
-                        <p class="predictive-search__item-heading h5">{{ product.title | escape }}</p>
+                        <p class="predictive-search__item-heading">{{ product.title | escape }}</p>
                         {%- if settings.predictive_search_show_price -%}
                           {% render 'price', product: product, use_variant: true, show_badges: false %}
                         {%- endif -%}
@@ -172,12 +173,12 @@
         {%- endif -%}
         {%- if predictive_search.resources.articles.size > 0 or predictive_search.resources.pages.size > 0 -%}
           <div class="predictive-search__pages-wrapper">
-            <h2
+            <span
               id="predictive-search-pages-mobile"
-              class="predictive-search__heading text-body caption-with-letter-spacing"
-            >
+              class="predictive-search__heading"
+              >
               {{- 'templates.search.pages' | t -}}
-            </h2>
+            </span>
             <ul
               id="predictive-search-results-pages-list-mobile"
               class="predictive-search__results-list list-unstyled"
@@ -193,7 +194,7 @@
                 >
                   <a href="{{ page.url }}" class="predictive-search__item link link--text" tabindex="-1">
                     <div class="predictive-search__item-content predictive-search__item-content--centered">
-                      <p class="predictive-search__item-heading h5">{{ page.title | escape }}</p>
+                      <p class="predictive-search__item-heading">{{ page.title | escape }}</p>
                     </div>
                   </a>
                 </li>
@@ -207,7 +208,7 @@
                 >
                   <a href="{{ article.url }}" class="predictive-search__item link link--text" tabindex="-1">
                     <div class="predictive-search__item-content predictive-search__item-content--centered">
-                      <p class="predictive-search__item-heading h5">{{ article.title | escape }}</p>
+                      <p class="predictive-search__item-heading">{{ article.title | escape }}</p>
                     </div>
                   </a>
                 </li>
@@ -223,9 +224,14 @@
 
     {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
 
+    {%- assign total_results = predictive_search.resources.products.size | plus: first_column_results_size -%}
+    {%- if total_results == 0 -%}
+      <p class="predictive-search__empty">{{ 'templates.search.no_results' | t: terms: predictive_search.terms }}</p>
+    {%- endif -%}
+
     <div id="predictive-search-option-search-keywords" class="predictive-search__search-for-button">
       <button
-        class="predictive-search__item predictive-search__item--term link link--text h5 animate-arrow"
+        class="predictive-search__item predictive-search__item--term link link--text animate-arrow"
         tabindex="-1"
         role="option"
         aria-selected="false"
@@ -245,7 +251,6 @@
       data-total-results="{{ predictive_search.resources.products.size | plus: first_column_results_size }}"
     >
       {% liquid
-        assign total_results = predictive_search.resources.products.size | plus: first_column_results_size
         if total_results == 0
           echo 'templates.search.no_results' | t: terms: predictive_search.terms
         else

@@ -253,7 +253,7 @@ Which URL to open, and which file to edit.
 | Cart drawer | with items in the cart, any page then `eval "document.querySelector('#cart-icon-bubble').click()"` (add to cart does not always open it at 390px) | `snippets/cart-drawer.liquid`, `assets/component-cart-drawer.css` |
 | Header / nav / mega menu | any page | `sections/header.liquid`, `snippets/header-mega-menu.liquid`, `sections/header-group.json` |
 | Footer | any page | `sections/footer.liquid`, `assets/section-footer.css`, `sections/footer-group.json` |
-| Search | `/search?q=piatti` | `sections/main-search.liquid`; predictive: `sections/predictive-search.liquid` |
+| Search | `/search?q=piatti`; header panel: `eval "document.querySelector('details-modal.header__search summary').click(); const i=[...document.querySelectorAll('.search-modal .search__input')].find(e=>e.offsetParent); i.focus(); i.value='piatti'; i.dispatchEvent(new Event('input',{bubbles:true}))"`, then `wait 3000` (the modal is in the DOM twice; `offsetParent` picks the visible one). Leave `value` empty to see the shortcuts | `sections/main-search.liquid`, `snippets/header-search.liquid`, `snippets/search-shortcuts.liquid`; predictive: `sections/predictive-search.liquid`, `assets/component-predictive-search.css` |
 | Blog index | `/blogs/apparecchiare-con-stile` | `sections/main-blog.liquid` |
 | Article | `/blogs/regalare-per-stupire/cosa-regalare-ai-genitori-per-natale` | `sections/main-article.liquid` |
 | Generic page | `/pages/i-nostri-brand` | `sections/main-page.liquid` |

@@ -129,6 +129,10 @@
     "search_input": {
       "name": "Comportamento di ricerca",
       "settings": {
+        "search_menu": {
+          "label": "Menu scorciatoie di ricerca",
+          "info": "Link mostrati come pulsanti sotto il campo di ricerca"
+        },
         "predictive_search_enabled": {
           "label": "Suggerimenti di ricerca"
         },

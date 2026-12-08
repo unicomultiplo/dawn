@@ -1,0 +1,19 @@
+{% comment %}
+  Chips from the "search_menu" theme setting. Renders nothing when it is blank.
+
+  Accepts:
+  - class: {String} Extra class for the wrapper (optional)
+{% endcomment %}
+{%- assign shortcut_links = linklists[settings.search_menu].links -%}
+{%- if shortcut_links.size > 0 -%}
+  <nav class="search-shortcuts{% if class != blank %} {{ class }}{% endif %}">
+    <span class="search-shortcuts__heading">{{ 'general.search.shortcuts' | t }}</span>
+    <ul class="search-shortcuts__list">
+      {%- for link in shortcut_links -%}
+        <li>
+          <a href="{{ link.url }}" class="button button--primary button--small">{{ link.title | escape }}</a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}
