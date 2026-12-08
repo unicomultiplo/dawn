@@ -376,12 +376,24 @@ checkout, else the worktree's directory name.
 - Hover/press rules use `:where()` so they stay at two classes, and only primary hover sets the variable.
   Secondary and tertiary hover change only the background, so component rules can still recolour a border.
 - **Buttons live outside `.button` too; a button change must cover all of these:** bare `<button>`s under
-  `.customer` (account pages, login-only; `customer.css` paints some paper and gives them their own hover),
+  `.customer` (login, register, reset and activate only; `customer.css` paints some paper and gives them their own hover),
   `button.shopify-payment-button__button--unbranded` (Buy it now, `section-main-product.css`),
   `templates/gift_card.liquid` and `layout/password.liquid` (own variable blocks; gift card never loads
   `base.css`, so `template-giftcard.css` mirrors the system), and `blocks/ai_gen_block_*.liquid` (own CSS built
   on `--buttons-radius` / `--font-button-weight`, each with its own `pointer: coarse` 44px rule). Check them with a computed-style sweep of every
   `.button, .customer button, [class*="__button"]` at rest and on hover, not by eye on a few pages.
+
+### D18 — Logged-in account pages don't use `.customer` or `customer.css`
+
+- `/account`, the order page and `/account/addresses` wrap in `.account-page` and load
+  `section-customer-account.css`. `base.css` turns every `.customer a` into an underlined link and every
+  `.customer button` into a primary button, which fought the cart-style layout; these pages use Dawn's
+  explicit classes (`button`, `button--secondary`, `field__input`, `link`) instead.
+- `customer.css` now only serves the login, register, reset-password and activate pages.
+- The new and edit address forms share `snippets/address-form-fields.liquid`. Keep the field IDs
+  (`AddressCountryNew`, `AddressCountry_<form.id>`…): `customer.js` wires `Shopify.CountryProvinceSelector`
+  by ID, and the edit button must stay the first `[aria-expanded]` in its `[data-address]` for Annulla.
+- Preview them logged in on the real domain (see PREVIEW.md); the local proxy refuses customer logins.
 
 ---
 

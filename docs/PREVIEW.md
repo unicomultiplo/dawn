@@ -192,6 +192,20 @@ full-page screenshots. It's an app embed, not theme code.
 **Some third-party app scripts and analytics misbehave through the local proxy.**
 Console noise from them is expected and not your bug.
 
+**Logged-in account pages can't be previewed through the local proxy.** It answers a customer
+login with a 401, and the login captcha rejects the automated browser. Instead, have the user log in
+at `www.unicoemultiplo.com` in their own browser and copy the `/account` request as cURL; put only its
+`Cookie:` header line (`_shopify_essential` is the session) in a file and load it, then preview the
+dev theme on the real domain (its id is in the `preview_theme_id=` link `npm run dev` prints):
+
+```sh
+npm run browser -- cookies set --curl /tmp/cookie.txt --domain www.unicoemultiplo.com   # then delete the file
+npm run shot -- "https://www.unicoemultiplo.com/account?preview_theme_id=<dev theme id>"
+```
+
+Edits still hot-sync to the dev theme. Check `npm run browser -- eval "Shopify.theme.id"` if a
+shot looks stale. Never log out or submit account forms: it's a real customer.
+
 **Checkout runs on Shopify's real checkout**, outside the proxy. You cannot
 preview checkout changes locally, and you should not place test orders.
 
@@ -245,7 +259,8 @@ Which URL to open, and which file to edit.
 | Generic page | `/pages/i-nostri-brand` | `sections/main-page.liquid` |
 | Contact form | `/pages/i-nostri-brand?view=contact` | `sections/contact-form.liquid` |
 | 404 | `/this-does-not-exist` | `templates/404.json` (the `main-404` section is **disabled**; a rich-text block replaces it) |
-| Login / account | `/account/login` | `sections/main-login.liquid`, `assets/customer.css` |
+| Login | `/account/login` | `sections/main-login.liquid`, `assets/customer.css` |
+| Account, order, addresses | `/account` (logged in, see above) | `sections/main-account.liquid`, `main-order.liquid`, `main-addresses.liquid`, `assets/section-customer-account.css` |
 | Disclosures feature | product & cart pages | `snippets/product-disclosures.liquid`, `snippets/cart-disclosure-indicator.liquid`, `assets/component-disclosures.css` |
 
 ### The `?view=` trick

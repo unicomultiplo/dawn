@@ -1,4 +1,4 @@
-{{ 'customer.css' | asset_url | stylesheet_tag }}
+{{ 'section-customer-account.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -14,314 +14,269 @@
   }
 {%- endstyle -%}
 
-<div class="customer order section-{{ section.id }}-padding">
-  <div>
-    <h1 class="customer__title">{{ 'customer.account.title' | t }}</h1>
-    <a href="{{ routes.account_url }}">{{ 'customer.account.return' | t }}</a>
-  </div>
+{%- case order.financial_status -%}
+  {%- when 'paid' -%}
+    {%- assign pay_tone = 'solid' -%}
+  {%- when 'refunded', 'partially_refunded', 'voided' -%}
+    {%- assign pay_tone = 'muted' -%}
+  {%- else -%}
+    {%- assign pay_tone = 'outline' -%}
+{%- endcase -%}
+{%- if order.cancelled -%}
+  {%- assign ful_tone = 'muted' -%}
+  {%- assign ful_label = 'customer.order.cancelled' | t -%}
+{%- elsif order.fulfillment_status == 'fulfilled' -%}
+  {%- assign ful_tone = 'solid' -%}
+  {%- assign ful_label = 'customer.order.status_fulfilled' | t -%}
+{%- elsif order.fulfillment_status == 'partial' -%}
+  {%- assign ful_tone = 'outline' -%}
+  {%- assign ful_label = 'customer.order.status_partial' | t -%}
+{%- elsif order.fulfillment_status == blank or order.fulfillment_status == 'unfulfilled' -%}
+  {%- assign ful_tone = 'outline' -%}
+  {%- assign ful_label = 'customer.order.status_unfulfilled' | t -%}
+{%- else -%}
+  {%- assign ful_tone = 'outline' -%}
+  {%- assign ful_label = order.fulfillment_status_label -%}
+{%- endif -%}
 
-  <div>
-    <div>
-      <h2>{{ 'customer.order.title' | t: name: order.name }}</h2>
-      {%- assign order_date = order.created_at | time_tag: format: 'date_at_time' -%}
-      <p>{{ 'customer.order.date_html' | t: date: order_date }}</p>
-      {%- if order.cancelled -%}
-        {%- assign cancelled_at = order.cancelled_at | time_tag: format: 'date_at_time' -%}
-        <p>{{ 'customer.order.cancelled_html' | t: date: cancelled_at }}</p>
-        <p>{{ 'customer.order.cancelled_reason' | t: reason: order.cancel_reason_label }}</p>
+<div class="account-page page-width section-{{ section.id }}-padding">
+  <header class="account-header">
+    <div class="account-header__text">
+      <a href="{{ routes.account_url }}" class="account-back">
+        <span class="svg-wrapper">
+          {{- 'icon-arrow.svg' | inline_asset_content -}}
+        </span>
+        {{ 'customer.account.return' | t }}
+      </a>
+      <h1 class="account-title">{{ 'customer.order.title' | t: name: order.name }}</h1>
+      <p class="account-subline">
+        {%- assign order_date = order.created_at | time_tag: format: 'date_at_time' -%}
+        {{ 'customer.order.date_html' | t: date: order_date }}
+      </p>
+      <div class="account-header__badges">
+        <span class="account-badge account-badge--{{ pay_tone }}">{{ order.financial_status_label }}</span>
+        <span class="account-badge account-badge--{{ ful_tone }}">{{ ful_label }}</span>
+      </div>
+    </div>
+  </header>
+
+  {%- if order.cancelled -%}
+    <div class="order-cancelled">
+      {%- assign cancelled_at = order.cancelled_at | time_tag: format: 'date_at_time' -%}
+      <p>{{ 'customer.order.cancelled_html' | t: date: cancelled_at }}</p>
+      <p class="account-panel__muted">{{ 'customer.order.cancelled_reason' | t: reason: order.cancel_reason_label }}</p>
+    </div>
+  {%- endif -%}
+
+  <div class="order-layout">
+    <div class="order-items">
+      {%- assign seen_shipments = '|' -%}
+      {%- capture shipments_html -%}
+        {%- for line_item in order.line_items -%}
+          {%- assign fulfillment = line_item.fulfillment -%}
+          {%- if fulfillment -%}
+            {%- if fulfillment.tracking_number != blank -%}
+              {%- assign shipment_key = fulfillment.tracking_number -%}
+            {%- else -%}
+              {%- assign shipment_key = fulfillment.created_at | date: '%Y-%m-%d' -%}
+            {%- endif -%}
+            {%- assign shipment_token = '|' | append: shipment_key | append: '|' -%}
+            {%- unless seen_shipments contains shipment_token -%}
+              {%- assign seen_shipments = seen_shipments | append: shipment_key | append: '|' -%}
+              <li class="order-shipment">
+                <div>
+                  {%- assign shipped_at = fulfillment.created_at | time_tag: format: 'date' -%}
+                  <p>{{ 'customer.order.fulfilled_at_html' | t: date: shipped_at }}</p>
+                  {%- if fulfillment.tracking_company != blank or fulfillment.tracking_number != blank -%}
+                    <p class="account-panel__muted">
+                      {{ fulfillment.tracking_company }}
+                      {%- if fulfillment.tracking_number != blank %} #{{ fulfillment.tracking_number }}{% endif -%}
+                    </p>
+                  {%- endif -%}
+                </div>
+                {%- if fulfillment.tracking_url != blank -%}
+                  <a
+                    href="{{ fulfillment.tracking_url }}"
+                    class="button button--secondary"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {{ 'customer.order.track_shipment' | t }}
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if shipments_html != blank -%}
+        <section class="order-section">
+          <h2 class="account-heading">{{ 'customer.order.shipping' | t }}</h2>
+          <ul role="list" class="order-list">
+            {{ shipments_html }}
+          </ul>
+        </section>
       {%- endif -%}
 
-      <table role="table" class="order-details">
-        <caption class="visually-hidden">
-          {{ 'customer.order.title' | t: name: order.name }}
-        </caption>
-        <thead role="rowgroup">
-          <tr role="row">
-            <th id="ColumnProduct" scope="col" role="columnheader">{{ 'customer.order.product' | t }}</th>
-            <th id="ColumnSku" scope="col" role="columnheader">{{ 'customer.order.sku' | t }}</th>
-            <th id="ColumnPrice" scope="col" role="columnheader">{{ 'customer.order.price' | t }}</th>
-            <th id="ColumnQuantity" scope="col" role="columnheader">{{ 'customer.order.quantity' | t }}</th>
-            <th id="ColumnTotal" scope="col" role="columnheader">{{ 'customer.order.total' | t }}</th>
-          </tr>
-        </thead>
-        <tbody role="rowgroup">
+      <section class="order-section">
+        <h2 class="account-heading">
+          {{ 'customer.order.items' | t }}
+          <span class="account-heading__count">{{ order.line_items.size }}</span>
+        </h2>
+        <ul role="list" class="order-list">
           {%- for line_item in order.line_items -%}
-            <tr role="row">
-              <td
-                id="Row{{ line_item.key }}"
-                headers="ColumnProduct"
-                role="rowheader"
-                scope="row"
-                data-label="{{ 'customer.order.product' | t }}"
-              >
-                <div>
+            <li class="order-item">
+              <div class="order-item__thumb">
+                {%- if line_item.image -%}
+                  {{
+                    line_item.image
+                    | image_url: width: 192
+                    | image_tag: class: 'order-item__image', loading: 'lazy', widths: '96, 192', alt: line_item.image.alt
+                  }}
+                {%- endif -%}
+              </div>
+              <div class="order-item__details">
+                {%- if line_item.vendor != blank -%}
+                  <p class="order-item__vendor">{{ line_item.vendor | escape }}</p>
+                {%- endif -%}
+                <p class="order-item__title">
                   {%- if line_item.url != blank -%}
                     <a href="{{ line_item.url }}">{{ line_item.title | escape }}</a>
                   {%- else -%}
-                    <p>{{ line_item.title | escape }}</p>
+                    {{ line_item.title | escape }}
                   {%- endif -%}
-                  {%- assign property_size = line_item.properties | size -%}
-                  {%- unless line_item.selling_plan_allocation == null and property_size == 0 -%}
-                    <div class="properties">
-                      {%- unless line_item.product.has_only_default_variant -%}
-                        <span>
-                          {{ line_item.variant.title | escape }}
-                        </span>
-                      {%- endunless -%}
-                      {%- unless line_item.selling_plan_allocation == null -%}
-                        <span>
-                          {{ line_item.selling_plan_allocation.selling_plan.name }}
-                        </span>
-                      {%- endunless -%}
-                      {%- if property_size != 0 -%}
-                        {%- for property in line_item.properties -%}
-                          {% assign property_first_char = property.first | slice: 0 %}
-                          {%- if property.last != blank and property_first_char != '_' -%}
-                            <span>{{ property.first }}:</span>
-                            <span>
-                              {%- if property.last contains '/uploads/' -%}
-                                <a href="{{ property.last }}">{{ property.last | split: '/' | last }}</a>
-                              {%- else -%}
-                                {{ property.last }}
-                              {%- endif -%}
-                            </span>
-                          {%- endif -%}
-                        {%- endfor -%}
-                      {%- endif -%}
-                    </div>
-                  {%- endunless -%}
-
-                  {%- if line_item.line_level_discount_allocations != blank -%}
-                    <ul role="list" aria-label="{{ 'customer.order.discount' | t }}">
-                      {%- for discount_allocation in line_item.line_level_discount_allocations -%}
-                        <li>
-                          <span class="svg-wrapper">
-                            {{- 'icon-discount.svg' | inline_asset_content -}}
-                          </span>
-                          {{- discount_allocation.discount_application.title | escape }} (-
-                          {{- discount_allocation.amount | money -}}
-                          )
-                        </li>
-                      {%- endfor -%}
-                    </ul>
+                </p>
+                {%- unless line_item.product.has_only_default_variant -%}
+                  <p class="order-item__meta">{{ line_item.variant.title | escape }}</p>
+                {%- endunless -%}
+                {%- unless line_item.selling_plan_allocation == null -%}
+                  <p class="order-item__meta">{{ line_item.selling_plan_allocation.selling_plan.name }}</p>
+                {%- endunless -%}
+                {%- for property in line_item.properties -%}
+                  {%- assign property_first_char = property.first | slice: 0 -%}
+                  {%- if property.last != blank and property_first_char != '_' -%}
+                    <p class="order-item__meta">
+                      {{ property.first }}:
+                      {% if property.last contains '/uploads/' -%}
+                        <a href="{{ property.last }}">{{ property.last | split: '/' | last }}</a>
+                      {%- else -%}
+                        {{ property.last }}
+                      {%- endif %}
+                    </p>
                   {%- endif -%}
-
-                  {%- if line_item.fulfillment -%}
-                    <div class="fulfillment">
-                      {%- assign created_at = line_item.fulfillment.created_at | time_tag: format: 'date' -%}
-                      <span>{{ 'customer.order.fulfilled_at_html' | t: date: created_at }}</span>
-
-                      {%- if line_item.fulfillment.tracking_url -%}
-                        <a href="{{ line_item.fulfillment.tracking_url }}">
-                          {{ 'customer.order.track_shipment' | t }}
-                        </a>
-                      {%- endif -%}
-                      <span>
-                        {{ line_item.fulfillment.tracking_company }}
-                        {%- if line_item.fulfillment.tracking_number -%}
-                          #{{ line_item.fulfillment.tracking_number }}
-                        {%- endif -%}
-                      </span>
-                    </div>
-                  {%- endif -%}
-                </div>
-              </td>
-              <td
-                headers="Row{{ line_item.key }} ColumnSku"
-                role="cell"
-                data-label="{{ 'customer.order.sku' | t }}"
-              >
-                {{ line_item.sku }}
-              </td>
-              <td
-                headers="Row{{ line_item.key }} ColumnPrice"
-                role="cell"
-                data-label="{{ 'customer.order.price' | t }}"
-              >
-                {%- if line_item.original_price != line_item.final_price or line_item.unit_price_measurement -%}
-                  <dl>
-                    {%- if line_item.original_price != line_item.final_price -%}
-                      <dt>
-                        <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
-                      </dt>
-                      <dd class="regular-price">
-                        <s>{{ line_item.original_price | money }}</s>
-                      </dd>
-                      <dt>
-                        <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
-                      </dt>
-                      <dd>
-                        <span>{{ line_item.final_price | money }}</span>
-                      </dd>
-                    {%- else -%}
-                      <dt>
-                        <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
-                      </dt>
-                      <dd>
-                        {{ line_item.original_price | money }}
-                      </dd>
-                    {%- endif -%}
-                    {%- if line_item.unit_price_measurement -%}
-                      <dt>
-                        <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
-                      </dt>
-                      <dd class="unit-price">
-                        {% render 'unit-price', price: line_item.unit_price, measurement: line_item.unit_price_measurement, hide_accessibility_label: true %}
-                      </dd>
-                    {%- endif -%}
-                  </dl>
-                {%- else -%}
-                  <span>{{ line_item.final_price | money }}</span>
+                {%- endfor -%}
+                {%- if line_item.sku != blank -%}
+                  <p class="order-item__meta">{{ 'customer.order.sku' | t }}: {{ line_item.sku }}</p>
                 {%- endif -%}
-              </td>
-              <td
-                headers="Row{{ line_item.key }} ColumnQuantity"
-                role="cell"
-                data-label="{{ 'customer.order.quantity' | t }}"
-              >
-                {{ line_item.quantity }}
-              </td>
-              <td
-                headers="Row{{ line_item.key }} ColumnTotal"
-                role="cell"
-                data-label="{{ 'customer.order.total' | t }}"
-              >
+
+                {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+                  <p class="order-item__meta order-item__discount">
+                    {{- 'icon-discount.svg' | inline_asset_content -}}
+                    {{ discount_allocation.discount_application.title | escape }} (-
+                    {{- discount_allocation.amount | money -}}
+                    )
+                  </p>
+                {%- endfor -%}
+
+                {%- assign unit_final = line_item.final_price | money -%}
+                <p class="order-item__meta">
+                  {%- if line_item.original_price != line_item.final_price -%}
+                    <s>{{ line_item.original_price | money }}</s>
+                  {% endif -%}
+                  {{ 'customer.order.quantity_price' | t: quantity: line_item.quantity, price: unit_final }}
+                </p>
+                {%- if line_item.unit_price_measurement -%}
+                  <p class="order-item__meta">
+                    {% render 'unit-price', price: line_item.unit_price, measurement: line_item.unit_price_measurement, hide_accessibility_label: true %}
+                  </p>
+                {%- endif -%}
+
+                {%- if order.fulfillment_status == 'partial' and line_item.fulfillment -%}
+                  {%- assign item_shipped_at = line_item.fulfillment.created_at | time_tag: format: 'date' -%}
+                  <p class="order-item__meta">{{ 'customer.order.fulfilled_at_html' | t: date: item_shipped_at }}</p>
+                {%- endif -%}
+              </div>
+              <div class="order-item__total">
                 {%- if line_item.original_line_price != line_item.final_line_price -%}
-                  <dl>
-                    <dt>
-                      <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
-                    </dt>
-                    <dd class="regular-price">
-                      <s>{{ line_item.original_line_price | money }}</s>
-                    </dd>
-                    <dt>
-                      <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
-                    </dt>
-                    <dd>
-                      <span>{{ line_item.final_line_price | money }}</span>
-                    </dd>
-                  </dl>
-                {%- else -%}
-                  {{ line_item.original_line_price | money }}
+                  <s>{{ line_item.original_line_price | money }}</s>
                 {%- endif -%}
-              </td>
-            </tr>
+                <span>{{ line_item.final_line_price | money }}</span>
+              </div>
+            </li>
           {%- endfor -%}
-        </tbody>
-        <tfoot role="rowgroup">
-          <tr role="row">
-            <td id="RowSubtotal" role="rowheader" scope="row" colspan="4">
-              {{ 'customer.order.subtotal' | t }}
-            </td>
-            <td headers="RowSubtotal" role="cell" data-label="{{ 'customer.order.subtotal' | t }}">
-              {{ order.line_items_subtotal_price | money }}
-            </td>
-          </tr>
-          {%- if order.cart_level_discount_applications != blank -%}
-            <tr role="row">
-              {%- for discount_application in order.cart_level_discount_applications -%}
-                <td id="RowDiscount" role="rowheader" scope="row" colspan="4">
-                  {{ 'customer.order.discount' | t }}
-                  <span class="cart-discount">
-                    <span class="svg-wrapper">
-                      {{- 'icon-discount.svg' | inline_asset_content -}}
-                    </span>
-                    {{- discount_application.title | escape -}}
-                  </span>
-                </td>
-                <td headers="RowDiscount" role="cell" data-label="{{ 'customer.order.discount' | t }}">
-                  <div>
-                    <span>-{{ discount_application.total_allocated_amount | money }}</span>
-                    <span class="cart-discount">
-                      <span class="svg-wrapper">
-                        {{- 'icon-discount.svg' | inline_asset_content -}}
-                      </span>
-                      {{- discount_application.title | escape -}}
-                    </span>
-                  </div>
-                </td>
-              {%- endfor -%}
-            </tr>
-          {%- endif -%}
-          {%- for shipping_method in order.shipping_methods -%}
-            <tr role="row">
-              <td id="RowShipping" role="rowheader" scope="row" colspan="4">
-                {{ 'customer.order.shipping' | t }} ({{ shipping_method.title | escape }})
-              </td>
-              <td
-                headers="RowShipping"
-                role="cell"
-                data-label="{{ 'customer.order.shipping' | t }} ({{ shipping_method.title | escape }})"
-              >
+        </ul>
+      </section>
+    </div>
+
+    <aside class="account-panel">
+      <h2 class="account-heading">{{ 'sections.cart.order_summary' | t }}</h2>
+      <div class="account-summary">
+        <div class="account-summary__row">
+          <span>{{ 'customer.order.subtotal' | t }}</span>
+          <span>{{ order.line_items_subtotal_price | money }}</span>
+        </div>
+        {%- for discount_application in order.cart_level_discount_applications -%}
+          <div class="account-summary__row">
+            <span class="account-summary__discount">
+              {{- 'icon-discount.svg' | inline_asset_content -}}
+              {{ discount_application.title | escape }}
+            </span>
+            <span>-{{ discount_application.total_allocated_amount | money }}</span>
+          </div>
+        {%- endfor -%}
+        {%- for shipping_method in order.shipping_methods -%}
+          <div class="account-summary__row">
+            <span>{{ 'customer.order.shipping' | t }} ({{ shipping_method.title | escape }})</span>
+            <span>
+              {%- if shipping_method.price == 0 -%}
+                {{ 'sections.cart.shipping_free' | t }}
+              {%- else -%}
                 {{ shipping_method.price | money }}
-              </td>
-            </tr>
-          {%- endfor -%}
-          {%- for tax_line in order.tax_lines -%}
-            <tr role="row">
-              <td id="RowTax" role="rowheader" scope="row" colspan="4">
-                {{ 'customer.order.tax' | t }} ({{ tax_line.title | escape }}
-                {{ tax_line.rate | times: 100 }}%)
-              </td>
-              <td
-                headers="RowTax"
-                role="cell"
-                data-label="{{ 'customer.order.tax' | t }} ({{ tax_line.title | escape }} {{ tax_line.rate | times: 100 }}%)"
-              >
-                {{ tax_line.price | money }}
-              </td>
-            </tr>
-          {%- endfor -%}
-          {%- if order.total_duties -%}
-            <tr role="row">
-              <td id="RowDuties" role="rowheader" scope="row" colspan="4">{{ 'customer.order.total_duties' | t }}</td>
-              <td headers="RowDuties" role="cell" data-label="{{ 'customer.order.total_duties' | t }}">
-                {{ order.total_duties | money }}
-              </td>
-            </tr>
-          {%- endif -%}
-          {%- if order.total_refunded_amount > 0 -%}
-            <tr role="row">
-              <td id="RowTotalRefund" role="rowheader" scope="row" colspan="3">
-                {{ 'customer.order.total_refunded' | t }}
-              </td>
-              <td
-                headers="RowTotalRefund"
-                role="cell"
-                colspan="2"
-                data-label="{{ 'customer.order.total_refunded' | t }}"
-              >
-                -{{ order.total_refunded_amount | money_with_currency }}
-              </td>
-            </tr>
-          {%- endif -%}
-          <tr role="row">
-            <td id="RowTotal" role="rowheader" scope="row" colspan="3">{{ 'customer.order.total' | t }}</td>
-            <td headers="RowTotal" role="cell" colspan="2" data-label="{{ 'customer.order.total' | t }}">
-              {{ order.total_net_amount | money_with_currency }}
-            </td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-    <div>
-      <div>
-        <h2>{{ 'customer.order.billing_address' | t }}</h2>
-        <p>
-          <strong>{{ 'customer.order.payment_status' | t }}:</strong>
-          {{ order.financial_status_label }}
-        </p>
-        {{ order.billing_address | format_address }}
+              {%- endif -%}
+            </span>
+          </div>
+        {%- endfor -%}
+        {%- for tax_line in order.tax_lines -%}
+          <div class="account-summary__row">
+            <span>{{ 'customer.order.tax' | t }} ({{ tax_line.title | escape }} {{ tax_line.rate | times: 100 }}%)</span>
+            <span>{{ tax_line.price | money }}</span>
+          </div>
+        {%- endfor -%}
+        {%- if order.total_duties -%}
+          <div class="account-summary__row">
+            <span>{{ 'customer.order.total_duties' | t }}</span>
+            <span>{{ order.total_duties | money }}</span>
+          </div>
+        {%- endif -%}
+        {%- if order.total_refunded_amount > 0 -%}
+          <div class="account-summary__row">
+            <span>{{ 'customer.order.total_refunded' | t }}</span>
+            <span>-{{ order.total_refunded_amount | money_with_currency }}</span>
+          </div>
+        {%- endif -%}
       </div>
-      <div>
-        <h2>{{ 'customer.order.shipping_address' | t }}</h2>
-        <p>
-          <strong>{{ 'customer.order.fulfillment_status' | t }}:</strong>
-          {{ order.fulfillment_status_label }}
-        </p>
-        {{ order.shipping_address | format_address }}
+      <div class="account-total">
+        <span>{{ 'customer.order.total' | t }}</span>
+        <span>{{ order.total_net_amount | money_with_currency }}</span>
       </div>
-    </div>
+    </aside>
+
+    {%- if order.shipping_address != blank or order.billing_address != blank -%}
+      <div class="order-addresses">
+        {%- if order.shipping_address != blank -%}
+          <div>
+            <p class="account-panel__muted">{{ 'customer.order.shipping_address' | t }}</p>
+            <div class="account-address">{{ order.shipping_address | format_address }}</div>
+          </div>
+        {%- endif -%}
+        {%- if order.billing_address != blank -%}
+          <div>
+            <p class="account-panel__muted">{{ 'customer.order.billing_address' | t }}</p>
+            <div class="account-address">{{ order.billing_address | format_address }}</div>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </div>
 

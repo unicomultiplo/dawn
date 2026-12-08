@@ -547,7 +547,7 @@ cart-remove-button .icon-remove {
   width: 100%;
   aspect-ratio: 1;
   border: 0.1rem solid rgba(var(--color-foreground), 0.05);
-  border-radius: 0.2rem;
+  border-radius: var(--radius-thumb);
   overflow: hidden;
   box-shadow: none;
 }
@@ -563,7 +563,7 @@ cart-remove-button .icon-remove {
 
 .cart-item__media > .cart-item__image {
   height: auto;
-  border-radius: 0.2rem;
+  border-radius: var(--radius-thumb);
 }
 
 .cart-item__details {

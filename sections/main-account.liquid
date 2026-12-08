@@ -1,4 +1,4 @@
-{{ 'customer.css' | asset_url | stylesheet_tag }}
+{{ 'section-customer-account.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -14,85 +14,117 @@
   }
 {%- endstyle -%}
 
-<div class="customer account section-{{ section.id }}-padding">
-  <div>
-    <h1 class="customer__title">{{ 'customer.account.title' | t }}</h1>
-    <a href="{{ routes.account_logout_url }}">
-      <span class="svg-wrapper">
-        {{- 'icon-account.svg' | inline_asset_content -}}
-      </span>
-      {{ 'customer.log_out' | t }}
-    </a>
-  </div>
+<div class="account-page page-width section-{{ section.id }}-padding">
+  <header class="account-header">
+    <div class="account-header__text">
+      <h1 class="account-title">{{ 'customer.account.title' | t }}</h1>
+      <p class="account-subline">
+        {%- if customer.first_name != blank -%}
+          {{ 'customer.account.greeting' | t: name: customer.first_name }}
+        {%- else -%}
+          {{ 'customer.account.greeting_no_name' | t }}
+        {%- endif -%}
+      </p>
+    </div>
+    <div class="account-header__actions">
+      <a href="{{ routes.account_logout_url }}" class="button button--secondary">{{ 'customer.log_out' | t }}</a>
+    </div>
+  </header>
 
-  <div>
-    <div>
-      <h2>{{ 'customer.orders.title' | t }}</h2>
+  <div class="account-layout">
+    <section class="account-main">
+      <h2 class="account-heading">
+        {{ 'customer.orders.title' | t }}
+        {%- if customer.orders_count > 0 -%}
+          <span class="account-heading__count">{{ customer.orders_count }}</span>
+        {%- endif -%}
+      </h2>
 
       {% paginate customer.orders by 20 %}
         {%- if customer.orders.size > 0 -%}
-          <table role="table" class="order-history">
+          <table role="table" class="orders-table">
             <caption class="visually-hidden">
               {{ 'customer.orders.title' | t }}
             </caption>
             <thead role="rowgroup">
               <tr role="row">
-                <th id="ColumnOrder" scope="col" role="columnheader">{{ 'customer.orders.order_number' | t }}</th>
-                <th id="ColumnDate" scope="col" role="columnheader">{{ 'customer.orders.date' | t }}</th>
-                <th id="ColumnPayment" scope="col" role="columnheader">{{ 'customer.orders.payment_status' | t }}</th>
-                <th id="ColumnFulfillment" scope="col" role="columnheader">
-                  {{ 'customer.orders.fulfillment_status' | t }}
-                </th>
-                <th id="ColumnTotal" scope="col" role="columnheader">{{ 'customer.orders.total' | t }}</th>
+                <th scope="col" role="columnheader">{{ 'customer.orders.order_number' | t }}</th>
+                <th scope="col" role="columnheader">{{ 'customer.orders.date' | t }}</th>
+                <th scope="col" role="columnheader">{{ 'customer.orders.payment_status' | t }}</th>
+                <th scope="col" role="columnheader">{{ 'customer.orders.fulfillment_status' | t }}</th>
+                <th scope="col" role="columnheader" class="is-end">{{ 'customer.orders.total' | t }}</th>
+                <th scope="col" role="columnheader" class="orders-table__chevron"></th>
               </tr>
             </thead>
             <tbody role="rowgroup">
               {%- for order in customer.orders -%}
+                {%- case order.financial_status -%}
+                  {%- when 'paid' -%}
+                    {%- assign pay_tone = 'solid' -%}
+                  {%- when 'refunded', 'partially_refunded', 'voided' -%}
+                    {%- assign pay_tone = 'muted' -%}
+                  {%- else -%}
+                    {%- assign pay_tone = 'outline' -%}
+                {%- endcase -%}
+                {%- if order.cancelled -%}
+                  {%- assign ful_tone = 'muted' -%}
+                  {%- assign ful_label = 'customer.order.cancelled' | t -%}
+                {%- elsif order.fulfillment_status == 'fulfilled' -%}
+                  {%- assign ful_tone = 'solid' -%}
+                  {%- assign ful_label = 'customer.order.status_fulfilled' | t -%}
+                {%- elsif order.fulfillment_status == 'partial' -%}
+                  {%- assign ful_tone = 'outline' -%}
+                  {%- assign ful_label = 'customer.order.status_partial' | t -%}
+                {%- elsif order.fulfillment_status == blank or order.fulfillment_status == 'unfulfilled' -%}
+                  {%- assign ful_tone = 'outline' -%}
+                  {%- assign ful_label = 'customer.order.status_unfulfilled' | t -%}
+                {%- else -%}
+                  {%- assign ful_tone = 'outline' -%}
+                  {%- assign ful_label = order.fulfillment_status_label -%}
+                {%- endif -%}
                 <tr role="row">
-                  <td
-                    id="RowOrder"
-                    role="cell"
-                    headers="ColumnOrder"
-                    data-label="{{ 'customer.orders.order_number' | t }}"
-                  >
+                  <td role="cell" class="orders-table__number">
                     <a
                       href="{{ order.customer_url }}"
+                      class="orders-table__link"
                       aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}"
                     >
                       {{ order.name }}
                     </a>
                   </td>
-                  <td headers="RowOrder ColumnDate" role="cell" data-label="{{ 'customer.orders.date' | t }}">
+                  <td role="cell" class="orders-table__date">
                     {{ order.created_at | time_tag: format: 'date' }}
                   </td>
-                  <td
-                    headers="RowOrder ColumnPayment"
-                    role="cell"
-                    data-label="{{ 'customer.orders.payment_status' | t }}"
-                  >
-                    {{ order.financial_status_label }}
+                  <td role="cell" class="orders-table__pay">
+                    <span class="account-badge account-badge--{{ pay_tone }}">{{ order.financial_status_label }}</span>
                   </td>
-                  <td
-                    headers="RowOrder ColumnFulfillment"
-                    role="cell"
-                    data-label="{{ 'customer.orders.fulfillment_status' | t }}"
-                  >
-                    {{ order.fulfillment_status_label }}
+                  <td role="cell" class="orders-table__ful">
+                    <span class="account-badge account-badge--{{ ful_tone }}">{{ ful_label }}</span>
                   </td>
-                  <td headers="RowOrder ColumnTotal" role="cell" data-label="{{ 'customer.orders.total' | t }}">
+                  <td role="cell" class="is-end orders-table__total">
                     {{ order.total_net_amount | money_with_currency }}
+                  </td>
+                  <td role="cell" class="orders-table__chevron" aria-hidden="true">
+                    <span class="svg-wrapper">
+                      {{- 'icon-caret.svg' | inline_asset_content -}}
+                    </span>
                   </td>
                 </tr>
               {%- endfor -%}
             </tbody>
           </table>
         {%- else -%}
-          <p>{{ 'customer.orders.none' | t }}</p>
+          <div class="account-empty">
+            <p>{{ 'customer.orders.none' | t }}</p>
+            <a href="{{ routes.all_products_collection_url }}" class="button">
+              {{ 'general.continue_shopping' | t }}
+            </a>
+          </div>
         {%- endif -%}
 
         {%- if paginate.pages > 1 -%}
           {%- if paginate.parts.size > 0 -%}
-            <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+            <nav class="account-pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
               <ul role="list">
                 {%- if paginate.previous -%}
                   <li>
@@ -136,17 +168,28 @@
           {%- endif -%}
         {%- endif -%}
       {% endpaginate %}
-    </div>
+    </section>
 
-    <div>
-      <h2>{{ 'customer.account.details' | t }}</h2>
+    <aside class="account-panel">
+      <h2 class="account-heading">{{ 'customer.account.details' | t }}</h2>
+      {%- assign full_name = customer.name | strip -%}
+      {%- if full_name != blank -%}
+        <p class="account-panel__name">{{ full_name }}</p>
+      {%- endif -%}
+      <p class="account-panel__muted">{{ customer.email }}</p>
 
-      {{ customer.default_address | format_address }}
-
-      <a href="{{ routes.account_addresses_url }}">
-        {{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})
-      </a>
-    </div>
+      <div class="account-panel__section">
+        {%- if customer.default_address -%}
+          <p class="account-panel__muted">{{ 'customer.account.default_address' | t }}</p>
+          <div class="account-address">{{ customer.default_address | format_address }}</div>
+        {%- else -%}
+          <p class="account-panel__muted">{{ 'customer.account.no_address' | t }}</p>
+        {%- endif -%}
+        <a href="{{ routes.account_addresses_url }}" class="button button--secondary">
+          {{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})
+        </a>
+      </div>
+    </aside>
   </div>
 </div>
 
