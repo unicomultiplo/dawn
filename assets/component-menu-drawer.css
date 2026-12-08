@@ -54,8 +54,8 @@ menu-drawer > details[open] > summary::before {
 .js details[open] > .menu-drawer,
 .js details[open] > .menu-drawer__submenu {
   transition:
-    transform var(--duration-default) ease,
-    visibility var(--duration-default) ease;
+    transform var(--duration-drawer) var(--ease-drawer),
+    visibility var(--duration-drawer) var(--ease-drawer);
 }
 
 .js details[open].menu-opening > .menu-drawer,
@@ -64,8 +64,10 @@ details[open].menu-opening > .menu-drawer__submenu {
   visibility: visible;
 }
 
+/* Hidden only once the submenu has covered it; hiding it at once blanked the drawer mid-slide. */
 .js .menu-drawer__navigation .submenu-open {
-  visibility: hidden; /* hide menus from screen readers when hidden by submenu */
+  visibility: hidden;
+  transition: visibility 0s linear var(--duration-drawer);
 }
 
 @media screen and (min-width: 750px) {
@@ -116,9 +118,11 @@ details[open].menu-opening > .menu-drawer__submenu {
   padding-right: 4.2rem;
 }
 
+/* :focus-visible, not :focus: Dawn focuses the back row when a submenu opens, and a tint
+   there read as a selected item. */
 .menu-drawer__menu-item--active,
-.menu-drawer__menu-item:focus,
-.menu-drawer__close-button:focus,
+.menu-drawer__menu-item:focus-visible,
+.menu-drawer__close-button:focus-visible,
 .menu-drawer__menu-item:hover,
 .menu-drawer__close-button:hover {
   color: rgb(var(--color-foreground));
@@ -130,18 +134,25 @@ details[open].menu-opening > .menu-drawer__submenu {
   background-color: rgba(var(--color-foreground), 0.1);
 }
 
-.js .menu-drawer__menu-item .icon-caret {
+/* Chevrons, like the filter drawer: with JS rows drill in, so the caret turns right and Dawn's arrow goes. */
+.js .menu-drawer__menu-item > .svg-wrapper:has(.icon-arrow) {
   display: none;
 }
 
+.js .menu-drawer__menu-item .icon-caret {
+  transform: rotate(-90deg);
+}
+
 .menu-drawer__menu-item > .svg-wrapper {
-  width: 15px;
+  width: 12px;
+  color: rgba(var(--color-foreground), 0.6);
   position: absolute;
   right: 2rem;
   top: 50%;
   transform: translateY(-50%);
 }
 
+/* z-index 2: the utility links' localization field draws its border on a z-index 1 ::after. */
 .js .menu-drawer__submenu {
   position: absolute;
   top: 0;
@@ -149,7 +160,7 @@ details[open].menu-opening > .menu-drawer__submenu {
   bottom: 0;
   left: 0;
   background-color: rgb(var(--color-background));
-  z-index: 1;
+  z-index: 2;
   transform: translateX(100%);
   visibility: hidden;
 }
@@ -159,24 +170,33 @@ details[open].menu-opening > .menu-drawer__submenu {
 }
 
 .menu-drawer__close-button {
-  margin: 1.5rem 1rem 0.2rem;
-  padding: 1.1rem 2rem;
+  margin: 1.2rem 1rem 0.8rem;
+  padding: 1rem 2rem 1rem 1.4rem;
   border-radius: 6px;
   text-decoration: none;
   display: flex;
   align-items: center;
+  gap: 1rem;
   font-size: 1.4rem;
+  letter-spacing: 0.04rem;
+  color: rgba(var(--color-foreground), 0.7);
   width: calc(100% - 2rem);
   background-color: transparent;
   font-family: var(--font-body-family);
   font-style: var(--font-body-style);
   text-align: left;
+  transition: background-color var(--duration-short) ease;
+}
+
+.menu-drawer__close-button:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 0.2rem rgba(var(--color-foreground), 0.5);
 }
 
 .menu-drawer__close-button .svg-wrapper {
-  transform: rotate(180deg);
-  margin-right: 1rem;
-  width: 15px;
+  transform: rotate(90deg);
+  width: 12px;
+  height: 12px;
 }
 
 .menu-drawer__utility-links {
