@@ -80,23 +80,38 @@
   width: auto;
 }
 
-.facet-filters__field .select:after,
 .facet-filters__field .select:before,
-.mobile-facets__sort .select:after,
 .mobile-facets__sort .select:before {
   content: none;
 }
 
+/* Sort is the toolbar's compact field: the small button's 36px height, the field's border. */
 .facet-filters__field .select__select,
 .mobile-facets__sort .select__select {
-  border-radius: 0;
   min-width: auto;
   min-height: auto;
+  height: calc(3.6rem - var(--inputs-border-width) * 2);
+  padding: 0 calc(var(--inputs-border-width) + 3.2rem) 0 1.2rem;
+  font-size: 1.4rem;
+  border-radius: var(--inputs-radius);
+  text-overflow: ellipsis;
   transition: none;
 }
 
 .select .icon-caret {
   width: 10px;
+}
+
+.facet-filters__field .select .svg-wrapper,
+.mobile-facets__sort .select .svg-wrapper {
+  right: calc(var(--inputs-border-width) + 1.2rem);
+}
+
+@media (pointer: coarse) {
+  .facet-filters__field .select__select,
+  .mobile-facets__sort .select__select {
+    height: calc(4.4rem - var(--inputs-border-width) * 2);
+  }
 }
 
 .facet-filters button {
@@ -106,17 +121,7 @@
 .facet-filters__sort {
   background-color: transparent;
   border: 0;
-  border-radius: 0;
-  font-size: 1.4rem;
-  height: auto;
   line-height: calc(1 + 0.5 / var(--font-body-scale));
-  margin: 0;
-  padding-left: 0;
-  padding-right: 1.75rem;
-}
-
-.facet-filters__sort + .icon-caret {
-  right: 0;
 }
 
 @media screen and (forced-colors: active) {
@@ -130,22 +135,6 @@
   box-shadow: none;
   filter: none;
   transition: none;
-}
-
-.mobile-facets__sort .select__select:focus-visible {
-  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
-  outline-offset: 0.3rem;
-  box-shadow:
-    0 0 0 0.3rem rgb(var(--color-background)),
-    0 0 0.5rem 0.4rem rgba(var(--color-foreground), 0.3);
-}
-
-.mobile-facets__sort .select__select.focused {
-  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
-  outline-offset: 0.3rem;
-  box-shadow:
-    0 0 0 0.3rem rgb(var(--color-background)),
-    0 0 0.5rem 0.4rem rgba(var(--color-foreground), 0.3);
 }
 
 .facet-filters__sort:focus-visible {
@@ -538,6 +527,44 @@
 
 .facet-checkbox > input[type='checkbox']:checked ~ .svg-wrapper > .icon-checkmark {
   visibility: visible;
+}
+
+/* Checkbox: rounded box drawn by CSS (the SVG rect's stroke was half clipped), ink fill when checked. */
+.facet-checkbox > svg,
+.mobile-facets__label > svg {
+  box-sizing: border-box;
+  border: 0.1rem solid rgb(var(--color-foreground));
+  border-radius: 0.4rem;
+  transition: background-color var(--duration-short) ease;
+}
+
+.facet-checkbox > svg rect,
+.mobile-facets__label > svg rect {
+  stroke: none;
+}
+
+.facet-checkbox > input[type='checkbox']:checked ~ svg,
+.mobile-facets__label > input[type='checkbox']:checked ~ svg {
+  background-color: rgb(var(--color-foreground));
+}
+
+.facet-checkbox > input[type='checkbox']:checked ~ .svg-wrapper,
+.mobile-facets__label > input[type='checkbox']:checked ~ .icon-checkmark {
+  color: rgb(var(--color-background));
+  z-index: 3;
+}
+
+.facet-checkbox > input[type='checkbox']:focus-visible ~ svg,
+.mobile-facets__label > input[type='checkbox']:focus-visible ~ svg {
+  outline: 0.3rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0;
+}
+
+/* The ring is on the drawn box; the native input sits underneath and must not draw its own. */
+.facet-checkbox > input[type='checkbox']:focus-visible,
+.mobile-facets__label > input[type='checkbox']:focus-visible {
+  outline: 0;
+  box-shadow: none;
 }
 
 @media screen and (forced-colors: active) {
@@ -1091,19 +1118,15 @@ input.mobile-facets__checkbox {
   width: auto;
 }
 
-.mobile-facets__sort .select .icon-caret {
-  right: 0;
+.mobile-facets__sort .select {
+  flex-grow: 1;
+  margin-left: 1rem;
 }
 
 .mobile-facets__sort .select__select {
   background-color: transparent;
-  border-radius: 0;
   box-shadow: none;
   filter: none;
-  margin-left: 0.5rem;
-  margin-right: 0.5rem;
-  padding-left: 0.5rem;
-  padding-right: 1.5rem;
 }
 
 .product-count {

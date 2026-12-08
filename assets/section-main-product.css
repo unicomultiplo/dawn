@@ -1386,8 +1386,8 @@ a.product__text {
 
 /* Recipient form */
 .recipient-form {
-  /* (2.88[line-height] - 1.6rem) / 2 */
-  --recipient-checkbox-margin-top: 0.64rem;
+  /* (2.4rem line-height - 1.6rem box) / 2 */
+  --recipient-checkbox-margin-top: 0.4rem;
 
   display: block;
   position: relative;
@@ -1444,18 +1444,41 @@ a.product__text {
   flex-shrink: 0;
 }
 
+/* Same checkbox as the filters: CSS-drawn box (the SVG rect's stroke was half clipped). */
+.recipient-checkbox > svg:first-child {
+  box-sizing: border-box;
+  border: 0.1rem solid rgb(var(--color-foreground));
+  border-radius: 0.4rem;
+  transition: background-color var(--duration-short) ease;
+}
+
+.recipient-checkbox > svg rect {
+  stroke: none;
+}
+
 .recipient-form .icon-checkmark {
   visibility: hidden;
   position: absolute;
-  left: 0.28rem;
+  left: 0.3rem;
   z-index: 5;
-  top: 0.4rem;
+  /* Also a `.recipient-checkbox > svg`, so it already carries the box's margin-top. */
+  top: 0.35rem;
   width: 10px;
   height: 9px;
+  color: rgb(var(--color-background));
+}
+
+.recipient-form > input[type='checkbox']:checked + label > svg:first-child {
+  background-color: rgb(var(--color-foreground));
 }
 
 .recipient-form > input[type='checkbox']:checked + label .icon-checkmark {
   visibility: visible;
+}
+
+.recipient-form > input[type='checkbox']:focus-visible + label > svg:first-child {
+  outline: 0.3rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0;
 }
 
 .js .recipient-fields {

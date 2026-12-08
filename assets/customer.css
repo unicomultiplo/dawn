@@ -747,6 +747,45 @@ li[data-address] > h2 {
   margin-left: 0;
 }
 
+/* Shopify renders this checkbox bare; draw it like the filter checkboxes. */
+.addresses input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: 1rem;
+  vertical-align: -0.2rem;
+  border: 0.1rem solid rgb(var(--color-foreground));
+  border-radius: 0.4rem;
+  background-color: rgb(var(--color-background));
+  cursor: pointer;
+  transition: background-color var(--duration-short) ease;
+}
+
+.addresses input[type='checkbox']:checked {
+  background-color: rgb(var(--color-foreground));
+}
+
+.addresses input[type='checkbox']:checked::before {
+  content: '';
+  position: absolute;
+  inset: 0.3rem 0.2rem;
+  background-color: rgb(var(--color-background));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 9'%3E%3Cpath d='M11.35.643a.5.5 0 0 1 .006.707l-6.77 6.886a.5.5 0 0 1-.719-.006L.638 4.845a.5.5 0 1 1 .724-.69l2.872 3.011 6.41-6.517a.5.5 0 0 1 .707-.006z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 9'%3E%3Cpath d='M11.35.643a.5.5 0 0 1 .006.707l-6.77 6.886a.5.5 0 0 1-.719-.006L.638 4.845a.5.5 0 1 1 .724-.69l2.872 3.011 6.41-6.517a.5.5 0 0 1 .707-.006z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.addresses input[type='checkbox']:focus-visible {
+  outline: 0.3rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.addresses input[type='checkbox'] + label {
+  cursor: pointer;
+}
+
 @media only screen and (min-width: 750px) {
   .addresses form > div:nth-of-type(1) {
     margin-right: 2rem;
