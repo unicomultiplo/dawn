@@ -2738,6 +2738,11 @@ details[open] .header__icon-close {
   display: inline-block;
 }
 
+/* The search modal has its own close button; this X showed through while the modal faded in. */
+details[open] > .header__icon--search .header__icon-close {
+  display: none;
+}
+
 account-icon {
   display: flex;
 }
@@ -2801,7 +2806,7 @@ details[open] .modal-overlay {
 details[open] .modal-overlay::after {
   position: absolute;
   content: '';
-  background-color: rgb(var(--color-foreground), 0.5);
+  background-color: rgba(var(--color-foreground), var(--drawer-backdrop-opacity));
   top: 100%;
   left: 0;
   right: 0;
@@ -2836,6 +2841,30 @@ details[open] .modal-overlay::after {
 
 .search-modal__form {
   width: 100%;
+}
+
+/* The drawers' ghost close button. */
+.search-modal__close-button.modal__close-button.link {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.6rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.search-modal__close-button.modal__close-button.link:hover {
+  color: rgb(var(--color-foreground));
+  background-color: rgba(var(--color-foreground), 0.06);
+}
+
+.search-modal__close-button.modal__close-button.link:active {
+  background-color: rgba(var(--color-foreground), 0.1);
+}
+
+@media (pointer: coarse) {
+  .search-modal__close-button.modal__close-button.link {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
 }
 
 .search-modal__close-button {

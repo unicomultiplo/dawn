@@ -1363,6 +1363,12 @@
     "name": "t:settings_schema.search_input.name",
     "settings": [
       {
+        "type": "link_list",
+        "id": "search_menu",
+        "label": "t:settings_schema.search_input.settings.search_menu.label",
+        "info": "t:settings_schema.search_input.settings.search_menu.info"
+      },
+      {
         "type": "checkbox",
         "id": "predictive_search_enabled",
         "default": true,
