@@ -114,7 +114,9 @@
       {%- endif -%}
     </product-tabs>
 
-    <aside class="product-details__aside">
+    {%- comment -%} The page's base scheme (paper): a tint barely reads on the linen band. {%- endcomment -%}
+    {%- assign paper_scheme = settings.color_schemes | first -%}
+    <aside class="product-details__aside color-{{ paper_scheme.id }}">
       {%- render 'product-buy-proxy', product: product, mode: 'box' -%}
       {%- if deep_page != blank -%}
         <span class="product-details__aside-label">{{ 'sections.product_details.further_reading' | t }}</span>

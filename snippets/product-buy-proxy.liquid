@@ -3,11 +3,12 @@
   Usage: {% render 'product-buy-proxy', product: product, mode: 'box' %}   mode: 'box' (sticky aside) or 'bar' (mobile bottom bar)
 {%- endcomment -%}
 {%- assign variant = product.selected_or_first_available_variant -%}
+{%- assign proxy_image = variant.featured_image | default: product.featured_image -%}
 <product-buy-proxy class="buy-proxy buy-proxy--{{ mode }}" data-mode="{{ mode }}"{% if mode == 'bar' %} inert{% endif %}>
-  {%- if mode == 'box' and variant.featured_image -%}
+  {%- if mode == 'box' and proxy_image -%}
     <img
       class="buy-proxy__image"
-      src="{{ variant.featured_image | image_url: width: 112, height: 112 }}"
+      src="{{ proxy_image | image_url: width: 112, height: 112 }}"
       alt=""
       width="56"
       height="56"

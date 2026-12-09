@@ -110,7 +110,7 @@
                 {%- when 'variant_sku' -%}
                   <div id="sku-{{ section.id }}" {{ block.shopify_attributes }}>
                     {% if product.selected_or_first_available_variant.sku != blank %}
-                      <p id="product-sku">{{ product.selected_or_first_available_variant.sku }}</p>
+                      <p id="product-sku">{{ 'products.product.sku_code' | t: sku: product.selected_or_first_available_variant.sku }}</p>
                     {% endif %}
                   </div>
                 {%- when 'text' -%}

@@ -19,9 +19,12 @@ class ProductTabs extends HTMLElement {
     const toggle = this.querySelector('[data-clamp-toggle]');
     toggle?.addEventListener('click', () => {
       const open = toggle.getAttribute('aria-expanded') !== 'true';
-      this.querySelector('[data-clamp]').classList.toggle('is-clamped', !open);
+      const body = this.querySelector('[data-clamp]');
+      body.classList.toggle('is-clamped', !open);
       toggle.setAttribute('aria-expanded', open);
       toggle.textContent = open ? toggle.dataset.less : toggle.dataset.more;
+      // Collapsing removes up to ~1,400px above the viewport; bring the tabs back instead of stranding the reader.
+      if (!open && toggle.getBoundingClientRect().top < 0) this.scrollIntoView({ block: 'start' });
     });
   }
 

@@ -4,7 +4,6 @@
 {%- endcomment -%}
 {%- assign threshold = settings.free_shipping_threshold | times: 100 -%}
 {%- assign preferred = 'visa,master,american_express,paypal,apple_pay,google_pay' | split: ',' -%}
-{%- assign shown = 0 -%}
 {%- assign basket_total = cart.total_price | plus: product.selected_or_first_available_variant.price -%}
 {%- assign threshold_money = threshold | money_without_trailing_zeros -%}
 <div class="product-trust">
@@ -28,12 +27,9 @@
       <ul class="list-payment" role="list">
         {%- for type in preferred -%}
           {%- if shop.enabled_payment_types contains type -%}
-            {%- assign shown = shown | plus: 1 -%}
             <li class="list-payment__item">{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
           {%- endif -%}
         {%- endfor -%}
-        {%- assign more = shop.enabled_payment_types.size | minus: shown -%}
-        {%- if more > 0 -%}<li class="product-trust__more">+{{ more }}</li>{%- endif -%}
       </ul>
     </div>
   {%- endif -%}

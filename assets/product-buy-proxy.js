@@ -38,13 +38,18 @@ class ProductBuyProxy extends HTMLElement {
   watchMainButton() {
     const main = this.info.querySelector('button[name="add"]');
     if (!main) return;
-    this.observer = new IntersectionObserver(([entry]) => {
-      const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-      this.classList.toggle('is-visible', show);
-      this.inert = !show;
-      if (show) document.documentElement.style.setProperty('--buy-bar-height', `${this.offsetHeight}px`);
-      document.body.classList.toggle('buy-bar-visible', show);
-    });
+    // Root extends far below the viewport, so a jump from below the button to above it (anchor, restored scroll)
+    // still changes state and fires; with the plain viewport the bar stayed hidden.
+    this.observer = new IntersectionObserver(
+      ([entry]) => {
+        const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        this.classList.toggle('is-visible', show);
+        this.inert = !show;
+        if (show) document.documentElement.style.setProperty('--buy-bar-height', `${this.offsetHeight}px`);
+        document.body.classList.toggle('buy-bar-visible', show);
+      },
+      { rootMargin: '0px 0px 100000px 0px' }
+    );
     this.observer.observe(main);
   }
 }

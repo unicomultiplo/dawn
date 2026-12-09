@@ -187,6 +187,7 @@
       "inventory_out_of_stock": "Esaurito",
       "inventory_out_of_stock_continue_selling": "Disponibile",
       "sku": "SKU",
+      "sku_code": "Codice prodotto: {{ sku }}",
       "volume_pricing": {
         "title": "Prezzi basati sui volumi",
         "note": "Prezzi basati sui volumi disponibili",

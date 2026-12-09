@@ -1700,11 +1700,6 @@ a.product__text {
   height: 2.4rem;
 }
 
-.product-trust__more {
-  font-size: 1.3rem;
-  color: rgba(var(--color-foreground), 0.7);
-}
-
 /* Swatches (glo-color-swatch app): it checks nothing itself, product-swatch-state.js does on load.
    !important because the app zeroes border width and radius with !important rules of its own. */
 
@@ -1719,6 +1714,11 @@ a.product__text {
 
 .swatch--gl .select-option input:checked + label.swatch-anchor {
   border-color: rgb(var(--color-foreground)) !important;
+}
+
+.swatch--gl li:has(> input:focus-visible) > label.swatch-anchor {
+  outline: 0.3rem solid rgba(var(--color-foreground), 0.5) !important;
+  outline-offset: 0 !important;
 }
 
 /* Add-to-cart twins: the sticky aside box (desktop) and the bottom bar (below 990px). */
@@ -1800,9 +1800,21 @@ a.product__text {
     transition-delay: 0s;
   }
 
+  /* Compare-at and sale price stay on one line; the button gives way instead. */
+  .buy-proxy--bar .buy-proxy__price {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .buy-proxy--bar .price .price-item {
+    margin-right: 0.6rem;
+  }
+
   .buy-proxy--bar .buy-proxy__button {
     flex: 0 1 22rem;
+    min-width: 0;
     min-height: 4.4rem;
+    padding-inline: 1.6rem;
   }
 
   /* Floating widgets ride above the bar. Their hosts become a zero-height strip at the viewport bottom,
