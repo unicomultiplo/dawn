@@ -1,0 +1,25 @@
+{%- comment -%}
+  Second add-to-cart button that clicks the main one (see product-buy-proxy.js).
+  Usage: {% render 'product-buy-proxy', product: product, mode: 'box' %}   mode: 'box' (sticky aside) or 'bar' (mobile bottom bar)
+{%- endcomment -%}
+{%- assign variant = product.selected_or_first_available_variant -%}
+<product-buy-proxy class="buy-proxy buy-proxy--{{ mode }}" data-mode="{{ mode }}"{% if mode == 'bar' %} inert{% endif %}>
+  {%- if mode == 'box' and variant.featured_image -%}
+    <img
+      class="buy-proxy__image"
+      src="{{ variant.featured_image | image_url: width: 112, height: 112 }}"
+      alt=""
+      width="56"
+      height="56"
+      loading="lazy"
+    >
+  {%- endif -%}
+  <div class="buy-proxy__price" aria-hidden="true"></div>
+  <button
+    type="button"
+    class="buy-proxy__button button button--primary"
+    {% unless variant.available %}disabled{% endunless %}
+  >
+    <span>{% if variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+  </button>
+</product-buy-proxy>

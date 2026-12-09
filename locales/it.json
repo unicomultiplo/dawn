@@ -117,6 +117,13 @@
   },
   "products": {
     "product": {
+      "trust": {
+        "shipping_over": "Spedizione gratuita sopra {{ amount }}",
+        "shipping_free": "Spedizione gratuita",
+        "gift": "Confezione regalo disponibile",
+        "klarna": "Paga in 3 rate con Klarna",
+        "secure": "Pagamenti sicuri"
+      },
       "add_to_cart": "Aggiungi al carrello",
       "description": "Descrizione",
       "on_sale": "In offerta",
@@ -286,6 +293,16 @@
     }
   },
   "sections": {
+    "product_details": {
+      "heading": "Scopri di più su {{ title }}",
+      "further_reading": "Approfondisci",
+      "tabs_label": "Dettagli prodotto",
+      "description": "Descrizione",
+      "specs": "Caratteristiche",
+      "show_all": "Mostra tutto",
+      "show_less": "Mostra meno",
+      "collection": "Tutta la collezione"
+    },
     "header": {
       "announcement": "Annuncio",
       "menu": "Menu",

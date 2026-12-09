@@ -23,7 +23,7 @@ product-info {
   .product__column-sticky {
     display: block;
     position: sticky;
-    top: 3rem;
+    top: calc(var(--header-height, 15.4rem) + 2.4rem);
     z-index: 2;
   }
 
@@ -1536,5 +1536,314 @@ a.product__text {
 
   .recipient-form > input[type='checkbox']:checked + label .icon-checkmark {
     border: none;
+  }
+}
+
+/* Buy box */
+
+/* Flex wrap, not grid: product-info.js swaps blocks by id, so the DOM order stays as the template has it. */
+.product__info-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.product__info-container > * {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+/* Stepper and add-to-cart share a row when quantity_selector sits right before buy_buttons. */
+.product__info-container > .product-form__quantity {
+  flex: 0 0 auto;
+  margin-right: 0.8rem;
+}
+
+.product__info-container > div:has(> product-form, > .product-form) {
+  flex: 1 1 0;
+  min-width: 18rem;
+}
+
+.product__info-container .product-form {
+  margin: 0;
+}
+
+.product__info-container .product-form__quantity .quantity__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Flex margins don't collapse, so empty app blocks and the unused instalments form would each add 30px. */
+.product__info-container > .shopify-app-block:not(:has(img, p, span, a, button)),
+.product__info-container > div:has(> .installment):not(:has(shopify-payment-terms)),
+.product__info-container > .qty-disclaimer:not(:has(p)),
+.product__info-container > div[id^='sku-']:not(:has(p)) {
+  display: none;
+}
+
+.product__info-container .subtitle {
+  font-size: 1.4rem;
+  letter-spacing: normal;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.product__info-container .subtitle a {
+  text-decoration: none;
+}
+
+.product__info-container .subtitle a:hover {
+  text-decoration: underline;
+}
+
+#product-sku {
+  margin: 0;
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.product__title {
+  margin-bottom: 0;
+}
+
+.product__info-container .price {
+  font-variant-numeric: tabular-nums;
+}
+
+.qty-disclaimer p {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+  font-size: 1.4rem;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.qty-disclaimer .icon {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  fill: currentColor;
+}
+
+/* Trust panel */
+
+.product-trust {
+  padding: 1.6rem;
+  border-radius: var(--radius-panel);
+  background: rgba(var(--color-foreground), 0.04);
+  font-size: 1.4rem;
+}
+
+.product-trust__list,
+.product-trust__payments .list-payment {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-trust__list li {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.product-trust__list li + li {
+  margin-top: 1rem;
+}
+
+.product-trust__list .icon {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  opacity: 0.7;
+  fill: currentColor;
+}
+
+.product-trust__list .icon-gift {
+  fill: none;
+}
+
+.product-trust__payments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(var(--color-foreground), 0.1);
+}
+
+.product-trust__label {
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.product-trust__payments .list-payment {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  padding: 0;
+  margin: 0;
+}
+
+.product-trust__payments .list-payment__item {
+  padding: 0;
+}
+
+.product-trust__payments .icon--full-color {
+  width: 3.8rem;
+  height: 2.4rem;
+}
+
+.product-trust__more {
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+/* Swatches (glo-color-swatch app): it checks nothing itself, product-swatch-state.js does on load.
+   !important because the app zeroes border width and radius with !important rules of its own. */
+
+.swatch--gl .select-option label.swatch-anchor {
+  border: 1px solid rgba(var(--color-foreground), 0.1) !important;
+  border-radius: 0.6rem !important;
+}
+
+.swatch--gl .select-option label.swatch-anchor:hover {
+  border-color: rgba(var(--color-foreground), 0.45) !important;
+}
+
+.swatch--gl .select-option input:checked + label.swatch-anchor {
+  border-color: rgb(var(--color-foreground)) !important;
+}
+
+/* Add-to-cart twins: the sticky aside box (desktop) and the bottom bar (below 990px). */
+
+.buy-proxy .price .badge {
+  display: none;
+}
+
+.buy-proxy__price .price {
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.buy-proxy--box {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+  padding-bottom: 1.6rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+}
+
+.buy-proxy--box:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.buy-proxy--box .buy-proxy__image {
+  width: 5.6rem;
+  height: 5.6rem;
+  object-fit: cover;
+  border: 1px solid rgba(var(--color-foreground), 0.05);
+  border-radius: var(--radius-thumb, 0.6rem);
+}
+
+.buy-proxy--box .buy-proxy__button {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 4.4rem;
+}
+
+.buy-proxy--box > .buy-proxy__price:first-child {
+  grid-column: 1 / -1;
+}
+
+.buy-proxy--bar {
+  display: none;
+}
+
+@media screen and (max-width: 989px) {
+  .buy-proxy--box {
+    display: none;
+  }
+
+  .buy-proxy--bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 1.2rem 1.5rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(var(--color-foreground), 0.1);
+    background: rgb(var(--color-background));
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: transform 200ms ease-out, visibility 0s linear 200ms;
+  }
+
+  .buy-proxy--bar.is-visible {
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .buy-proxy--bar .buy-proxy__button {
+    flex: 0 1 22rem;
+    min-height: 4.4rem;
+  }
+
+  /* Floating widgets ride above the bar. Their hosts become a zero-height strip at the viewport bottom,
+     so the widgets' own fixed offsets still apply inside it; translate (not bottom) keeps their styles intact. */
+  gty-whatsapp-chat-button {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 0;
+    transition: translate 200ms ease-out;
+  }
+
+  .iubenda-tp-btn {
+    transition: translate 200ms ease-out;
+  }
+
+  body.buy-bar-visible gty-whatsapp-chat-button,
+  body.buy-bar-visible .iubenda-tp-btn {
+    translate: 0 calc(-1 * var(--buy-bar-height, 6.8rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buy-proxy--bar,
+  gty-whatsapp-chat-button,
+  .iubenda-tp-btn {
+    transition: none;
+  }
+}
+
+/* Touch: the stepper's ± buttons keep their look but get a 44px hit area. */
+@media (pointer: coarse) {
+  .product-form__quantity .quantity__button {
+    position: relative;
+  }
+
+  .product-form__quantity .quantity__button::after {
+    content: '';
+    position: absolute;
+    inset: -0.4rem;
   }
 }

@@ -1,0 +1,170 @@
+{%- liquid
+  assign short_description = product.metafields.custom.short_description.value
+  assign page_id = product.metafields.custom.pagina_approfondimento
+  assign deep_page = pages[page_id]
+  capture specs
+    render 'product-specs'
+  endcapture
+  assign has_specs = false
+  if specs contains 'product-specs__row'
+    assign has_specs = true
+  endif
+  assign has_description = false
+  if short_description != blank or product.description != blank or deep_page != blank
+    assign has_description = true
+  endif
+  assign collection = product.collections | sort: 'products_count' | first
+  assign description_length = product.description | strip_html | size
+  assign long_description = false
+  if description_length > 900
+    assign long_description = true
+  endif
+-%}
+
+{%- if has_description or has_specs -%}
+  {{ 'section-product-details.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'product-tabs.js' | asset_url }}" defer="defer"></script>
+
+  {%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="product-details page-width section-{{ section.id }}-padding">
+    <h2 class="product-details__heading">{{ 'sections.product_details.heading' | t: title: product.title }}</h2>
+    <product-tabs class="product-details__tabs">
+      {%- if has_description and has_specs -%}
+        <div class="product-tabs__list" role="tablist" aria-label="{{ 'sections.product_details.tabs_label' | t }}">
+          <button
+            type="button"
+            role="tab"
+            class="product-tabs__trigger"
+            id="Tab-description-{{ section.id }}"
+            aria-controls="Panel-description-{{ section.id }}"
+            aria-selected="true"
+          >
+            {{- 'sections.product_details.description' | t -}}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="product-tabs__trigger"
+            id="Tab-specs-{{ section.id }}"
+            aria-controls="Panel-specs-{{ section.id }}"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            {{- 'sections.product_details.specs' | t -}}
+          </button>
+        </div>
+      {%- endif -%}
+
+      {%- if has_description -%}
+        <div
+          class="product-tabs__panel"
+          role="tabpanel"
+          id="Panel-description-{{ section.id }}"
+          aria-labelledby="Tab-description-{{ section.id }}"
+        >
+          {%- if short_description != blank -%}
+            <div class="product-details__lead">{{ short_description | newline_to_br }}</div>
+          {%- endif -%}
+          {%- if product.description != blank -%}
+            <div class="product-details__body rte{% if long_description %} is-clamped{% endif %}" data-clamp>
+              {{ product.description }}
+            </div>
+            {%- if long_description -%}
+              <button
+                type="button"
+                class="product-details__toggle button button--secondary"
+                data-clamp-toggle
+                data-more="{{ 'sections.product_details.show_all' | t }}"
+                data-less="{{ 'sections.product_details.show_less' | t }}"
+                aria-expanded="false"
+              >
+                {{- 'sections.product_details.show_all' | t -}}
+              </button>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if has_specs -%}
+        <div
+          class="product-tabs__panel"
+          role="tabpanel"
+          id="Panel-specs-{{ section.id }}"
+          aria-labelledby="Tab-specs-{{ section.id }}"
+          {% if has_description %}
+            hidden
+          {% endif %}
+        >
+          {{ specs }}
+        </div>
+      {%- endif -%}
+    </product-tabs>
+
+    <aside class="product-details__aside">
+      {%- render 'product-buy-proxy', product: product, mode: 'box' -%}
+      {%- if deep_page != blank -%}
+        <span class="product-details__aside-label">{{ 'sections.product_details.further_reading' | t }}</span>
+        <a href="{{ deep_page.url }}" class="product-details__article">{{ deep_page.title }}</a>
+      {%- endif -%}
+      {%- if collection != blank -%}
+        <span class="product-details__aside-label">{{ 'sections.product_details.collection' | t }}</span>
+        <a href="{{ collection.url }}" class="product-details__collection button button--secondary">
+          {{- collection.title -}}
+        </a>
+      {%- endif -%}
+    </aside>
+  </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.product_details.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 64
+    }
+  ]
+}
+{% endschema %}
