@@ -1,0 +1,36 @@
+{%- comment -%}
+  Buy-box trust panel: shipping, Klarna, gift wrapping and a compact payment-logo row.
+  Usage: {% render 'product-trust', product: product %}
+{%- endcomment -%}
+{%- assign threshold = settings.free_shipping_threshold | times: 100 -%}
+{%- assign preferred = 'visa,master,american_express,paypal,apple_pay,google_pay' | split: ',' -%}
+{%- assign basket_total = cart.total_price | plus: product.selected_or_first_available_variant.price -%}
+{%- assign threshold_money = threshold | money_without_trailing_zeros -%}
+<div class="product-trust">
+  <ul class="product-trust__list" role="list">
+    {%- if threshold > 0 -%}
+      <li>
+        {{- 'icon-truck.svg' | inline_asset_content -}}
+        {%- if basket_total >= threshold -%}
+          {{ 'products.product.trust.shipping_free' | t }}
+        {%- else -%}
+          {{ 'products.product.trust.shipping_over' | t: amount: threshold_money }}
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+    <li>{{- 'icon-gift.svg' | inline_asset_content -}}{{ 'products.product.trust.gift' | t }}</li>
+    <li>{{- 'icon-price-tag.svg' | inline_asset_content -}}{{ 'products.product.trust.klarna' | t }}</li>
+  </ul>
+  {%- if shop.enabled_payment_types.size > 0 -%}
+    <div class="product-trust__payments">
+      <span class="product-trust__label">{{ 'products.product.trust.secure' | t }}</span>
+      <ul class="list-payment" role="list">
+        {%- for type in preferred -%}
+          {%- if shop.enabled_payment_types contains type -%}
+            <li class="list-payment__item">{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</div>

@@ -116,6 +116,13 @@
   },
   "products": {
     "product": {
+      "trust": {
+        "shipping_over": "Free shipping over {{ amount }}",
+        "shipping_free": "Free shipping",
+        "gift": "Gift wrapping available",
+        "klarna": "Pay in 3 instalments with Klarna",
+        "secure": "Secure payments"
+      },
       "add_to_cart": "Add to cart",
       "choose_options": "Choose options",
       "choose_product_options": "Choose options for {{ product_name }}",
@@ -127,6 +134,7 @@
       "inventory_out_of_stock": "Out of stock",
       "inventory_out_of_stock_continue_selling": "In stock",
       "sku": "SKU",
+      "sku_code": "Product code: {{ sku }}",
       "on_sale": "Sale",
       "product_variants": "Product variants",
       "media": {
@@ -277,6 +285,16 @@
     }
   },
   "sections": {
+    "product_details": {
+      "heading": "Discover more about {{ title }}",
+      "further_reading": "Further reading",
+      "tabs_label": "Product details",
+      "description": "Description",
+      "specs": "Specifications",
+      "show_all": "Show all",
+      "show_less": "Show less",
+      "collection": "Whole collection"
+    },
     "announcements": {
       "previous_announcement": "Previous announcement",
       "next_announcement": "Next announcement",

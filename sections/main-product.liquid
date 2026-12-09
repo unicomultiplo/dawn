@@ -14,6 +14,7 @@
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
+  {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
 
   {% unless product.has_only_default_variant %}
@@ -41,6 +42,8 @@
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-buy-proxy.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-swatch-state.js' | asset_url }}" defer="defer"></script>
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -98,14 +101,16 @@
                         {% assign seconds_to_add = days_to_add | times: 86400 %}
                         {% assign future_date = 'now' | date: '%s' | plus: seconds_to_add | date: '%d/%m/%Y' %}
 
-                        <p>Spedito dopo il {{ future_date }}</p>
+                        <p>{{- 'icon-truck.svg' | inline_asset_content -}}Spedito dopo il {{ future_date }}</p>
                       {% endif %}
                     {% endif %}
                   </div>
+                {%- when 'trust' -%}
+                  {%- render 'product-trust', product: product -%}
                 {%- when 'variant_sku' -%}
                   <div id="sku-{{ section.id }}" {{ block.shopify_attributes }}>
                     {% if product.selected_or_first_available_variant.sku != blank %}
-                      <p id="product-sku">{{ product.selected_or_first_available_variant.sku }}</p>
+                      <p id="product-sku">{{ 'products.product.sku_code' | t: sku: product.selected_or_first_available_variant.sku }}</p>
                     {% endif %}
                   </div>
                 {%- when 'text' -%}
@@ -125,6 +130,7 @@
                       product: product,
                       use_variant: true,
                       show_badges: true,
+                      hide_currency: true,
                       price_class: 'price--large'
                     -%}
                   </div>
@@ -713,6 +719,7 @@
       </div>
 
       {% render 'product-media-modal', variant_images: variant_images %}
+      {% render 'product-buy-proxy', product: product, mode: 'bar' %}
 
       {% assign popups = section.blocks | where: 'type', 'popup' %}
       {%- for block in popups -%}
@@ -779,6 +786,11 @@
     {
       "type": "qty_disclaimer",
       "name": "Quantity disclaimer",
+      "limit": 1
+    },
+    {
+      "type": "trust",
+      "name": "Trust panel",
       "limit": 1
     },
     {

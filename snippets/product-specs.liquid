@@ -1,0 +1,62 @@
+{%- comment -%}Spec rows for the product-details tabs. Prints nothing when the product has none.{%- endcomment -%}
+{%- liquid
+  assign shopify_keys   = "material,color-pattern,tableware-material,shape,drinkware-material,furniture-fixture-features,cookware-bakeware-material,edge-type,lumber-wood-type,dinnerware-pieces-included,theme,decoration-material,flatware-material,fabric,food-storage-material,furniture-fixture-material,recommended-age-group,toy-game-material,mounting-type,light-temperature,bulb-type,bulb-size,accessory-size,fabric-structure,occasion,heating-instructions,cleaning-instructions,finish,cover-material,throw-pillow-shape,filler-material,power-source,lighting-features" | split: ","
+  assign shopify_labels = "Materiale,Colore,Materiale stoviglie,Forma,Materiale bicchieri,Funzionalità mobili,Materiale pentole,Tipo di bordo,Tipo di legno,Stoviglie incluse,Tema,Materiale decorazione,Materiale posate,Tessuto,Materiale conservazione alimenti,Materiale mobili,Fascia d'età,Materiale giocattolo,Tipo di montaggio,Temperatura luce,Tipo lampadina,Dimensioni lampadina,Dimensioni accessorio,Struttura tessuto,Evento,Istruzioni riscaldamento,Istruzioni pulizia,Finish,Materiale rivestimento,Forma cuscino,Materiale imbottitura,Fonte alimentazione,Funzionalità illuminazione" | split: ","
+-%}
+
+<dl class="product-specs">
+
+  {%- comment -%}── Metafield shopify.* (metaobject) ─────────────────────────{%- endcomment -%}
+  {%- for key in shopify_keys -%}
+    {%- assign mf = product.metafields.shopify[key] -%}
+    {%- if mf == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign lbl = shopify_labels[forloop.index0] -%}
+    {%- assign parts = "" -%}
+    {%- for item in mf.value -%}
+      {%- if parts != "" -%}{%- assign parts = parts | append: ", " -%}{%- endif -%}
+      {%- assign parts = parts | append: item.label -%}
+    {%- endfor -%}
+    {%- if parts != blank -%}
+      <div class="product-specs__row">
+        <strong>{{ lbl }}</strong> {{ parts }}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%}── Metafield custom (dimensioni + altri) ────────────────────{%- endcomment -%}
+
+  {%- assign measure_keys = "lunghezza,altezza_2,profondita,diametro_2,capacit_" | split: "," -%}
+  {%- assign measure_labels = "Lunghezza,Altezza,Profondità,Diametro,Capacità" | split: "," -%}
+  {%- for key in measure_keys -%}
+    {%- assign measure = product.metafields.custom[key].value -%}
+    {%- if measure == blank -%}{%- continue -%}{%- endif -%}
+    {%- comment -%}Italian decimals, no trailing ",0": 10.5 -> 10,5 and 250.0 -> 250.{%- endcomment -%}
+    {%- assign number = measure.value | append: "" | split: "." -%}
+    {%- if number[1] != blank and number[1] != "0" -%}
+      {%- assign number = number | join: "," -%}
+    {%- else -%}
+      {%- assign number = number[0] -%}
+    {%- endif -%}
+    <div class="product-specs__row">
+      <strong>{{ measure_labels[forloop.index0] }}</strong>
+      {{ number }} {{ measure.unit | downcase }}
+    </div>
+  {%- endfor -%}
+
+  {%- comment -%}── Designer: metaobject con link, fallback su testo semplice ─{%- endcomment -%}
+  {%- assign designer_obj = product.metafields.custom.approfondimentodesigner.value -%}
+  {%- if designer_obj != blank -%}
+    <div class="product-specs__row">
+      <strong>Designer</strong>
+      <a href="#shopify-section-template--22267420606729__17854038226507317e">
+        {{ designer_obj.nome.value }}
+      </a>
+    </div>
+  {%- elsif product.metafields.custom.designer.value != blank -%}
+    <div class="product-specs__row">
+      <strong>Designer</strong>
+      {{ product.metafields.custom.designer.value }}
+    </div>
+  {%- endif -%}
+
+</dl>
