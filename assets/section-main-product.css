@@ -1685,6 +1685,14 @@ product-info:has(.product-form__submit:disabled) .product-form__quantity {
   fill: none;
 }
 
+.product-trust__shipping {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1.2rem;
+}
+
 .product-trust__link {
   color: rgb(var(--color-foreground));
   text-decoration: underline;
