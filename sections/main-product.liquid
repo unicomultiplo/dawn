@@ -134,6 +134,66 @@
                       price_class: 'price--large'
                     -%}
                   </div>
+                  {%- liquid
+                    assign cap = product.metafields.custom.capacit_.value
+                    assign dia = product.metafields.custom.diametro_2.value
+                    assign dim_keys = 'lunghezza,profondita,altezza_2' | split: ','
+                    assign dim_text = ''
+                    assign dim_unit = ''
+                    if dia != blank
+                      capture dia_number
+                        render 'measure-number', measure: dia
+                      endcapture
+                      assign dim_text = 'Ø ' | append: dia_number
+                      assign dim_unit = dia.unit | downcase
+                    else
+                      for key in dim_keys
+                        assign dim = product.metafields.custom[key].value
+                        if dim == blank
+                          continue
+                        endif
+                        capture dim_number
+                          render 'measure-number', measure: dim
+                        endcapture
+                        if dim_text == blank
+                          assign dim_text = dim_number
+                          assign dim_unit = dim.unit | downcase
+                        else
+                          assign dim_text = dim_text | append: ' × ' | append: dim_number
+                        endif
+                      endfor
+                    endif
+                    # A lone length or height has no label here, so it would read as an unexplained number.
+                    unless dim_text contains '×' or dim_text contains 'Ø'
+                      assign dim_unit = ''
+                    endunless
+                    assign dim_text = dim_text | append: ' ' | append: dim_unit
+                    assign key_sizes = ''
+                    if cap != blank
+                      capture cap_number
+                        render 'measure-number', measure: cap
+                      endcapture
+                      assign key_sizes = cap_number | append: ' ' | append: cap.unit | downcase
+                    endif
+                    if dim_unit != blank
+                      if key_sizes != blank
+                        assign key_sizes = key_sizes | append: ' · '
+                      endif
+                      assign key_sizes = key_sizes | append: dim_text
+                    endif
+                  -%}
+                  {%- comment -%}Measures are stored per product: with any option that may change the size they'd be wrong for some variants.{%- endcomment -%}
+                  {%- liquid
+                    assign same_size_options = 'Title,Decorazione,Colore,Fragranza' | split: ','
+                    for option in product.options
+                      unless same_size_options contains option
+                        assign key_sizes = ''
+                      endunless
+                    endfor
+                  -%}
+                  {%- if key_sizes != blank -%}
+                    <p class="product__key-sizes">{{ key_sizes }}</p>
+                  {%- endif -%}
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
@@ -519,6 +579,14 @@
                     section_id: section.id,
                     show_pickup_availability: true
                   -%}
+                  {%- unless product.available -%}
+                    {%- assign similar_collection = product.collections | sort: 'products_count' | first -%}
+                    {%- if similar_collection != blank -%}
+                      <a href="{{ similar_collection.url }}" class="product__similar button button--secondary button--full-width">
+                        {{- 'products.product.similar_products' | t -}}
+                      </a>
+                    {%- endif -%}
+                  {%- endunless -%}
                 {%- when 'rating' -%}
                   {%- if product.metafields.reviews.rating.value != blank -%}
                     <div class="rating-wrapper">

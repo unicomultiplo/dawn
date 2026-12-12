@@ -1629,6 +1629,24 @@ a.product__text {
   fill: currentColor;
 }
 
+/* Key sizes under the price */
+
+.product__key-sizes {
+  margin: 0.4rem 0 0;
+  font-size: 1.4rem;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+/* Sold out: the stepper has nothing to buy. */
+product-info:has(.product-form__submit:disabled) .product-form__quantity {
+  display: none;
+}
+
+.product__similar {
+  margin-top: 1rem;
+  max-width: 44rem;
+}
+
 /* Trust panel */
 
 .product-trust {
@@ -1665,6 +1683,12 @@ a.product__text {
 
 .product-trust__list .icon-gift {
   fill: none;
+}
+
+.product-trust__link {
+  color: rgb(var(--color-foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
 }
 
 .product-trust__payments {
@@ -1741,6 +1765,33 @@ a.product__text {
   padding-bottom: 1.6rem;
   margin-bottom: 0.8rem;
   border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+}
+
+/* Collapsed until the main button has scrolled away; the negative margin cancels the aside's flex gap. */
+.buy-proxy--box:not(.is-visible) {
+  max-height: 0;
+  margin-bottom: -0.8rem;
+  padding-bottom: 0;
+  border-bottom-width: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.buy-proxy--box {
+  max-height: 20rem;
+  opacity: 1;
+  transition: max-height 200ms ease-out, margin-bottom 200ms ease-out, padding-bottom 200ms ease-out,
+    border-bottom-width 200ms ease-out, opacity 200ms ease-out, overflow 0s linear 200ms allow-discrete;
+}
+
+.buy-proxy--box:not(.is-visible) {
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buy-proxy--box {
+    transition: none;
+  }
 }
 
 .buy-proxy--box:last-child {

@@ -89,6 +89,14 @@
   margin: 0;
 }
 
+.product-details__lead p + p {
+  margin-top: 1.2rem;
+}
+
+.product-details__body p:empty {
+  display: none;
+}
+
 .product-details__body.is-clamped {
   max-height: 22rem;
   overflow: hidden;
@@ -182,6 +190,18 @@
 .product-specs__row strong {
   font-weight: 400;
   color: rgba(var(--color-foreground), 0.7);
+}
+
+.product-specs__row a {
+  color: rgb(var(--color-foreground));
+  text-underline-offset: 0.3rem;
+}
+
+/* Desktop: with the mini buy box collapsed and no links below it, the panel would be an empty card. */
+@media screen and (min-width: 990px) {
+  .product-details__aside:not(:has(.buy-proxy--box.is-visible, .product-details__aside-label)) {
+    display: none;
+  }
 }
 
 /* Below 990px the aside only holds the sticky bar's twin, which is hidden there. */

@@ -121,7 +121,10 @@
         "shipping_free": "Free shipping",
         "gift": "Gift wrapping available",
         "klarna": "Pay in 3 instalments with Klarna",
-        "secure": "Secure payments"
+        "secure": "Secure payments",
+        "shipping_costs": "Shipping costs",
+        "returns": "returns",
+        "shipping_and_returns_html": "{{ shipping }} and {{ returns }}"
       },
       "add_to_cart": "Add to cart",
       "choose_options": "Choose options",
@@ -186,6 +189,7 @@
       },
       "share": "Share this product",
       "sold_out": "Sold out",
+      "similar_products": "Discover similar products",
       "unavailable": "Unavailable",
       "vendor": "Vendor",
       "value_unavailable": "{{ option_value }} - Unavailable",

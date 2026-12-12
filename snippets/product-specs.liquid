@@ -30,27 +30,24 @@
   {%- for key in measure_keys -%}
     {%- assign measure = product.metafields.custom[key].value -%}
     {%- if measure == blank -%}{%- continue -%}{%- endif -%}
-    {%- comment -%}Italian decimals, no trailing ",0": 10.5 -> 10,5 and 250.0 -> 250.{%- endcomment -%}
-    {%- assign number = measure.value | append: "" | split: "." -%}
-    {%- if number[1] != blank and number[1] != "0" -%}
-      {%- assign number = number | join: "," -%}
-    {%- else -%}
-      {%- assign number = number[0] -%}
-    {%- endif -%}
     <div class="product-specs__row">
       <strong>{{ measure_labels[forloop.index0] }}</strong>
-      {{ number }} {{ measure.unit | downcase }}
+      {% render 'measure-number', measure: measure %} {{ measure.unit | downcase }}
     </div>
   {%- endfor -%}
 
   {%- comment -%}── Designer: metaobject con link, fallback su testo semplice ─{%- endcomment -%}
   {%- assign designer_obj = product.metafields.custom.approfondimentodesigner.value -%}
+  {%- assign section_parts = section.id | split: '__' -%}
   {%- if designer_obj != blank -%}
     <div class="product-specs__row">
       <strong>Designer</strong>
-      <a href="#shopify-section-template--22267420606729__17854038226507317e">
+      {%- comment -%}The designer band is a sibling section of the same template: same id prefix, fixed key. Only the default template has it.{%- endcomment -%}
+      {%- if template.suffix == blank and section_parts.last == 'product_details' -%}
+        <a href="#shopify-section-{{ section_parts.first }}__17854038226507317e">{{ designer_obj.nome.value }}</a>
+      {%- else -%}
         {{ designer_obj.nome.value }}
-      </a>
+      {%- endif -%}
     </div>
   {%- elsif product.metafields.custom.designer.value != blank -%}
     <div class="product-specs__row">

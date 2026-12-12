@@ -1,6 +1,12 @@
 {%- liquid
   assign short_description = product.metafields.custom.short_description.value
+  # Some are saved as HTML: converting their source line breaks would add a blank line per tag.
+  unless short_description contains '</'
+    assign short_description = short_description | newline_to_br
+  endunless
   assign page_id = product.metafields.custom.pagina_approfondimento
+  # Merchants' spacer paragraphs (non-breaking space or <br>) become truly empty, so CSS can hide them.
+  assign description = product.description | replace: '> </p>', '></p>' | replace: '><br></p>', '></p>'
   assign deep_page = pages[page_id]
   capture specs
     render 'product-specs'
@@ -77,11 +83,11 @@
           aria-labelledby="Tab-description-{{ section.id }}"
         >
           {%- if short_description != blank -%}
-            <div class="product-details__lead">{{ short_description | newline_to_br }}</div>
+            <div class="product-details__lead">{{ short_description }}</div>
           {%- endif -%}
           {%- if product.description != blank -%}
             <div class="product-details__body rte{% if long_description %} is-clamped{% endif %}" data-clamp>
-              {{ product.description }}
+              {{ description }}
             </div>
             {%- if long_description -%}
               <button

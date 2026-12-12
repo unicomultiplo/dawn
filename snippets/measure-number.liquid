@@ -1,0 +1,7 @@
+{%- comment -%}Italian decimals, no trailing ",0": 10.5 -> 10,5 and 250.0 -> 250. Usage: {% render 'measure-number', measure: metafield_value %}{%- endcomment -%}
+{%- assign number = measure.value | append: '' | split: '.' -%}
+{%- if number[1] != blank and number[1] != '0' -%}
+  {{- number | join: ',' -}}
+{%- else -%}
+  {{- number[0] -}}
+{%- endif -%}

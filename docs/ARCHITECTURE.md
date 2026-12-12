@@ -130,11 +130,18 @@ Rather than adding a block type per field, two schemas gained a
 - `sections/main-product.liquid` → `custom-liquid` on `collapsible_tab` blocks
 - `sections/collapsible-content.liquid` → `liquid_content` on `collapsible_row` blocks
 
-This is load-bearing: the product page's entire "Caratteristiche" spec table is a
-`liquid_content` block reading `product.metafields.shopify.material`,
-`custom.lunghezza`, `custom.altezza_2`, `custom.profondita`, `custom.diametro_2`,
-`custom.designer`, `custom.capacit_`. There are 6 `custom_liquid` blocks in the
-main product section and 46 `custom-liquid` sections across templates.
+This is load-bearing: many `custom_liquid` blocks and `custom-liquid` sections across
+templates hold storefront logic. The product page's description and "Caratteristiche"
+specs are the exception: they moved out of the template JSON into
+`sections/product-details.liquid` and `snippets/product-specs.liquid` (same metafields:
+`shopify.*`, `custom.lunghezza`, `altezza_2`, `profondita`, `diametro_2`, `capacit_`).
+
+`custom.short_description` holds HTML on some products and plain text on others. Apply
+`newline_to_br` only to the plain ones: on HTML it turns every source line break into a
+blank line (`turbo-moka-caffettiera-1-tazza` is the test case).
+
+There are two product templates, `product.json` and `product.bone-china.json`. A change to
+product-page blocks or sections must go in both; check the second with `?view=bone-china`.
 
 **Upside:** merchants change product presentation without a deploy.
 **Downside:** a lot of the storefront's logic lives in `templates/*.json` strings
