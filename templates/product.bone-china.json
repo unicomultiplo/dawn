@@ -64,25 +64,30 @@
             "show_dynamic_checkout": false,
             "show_gift_card_recipient": false
           }
+        },
+        "trust_8Kd2Qp": {
+          "type": "trust",
+          "settings": {}
         }
       },
       "block_order": [
         "custom_liquid_xJQknK",
         "title",
-        "variant_sku_BLBrqe",
         "price_XLK3Aj",
         "variant_picker",
         "custom_liquid_EJXmHi",
         "custom_liquid_W3qmEe",
         "qty_disclaimer_6icb8M",
         "quantity_selector",
-        "buy_buttons"
+        "buy_buttons",
+        "trust_8Kd2Qp",
+        "variant_sku_BLBrqe"
       ],
       "custom_css": [
         ".qty-disclaimer {text-decoration: underline;}"
       ],
       "settings": {
-        "enable_sticky_info": false,
+        "enable_sticky_info": true,
         "color_scheme": "scheme-1",
         "media_size": "medium",
         "constrain_to_viewport": true,
@@ -94,26 +99,12 @@
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 36,
-        "padding_bottom": 12
+        "padding_bottom": 48
       }
     },
-    "custom_liquid_C84pYx": {
-      "type": "custom-liquid",
-      "settings": {
-        "custom_liquid": "<section class=\"page-width\">\n<div>{{ product.metafields.custom.short_description | newline_to_br }}\n</div>\n</section>",
-        "color_scheme": "",
-        "padding_top": 40,
-        "padding_bottom": 8
-      }
-    },
-    "custom_liquid_q83gja": {
-      "type": "custom-liquid",
-      "settings": {
-        "custom_liquid": "<section class=\"page-width\">\n<div class=\"animate--slide-in scroll-trigger isolate\">\n<h2>Scopri di più su {{ product.title }}</h2>\n{{ product.content }}\n</div>\n</section>",
-        "color_scheme": "",
-        "padding_top": 8,
-        "padding_bottom": 20
-      }
+    "product_details": {
+      "type": "product-details",
+      "settings": {}
     },
     "related-products": {
       "type": "related-products",
@@ -136,8 +127,7 @@
   },
   "order": [
     "main",
-    "custom_liquid_C84pYx",
-    "custom_liquid_q83gja",
+    "product_details",
     "related-products"
   ]
 }

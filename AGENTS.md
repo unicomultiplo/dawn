@@ -93,7 +93,7 @@ The short version — full detail in [`docs/PREVIEW.md`](docs/PREVIEW.md):
 
 ```sh
 npm run dev                                   # background it; wait for the 127.0.0.1:<port> line
-npm run shot -- /products/doiy-sweetie-mug    # writes a PNG, prints the path
+npm run shot -- /products/seletti-hybrid-tazze-da-te    # writes a PNG, prints the path
 ```
 
 Each checkout has its own port and browser session (main: 9292); `node scripts/checkout.mjs`

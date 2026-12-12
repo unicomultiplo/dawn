@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Screenshot a storefront page for visual review.
 //
-//   npm run shot -- /products/doiy-sweetie-mug
+//   npm run shot -- /products/seletti-hybrid-tazze-da-te
 //   npm run shot -- / --mobile --full
 //   npm run shot -- /collections/seletti --live
 //

@@ -12,7 +12,7 @@ anything here, replace the instruction — see
 
 ```sh
 npm run dev                      # 1. start the preview (background it)
-npm run shot -- /products/doiy-sweetie-mug   # 2. screenshot a page
+npm run shot -- /products/seletti-hybrid-tazze-da-te   # 2. screenshot a page
 # 3. read the PNG it prints, edit liquid/css, re-run step 2 (no restart needed)
 ```
 
@@ -245,7 +245,7 @@ Which URL to open, and which file to edit.
 | To check… | Open | Edit |
 | --- | --- | --- |
 | Homepage | `/` | `templates/index.json`, `sections/slideshow.liquid`, `sections/multicolumn.liquid` |
-| Product page | `/products/doiy-sweetie-mug` | `sections/main-product.liquid`, `assets/section-main-product.css` |
+| Product page | `/products/seletti-hybrid-tazze-da-te` | `sections/main-product.liquid`, `assets/section-main-product.css` |
 | Product cards / grid tiles | any collection URL | `snippets/card-product.liquid`, `assets/component-card.css` |
 | Collection / PLP | `/collections/cucina-e-tavola-piatti` | `sections/main-collection-product-grid.liquid`, `sections/main-collection-banner.liquid`, `assets/template-collection.css` |
 | Filters / facets | `/collections/seletti` | `snippets/facets.liquid`, `assets/component-facets.css`, `assets/facets.js` |
@@ -280,7 +280,7 @@ merchandised layouts.
 
 ### Real handles to deep-link to
 
-Products: `doiy-sweetie-mug`, `bitossi-home-guest-piatto-pizza-mamma-mia`,
+Products: `seletti-hybrid-tazze-da-te` (variants, long description, specs), `bitossi-home-guest-piatto-pizza-mamma-mia`,
 `brandani-calipso-mug-set-2-pz-stoneware`, `1518-seletti-hybrid-vaso-melania`,
 `5074-seletti-my-moon-lamp-lampada-seduta-indoor-outdoor`,
 `joseph-joseph-ceppo-coltelli-con-forbici`, `brabantia-appendiabiti-linn`

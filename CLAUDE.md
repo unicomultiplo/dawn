@@ -19,7 +19,7 @@ formality. Do this before reporting that a design change works.
 
 ```sh
 npm run dev                                   # run_in_background: true
-npm run shot -- /products/doiy-sweetie-mug    # then Read the PNG it prints
+npm run shot -- /products/seletti-hybrid-tazze-da-te    # then Read the PNG it prints
 ```
 
 Start `npm run dev` with `run_in_background: true` and wait for the
