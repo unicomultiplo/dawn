@@ -24,10 +24,12 @@
     "browser:doctor": "agent-browser doctor",
     "shot": "node scripts/shot.mjs",
     "wt": "node scripts/wt.mjs",
-    "wt:init": "node scripts/wt.mjs init"
+    "wt:init": "node scripts/wt.mjs init",
+    "images": "node scripts/images.mjs"
   },
   "devDependencies": {
     "@shopify/cli": "^3.94.3",
-    "agent-browser": "^0.27.0"
+    "agent-browser": "^0.27.0",
+    "sharp": "^0.35.6"
   }
 }

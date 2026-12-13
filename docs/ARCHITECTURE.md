@@ -421,6 +421,26 @@ checkout, else the worktree's directory name.
 
 `snippets/whatsapp-button.liquid` replaces the third-party app. The number is the theme setting `whatsapp_number` (empty hides the button); clicks go to GA4 as `whatsapp_click`. Keep the app embed disabled in `config/settings_data.json`, or two buttons show. `z-index: 2` is deliberate: below the header group (3), filter drawer (100) and cart drawer (1000), above page content; on mobile product pages it rides above the buy bar by `translate`.
 
+### D21 — Product images are upscaled locally, originals kept in a private repo
+
+`npm run images` (`scripts/images.mjs`) raises low-resolution product photos with Real-ESRGAN running on this
+machine: no upload to a third party, no licence cost. `prepare` backs the original up and upscales it, `review`
+serves a phone page to approve each one by eye, `publish` replaces the bytes in the shop, `restore` puts the
+original back.
+
+- **Source bytes come from `MediaImage.originalSource`, never the CDN URL.** Unsized public CDN URLs are
+  re-encoded, so a backup taken from one is not the file that was uploaded and a restore would not be
+  byte-identical.
+- **Everything is keyed by Shopify media ID, not by product.** Products share image files.
+- **The upscaler's colour is not trusted.** It shifts pale hues. The output keeps the model's detail and the
+  original's low frequencies, so colour cannot drift.
+- **Originals, outputs and the manifest live in the private `unicomultiplo/store-backups` repo** beside this
+  checkout. This repo is public: no shop files, hashes-of-record or tokens belong in it.
+- **`fileUpdate` is sent without `filename`**, which leaves position, alt text and variant links alone, and only
+  after a fresh download of the live file still matches the hash last recorded. A photo changed in the admin is
+  never overwritten.
+- Approval is for one exact file: `publish` refuses an output whose SHA-256 no longer matches the approved one.
+
 ---
 
 ## 3. Known drift & cleanup backlog
