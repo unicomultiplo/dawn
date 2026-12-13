@@ -2180,12 +2180,25 @@ product-options {
   margin-bottom: 1.6rem;
 }
 
+.product-options__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.product-options__row .form__label {
+  flex: 0 0 100%;
+  margin-bottom: 0.4rem;
+}
+
+/* A legend is never a flex item, so the row gap does not apply under it. */
+.product-options__row legend.form__label {
+  margin-bottom: 1.2rem;
+}
+
 .product-options__item {
   position: relative;
-  display: inline-block;
-  vertical-align: top;
   max-width: 100%;
-  margin: 0.8rem 0.8rem 0 0;
 }
 
 .option-choice {
@@ -2251,7 +2264,6 @@ input:focus-visible + .option-choice {
 }
 
 .product-options__more {
-  margin-top: 0.8rem;
   background: none;
   font-family: inherit;
 }
