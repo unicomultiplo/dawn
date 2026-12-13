@@ -303,8 +303,8 @@
           >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
         </small>
         <small class="copyright__content">{{ powered_by_link }}</small>
-        {%- if section.settings.show_policy -%}
-          <ul class="policies list-unstyled">
+        <ul class="policies list-unstyled">
+          {%- if section.settings.show_policy -%}
             {%- for policy in shop.policies -%}
               {%- if policy != blank -%}
                 <li>
@@ -314,8 +314,16 @@
                 </li>
               {%- endif -%}
             {%- endfor -%}
-          </ul>
-        {%- endif -%}
+          {%- endif -%}
+          {%- comment -%} Legally required on every page; iubenda binds the click by these classes. {%- endcomment -%}
+          <li>
+            <small class="copyright__content"
+              ><a href="#" class="iubenda-cs-preferences-link iubenda-advertising-preferences-link">
+                {{- 'sections.footer.cookie_preferences' | t -}}
+              </a></small
+            >
+          </li>
+        </ul>
       </div>
     </div>
   </div>

@@ -498,6 +498,19 @@ approve, and the redirect to `http://127.0.0.1:13387/auth/callback?code=…` wil
 URL and replay it with `curl` on the PC. The waiting CLI takes the code and finishes. The callback port is
 fixed at 13387 and the window times out after a few minutes.
 
+### D24 — Cookie preferences open from a footer link, not iubenda's floating button
+
+The link in `sections/footer.liquid` is how visitors change or withdraw consent, which the
+[Garante guidelines](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876) ask for in the footer.
+It renders on every page, whatever the footer's `show_policy` setting says. Don't remove or hide it.
+
+- iubenda binds the click by class when it starts, so the link must be in the server-rendered HTML; one added later by JS
+  does nothing. `iubenda-advertising-preferences-link` is there because TCF is on.
+- iubenda itself loads from Google Tag Manager (`GTM-MCQJZCK`), not the theme. The floating button is turned off there,
+  with `floatingPreferencesButtonDisplay: false`, and only once this link is live.
+- The `.iubenda-tp-btn` rules in `section-main-product.css` keep the button off the mobile buy bar until then. Delete
+  them after the Tag Manager change.
+
 ---
 
 ## 3. Known drift & cleanup backlog
