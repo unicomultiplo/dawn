@@ -294,6 +294,7 @@ Friendly, solid and plain.
 ## Decisions
 
 - **The mobile sticky add-to-cart bar moves the WhatsApp and cookie buttons above it (user-approved).**
+- **Cookie preferences are a plain footer link, "Rivedi le tue scelte sui cookie", beside the policy links; no floating cookie button** (ARCHITECTURE D24).
 - **The WhatsApp button is a paper outline button with WhatsApp's solid logo in green (`#178f4f`), not the green disc, and sits below every panel** (header, drawers, overlays). The logo is the one exception to the Tablecloth Rule, because people find WhatsApp by its green; the brand's own `#25d366` is only 2:1 on paper.
 - **The 6px campaign line returns, reversing #10.** #10 removed the empty 40px red stripe under the header; the user then asked for a thin line in its place. It is 6px (first tried at 4px, which read as a hairline), not sticky, and uses a colour scheme rather than a hard-coded colour.
 - **The campaign menu item is a header setting plus a colour scheme**, not per-handle custom CSS. Only the label is painted, with 6px corners.
