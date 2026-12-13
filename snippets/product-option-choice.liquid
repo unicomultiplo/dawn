@@ -1,0 +1,20 @@
+{% comment %}
+  Body of one option choice, shared by linked-product links and variant radios so they cannot drift.
+
+  Accepts:
+  - photo: {Boolean} draw a photo tile instead of a text chip.
+  - image: {Object} image to show when photo is true.
+  - label: {String} already escaped.
+  - price: {String} formatted price, or blank.
+  - sold_out: {Boolean}
+{% endcomment %}
+{%- if photo -%}
+  {{ image | image_url: width: 160 | image_tag: width: 80, height: 80, alt: '', loading: 'lazy' }}
+{%- endif -%}
+<span class="option-choice__label">{{ label }}</span>
+{%- if price != blank -%}
+  <span class="option-choice__price">{{ price }}</span>
+{%- endif -%}
+{%- if sold_out -%}
+  <span class="visually-hidden">{{ 'products.product.sold_out' | t }}</span>
+{%- endif -%}

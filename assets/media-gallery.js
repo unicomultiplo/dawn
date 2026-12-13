@@ -60,6 +60,8 @@ if (!customElements.get('media-gallery')) {
           const activeMediaRect = activeMedia.getBoundingClientRect();
           // Don't scroll if the image is already in view
           if (activeMediaRect.top > -0.5) return;
+          // Phones: a variant change must not drag the page up to the photo.
+          if (prepend && !this.mql.matches) return;
           const top = activeMediaRect.top + window.scrollY;
           window.scrollTo({ top: top, behavior: 'smooth' });
         });

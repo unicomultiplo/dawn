@@ -498,6 +498,19 @@ approve, and the redirect to `http://127.0.0.1:13387/auth/callback?code=…` wil
 URL and replay it with `curl` on the PC. The waiting CLI takes the code and finishes. The callback port is
 fixed at 13387 and the window times out after a few minutes.
 
+### D24 — GLO is the editor, the theme is the display
+
+The GLO app stays the merchants' editor for linked products, but its storefront display is off: its two app blocks are
+out of `templates/product.json` and its app embed is disabled in `config/settings_data.json`. **The embed must stay
+disabled**: it re-injects its own selector and hides `variant-selects`. `snippets/product-linked-options.liquid` reads
+`shop.metafields.globo.product_group_ids` (the live groups; the other `product_group_*` metafields are orphans),
+`shop.metafields.globo.product_group_<id>` (`option_name`, `style`, `products[]`) and, for live titles, prices and photos,
+the product's `globo-color-swatch--product-groups.gcs_product_groups` (match by id; `all_products[handle]` only as
+fallback, 20 per page). `shop.metafields.globo.options` gives each variant option's `display_style` (3 = text chips).
+A group is skipped when fewer than 2 members are published (a deleted member matches nothing in either lookup) or when
+an identical member set was already drawn (signatures are delimited, so a group inside a larger one still draws). Linked rows stay outside `variant-selects`, which `product-info.js` replaces on every variant change;
+`assets/product-options.js` keeps the "show all" state and the scroll position across a link.
+
 ---
 
 ## 3. Known drift & cleanup backlog
