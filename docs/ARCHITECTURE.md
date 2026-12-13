@@ -429,13 +429,23 @@ Only doubts, and overwrites stated only in the title or short description, wait 
 side goes in Profondità. Products whose variants differ in size get no sizes. Shop data, extractions, rejected rows
 and backups live in the private `store-backups/specs/`, never in this repo.
 
-Rerun after adding or editing products (only new or changed texts cost a model call):
+**Before running it:** it needs the `claude` CLI and a store login with extra scopes; if one is missing it prints
+the `store auth` command, which the user runs (browser). Model calls cost money, about $0.004 per new or edited
+product (about $11 if nothing is saved yet), so say so before a large run.
 
-1. `npm run specs`, then open the review page it prints.
-2. `npm run specs -- apply` lists the automatic rows; add `--confirm` to write them.
-3. `npm run specs -- apply --reviewed --reject 12,45` lists them plus the review rows you did not reject; add
-   `--confirm` to write.
-4. `npm run specs -- restore --confirm` undoes the last apply.
+Rerun after adding or editing products:
+
+1. `npm run specs` (all), `-- <handle>` (one product) or `-- 100` (the next 100 not yet extracted). Then open the
+   review page it prints (`store-backups/specs/review.html`).
+2. `npm run specs -- apply [<handle>]` shows the count and the 20 largest overwrites of the automatic rows; every
+   row is on the review page. With the user's yes, add `--confirm`.
+3. `npm run specs -- apply --reviewed --reject 12,45` adds the review rows except those numbers. The user picks
+   them; with their yes, add `--confirm`.
+4. `npm run specs -- restore` lists what the last apply changed; with the user's yes, add `--confirm`.
+
+Do not run step 1 again between the user reading the page and step 3: it renumbers the rows, so `--reject` would
+hit others. Keep the `--` after `npm run specs`, or npm swallows the flags. A failed batch is retried by running
+again.
 
 The extraction rules are the prompt in the script; after changing them, empty `items` in `state.json`, or saved
 extractions are reused.
