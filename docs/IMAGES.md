@@ -143,6 +143,11 @@ print(dict(collections.Counter(e['status'] for e in m.values())))"
 - **Never take source bytes from a public CDN URL.** They are re-encoded, so a
   backup made from one is not what was uploaded and a restore would not be
   byte-identical. Always `MediaImage.originalSource`.
+- **Check fabric and metal mesh by eye before publishing.** The model smooths linen
+  weave away and turns fine steel mesh into an invented pattern. Reject those in
+  `review`; glass, ceramics, lettering and printed decoration come out well.
+- **If `publish` stops partway, run it again** (ask first, as always): it does only
+  what is left. Dropped connections are retried 5 times before it gives up.
 - **Don't pipe a long run through `tail`** — it buffers everything until the end
   and the output file looks empty. Read the manifest instead.
 
@@ -150,14 +155,15 @@ print(dict(collections.Counter(e['status'] for e in m.values())))"
 
 ## State as of 2026-12-13
 
-`idee-regalo-natale` is **done**: 833 images live (198 main + 635 gallery), all
-verified byte-exact, 844 originals backed up. 11 low-res images remain there and
-all are deliberate — 10 unsupported formats, plus one left restored from the
-first end-to-end test.
+**Done:** `idee-regalo-natale` (833 images live), `bitossi-home` and `brandani`
+(1 086 live). Every published file was checked byte-exact.
 
-Not started: `illuminazione-luci-addobbi-alberi-natale` (14 products overlap with
-the above), then the rest of the shop by brand, ~5 000 images.
+Deliberately still low-res: 11 unsupported files, one image left restored from the
+first end-to-end test, and 25 `rejected` (Smerlo linens, Intreccio placemat, Free
+pasta pot, one Gala tablecloth photo whose source file is already glitched).
+
+**Not started:** ~4 200 images. `seletti`, `brabantia` and `knindustrie` are the
+largest groups left.
 
 **Unsettled:** whether Google counts plain upscaling as AI-generated and wants the
-IPTC tag. It was meant to be decided before the first batch and wasn't; it now
-applies to 833 live images.
+IPTC tag. It now applies to 1 919 live images.
