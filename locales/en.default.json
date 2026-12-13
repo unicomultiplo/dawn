@@ -116,6 +116,15 @@
   },
   "products": {
     "product": {
+      "shipping_notice": {
+        "title": "Ships after {{ day }} {{ month }}",
+        "text": "Delivery in the following days.",
+        "months": "January,February,March,April,May,June,July,August,September,October,November,December"
+      },
+      "short_description": {
+        "read_all": "Read all",
+        "show_less": "Show less"
+      },
       "trust": {
         "shipping_over": "Free shipping over {{ amount }}",
         "shipping_free": "Free shipping",
@@ -290,12 +299,9 @@
     "product_details": {
       "heading": "Discover more about {{ title }}",
       "further_reading": "Further reading",
-      "tabs_label": "Product details",
-      "description": "Description",
-      "specs": "Specifications",
-      "show_all": "Show all",
+      "read_more": "Continue reading",
       "show_less": "Show less",
-      "collection": "Whole collection"
+      "collection": "See also"
     },
     "announcements": {
       "previous_announcement": "Previous announcement",

@@ -219,7 +219,7 @@ product-info {
 /* Product info */
 
 .product__info-container > * + * {
-  margin: 1.5rem 0;
+  margin: 1.6rem 0 0;
 }
 
 .product__info-container iframe {
@@ -434,14 +434,6 @@ a.product__text {
   .product--thumbnail_slider .product__media-item:not(.is-active) {
     display: none;
   }
-
-  .product-media-modal__content > .product__media-item--variant.product__media-item--variant {
-    display: none;
-  }
-
-  .product-media-modal__content > .product__media-item--variant:first-child {
-    display: block;
-  }
 }
 
 @media screen and (min-width: 750px) and (max-width: 989px) {
@@ -610,50 +602,233 @@ a.product__text {
   border-radius: var(--media-radius);
 }
 
+/* Product media modal (zoom) */
+
 .product-media-modal {
-  background-color: rgb(var(--color-background));
-  height: 100%;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+  inset: 0;
+  z-index: 101;
+  background-color: rgb(var(--color-background));
   visibility: hidden;
   opacity: 0;
-  z-index: -1;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-drawer) var(--ease-drawer),
+    visibility 0s linear var(--duration-drawer);
 }
 
+/* Visible at once on open: focus() on a still-hidden dialog is ignored. */
 .product-media-modal[open] {
   visibility: visible;
   opacity: 1;
-  z-index: 101;
+  pointer-events: auto;
+  transition: opacity var(--duration-drawer) var(--ease-drawer);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-media-modal {
+    transition: none;
+  }
 }
 
 .product-media-modal__dialog {
-  display: flex;
-  align-items: center;
-  height: 100vh;
+  position: relative;
+  height: 100dvh;
 }
 
+/* One slide per photo on a snapping track: swipe on phones comes from native scrolling. */
 .product-media-modal__content {
-  max-height: 100vh;
-  width: 100%;
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.product-media-modal__content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Padding leaves room for the controls; the fitted photo is measured inside it. */
+.product-media-modal__slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 6.4rem 0 7.2rem;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  scrollbar-width: none;
+}
+
+.product-media-modal__slide.is-zoomed {
   overflow: auto;
 }
 
-.product-media-modal__content > *:not(.active),
+.product-media-modal__slide > * {
+  flex: none;
+  margin: auto;
+}
+
+.product-media-modal__slide .global-media-settings {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.product-media-modal__slide img {
+  display: block;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+}
+
+.product-media-modal__slide.can-zoom img {
+  cursor: zoom-in;
+}
+
+.product-media-modal__slide.is-zoomed img {
+  cursor: zoom-out;
+}
+
+.product-media-modal__slide deferred-media {
+  position: relative;
+  width: min(100%, calc((100dvh - 13.6rem) * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  padding: 0;
+}
+
+.product-media-modal__model {
+  width: min(100%, calc(100dvh - 13.6rem));
+}
+
+.product-media-modal__model product-model {
+  padding-top: 100%;
+}
+
+/* Ghost buttons: 6px corner, 6% ink tint on hover, as everywhere else. */
+.product-media-modal__toggle,
+.product-media-modal__nav {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  background: none;
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+}
+
+.product-media-modal__toggle:hover,
+.product-media-modal__nav:hover:not(:disabled) {
+  background-color: rgba(var(--color-foreground), 0.06);
+}
+
+.product-media-modal__toggle:active,
+.product-media-modal__nav:active:not(:disabled) {
+  background-color: rgba(var(--color-foreground), 0.1);
+}
+
+.product-media-modal__toggle:focus-visible,
+.product-media-modal__nav:focus-visible {
+  outline: 0.3rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0;
+}
+
+.product-media-modal__toggle {
+  top: 1.6rem;
+  right: 1.6rem;
+}
+
+.product-media-modal__toggle .icon {
+  width: 2rem;
+  height: auto;
+  margin: 0;
+}
+
+.product-media-modal__nav {
+  bottom: 1.6rem;
+}
+
+.product-media-modal__nav:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.product-media-modal__nav .icon {
+  width: 1.4rem;
+  height: auto;
+}
+
+.product-media-modal__nav--prev {
+  left: calc(50% - 10rem);
+}
+
+.product-media-modal__nav--prev .icon {
+  transform: rotate(90deg);
+}
+
+.product-media-modal__nav--next {
+  right: calc(50% - 10rem);
+}
+
+.product-media-modal__nav--next .icon {
+  transform: rotate(-90deg);
+}
+
+.product-media-modal__counter {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 4.4rem;
+  transform: translateX(-50%);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+product-modal[data-single] .product-media-modal__nav,
+product-modal[data-single] .product-media-modal__counter {
+  display: none;
+}
+
+@media screen and (min-width: 750px) {
+  .product-media-modal__slide {
+    padding: 7.2rem 7.6rem;
+  }
+
+  .product-media-modal__nav {
+    top: 50%;
+    bottom: auto;
+    margin-top: -2.2rem;
+  }
+
+  .product-media-modal__nav--prev {
+    left: 1.6rem;
+  }
+
+  .product-media-modal__nav--next {
+    right: 1.6rem;
+  }
+}
+
 .product__media-list .deferred-media {
   display: none;
 }
 
 @media screen and (min-width: 750px) {
-  .product-media-modal__content {
-    padding-bottom: 2rem;
-  }
-
-  .product-media-modal__content > *:not(.active) {
-    display: block;
-  }
-
   .product__modal-opener:not(.product__modal-opener--image) {
     display: none;
   }
@@ -674,88 +849,6 @@ a.product__text {
     display: block;
     width: 100%;
   }
-}
-
-.product-media-modal__content > * {
-  display: block;
-  height: auto;
-  margin: auto;
-}
-
-.product-media-modal__content .media {
-  background: none;
-}
-
-.product-media-modal__model {
-  width: 100%;
-}
-
-.product-media-modal__toggle {
-  background-color: rgb(var(--color-background));
-  border: 0.1rem solid rgba(var(--color-foreground), 0.1);
-  border-radius: 50%;
-  color: rgba(var(--color-foreground), 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  right: 2rem;
-  padding: 1.2rem;
-  position: fixed;
-  z-index: 2;
-  top: 2rem;
-  width: 4rem;
-}
-
-.product-media-modal__content .deferred-media {
-  width: 100%;
-}
-
-@media screen and (min-width: 750px) {
-  .product-media-modal__content {
-    padding: 2rem 11rem;
-  }
-
-  .product-media-modal__content > * {
-    width: 100%;
-  }
-
-  .product-media-modal__content > * + * {
-    margin-top: 2rem;
-  }
-
-  .product-media-modal__toggle {
-    right: 5rem;
-    top: 2.2rem;
-  }
-}
-
-@media screen and (min-width: 990px) {
-  .product-media-modal__content {
-    padding: 2rem 11rem;
-  }
-
-  .product-media-modal__content > * + * {
-    margin-top: 1.5rem;
-  }
-
-  .product-media-modal__content {
-    padding-bottom: 1.5rem;
-  }
-
-  .product-media-modal__toggle {
-    right: 5rem;
-  }
-}
-
-.product-media-modal__toggle:hover {
-  color: rgba(var(--color-foreground), 0.75);
-}
-
-.product-media-modal__toggle .icon {
-  height: auto;
-  margin: 0;
-  width: 2.2rem;
 }
 
 /* Product popup */
@@ -1120,11 +1213,11 @@ a.product__text {
 }
 .thumbnail[aria-current]:focus:not(:focus-visible) {
   outline: 0;
-  box-shadow: 0 0 0 0.1rem rgb(var(--color-foreground));
+  box-shadow: none;
 }
 
 .thumbnail img {
-  object-fit: cover;
+  object-fit: contain;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -1384,6 +1477,120 @@ a.product__text {
   }
 }
 
+/* Gallery frame: one square, the column's full width, photo contained so it is never cropped. */
+media-gallery .product__media-list .product-media-container.product-media-container {
+  /* Photo, video and focus ring all take their corners from this. */
+  --media-radius: var(--radius-panel);
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+}
+
+/* Shorter on short screens, so the whole photo shows below the 23rem of header without scrolling. */
+@media screen and (min-width: 990px) {
+  media-gallery .product__media-list .product-media-container.product-media-container {
+    max-height: max(40rem, calc(100vh - 25rem));
+  }
+}
+
+media-gallery .product__media-list .product-media-container .product__modal-opener,
+media-gallery .product__media-list .product-media-container .media {
+  height: 100%;
+  padding-top: 0;
+}
+
+media-gallery .product__media-list .product-media-container .media > img,
+media-gallery .product__media-list .product-media-container .deferred-media__poster img {
+  object-fit: contain;
+  width: 100%;
+}
+
+/* Thumbnails span the frame; the arrows sit over the row's ends and hide when there is nothing to scroll to. */
+.thumbnail-slider {
+  position: relative;
+}
+
+.thumbnail-slider .thumbnail-list.slider {
+  padding: 0;
+  scroll-padding: 0;
+}
+
+.thumbnail-slider .slider-button {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-top: -1.6rem;
+  border: 1px solid rgba(var(--color-foreground), 0.1);
+  border-radius: 0.6rem;
+  background-color: rgb(var(--color-background));
+}
+
+/* Keeps a 44px target around the smaller box. */
+.thumbnail-slider .slider-button::before {
+  content: '';
+  position: absolute;
+  inset: -0.6rem;
+}
+
+.thumbnail-slider .slider-button--prev {
+  left: 0.4rem;
+}
+
+.thumbnail-slider .slider-button--next {
+  right: 0.4rem;
+}
+
+.thumbnail-slider .slider-button[disabled] {
+  display: none;
+}
+
+.thumbnail-slider .thumbnail-list__item.slider__slide,
+.product--small .thumbnail-slider .thumbnail-list__item.slider__slide {
+  width: calc((100% - 4rem) / 5);
+}
+
+@media screen and (max-width: 749px) {
+  media-gallery .product__media-list .product__media-item {
+    width: calc(100% - 3rem);
+  }
+
+  .thumbnail-slider .thumbnail-list.slider {
+    padding: 0 1.5rem;
+    scroll-padding: 0 1.5rem;
+  }
+
+  .thumbnail-slider .thumbnail-list__item.slider__slide {
+    width: calc((100% - 2rem) / 3);
+  }
+
+  .thumbnail-slider .slider-button--prev {
+    left: 1.9rem;
+  }
+
+  .thumbnail-slider .slider-button--next {
+    right: 1.9rem;
+  }
+}
+
+.thumbnail.global-media-settings {
+  border-radius: var(--radius-thumb);
+}
+
+/* The border alone marks the selected one: a second line (outline, shadow) rounds to a different pixel and doubles the sides. */
+.thumbnail[aria-current] {
+  box-shadow: none;
+}
+
+/* Inside the box: the slider clips anything drawn above or below it. */
+.thumbnail.thumbnail:focus-visible {
+  outline: 0.3rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: -0.3rem;
+  box-shadow: none;
+}
+
 /* Recipient form */
 .recipient-form {
   /* (2.4rem line-height - 1.6rem box) / 2 */
@@ -1576,6 +1783,80 @@ a.product__text {
   clip-path: inset(50%);
 }
 
+/* Buy column rhythm: each block owns its top gap (flex margins don't collapse), measured between visible boxes. */
+.product__info-container .price--large {
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.product__info-container [id^='price-'] {
+  margin-top: 1.2rem;
+}
+
+.product__info-container [id^='price-'] .price--large {
+  font-size: 2rem;
+}
+
+.product__info-container [id^='price-'] .price__container,
+.product__info-container [id^='price-'] dl {
+  margin: 0;
+}
+
+.product__info-container [id^='price-'] .price__sale .price-item--regular {
+  font-size: 1.6rem;
+}
+
+.product__info-container > .product__title {
+  margin-top: 1.5rem;
+}
+
+.product__info-container > .short-description {
+  margin-top: 1.6rem;
+}
+
+.product__info-container > .feedaty_widget {
+  margin-top: 1.2rem;
+}
+
+.product__info-container > .qty-disclaimer {
+  margin-top: 2.4rem;
+}
+
+.product__info-container > variant-selects,
+.product__info-container > [id*='glo_color_swatch'] {
+  margin-top: 2.8rem;
+}
+
+.product__info-container > .product-form__quantity,
+.product__info-container > div:has(> product-form, > .product-form) {
+  margin-top: 2.4rem;
+}
+
+/* The notice belongs to the button below it. */
+.product__info-container > .qty-disclaimer:has(.shipping-notice) + .product-form__quantity,
+.product__info-container > .qty-disclaimer:has(.shipping-notice) ~ div:has(> product-form, > .product-form) {
+  margin-top: 1.2rem;
+}
+
+.product__info-container > .product-trust {
+  margin-top: 1.6rem;
+}
+
+/* Dawn's 10px under the button would add to the 16px above the trust panel. */
+.product__info-container .product-form__submit {
+  margin-bottom: 0;
+}
+
+.product__info-container > div[id^='sku-'] {
+  margin-top: 1.2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .product__info-container [id^='price-'] .price--large {
+    font-size: 2.4rem;
+  }
+}
+
 /* Flex margins don't collapse, so empty app blocks and the unused instalments form would each add 30px. */
 .product__info-container > .shopify-app-block:not(:has(img, p, span, a, button)),
 .product__info-container > div:has(> .installment):not(:has(shopify-payment-terms)),
@@ -1613,20 +1894,71 @@ a.product__text {
   font-variant-numeric: tabular-nums;
 }
 
-.qty-disclaimer p {
+/* The one touch of colour in the column, right above the button: the shipping date must not be missed. */
+.shipping-notice,
+.buy-proxy__shipping {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  margin: 0;
-  font-size: 1.4rem;
-  color: rgba(var(--color-foreground), 0.7);
+  background: color-mix(in srgb, var(--highlight-color) 18%, rgb(var(--color-background)));
+  color: rgb(var(--color-foreground));
 }
 
-.qty-disclaimer .icon {
-  width: 2rem;
-  height: 2rem;
-  flex: none;
-  fill: currentColor;
+.shipping-notice {
+  gap: 1.2rem;
+  padding: 1.2rem;
+  border-radius: var(--radius-panel);
+}
+
+.shipping-notice .um-icon,
+.buy-proxy__shipping .um-icon {
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--highlight-color);
+}
+
+.shipping-notice .um-icon {
+  width: 4rem;
+  height: 4rem;
+  padding: 0.8rem;
+}
+
+.shipping-notice__title,
+.shipping-notice__text {
+  margin: 0;
+}
+
+.shipping-notice__title {
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.shipping-notice__text {
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.buy-proxy__shipping {
+  gap: 0.8rem;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.buy-proxy__shipping .um-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0.4rem;
+}
+
+.buy-proxy__shipping:has(span:empty) {
+  display: none;
+}
+
+.buy-proxy--box .buy-proxy__shipping {
+  grid-column: 1 / -1;
+  padding: 0.6rem 1.2rem 0.6rem 0.6rem;
+  border-radius: 0.6rem;
 }
 
 /* Key sizes under the price */
@@ -1637,6 +1969,114 @@ a.product__text {
   color: rgba(var(--color-foreground), 0.7);
 }
 
+/* Short description, between the key sizes and the delivery line */
+
+.short-description {
+  display: block;
+}
+
+.short-description__text {
+  font-size: 1.6rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.short-description__text :is(strong, b) {
+  font-weight: 500;
+}
+
+.short-description__text p {
+  margin: 0;
+}
+
+.short-description__text p + p {
+  margin-top: 0.8rem;
+}
+
+/* Only with JavaScript: without it nothing could open the text again. */
+@media (scripting: enabled) {
+  .short-description__text.is-clamped {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  /* Merchants' line breaks and paragraphs would waste the four lines. */
+  .short-description__text.is-clamped br {
+    display: none;
+  }
+
+  .short-description__text.is-clamped p {
+    display: inline;
+  }
+
+  .short-description__text.is-clamped p::after {
+    content: ' ';
+  }
+}
+
+/* Text link that opens clipped text: here and in product-details. */
+
+.text-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.4rem;
+  margin-left: -0.8rem;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: none;
+  color: rgb(var(--color-foreground));
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.text-toggle[hidden] {
+  display: none;
+}
+
+.text-toggle:focus-visible {
+  outline: 0.3rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.text-toggle:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.text-toggle .icon-caret {
+  width: 1rem;
+  height: 0.6rem;
+  transition: transform var(--duration-drawer) var(--ease-drawer);
+}
+
+.text-toggle[aria-expanded='true'] .icon-caret {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-toggle .icon-caret {
+    transition: none;
+  }
+}
+
+/* Keeps the 44px target without opening a gap in the column. */
+.short-description .text-toggle {
+  display: flex;
+  margin-block: -0.6rem -1rem;
+}
+
+.short-description .text-toggle[hidden] {
+  display: none;
+}
+
 /* Sold out: the stepper has nothing to buy. */
 product-info:has(.product-form__submit:disabled) .product-form__quantity {
   display: none;
@@ -1644,7 +2084,10 @@ product-info:has(.product-form__submit:disabled) .product-form__quantity {
 
 .product__similar {
   margin-top: 1rem;
-  max-width: 44rem;
+}
+
+product-info:has(.product-form__submit:disabled) .product-trust {
+  display: none;
 }
 
 /* Trust panel */
@@ -1673,16 +2116,8 @@ product-info:has(.product-form__submit:disabled) .product-form__quantity {
   margin-top: 1rem;
 }
 
-.product-trust__list .icon {
-  width: 2rem;
-  height: 2rem;
-  flex: none;
+.product-trust__list .um-icon {
   opacity: 0.7;
-  fill: currentColor;
-}
-
-.product-trust__list .icon-gift {
-  fill: none;
 }
 
 .product-trust__shipping {
@@ -1738,6 +2173,11 @@ product-info:has(.product-form__submit:disabled) .product-form__quantity {
 .swatch--gl .select-option label.swatch-anchor {
   border: 1px solid rgba(var(--color-foreground), 0.1) !important;
   border-radius: 0.6rem !important;
+}
+
+/* The app sets `cover` inline, which crops tall photos. */
+.swatch--gl .select-option label.swatch-anchor {
+  background-size: contain !important;
 }
 
 .swatch--gl .select-option label.swatch-anchor:hover {
@@ -1811,7 +2251,7 @@ product-info:has(.product-form__submit:disabled) .product-form__quantity {
 .buy-proxy--box .buy-proxy__image {
   width: 5.6rem;
   height: 5.6rem;
-  object-fit: cover;
+  object-fit: contain;
   border: 1px solid rgba(var(--color-foreground), 0.05);
   border-radius: var(--radius-thumb, 0.6rem);
 }
@@ -1841,10 +2281,10 @@ product-info:has(.product-form__submit:disabled) .product-form__quantity {
     bottom: 0;
     left: 0;
     z-index: 15;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, 22rem);
     align-items: center;
-    justify-content: space-between;
-    gap: 1.6rem;
+    column-gap: 1.6rem;
     padding: 1.2rem 1.5rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid rgba(var(--color-foreground), 0.1);
     background: rgb(var(--color-background));
@@ -1860,9 +2300,41 @@ product-info:has(.product-form__submit:disabled) .product-form__quantity {
   }
 
   /* Compare-at and sale price stay on one line; the button gives way instead. */
+  .buy-proxy--bar .buy-proxy__info {
+    min-width: min-content;
+  }
+
+  /* A strip along the bar's top edge. */
+  .buy-proxy--bar .buy-proxy__shipping {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: -1.2rem -1.5rem 1.2rem;
+    padding: 0.4rem 1.5rem;
+  }
+
   .buy-proxy--bar .buy-proxy__price {
-    flex: none;
     white-space: nowrap;
+  }
+
+  /* width 0 + min-width 100%: a long variant name ellipsises instead of widening the column. */
+  .buy-proxy__variant {
+    width: 0;
+    min-width: 100%;
+    overflow: hidden;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: rgba(var(--color-foreground), 0.7);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .buy-proxy__variant:empty {
+    display: none;
+  }
+
+  /* Room under the footer's last links while the bar covers the bottom edge. */
+  body.buy-bar-visible {
+    padding-bottom: var(--buy-bar-height, 6.9rem);
   }
 
   .buy-proxy--bar .price .price-item {
@@ -1870,7 +2342,6 @@ product-info:has(.product-form__submit:disabled) .product-form__quantity {
   }
 
   .buy-proxy--bar .buy-proxy__button {
-    flex: 0 1 22rem;
     min-width: 0;
     min-height: 4.4rem;
     padding-inline: 1.6rem;

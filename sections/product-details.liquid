@@ -1,9 +1,4 @@
 {%- liquid
-  assign short_description = product.metafields.custom.short_description.value
-  # Some are saved as HTML: converting their source line breaks would add a blank line per tag.
-  unless short_description contains '</'
-    assign short_description = short_description | newline_to_br
-  endunless
   assign page_id = product.metafields.custom.pagina_approfondimento
   # Merchants' spacer paragraphs (non-breaking space or <br>) become truly empty, so CSS can hide them.
   assign description = product.description | replace: '> </p>', '></p>' | replace: '><br></p>', '></p>'
@@ -11,25 +6,23 @@
   capture specs
     render 'product-specs'
   endcapture
-  assign has_specs = false
-  if specs contains 'product-specs__row'
-    assign has_specs = true
-  endif
-  assign has_description = false
-  if short_description != blank or product.description != blank or deep_page != blank
-    assign has_description = true
+  assign has_content = false
+  if product.description != blank or deep_page != blank or specs contains 'product-specs__row'
+    assign has_content = true
   endif
   assign collection = product.collections | sort: 'products_count' | first
   assign description_length = product.description | strip_html | size
   assign long_description = false
-  if description_length > 900
+  if description_length > 1500
     assign long_description = true
   endif
 -%}
 
-{%- if has_description or has_specs -%}
+{%- if has_content -%}
   {{ 'section-product-details.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'product-tabs.js' | asset_url }}" defer="defer"></script>
+  {%- if long_description -%}
+    <script src="{{ 'product-description.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
 
   {%- style -%}
     .section-{{ section.id }}-padding {
@@ -48,77 +41,29 @@
   <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="product-details page-width section-{{ section.id }}-padding">
     <h2 class="product-details__heading">{{ 'sections.product_details.heading' | t: title: product.title }}</h2>
-    <product-tabs class="product-details__tabs">
-      {%- if has_description and has_specs -%}
-        <div class="product-tabs__list" role="tablist" aria-label="{{ 'sections.product_details.tabs_label' | t }}">
+    <div class="product-details__content">
+      {{ specs }}
+      {%- if long_description -%}
+        <product-description class="product-details__description">
+          <div class="product-details__body rte is-clamped" id="Description-{{ section.id }}">
+            {{ description }}
+          </div>
           <button
             type="button"
-            role="tab"
-            class="product-tabs__trigger"
-            id="Tab-description-{{ section.id }}"
-            aria-controls="Panel-description-{{ section.id }}"
-            aria-selected="true"
+            class="product-details__toggle text-toggle"
+            data-more="{{ 'sections.product_details.read_more' | t }}"
+            data-less="{{ 'sections.product_details.show_less' | t }}"
+            aria-expanded="false"
+            aria-controls="Description-{{ section.id }}"
           >
-            {{- 'sections.product_details.description' | t -}}
+            <span>{{ 'sections.product_details.read_more' | t }}</span>
+            {{- 'icon-caret.svg' | inline_asset_content -}}
           </button>
-          <button
-            type="button"
-            role="tab"
-            class="product-tabs__trigger"
-            id="Tab-specs-{{ section.id }}"
-            aria-controls="Panel-specs-{{ section.id }}"
-            aria-selected="false"
-            tabindex="-1"
-          >
-            {{- 'sections.product_details.specs' | t -}}
-          </button>
-        </div>
+        </product-description>
+      {%- elsif product.description != blank -%}
+        <div class="product-details__body rte">{{ description }}</div>
       {%- endif -%}
-
-      {%- if has_description -%}
-        <div
-          class="product-tabs__panel"
-          role="tabpanel"
-          id="Panel-description-{{ section.id }}"
-          aria-labelledby="Tab-description-{{ section.id }}"
-        >
-          {%- if short_description != blank -%}
-            <div class="product-details__lead">{{ short_description }}</div>
-          {%- endif -%}
-          {%- if product.description != blank -%}
-            <div class="product-details__body rte{% if long_description %} is-clamped{% endif %}" data-clamp>
-              {{ description }}
-            </div>
-            {%- if long_description -%}
-              <button
-                type="button"
-                class="product-details__toggle button button--secondary"
-                data-clamp-toggle
-                data-more="{{ 'sections.product_details.show_all' | t }}"
-                data-less="{{ 'sections.product_details.show_less' | t }}"
-                aria-expanded="false"
-              >
-                {{- 'sections.product_details.show_all' | t -}}
-              </button>
-            {%- endif -%}
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-
-      {%- if has_specs -%}
-        <div
-          class="product-tabs__panel"
-          role="tabpanel"
-          id="Panel-specs-{{ section.id }}"
-          aria-labelledby="Tab-specs-{{ section.id }}"
-          {% if has_description %}
-            hidden
-          {% endif %}
-        >
-          {{ specs }}
-        </div>
-      {%- endif -%}
-    </product-tabs>
+    </div>
 
     {%- comment -%} The page's base scheme (paper): a tint barely reads on the linen band. {%- endcomment -%}
     {%- assign paper_scheme = settings.color_schemes | first -%}
@@ -126,13 +71,11 @@
       {%- render 'product-buy-proxy', product: product, mode: 'box' -%}
       {%- if deep_page != blank -%}
         <span class="product-details__aside-label">{{ 'sections.product_details.further_reading' | t }}</span>
-        <a href="{{ deep_page.url }}" class="product-details__article">{{ deep_page.title }}</a>
+        <a href="{{ deep_page.url }}" class="product-details__link">{{ deep_page.title }}</a>
       {%- endif -%}
       {%- if collection != blank -%}
         <span class="product-details__aside-label">{{ 'sections.product_details.collection' | t }}</span>
-        <a href="{{ collection.url }}" class="product-details__collection button button--secondary">
-          {{- collection.title -}}
-        </a>
+        <a href="{{ collection.url }}" class="product-details__link">{{ collection.title | split: ' | ' | first }}</a>
       {%- endif -%}
     </aside>
   </div>

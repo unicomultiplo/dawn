@@ -44,6 +44,7 @@
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-buy-proxy.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-swatch-state.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-short-description.js' | asset_url }}" defer="defer"></script>
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -94,17 +95,11 @@
                 {%- when '@app' -%}
                   {% render block %}
                 {%- when 'qty_disclaimer' -%}
-                  <div id="qty-disclaimer-{{ section.id }}" class="qty-disclaimer" {{ block.shopify_attributes }}>
-                    {% if product.selected_or_first_available_variant.inventory_quantity <= 0 %}
-                      {% if product.metafields.custom.banner-spedizione-in-gg != blank %}
-                        {% assign days_to_add = product.metafields.custom.banner-spedizione-in-gg | plus: 0 %}
-                        {% assign seconds_to_add = days_to_add | times: 86400 %}
-                        {% assign future_date = 'now' | date: '%s' | plus: seconds_to_add | date: '%d/%m/%Y' %}
-
-                        <p>{{- 'icon-truck.svg' | inline_asset_content -}}Spedito dopo il {{ future_date }}</p>
-                      {% endif %}
-                    {% endif %}
+                  <div id="qty-disclaimer-{{ section.id }}" class="qty-disclaimer" role="status" {{ block.shopify_attributes }}>
+                    {%- render 'shipping-notice', product: product -%}
                   </div>
+                {%- when 'short_description' -%}
+                  {%- render 'product-short-description', product: product, block: block -%}
                 {%- when 'trust' -%}
                   {%- render 'product-trust', product: product -%}
                 {%- when 'variant_sku' -%}
@@ -582,7 +577,7 @@
                   {%- unless product.available -%}
                     {%- assign similar_collection = product.collections | sort: 'products_count' | first -%}
                     {%- if similar_collection != blank -%}
-                      <a href="{{ similar_collection.url }}" class="product__similar button button--secondary button--full-width">
+                      <a href="{{ similar_collection.url }}" class="product__similar button button--full-width">
                         {{- 'products.product.similar_products' | t -}}
                       </a>
                     {%- endif -%}
@@ -854,6 +849,11 @@
     {
       "type": "qty_disclaimer",
       "name": "Quantity disclaimer",
+      "limit": 1
+    },
+    {
+      "type": "short_description",
+      "name": "Short description",
       "limit": 1
     },
     {

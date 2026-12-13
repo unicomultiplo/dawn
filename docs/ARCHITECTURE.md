@@ -402,6 +402,19 @@ checkout, else the worktree's directory name.
   by ID, and the edit button must stay the first `[aria-expanded]` in its `[data-address]` for Annulla.
 - Preview them logged in on the real domain (see PREVIEW.md); the local proxy refuses customer logins.
 
+### D19 — Our own icons are a separate set: `assets/um-icon-*.svg`
+
+- Dawn's `icon-*.svg` are filled 20px outlines that look muddy when small and don't sit well beside line icons. New
+  interface icons go in our set. Never edit a Dawn icon, and never paste an `<svg>` into Liquid, CSS or JS.
+- One file per icon, named after the drawing, not its use (`um-icon-truck`, not `um-icon-delivery`). `assets/` can't
+  have subfolders, so the prefix is what separates the set.
+- Every file starts with the same root: `class="um-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`. Keep the drawing within 2–22.
+- Render with `{{ 'um-icon-truck.svg' | inline_asset_content }}`. No wrapper snippet: a literal file name lets
+  `npm run check` catch a missing icon. `.um-icon` in `base.css` sets 20px; a component overrides only size, and the
+  colour comes from its text. The files carry no `icon` class, so Dawn's `.icon` rules don't reach them.
+- Dawn's own components keep Dawn's icons. Don't mix both sets in one list.
+
 ---
 
 ## 3. Known drift & cleanup backlog
@@ -463,7 +476,8 @@ snippets/    44 files. card-product.liquid is the product card design (~929 line
              shogun-*.liquid = auto-generated, do not edit
 blocks/      ai_gen_block_f52c25c.liquid
 assets/      flat, no build step. base.css (global + brand tokens),
-             component-*.css, section-*.css, template-*.css, ~90 icon-*.svg
+             component-*.css, section-*.css, template-*.css, ~90 Dawn icon-*.svg,
+             um-icon-*.svg = our own icon set (D19)
              global.js + per-feature JS loaded by the section that needs it
 templates/   85 + 7 customer. JSON = merchandising, theme-editor owned
 scripts/     dev.mjs (npm run dev), checkout.mjs (port/session per checkout), wt.mjs

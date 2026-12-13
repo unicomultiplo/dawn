@@ -27,6 +27,10 @@
           "type": "variant_sku",
           "settings": {}
         },
+        "short_description": {
+          "type": "short_description",
+          "settings": {}
+        },
         "price_XLK3Aj": {
           "type": "price",
           "settings": {}
@@ -155,10 +159,11 @@
         "custom_liquid_xJQknK",
         "title",
         "price_XLK3Aj",
+        "short_description",
         "custom_liquid_W3qmEe",
-        "qty_disclaimer_6icb8M",
         "glo_color_swatch_variant_image_product_swatches_detail_FpE3Un",
         "variant_picker",
+        "qty_disclaimer_6icb8M",
         "quantity_selector",
         "buy_buttons",
         "trust_8Kd2Qp",
@@ -187,7 +192,7 @@
         "gallery_layout": "thumbnail_slider",
         "mobile_thumbnails": "show",
         "media_position": "left",
-        "image_zoom": "none",
+        "image_zoom": "lightbox",
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 36,
@@ -201,9 +206,9 @@
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "Altre idee perfette insieme a {{ product.title }}",
+        "heading": "Altre idee da abbinare",
         "heading_size": "h2",
-        "products_to_show": 10,
+        "products_to_show": 5,
         "columns_desktop": 5,
         "columns_mobile": "2",
         "color_scheme": "scheme-1",
@@ -262,24 +267,15 @@
             "vertical_alignment": "flex-start",
             "section_padding_top": 40,
             "section_padding_bottom": 40,
-            "section_padding_horizontal": 84,
-            "heading_size": 38,
+            "section_padding_horizontal": 0,
             "text_size": 16,
             "text_spacing": 16,
             "text_color": "#121212",
             "image_border_color": "#121212",
             "button_primary_label": "Scopri il Designer",
-            "button_primary_bg": "#000000",
-            "button_primary_color": "#ffffff",
             "show_secondary_button": true,
             "button_secondary_label": "Scopri tutti i prodotti {{ closest.product.metafields.custom.approfondimentodesigner.value.nome.value }}",
             "button_secondary_link": "",
-            "button_secondary_bg": "#000000",
-            "button_secondary_color": "#ffffff",
-            "button_secondary_border": "#121212",
-            "button_text_size": 14,
-            "button_padding_vertical": 12,
-            "button_padding_horizontal": 24,
             "button_spacing": 24
           },
           "blocks": {}
@@ -294,8 +290,8 @@
   "order": [
     "main",
     "product_details",
+    "17854038226507317e",
     "related-products",
-    "179381807897478496",
-    "17854038226507317e"
+    "179381807897478496"
   ]
 }

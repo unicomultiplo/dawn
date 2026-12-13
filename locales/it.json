@@ -117,6 +117,15 @@
   },
   "products": {
     "product": {
+      "shipping_notice": {
+        "title": "Spedito dopo il {{ day }} {{ month }}",
+        "text": "Consegna nei giorni successivi.",
+        "months": "gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre"
+      },
+      "short_description": {
+        "read_all": "Leggi tutto",
+        "show_less": "Mostra meno"
+      },
       "trust": {
         "shipping_over": "Spedizione gratuita sopra {{ amount }}",
         "shipping_free": "Spedizione gratuita",
@@ -299,12 +308,9 @@
     "product_details": {
       "heading": "Scopri di più su {{ title }}",
       "further_reading": "Approfondisci",
-      "tabs_label": "Dettagli prodotto",
-      "description": "Descrizione",
-      "specs": "Caratteristiche",
-      "show_all": "Mostra tutto",
+      "read_more": "Continua a leggere",
       "show_less": "Mostra meno",
-      "collection": "Tutta la collezione"
+      "collection": "Vedi anche"
     },
     "header": {
       "announcement": "Annuncio",

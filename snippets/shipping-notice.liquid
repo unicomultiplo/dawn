@@ -1,0 +1,27 @@
+{%- comment -%}
+  "Spedito dopo il 23 dicembre", for products on sale that do not ship right away.
+  product-buy-proxy.js copies the title next to the other add-to-cart buttons.
+  Usage: {% render 'shipping-notice', product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign days = product.metafields.custom.banner-spedizione-in-gg
+-%}
+{%- if variant.available and variant.inventory_quantity <= 0 and days != blank -%}
+  {%- liquid
+    assign seconds = days | plus: 0 | times: 86400
+    assign ship_date = 'now' | date: '%s' | plus: seconds
+    assign month_index = ship_date | date: '%-m' | minus: 1
+    assign months = 'products.product.shipping_notice.months' | t | split: ','
+    assign ship_day = ship_date | date: '%-d'
+  -%}
+  <div class="shipping-notice">
+    {{- 'um-icon-truck.svg' | inline_asset_content -}}
+    <div>
+      <p class="shipping-notice__title">
+        {{- 'products.product.shipping_notice.title' | t: day: ship_day, month: months[month_index] -}}
+      </p>
+      <p class="shipping-notice__text">{{ 'products.product.shipping_notice.text' | t }}</p>
+    </div>
+  </div>
+{%- endif -%}

@@ -51,6 +51,9 @@ admin, don't count toward the 20-theme limit, and expire after ~7 days idle.
   edits.**
 - Restart after `{% schema %}` changes — section rendering can get out of sync,
   and a stale render is not worth debugging.
+- Every page answers 500 "Failed to Upload Theme Files" after adding a block type and using it in a
+  template in one go: the template uploaded before the section that defines the block. `touch` the
+  template once the section has synced; no restart needed.
 - **Never run `theme dev --theme <id>` yourself.** Without a TTY it skips the
   live-theme confirmation; `npm run dev` is the guarded entry point.
 - Previews load the store's analytics and GTM, so agent previews can register as

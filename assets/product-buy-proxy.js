@@ -10,11 +10,19 @@ class ProductBuyProxy extends HTMLElement {
     this.unsubscribe = subscribe(PUB_SUB_EVENTS.variantChange, ({ data }) => this.sync(data.variant));
     this.sync();
     this.watchMainButton();
+    // Keeps --buy-bar-height right from page load, before the bar first shows, and when the variant line changes its height.
+    if (this.dataset.mode === 'bar') {
+      this.resizeObserver = new ResizeObserver(() =>
+        document.documentElement.style.setProperty('--buy-bar-height', `${this.offsetHeight}px`)
+      );
+      this.resizeObserver.observe(this);
+    }
   }
 
   disconnectedCallback() {
     this.unsubscribe?.();
     this.observer?.disconnect();
+    this.resizeObserver?.disconnect();
     document.body.classList.remove('buy-bar-visible');
   }
 
@@ -27,6 +35,11 @@ class ProductBuyProxy extends HTMLElement {
       this.update();
       this.button.firstElementChild.textContent = main.querySelector('span')?.textContent.trim();
     }
+    // Every way to buy shows the shipping date: the bar lets a phone buy without scrolling past the notice.
+    this.querySelector('.buy-proxy__shipping span').textContent =
+      this.info.querySelector('.shipping-notice__title')?.textContent.trim() ?? '';
+    const name = this.querySelector('.buy-proxy__variant');
+    if (name && variant) name.textContent = variant.options.join(' / ');
     const src = variant?.featured_media?.preview_image?.src;
     if (this.image && src) {
       const url = new URL(src, location.href);
@@ -35,31 +48,31 @@ class ProductBuyProxy extends HTMLElement {
     }
   }
 
-  // Visible only once the main button has scrolled away, and never while sold out, so it never duplicates the button.
+  // Box: once the main button has scrolled away. Bar: whenever it is off screen, above or below. Never while sold out.
   update() {
     const show = Boolean(this.scrolledPast) && !this.button.disabled;
     this.classList.toggle('is-visible', show);
     this.inert = !show;
     if (this.dataset.mode !== 'bar') return;
-    if (show) document.documentElement.style.setProperty('--buy-bar-height', `${this.offsetHeight}px`);
     document.body.classList.toggle('buy-bar-visible', show);
   }
 
   watchMainButton() {
     const main = this.info.querySelector('button[name="add"]');
     if (!main) return;
-    // The box counts the button as gone once it slides under the sticky header; the bar, at the viewport top.
+    // The box counts the button as gone once it slides under the sticky header; the bar, once it is off screen.
     const header = getComputedStyle(document.documentElement).getPropertyValue('--header-height');
-    const top = this.dataset.mode === 'box' ? parseFloat(header) || 0 : 0;
+    const bar = this.dataset.mode === 'bar';
+    const top = bar ? 0 : parseFloat(header) || 0;
     this.observer?.disconnect();
-    // Root extends far below the viewport, so a jump from below the button to above it (anchor, restored scroll)
+    // Box: root extends far below the viewport, so a jump from below the button to above it (anchor, restored scroll)
     // still changes state and fires; with the plain viewport the bar stayed hidden.
     this.observer = new IntersectionObserver(
       ([entry]) => {
-        this.scrolledPast = !entry.isIntersecting && entry.boundingClientRect.top < top;
+        this.scrolledPast = !entry.isIntersecting && (bar || entry.boundingClientRect.top < top);
         this.update();
       },
-      { rootMargin: `-${top}px 0px 100000px 0px` }
+      { rootMargin: bar ? '0px' : `-${top}px 0px 100000px 0px` }
     );
     this.observer.observe(main);
   }
