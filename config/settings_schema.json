@@ -1305,6 +1305,13 @@
     "settings": [
       {
         "type": "text",
+        "id": "whatsapp_number",
+        "default": "390733810100",
+        "label": "t:settings_schema.social-media.settings.whatsapp_number.label",
+        "info": "t:settings_schema.social-media.settings.whatsapp_number.info"
+      },
+      {
+        "type": "text",
         "id": "social_facebook_link",
         "label": "t:settings_schema.social-media.settings.social_facebook_link.label",
         "placeholder": "t:settings_schema.social-media.settings.social_facebook_link.info"

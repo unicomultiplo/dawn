@@ -243,6 +243,10 @@
     "social-media": {
       "name": "Social media",
       "settings": {
+        "whatsapp_number": {
+          "label": "WhatsApp number",
+          "info": "Digits with country code, e.g. 390733810100. Empty = hide the WhatsApp button."
+        },
         "header": {
           "content": "Social accounts"
         },

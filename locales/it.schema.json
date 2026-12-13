@@ -53,6 +53,10 @@
     "social-media": {
       "name": "Social media",
       "settings": {
+        "whatsapp_number": {
+          "label": "Numero WhatsApp",
+          "info": "Cifre con prefisso internazionale, es. 390733810100. Vuoto = nasconde il pulsante WhatsApp."
+        },
         "social_twitter_link": {
           "label": "X / Twitter",
           "info": "https://x.com/shopify"

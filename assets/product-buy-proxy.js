@@ -65,6 +65,7 @@ class ProductBuyProxy extends HTMLElement {
     const bar = this.dataset.mode === 'bar';
     const top = bar ? 0 : parseFloat(header) || 0;
     this.observer?.disconnect();
+    // Bar: stays until the main button is 108px up, clear of the WhatsApp button that drops to the corner (16 + 48 + 44).
     // Box: root extends far below the viewport, so a jump from below the button to above it (anchor, restored scroll)
     // still changes state and fires; with the plain viewport the bar stayed hidden.
     this.observer = new IntersectionObserver(
@@ -72,7 +73,7 @@ class ProductBuyProxy extends HTMLElement {
         this.scrolledPast = !entry.isIntersecting && (bar || entry.boundingClientRect.top < top);
         this.update();
       },
-      { rootMargin: bar ? '0px' : `-${top}px 0px 100000px 0px` }
+      { rootMargin: bar ? '0px 0px -108px 0px' : `-${top}px 0px 100000px 0px` }
     );
     this.observer.observe(main);
   }
