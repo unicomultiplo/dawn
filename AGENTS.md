@@ -24,6 +24,7 @@ Three docs, in the order you'll want them:
 | --- | --- |
 | **[`docs/PREVIEW.md`](docs/PREVIEW.md)** | How to run and *see* the theme. Start here for any visual work. |
 | **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** | Why the theme is built this way. Read before structural changes. |
+| **[`docs/IMAGES.md`](docs/IMAGES.md)** | Runbook for `npm run images`: upscaling product photos and publishing them to the shop. |
 | **[`README.md`](README.md)** | Upstream Dawn's readme, kept unmodified on purpose. Not about this store. |
 
 ---
@@ -43,14 +44,21 @@ A committed `PreToolUse` hook blocks the unsafe forms, and `npm install` pins
 upstream stays allowed — Dawn syncs need it. See
 [ARCHITECTURE.md D14](docs/ARCHITECTURE.md#d14--upstream-is-fetch-only-prs-go-to-unicomultiplodawn).
 
-**Never publish to live.** No npm script does, deliberately. Publishing happens in
-the Shopify admin, or via an explicit
+**Never publish to live.** No npm script publishes the *theme*, deliberately.
+Publishing happens in the Shopify admin, or via an explicit
 `npm run shopify -- theme push -e production --theme <id>` — and only after
 confirming with the user. `npm run dev` and `npm run push` are safe: `dev` uses one
 hidden development theme per checkout, `push` an unpublished theme.
 **Product sizes, capacity, material or designer wrong or missing?** Use `npm run specs`; read
 [D22](docs/ARCHITECTURE.md#d22--product-spec-fields-are-filled-from-the-descriptions) first.
 **Ask the user before every `npm run specs -- apply|restore --confirm`**: it writes to the live shop.
+
+The one script that can change the live shop is `npm run images`, and only with
+`--confirm`: `images publish [product]` replaces product image files, `images
+restore <product>` puts the originals back. Both print what they would change when
+run without the flag. Read [`docs/IMAGES.md`](docs/IMAGES.md) before using it.
+**Ask the user before every `--confirm` run**, each time — a previous yes doesn't
+carry over ([D21](docs/ARCHITECTURE.md#d21--product-images-are-upscaled-locally-originals-kept-in-a-private-repo)).
 
 **`npm run pull` overwrites local files** with whatever is on the live theme.
 Confirm before running it, especially on a dirty tree.
