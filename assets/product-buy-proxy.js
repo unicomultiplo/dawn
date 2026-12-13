@@ -30,8 +30,7 @@ class ProductBuyProxy extends HTMLElement {
     this.linked = [...this.info.querySelectorAll('a.option-choice[aria-current] .option-choice__label')].map((el) =>
       el.textContent.trim()
     );
-    this.variantText = name.textContent.trim();
-    name.textContent = [...this.linked, this.variantText].filter(Boolean).join(' / ');
+    name.textContent = [...this.linked, name.textContent.trim()].filter(Boolean).join(' / ');
     if (!this.info.querySelector('product-options')) {
       this.querySelector('a.buy-proxy__info').removeAttribute('href');
       this.querySelector('.visually-hidden').remove();

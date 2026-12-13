@@ -292,9 +292,9 @@ Products: `seletti-hybrid-tazze-da-te` (variants, long description, specs), `bit
 `joseph-joseph-ceppo-coltelli-con-forbici`, `brabantia-appendiabiti-linn`
 
 Options selector (D25): `2465-seletti-kintsugi-piatto-piano-piccolo` (linked products plus variants),
-`vanilla-fly-cuscino-velluto-retro-velluto-arctic-dusk` (24 linked, "Mostra tutte"), `4177-knindustrie-700-posto-tavola-set-4-posate`
-(text chips with prices), `rollink-flex-vega-valigia-gialla` (sold out). `5430-seletti-diesel-piatti-classic-on-acid` has "Completa con",
-the easiest way to reach the quick-add popup: the main collection pages show no quick-add button.
+`vanilla-fly-cuscino-velluto-retro-velluto-arctic-dusk` (over 12 linked, "Mostra tutte"), `4177-knindustrie-700-posto-tavola-set-4-posate`
+(text chips with prices). `5430-seletti-diesel-piatti-classic-on-acid` has "Completa con", the easiest way to reach the quick-add popup:
+most collection pages show no quick-add button.
 
 Collections: `cucina-e-tavola-piatti`, `cucina-e-tavola-bicchieri-e-calici`,
 `cucina-e-tavola-posate`, `seletti`, `brandani`, `knindustrie`, `bitossi-home`,
