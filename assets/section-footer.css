@@ -484,6 +484,11 @@
   .policies li a {
     padding: 0;
   }
+
+  /* Lifts the last row of links clear of the floating WhatsApp button. */
+  .footer__copyright {
+    padding-bottom: 2rem;
+  }
 }
 @keyframes animateLocalization {
   0% {

@@ -498,7 +498,20 @@ approve, and the redirect to `http://127.0.0.1:13387/auth/callback?code=…` wil
 URL and replay it with `curl` on the PC. The waiting CLI takes the code and finishes. The callback port is
 fixed at 13387 and the window times out after a few minutes.
 
-### D24 — GLO is the editor, the theme is the display
+### D24 — Cookie preferences open from a footer link, not iubenda's floating button
+
+The link in `sections/footer.liquid` is how visitors change or withdraw consent, which the
+[Garante guidelines](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876) ask for in the footer.
+It renders on every page, whatever the footer's `show_policy` setting says. Don't remove or hide it.
+
+- iubenda binds the click by class when it starts, so the link must be in the server-rendered HTML; one added later by JS
+  does nothing. `iubenda-advertising-preferences-link` is there because TCF is on.
+- iubenda itself loads from Google Tag Manager (`GTM-MCQJZCK`), not the theme. The floating button is turned off there,
+  with `floatingPreferencesButtonDisplay: false`, and only once this link is live.
+- The `.iubenda-tp-btn` rules in `section-main-product.css` keep the button off the mobile buy bar until then. Delete
+  them after the Tag Manager change.
+
+### D25 — GLO is the editor, the theme is the display
 
 The GLO app stays the merchants' editor for linked products, but its storefront display is off: its two app blocks are
 out of `templates/product.json` and its app embed is disabled in `config/settings_data.json`. **The embed must stay
@@ -510,7 +523,7 @@ fallback, 20 per page). `shop.metafields.globo.options` gives each variant optio
 A group is skipped when fewer than 2 members are published (a deleted member matches nothing in either lookup) or when
 an identical member set was already drawn (signatures are delimited, so a group inside a larger one still draws). Linked rows stay outside `variant-selects`, which `product-info.js` replaces on every variant change;
 `assets/product-options.js` keeps the "show all" state and the scroll position across a link.
-`variant_pills_*` and the block's `swatch_shape` no longer affect this selector (only its dropdown); the choices use
+`variant_pills_*` no longer affects anything and the block's `swatch_shape` only its dropdown; the choices use
 `--radius-thumb` and a 10 % border. A member whose stored handle has drifted is missing on pages that lack the GLO product
 metafield; re-saving the group in GLO fixes it.
 
@@ -558,7 +571,7 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 
 17. 34 format-only divergences ([D11](#d11-dont-reformat-vendored-dawn-files)).
 18. All 30 Dawn buyer locales + 21 schema locales retained for a single-language store.
-19. Dead after D24, left for Dawn syncs: the `--pill` and `--swatch` rules and `.label-unavailable` in `component-product-variant-picker.css`, and the locale key `variant_sold_out_or_unavailable`.
+20. Dead after D25, left for Dawn syncs: the `--pill` and `--swatch` rules and `.label-unavailable` in `component-product-variant-picker.css`, and the locale key `variant_sold_out_or_unavailable`.
 
 **Historical curiosity:** `templates/robots.txt.liquid` blocks `/catalogsearch/` — a **Magento** URL pattern, left over from a pre-Shopify migration.
 
