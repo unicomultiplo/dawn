@@ -284,7 +284,7 @@ function compare(p, ex, labels, dropped) {
       const changes = old !== null && Math.abs(old - got.value) < 0.05 ? [] : [{ key, from: cur(key), to: measure(got.value, 'CENTIMETERS') }];
       if (move) changes.push({ key: 'custom.altezza_2', from: height, to: null });
       // Reassigning the text's own numbers when it names no axis is a guess, not a clear value.
-      const swapped = !ex.flat && old !== null && /\d\s*(cm|mm)?\.?\s*[x×]\s*\d/i.test(got.quote) && hasNumber(got.quote, old, [1, 0.1, 100]);
+      const swapped = old !== null && /\d\s*(cm|mm)?\.?\s*[x×]\s*\d/i.test(got.quote) && hasNumber(got.quote, old, [1, 0.1, 100]);
       const doubt = ex.doubt?.dims || (swapped ? 'same numbers in another order, axes not named' : '');
       if (changes.length) add(changes, { ...got, doubt, diff: old === null ? 0 : Math.abs(old - got.value) / Math.max(old, got.value) });
     }
@@ -297,8 +297,10 @@ function compare(p, ex, labels, dropped) {
   }
 
   const materials = list(ex.material).filter(([label, quote]) => labels.has(norm(label)) && where(p, quote));
-  const ids = [...new Set(materials.map(([label]) => labels.get(norm(label)).id))];
   const stored = JSON.parse(cur('shopify.material') ?? '[]');
+  // "vetro" must not replace a stored "Vetro Borosilicato": keep the more specific one.
+  const specific = (id) => stored.find((s) => within(words(names.get(id)), words(names.get(s) ?? ''))) ?? id;
+  const ids = [...new Set(materials.map(([label]) => specific(labels.get(norm(label)).id)))];
   // All of them already stored: the text is silent on the others, leave them.
   if (ids.some((id) => !stored.includes(id))) {
     const partial = stored.length && list(ex.unmatched).length ? `also says "${ex.unmatched.join(', ')}", which has no label` : '';
