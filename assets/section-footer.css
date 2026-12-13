@@ -49,6 +49,13 @@
   border-top: 0;
 }
 
+/* Keeps the last links clear of the floating WhatsApp button (phones: below). */
+@media screen and (min-width: 750px) and (max-width: 1279px) {
+  .footer__content-bottom {
+    padding-bottom: 2.4rem;
+  }
+}
+
 .footer__content-bottom-wrapper {
   display: flex;
   width: 100%;
@@ -60,6 +67,7 @@
     padding-top: 0;
     padding-left: 0;
     padding-right: 0;
+    padding-bottom: 5.6rem; /* WhatsApp button, as above */
     row-gap: 1.5rem;
   }
 

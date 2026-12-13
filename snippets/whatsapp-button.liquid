@@ -1,0 +1,18 @@
+{%- assign wa_number = settings.whatsapp_number | remove: ' ' | remove: '+' -%}
+{%- if wa_number != blank -%}
+  {%- if template.name == 'product' -%}
+    {%- capture wa_text -%}{{ 'general.whatsapp.message_product' | t }} {{ product.title }} {{ shop.url }}{{ product.url }}{%- endcapture -%}
+  {%- else -%}
+    {%- assign wa_text = 'general.whatsapp.message' | t -%}
+  {%- endif -%}
+  <a
+    class="whatsapp-button"
+    href="https://wa.me/{{ wa_number }}?text={{ wa_text | url_encode | replace: '+', '%20' }}"
+    target="_blank"
+    rel="noopener"
+    aria-label="{{ 'general.whatsapp.label' | t }}"
+    onclick="window.gtag && gtag('event', 'whatsapp_click')"
+  >
+    {{- 'um-icon-whatsapp.svg' | inline_asset_content -}}
+  </a>
+{%- endif -%}

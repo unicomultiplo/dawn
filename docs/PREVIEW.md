@@ -190,7 +190,7 @@ The session persists that consent, so it only happens once per machine.
 `npm run shot` does it automatically.
 
 **A WhatsApp widget sits bottom-right** on every page and will appear in
-full-page screenshots. It's an app embed, not theme code.
+full-page screenshots. It's theme code (`snippets/whatsapp-button.liquid`, [D20](ARCHITECTURE.md#d20--the-whatsapp-button-is-a-theme-snippet)).
 
 **Some third-party app scripts and analytics misbehave through the local proxy.**
 Console noise from them is expected and not your bug.

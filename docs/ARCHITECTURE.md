@@ -410,10 +410,16 @@ checkout, else the worktree's directory name.
   have subfolders, so the prefix is what separates the set.
 - Every file starts with the same root: `class="um-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`. Keep the drawing within 2–22.
+  Brand logos are the exception: they keep their official solid drawing with `fill="currentColor"` (`um-icon-whatsapp`),
+  because redrawn as a thin line they stop being recognisable.
 - Render with `{{ 'um-icon-truck.svg' | inline_asset_content }}`. No wrapper snippet: a literal file name lets
   `npm run check` catch a missing icon. `.um-icon` in `base.css` sets 20px; a component overrides only size, and the
   colour comes from its text. The files carry no `icon` class, so Dawn's `.icon` rules don't reach them.
 - Dawn's own components keep Dawn's icons. Don't mix both sets in one list.
+
+### D20 — The WhatsApp button is a theme snippet
+
+`snippets/whatsapp-button.liquid` replaces the third-party app. The number is the theme setting `whatsapp_number` (empty hides the button); clicks go to GA4 as `whatsapp_click`. Keep the app embed disabled in `config/settings_data.json`, or two buttons show. `z-index: 2` is deliberate: below the header group (3), filter drawer (100) and cart drawer (1000), above page content; on mobile product pages it rides above the buy bar by `translate`.
 
 ---
 
