@@ -12,7 +12,7 @@
   {%- render 'product-linked-options', product: product -%}
 {%- endcapture -%}
 {%- unless linked_rows == blank and product.has_only_default_variant -%}
-<product-options class="product-options" {{ block.shopify_attributes }}>
+<product-options id="ProductOptions-{{ section.id }}" class="product-options" {{ block.shopify_attributes }}>
   {{ linked_rows }}
   {%- unless product.has_only_default_variant -%}
   <variant-selects

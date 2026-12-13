@@ -70,6 +70,9 @@ if (!customElements.get('quick-add-modal')) {
         const pickupAvailability = productElement.querySelector('pickup-availability');
         if (pickupAvailability) pickupAvailability.remove();
 
+        // It binds to the host page's product-info, so in the popup it would buy the host product.
+        productElement.querySelector('product-buy-proxy')?.remove();
+
         const productModal = productElement.querySelector('product-modal');
         if (productModal) productModal.remove();
 

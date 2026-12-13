@@ -116,8 +116,13 @@ product-recommendations.is-accordion + .accordion {
 }
 
 .complementary-products__container .quick-add__submit {
-  padding: 1.5rem 0;
-  min-height: inherit;
+  padding: 1.5rem 1.2rem;
+  min-height: 4.4rem;
+}
+
+product-recommendations:not(.is-accordion) .accordion__title {
+  font-size: 1.6rem;
+  color: rgb(var(--color-foreground));
 }
 
 .complementary-products__container .quick-add__submit .icon-plus {

@@ -336,19 +336,7 @@ quick-add-modal .page-width {
 }
 
 quick-add-modal .product__title > h1 {
-  display: none;
-}
-
-quick-add-modal .product__title > a {
-  display: block;
-  text-decoration: none;
-}
-
-quick-add-modal .product__title > a:hover {
-  color: rgb(var(--color-foreground));
-  text-decoration: underline;
-  text-underline-offset: 0.2rem;
-  text-decoration-thickness: 0.3rem;
+  font-size: 2rem;
 }
 
 quick-add-modal .product-form__buttons {

@@ -59,21 +59,26 @@
 
     assign titles = members | map: 'title'
     assign common = ''
-    assign first_words = titles.first | downcase | split: ' '
-    for word in first_words
-      assign in_all = true
+    assign lead = ''
+    assign all_words = titles | join: ' ' | downcase | split: ' ' | uniq
+    for word in all_words
+      assign count = 0
       for title in titles
         assign words = title | downcase | split: ' '
-        unless words contains word
-          assign in_all = false
-          break
-        endunless
+        if words contains word
+          assign count = count | plus: 1
+        endif
       endfor
-      if in_all
+      assign count_x10 = count | times: 10
+      assign size_x7 = titles.size | times: 7
+      if count == titles.size
         assign common = common | append: word | append: '~'
+      elsif count_x10 >= size_x7
+        assign lead = lead | append: word | append: '~'
       endif
     endfor
     assign common = common | split: '~'
+    assign lead = lead | split: '~'
 
     assign legend = group.option_name | strip | append: '~' | remove: ':~' | remove: '~'
     assign legend_id = 'linked-' | append: group_id | append: '-' | append: section.id
@@ -84,11 +89,21 @@
       {%- liquid
         assign label = '~'
         assign title_words = member.title | split: ' '
+        assign leading = true
         for word in title_words
           assign lower = word | downcase
-          unless common contains lower
+          if common contains lower
+            if lower == '-'
+              assign leading = false
+            endif
+          elsif leading and lead contains lower
+            if lower == '-'
+              assign leading = false
+            endif
+          else
+            assign leading = false
             assign label = label | append: ' ' | append: word
-          endunless
+          endif
         endfor
         assign label = label | append: ' ~' | remove: '~ - ' | remove: ' - ~' | remove: '~' | strip | default: member.title
         if member.id == product.id

@@ -2392,7 +2392,17 @@ input:focus-visible + .option-choice {
 
   /* Compare-at and sale price stay on one line; the button gives way instead. */
   .buy-proxy--bar .buy-proxy__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     min-width: min-content;
+    min-height: 4.4rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  product-options {
+    scroll-margin-top: calc(var(--header-height, 0px) + 1.6rem);
   }
 
   /* A strip along the bar's top edge. */
@@ -2417,6 +2427,11 @@ input:focus-visible + .option-choice {
     color: rgba(var(--color-foreground), 0.7);
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .buy-proxy__info[href] .buy-proxy__variant {
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
   }
 
   .buy-proxy__variant:empty {
