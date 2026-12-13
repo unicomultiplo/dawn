@@ -261,7 +261,7 @@ function compare(p, ex, labels, dropped) {
     // Unseen overwrites are only for numbers the description itself states.
     const why = doubt || (filled && src === 'other' ? 'only in the title or short description' : '');
     const shown = changes.map((c) => ({ field: FIELDS[c.key][0], from: show(c.key, c.from), to: show(c.key, c.to) }));
-    rows.push({ pid: p.id, handle: p.handle, title: p.title, image: p.image, quote, why, score: filled ? diff : -1, shown, changes });
+    rows.push({ pid: p.id, handle: p.handle, title: p.title, image: p.image, text: why ? [p.short, p.text].filter(Boolean).join('\n') : undefined, quote, why, score: filled ? diff : -1, shown, changes });
   };
   /** A number from the model, only when its quote really is in the text. */
   const checked = (pair, factors) => {
@@ -307,7 +307,8 @@ function compare(p, ex, labels, dropped) {
     add([{ key: 'shopify.material', from: cur('shopify.material'), to: JSON.stringify(ids) }], {
       quote: materials.map((m) => m[1]).join(' / '),
       src: materials.every((m) => where(p, m[1]) === 'desc') ? 'desc' : 'other',
-      doubt: ex.doubt?.material || partial,
+      // Text rarely lists every material, so it is no proof that a stored one is wrong.
+      doubt: ex.doubt?.material || partial || (stored.every((s) => ids.some((id) => within(words(names.get(s) ?? s), words(names.get(id))))) ? '' : 'would remove a stored material'),
     });
   }
 
