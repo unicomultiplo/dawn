@@ -1822,8 +1822,7 @@ media-gallery .product__media-list .product-media-container .deferred-media__pos
   margin-top: 2.4rem;
 }
 
-.product__info-container > variant-selects,
-.product__info-container > [id*='glo_color_swatch'] {
+.product__info-container > product-options {
   margin-top: 2.8rem;
 }
 
@@ -2241,7 +2240,7 @@ product-options {
   opacity: 0.7;
 }
 
-.option-choice--out {
+.option-choice--out > * {
   opacity: 0.45;
 }
 
@@ -2255,6 +2254,18 @@ input:checked + .option-choice--text,
 .option-choice--photo[aria-current] img,
 input:checked + .option-choice--photo img {
   border-color: rgb(var(--color-foreground));
+  opacity: 1;
+}
+
+a.option-choice[aria-current] {
+  cursor: default;
+}
+
+@media (forced-colors: active) {
+  .option-choice[aria-current] .option-choice__label,
+  input:checked + .option-choice .option-choice__label {
+    text-decoration: underline;
+  }
 }
 
 .option-choice:focus-visible,

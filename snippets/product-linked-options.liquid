@@ -110,7 +110,9 @@
       -%}
       <span class="product-options__item"{% if forloop.index0 >= limit and forloop.index0 != selected_at %} data-extra{% endif %}>
         <a
-          href="{{ member.url }}"
+          {% unless member.id == product.id %}
+            href="{{ member.url }}"
+          {% endunless %}
           class="option-choice option-choice--{% if tiles %}photo{% else %}text{% endif %}{% unless member.available %} option-choice--out{% endunless %}"
           {% if member.id == product.id %}
             aria-current="page"
@@ -128,7 +130,7 @@
     {%- endfor -%}
   {%- endcapture -%}
   <div class="product-form__input product-options__row" role="group" aria-labelledby="{{ legend_id }}">
-    <span class="form__label" id="{{ legend_id }}">{{ legend }}: {{ current_label | escape }}</span>
+    <span class="form__label" id="{{ legend_id }}">{{ legend | escape }}: {{ current_label | escape }}</span>
     {{ items }}
     {%- if members.size > 12 -%}
       <button type="button" class="product-options__more option-choice option-choice--text">

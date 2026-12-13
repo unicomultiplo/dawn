@@ -14,7 +14,7 @@ if (!customElements.get('product-options')) {
             return;
           }
 
-          const link = event.target.closest('a.option-choice');
+          const link = event.target.closest('a.option-choice[href]');
           if (!link || event.ctrlKey || event.metaKey || event.shiftKey || this.closest('quick-add-modal')) return;
           sessionStorage.setItem(KEY, `${link.pathname}|${window.scrollY}`);
         });

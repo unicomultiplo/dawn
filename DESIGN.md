@@ -182,7 +182,7 @@ The system is completely flat. Every shadow setting in the theme editor (buttons
 
 ## Shapes
 
-The shape language is soft at the edges and square at the centre. Buttons have 8px corners; other controls (inputs, variant pills, quantity selectors) have 6px, and badges are full pills (40px). This is the friendly note the system relies on. Product cards are almost square (2px), and media, collection cards, blog cards and text boxes are square (0). Interface panels take 12px (`--radius-panel`): the header dropdown, the search panel, the cart and account summary panels, info boxes, address cards, the add-address panel and the product page's photo frame. Thumbnails inside or under those surfaces (cart and order rows, the product gallery) take 6px (`--radius-thumb`). A panel that runs edge to edge on a phone drops its corners, and drawers stay square because they slide in from the screen edge. Media keeps a faint 1px border at 5% opacity.
+The shape language is soft at the edges and square at the centre. Buttons have 8px corners; other controls (inputs, option choices, quantity selectors) have 6px, and badges are full pills (40px). This is the friendly note the system relies on. Product cards are almost square (2px), and media, collection cards, blog cards and text boxes are square (0). Interface panels take 12px (`--radius-panel`): the header dropdown, the search panel, the cart and account summary panels, info boxes, address cards, the add-address panel and the product page's photo frame. Thumbnails inside or under those surfaces (cart and order rows, the product gallery) take 6px (`--radius-thumb`). A panel that runs edge to edge on a phone drops its corners, and drawers stay square because they slide in from the screen edge. Media keeps a faint 1px border at 5% opacity.
 
 ### Named Rules
 **The Soft Tool, Square Table Rule.** The tool is soft: anything you touch (buttons, fields, pills, badges) and every interface panel around it (menus, cart, account) gets rounded corners, 12px for panels and 6px for their thumbnails. The product page's gallery follows it too: the photo frame is a 12px panel and its thumbnails 6px tiles, like the option tiles. The table is square: the merchandise and editorial imagery (product cards, collection and blog cards, banners) stays square or 2px, so the photography reads like a catalogue page.
@@ -293,7 +293,7 @@ Friendly, solid and plain.
 
 ## Decisions
 
-- **The mobile sticky add-to-cart bar moves the WhatsApp and cookie buttons above it.**
+- **The mobile sticky add-to-cart bar moves the WhatsApp and cookie buttons above it (user-approved).**
 - **The WhatsApp button is a paper outline button with WhatsApp's solid logo in green (`#178f4f`), not the green disc, and sits below every panel** (header, drawers, overlays). The logo is the one exception to the Tablecloth Rule, because people find WhatsApp by its green; the brand's own `#25d366` is only 2:1 on paper.
 - **The 6px campaign line returns, reversing #10.** #10 removed the empty 40px red stripe under the header; the user then asked for a thin line in its place. It is 6px (first tried at 4px, which read as a hairline), not sticky, and uses a colour scheme rather than a hard-coded colour.
 - **The campaign menu item is a header setting plus a colour scheme**, not per-handle custom CSS. Only the label is painted, with 6px corners.

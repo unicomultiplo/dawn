@@ -183,8 +183,8 @@ From `config/settings_data.json`:
 | Page width | **1400 px** (Dawn default 1200) |
 | Section spacing | 16 |
 | Grid gaps | 20 / 20 |
-| Corner radius | 6 px — buttons, variant pills, inputs |
-| Borders | 1 px, full opacity, on buttons / pills / inputs |
+| Corner radius | 6 px — buttons, option choices (`--radius-thumb`), inputs |
+| Borders | 1 px, full opacity, on buttons / inputs; option choices 10 % |
 | **Shadows** | **all opacities 0 — the theme is entirely flat** |
 | Cards | `card` style, 0 border, 2 px radius (product/collection), no padding, left-aligned |
 | Badges | top-right, `badge_corner_radius: 40` (pill) |
@@ -510,6 +510,9 @@ fallback, 20 per page). `shop.metafields.globo.options` gives each variant optio
 A group is skipped when fewer than 2 members are published (a deleted member matches nothing in either lookup) or when
 an identical member set was already drawn (signatures are delimited, so a group inside a larger one still draws). Linked rows stay outside `variant-selects`, which `product-info.js` replaces on every variant change;
 `assets/product-options.js` keeps the "show all" state and the scroll position across a link.
+`variant_pills_*` and the block's `swatch_shape` no longer affect this selector (only its dropdown); the choices use
+`--radius-thumb` and a 10 % border. A member whose stored handle has drifted is missing on pages that lack the GLO product
+metafield; re-saving the group in GLO fixes it.
 
 ---
 
@@ -555,6 +558,7 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 
 17. 34 format-only divergences ([D11](#d11-dont-reformat-vendored-dawn-files)).
 18. All 30 Dawn buyer locales + 21 schema locales retained for a single-language store.
+19. Dead after D24, left for Dawn syncs: the `--pill` and `--swatch` rules and `.label-unavailable` in `component-product-variant-picker.css`, and the locale key `variant_sold_out_or_unavailable`.
 
 **Historical curiosity:** `templates/robots.txt.liquid` blocks `/catalogsearch/` — a **Magento** URL pattern, left over from a pre-Shopify migration.
 
