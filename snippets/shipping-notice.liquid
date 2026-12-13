@@ -2,26 +2,60 @@
   "Spedito dopo il 23 dicembre", for products on sale that do not ship right away.
   product-buy-proxy.js copies the title next to the other add-to-cart buttons.
   Usage: {% render 'shipping-notice', product: product %}
+         {% render 'shipping-notice', line: item %}  cart row: that line's date
+         {% render 'shipping-notice', latest: true %}  above the checkout buttons: the latest date in the cart
 {%- endcomment -%}
 {%- liquid
-  assign variant = product.selected_or_first_available_variant
-  assign days = product.metafields.custom.banner-spedizione-in-gg
+  assign days = ''
+  assign count = 0
+  if latest
+    for item in cart.items
+      assign item_days = item.product.metafields.custom.banner-spedizione-in-gg
+      if item.variant.available and item.variant.inventory_quantity < item.quantity and item_days != blank
+        assign item_days = item_days | plus: 0
+        if days == blank or item_days > days
+          assign days = item_days
+          assign count = 0
+        endif
+        if item_days == days
+          assign count = count | plus: item.quantity
+        endif
+      endif
+    endfor
+  else
+    assign variant = line.variant | default: product.selected_or_first_available_variant
+    assign quantity = line.quantity | default: 1
+    if variant.available and variant.inventory_quantity < quantity
+      assign days = variant.product.metafields.custom.banner-spedizione-in-gg
+    endif
+  endif
 -%}
-{%- if variant.available and variant.inventory_quantity <= 0 and days != blank -%}
+{%- if days != blank -%}
   {%- liquid
     assign seconds = days | plus: 0 | times: 86400
     assign ship_date = 'now' | date: '%s' | plus: seconds
     assign month_index = ship_date | date: '%-m' | minus: 1
     assign months = 'products.product.shipping_notice.months' | t | split: ','
     assign ship_day = ship_date | date: '%-d'
+    assign title = 'products.product.shipping_notice.title' | t: day: ship_day, month: months[month_index]
   -%}
-  <div class="shipping-notice">
-    {{- 'um-icon-truck.svg' | inline_asset_content -}}
-    <div>
-      <p class="shipping-notice__title">
-        {{- 'products.product.shipping_notice.title' | t: day: ship_day, month: months[month_index] -}}
-      </p>
-      <p class="shipping-notice__text">{{ 'products.product.shipping_notice.text' | t }}</p>
+  {%- if latest -%}
+    <p class="cart-shipping-date">
+      {{- 'um-icon-truck.svg' | inline_asset_content -}}
+      <span>{{ 'sections.cart.shipping_date' | t: count: count, day: ship_day, month: months[month_index] }}</span>
+    </p>
+  {%- elsif line -%}
+    <p class="cart-item__shipping">
+      {{- 'um-icon-truck.svg' | inline_asset_content -}}
+      <span>{{ title }}</span>
+    </p>
+  {%- else -%}
+    <div class="shipping-notice">
+      {{- 'um-icon-truck.svg' | inline_asset_content -}}
+      <div>
+        <p class="shipping-notice__title">{{ title }}</p>
+        <p class="shipping-notice__text">{{ 'products.product.shipping_notice.text' | t }}</p>
+      </div>
     </div>
-  </div>
+  {%- endif -%}
 {%- endif -%}

@@ -117,7 +117,7 @@
   "products": {
     "product": {
       "shipping_notice": {
-        "title": "Ships after {{ day }} {{ month }}",
+        "title": "Ships after {{ day }}\u00a0{{ month }}",
         "text": "Delivery in the following days.",
         "months": "January,February,March,April,May,June,July,August,September,October,November,December"
       },
@@ -319,6 +319,10 @@
       }
     },
     "cart": {
+      "shipping_date": {
+        "one": "{{ count }} item ships after {{ day }}\u00a0{{ month }}",
+        "other": "{{ count }} items ship after {{ day }}\u00a0{{ month }}"
+      },
       "title": "Your cart",
       "caption": "Cart items",
       "remove_title": "Remove {{ title }}",

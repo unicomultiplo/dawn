@@ -188,6 +188,28 @@ details > .cart__note {
   font-variant-numeric: tabular-nums;
 }
 
+.cart-shipping-date {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.6rem 0;
+  padding: 0.8rem;
+  border-radius: var(--radius-thumb);
+  background: color-mix(in srgb, var(--highlight-color) 18%, rgb(var(--color-background)));
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.cart-shipping-date .um-icon {
+  box-sizing: border-box;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0.4rem;
+  border-radius: 50%;
+  background: var(--highlight-color);
+}
+
 .cart__ctas .button--secondary {
   width: 100%;
 }

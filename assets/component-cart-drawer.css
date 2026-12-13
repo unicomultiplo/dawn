@@ -356,10 +356,6 @@ cart-drawer-items::-webkit-scrollbar-thumb {
   top: 100%;
 }
 
-.cart-drawer .cart-item__error {
-  margin-top: 0.8rem;
-}
-
 .drawer__footer details[open] > summary {
   margin-bottom: 0.8rem;
 }
