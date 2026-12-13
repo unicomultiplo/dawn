@@ -58,3 +58,5 @@ undocumented constraint do.
 a hidden development theme on the production store (never live), so it is safe too.
 `npm run pull`, `npm run push`, `npm run preview` and anything with `theme push`
 need confirmation from the user first.
+`npm run specs` is safe (reads the shop). `npm run specs -- apply --confirm` and `restore --confirm`
+**write to the live shop**: run without `--confirm`, show the list, get a yes for that run.

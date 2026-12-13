@@ -421,6 +421,38 @@ checkout, else the worktree's directory name.
 
 `snippets/whatsapp-button.liquid` replaces the third-party app. The number is the theme setting `whatsapp_number` (empty hides the button); clicks go to GA4 as `whatsapp_click`. Keep the app embed disabled in `config/settings_data.json`, or two buttons show. `z-index: 2` is deliberate: below the header group (3), filter drawer (100) and cart drawer (1000), above page content; on mobile product pages it rides above the buy bar by `translate`.
 
+### D22 — Product spec fields are filled from the descriptions
+
+`npm run specs` (`scripts/specs.mjs`) makes the size, capacity, material and designer fields behind the spec table
+match each active product's text. The description is taken as right: a clear value overwrites the field unreviewed.
+Only doubts, overwrites stated only in the title or short description, and material changes that would remove a
+stored material, wait for review. A flat item's second
+side goes in Profondità. Products whose variants differ in size get no sizes. Shop data, extractions, rejected rows
+and backups live in the private `store-backups/specs/`, never in this repo.
+
+**Before running it:** it needs the `claude` CLI and a store login with extra scopes; if one is missing it prints
+the `store auth` command, which the user runs (browser). Model calls cost money, about $0.004 per new or edited
+product (about $11 if nothing is saved yet), so say so before a large run.
+
+Rerun after adding or editing products:
+
+1. `npm run specs` (all), `-- <handle>` (one product) or `-- 100` (the next 100 not yet extracted). Then open the
+   review page it prints (`store-backups/specs/review.html`).
+2. `npm run specs -- apply [<handle>]` shows the count and the 20 largest overwrites of the automatic rows; every
+   row is on the review page. With the user's yes, add `--confirm`.
+3. `npm run specs -- apply --reviewed --reject 12,45` adds the review rows except those numbers. The user picks
+   them, or asks for an agent review: a fresh model with no tools reads the review rows in `plan.json` (each has the
+   product's text and photo), judges a product's rows together and rejects every one that is not clearly right.
+   With the user's yes, add `--confirm`.
+4. `npm run specs -- restore` lists what the last apply changed; with the user's yes, add `--confirm`.
+
+Do not run step 1 again between the user reading the page and step 3: it renumbers the rows, so `--reject` would
+hit others. Keep the `--` after `npm run specs`, or npm swallows the flags. A failed batch is retried by running
+again.
+
+The extraction rules are the prompt in the script; after changing them, empty `items` in `state.json`, or saved
+extractions are reused.
+
 ---
 
 ## 3. Known drift & cleanup backlog
