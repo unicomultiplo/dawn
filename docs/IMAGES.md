@@ -39,7 +39,7 @@ write nothing.
    ```
 
    It opens a browser **on this PC** and the token lasts about a day. If the user
-   is not at the PC, see [D22](ARCHITECTURE.md#d22--shopify-store-auth-can-be-completed-from-a-phone) —
+   is not at the PC, see [D22](ARCHITECTURE.md#d23--shopify-store-auth-can-be-completed-from-a-phone) —
    it can be completed from a phone.
 
 3. **`sharp`** — already a dev dependency. In a worktree run `npm run wt:init`,

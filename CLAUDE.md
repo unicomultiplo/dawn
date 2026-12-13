@@ -60,6 +60,9 @@ a hidden development theme on the production store (never live), so it is safe t
 `npm run pull`, `npm run push`, `npm run preview` and anything with `theme push`
 need confirmation from the user first.
 
+`npm run specs` is safe (reads the shop). `npm run specs -- apply --confirm` and `restore --confirm`
+**write to the live shop**: run without `--confirm`, show the list, get a yes for that run.
+
 `npm run images -- backup|prepare|review` is safe: it only reads the shop and writes
 to the private backup repo ([runbook](docs/IMAGES.md)). `npm run images -- publish --confirm` and
 `npm run images -- restore <product> --confirm` **replace files in the live shop** —

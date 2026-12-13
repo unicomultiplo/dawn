@@ -49,6 +49,9 @@ Publishing happens in the Shopify admin, or via an explicit
 `npm run shopify -- theme push -e production --theme <id>` — and only after
 confirming with the user. `npm run dev` and `npm run push` are safe: `dev` uses one
 hidden development theme per checkout, `push` an unpublished theme.
+**Product sizes, capacity, material or designer wrong or missing?** Use `npm run specs`; read
+[D22](docs/ARCHITECTURE.md#d22--product-spec-fields-are-filled-from-the-descriptions) first.
+**Ask the user before every `npm run specs -- apply|restore --confirm`**: it writes to the live shop.
 
 The one script that can change the live shop is `npm run images`, and only with
 `--confirm`: `images publish [product]` replaces product image files, `images
