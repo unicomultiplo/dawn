@@ -85,7 +85,7 @@ cart-items .title-wrapper-with-link .title {
 }
 
 .cart-item__details > * + * {
-  margin-top: 0.4rem;
+  margin-top: 0.6rem;
 }
 
 .cart-item__media {
@@ -489,6 +489,27 @@ cart-remove-button .icon-remove {
   opacity: 1;
 }
 
+/* No box or medium weight: above the stepper it read as a second control. */
+.cart-item__details > .cart-item__shipping {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+  /* Takes back the room kept for the remove button, which is above this line. */
+  margin-right: -3.6rem;
+  color: rgb(var(--color-foreground));
+  font-size: 1.3rem;
+}
+
+.cart-item__shipping .um-icon {
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+  background: var(--highlight-color);
+}
+
 /* One row layout for /cart and the drawer: thumb | details | price, with the remove button
    pinned top right. The table stays in the DOM for screen readers and cart.js. */
 .cart-items,
@@ -513,7 +534,7 @@ cart-remove-button .icon-remove {
   grid-template-columns: var(--cart-thumb) minmax(0, 1fr) auto;
   column-gap: 1.6rem;
   align-items: start;
-  padding: 2rem 0;
+  padding: 2.4rem 0;
   border-top: 0.1rem solid rgba(var(--color-foreground), 0.1);
 }
 
@@ -582,7 +603,7 @@ cart-remove-button .icon-remove {
   grid-column: 2;
   grid-row: 2;
   align-self: end;
-  margin-top: 1.2rem;
+  margin-top: 1.6rem;
 }
 
 .cart-item__error {
@@ -598,7 +619,7 @@ cart-remove-button .icon-remove {
   grid-column: 3;
   grid-row: 2;
   align-self: center;
-  margin-top: 1.2rem;
+  margin-top: 1.6rem;
   font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
 }
@@ -637,7 +658,7 @@ cart-remove-button .icon-remove {
 
 .cart-item cart-remove-button {
   position: absolute;
-  top: 1.2rem;
+  top: 1.6rem;
   right: -0.8rem;
   display: flex;
 }
@@ -683,6 +704,11 @@ cart-remove-button .icon-remove {
 
     column-gap: 1.2rem;
   }
+
+  /* Keeps the date on one line at 390px. */
+  .cart-drawer .cart-item__details > .cart-item__shipping {
+    gap: 0.6rem;
+  }
 }
 
 @media screen and (max-width: 349px) {
@@ -712,8 +738,6 @@ cart-remove-button .icon-remove {
 /* Page rows only; the drawer keeps the 8rem stacked layout above. */
 cart-items .cart-item {
   --cart-thumb: 9.6rem;
-
-  padding: 2rem 0;
 }
 
 cart-items .cart-item:first-child {
@@ -727,7 +751,6 @@ cart-items .cart-item:first-child {
 
     grid-template-columns: var(--cart-thumb) minmax(0, 1fr) var(--cart-qty) 10rem 4.4rem;
     align-items: center;
-    padding: 2.4rem 0;
   }
 
   cart-items .cart-item__quantity,
@@ -743,6 +766,10 @@ cart-items .cart-item:first-child {
   cart-items .cart-item > td.cart-item__details {
     grid-column: 2;
     padding-right: 0;
+  }
+
+  cart-items .cart-item__details > .cart-item__shipping {
+    margin-right: 0;
   }
 
   cart-items .cart-item .quantity-popover-container {

@@ -86,3 +86,8 @@
     {%- endif -%}
   {%- endif -%}
 </small>
+
+{%- comment -%} A single row already shows its date right above. {%- endcomment -%}
+{%- if cart.items.size > 1 -%}
+  {%- render 'shipping-notice', latest: true -%}
+{%- endif -%}
