@@ -200,16 +200,24 @@ async function upscaleImage(origBuf, tools) {
 async function prepare(handle) {
   const tools = await ensureTools();
   const m = loadManifest();
-  const todo = collectionMedia(handle)
-    .filter((x) => x.image.width < LOW_RES && !m[x.id])
-    .slice(0, BATCH);
+  // One media file can be the main image of several products, so collect the
+  // handles per media id: `restore` has to name every product it affects.
+  const byMedia = new Map();
+  for (const x of collectionMedia(handle)) {
+    if (byMedia.has(x.id)) byMedia.get(x.id).handles.push(x.handle);
+    else byMedia.set(x.id, { ...x, handles: [x.handle] });
+  }
+  for (const [id, x] of byMedia) {
+    if (m[id]) m[id] = { ...m[id], products: [...new Set([...m[id].products, ...x.handles])] };
+  }
+  const todo = [...byMedia.values()].filter((x) => x.image.width < LOW_RES && !m[x.id]).slice(0, BATCH);
   if (!todo.length) return console.log('nothing left to prepare in this collection');
   mkdirSync(join(BACKUP, 'originals'), { recursive: true });
   mkdirSync(join(BACKUP, 'out'), { recursive: true });
 
   for (const [i, media] of todo.entries()) {
     const filename = decodeURIComponent(new URL(media.originalSource.url).pathname.split('/').pop());
-    const entry = { products: [media.handle], filename, status: 'ready', preparedAt: new Date().toISOString() };
+    const entry = { products: media.handles, filename, status: 'ready', preparedAt: new Date().toISOString() };
     const orig = await fetchBytes(media.originalSource.url);
     entry.originalSha = sha256(orig);
     // Never overwrite a backup: the first copy taken is the one to restore.
@@ -226,7 +234,8 @@ async function prepare(handle) {
     }
     saveManifest(m);
   }
-  console.log(`\n${todo.length} prepared. Review them:  npm run images -- review`);
+  saveManifest(m);
+  console.log(`\n${todo.length} prepared. Look at them with \`npm run images -- review\`, or publish them.`);
 }
 
 // ------------------------------------------------------------------ review
@@ -340,16 +349,16 @@ async function writeImage(id, entry, buffer, expectSha) {
 
 async function publish(confirm) {
   const m = loadManifest();
-  const todo = Object.entries(m).filter(([, e]) => e.status === 'approved');
-  if (!todo.length) return console.log('nothing approved to publish');
+  const todo = Object.entries(m).filter(([, e]) => e.status === 'approved' || e.status === 'ready');
+  if (!todo.length) return console.log('nothing prepared to publish');
   for (const [id, e] of todo) console.log(`  ${e.products.join(', ')}  ${e.filename}`);
   if (!confirm) return console.log(`\n${todo.length} image(s) would be replaced. Re-run with --confirm to write them.`);
 
   pushBackups();
   for (const [id, e] of todo) {
     const buffer = readFileSync(outputPath(id, e));
-    // Approval was for one exact file; a re-prepared variant is not approved.
-    if (sha256(buffer) !== e.outputSha) die(`${e.filename}: output changed since it was approved`);
+    // What gets published is the exact file that was prepared and seen, nothing else.
+    if (sha256(buffer) !== e.outputSha) die(`${e.filename}: output changed since it was prepared`);
     m[id] = { ...e, liveSha: await writeImage(id, e, buffer, e.liveSha ?? e.originalSha), status: 'published', publishedAt: new Date().toISOString() };
     saveManifest(m);
     console.log(`✓ ${e.filename}`);
@@ -360,10 +369,7 @@ async function restore(handle, confirm) {
   const m = loadManifest();
   const todo = Object.entries(m).filter(([, e]) => e.status === 'published' && e.products.includes(handle));
   if (!todo.length) return console.log(`nothing published for "${handle}"`);
-  for (const [id, e] of todo) {
-    const shared = Object.values(m).find((x) => x.filename === e.filename && x !== e);
-    console.log(`  ${e.filename}  used by: ${[...new Set(todo.flatMap(() => e.products).concat(shared?.products ?? []))].join(', ')}`);
-  }
+  for (const [, e] of todo) console.log(`  ${e.filename}  used by: ${e.products.join(', ')}`);
   if (!confirm) return console.log(`\n${todo.length} image(s) would go back to the original. Re-run with --confirm to write them.`);
 
   pushBackups();

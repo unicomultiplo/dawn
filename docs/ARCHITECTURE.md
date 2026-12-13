@@ -425,8 +425,8 @@ checkout, else the worktree's directory name.
 
 `npm run images` (`scripts/images.mjs`) raises low-resolution product photos with Real-ESRGAN running on this
 machine: no upload to a third party, no licence cost. `prepare` backs the original up and upscales it, `review`
-serves a phone page to approve each one by eye, `publish` replaces the bytes in the shop, `restore` puts the
-original back.
+serves a phone page to look at each before/after and approve or reject it, `publish` replaces the bytes in the
+shop, `restore` puts the original back.
 
 - **Source bytes come from `MediaImage.originalSource`, never the CDN URL.** Unsized public CDN URLs are
   re-encoded, so a backup taken from one is not the file that was uploaded and a restore would not be
@@ -439,7 +439,11 @@ original back.
 - **`fileUpdate` is sent without `filename`**, which leaves position, alt text and variant links alone, and only
   after a fresh download of the live file still matches the hash last recorded. A photo changed in the admin is
   never overwritten.
-- Approval is for one exact file: `publish` refuses an output whose SHA-256 no longer matches the approved one.
+- **`review` is optional, `--confirm` is not.** `publish` takes everything prepared that wasn't rejected or
+  skipped, so the shop owner can waive the per-image check for a batch they trust — but it always lists what it
+  would replace, and writes nothing without `--confirm`. Ask them for that confirmation on every run.
+- What gets published is the exact file that was prepared: `publish` refuses an output whose SHA-256 no longer
+  matches the one recorded at `prepare`.
 
 ---
 
