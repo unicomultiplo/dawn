@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Upscale low-resolution product images, approve each one by eye, publish.
 //
+//   npm run images -- backup idee-regalo-natale    # save every original first
 //   npm run images -- prepare idee-regalo-natale   # next 25: back up + upscale
 //   npm run images -- review                       # phone page, before/after
 //   npm run images -- publish [--confirm]          # lists, then writes
@@ -74,8 +75,10 @@ function saveManifest(m) {
   renameSync(tmp, manifestPath());
 }
 
-const originalPath = (id, e) => join(BACKUP, 'originals', `${id}-${e.filename}`);
-const outputPath = (id, e) => join(BACKUP, 'out', `${id}-${e.filename}`);
+// Media ids are `gid://shopify/MediaImage/<n>`; only the number is filename-safe.
+const shortId = (id) => id.split('/').pop();
+const originalPath = (id, e) => join(BACKUP, 'originals', `${shortId(id)}-${e.filename}`);
+const outputPath = (id, e) => join(BACKUP, 'out', `${shortId(id)}-${e.filename}`);
 
 // ------------------------------------------------------------------ admin
 
@@ -94,11 +97,14 @@ function gql(query, variables = {}, { mutation = false } = {}) {
     '--variables',
     JSON.stringify(variables),
   ]);
+  // --json prints the `data` object itself, and exits 0 even when a mutation
+  // returned userErrors, so dig those out of the payload.
   const body = JSON.parse(out.slice(out.indexOf('{')));
   if (body.errors) throw new Error(`GraphQL: ${JSON.stringify(body.errors)}`);
-  const errs = JSON.stringify(body.data ?? {}).match(/"userErrors":\[[^\]]+\]/g);
+  const data = body.data ?? body;
+  const errs = JSON.stringify(data).match(/"userErrors":\[[^\]]+\]/g);
   if (errs) throw new Error(`userErrors: ${errs.join(' ')}`);
-  return body.data;
+  return data;
 }
 
 const Q_PRODUCTS = `query($id:ID!,$cursor:String){collection(id:$id){products(first:50,after:$cursor){
@@ -195,11 +201,10 @@ async function upscaleImage(origBuf, tools) {
   }
 }
 
-// ----------------------------------------------------------------- prepare
+// -------------------------------------------------------- backup / prepare
 
-async function prepare(handle) {
-  const tools = await ensureTools();
-  const m = loadManifest();
+/** Low-res main images of a collection, one entry per media id. */
+function lowResMedia(handle, m) {
   // One media file can be the main image of several products, so collect the
   // handles per media id: `restore` has to name every product it affects.
   const byMedia = new Map();
@@ -210,31 +215,59 @@ async function prepare(handle) {
   for (const [id, x] of byMedia) {
     if (m[id]) m[id] = { ...m[id], products: [...new Set([...m[id].products, ...x.handles])] };
   }
-  const todo = [...byMedia.values()].filter((x) => x.image.width < LOW_RES && !m[x.id]).slice(0, BATCH);
+  return [...byMedia.values()].filter((x) => x.image.width < LOW_RES && x.originalSource?.url);
+}
+
+/** The untouched uploaded file, saved and recorded. Returns its bytes. */
+async function backupOne(media, m) {
+  const filename = decodeURIComponent(new URL(media.originalSource.url).pathname.split('/').pop());
+  const entry = m[media.id] ?? { products: media.handles, filename, status: 'backed-up', backedUpAt: new Date().toISOString() };
+  const orig = await fetchBytes(media.originalSource.url);
+  entry.originalSha ??= sha256(orig);
+  // Never overwrite a backup: the first copy taken is the one to restore.
+  if (!existsSync(originalPath(media.id, entry))) writeFileSync(originalPath(media.id, entry), orig);
+  m[media.id] = entry;
+  return orig;
+}
+
+async function backup(handle) {
+  const m = loadManifest();
+  mkdirSync(join(BACKUP, 'originals'), { recursive: true });
+  const todo = lowResMedia(handle, m).filter((x) => !m[x.id]?.originalSha);
+  if (!todo.length) return console.log('every low-res main image in this collection is already backed up');
+  for (const [i, media] of todo.entries()) {
+    await backupOne(media, m);
+    saveManifest(m);
+    if ((i + 1) % 10 === 0 || i === todo.length - 1) console.log(`  ${i + 1}/${todo.length}`);
+  }
+  pushBackups();
+  console.log(`\n${todo.length} originals backed up and pushed to the private repo`);
+}
+
+async function prepare(handle) {
+  const tools = await ensureTools();
+  const m = loadManifest();
+  const todo = lowResMedia(handle, m)
+    .filter((x) => !m[x.id] || m[x.id].status === 'backed-up')
+    .slice(0, BATCH);
   if (!todo.length) return console.log('nothing left to prepare in this collection');
   mkdirSync(join(BACKUP, 'originals'), { recursive: true });
   mkdirSync(join(BACKUP, 'out'), { recursive: true });
 
   for (const [i, media] of todo.entries()) {
-    const filename = decodeURIComponent(new URL(media.originalSource.url).pathname.split('/').pop());
-    const entry = { products: media.handles, filename, status: 'ready', preparedAt: new Date().toISOString() };
-    const orig = await fetchBytes(media.originalSource.url);
-    entry.originalSha = sha256(orig);
-    // Never overwrite a backup: the first copy taken is the one to restore.
-    if (!existsSync(originalPath(media.id, entry))) writeFileSync(originalPath(media.id, entry), orig);
+    const orig = await backupOne(media, m);
+    const e = m[media.id];
     const res = await upscaleImage(orig, tools);
     if (res.skip) {
-      console.log(`${i + 1}/${todo.length} skip ${filename} (${res.skip})`);
-      m[media.id] = { ...entry, status: 'skipped', reason: res.skip };
+      m[media.id] = { ...e, status: 'skipped', reason: res.skip };
+      console.log(`${i + 1}/${todo.length} skip ${e.filename} (${res.skip})`);
     } else {
-      writeFileSync(outputPath(media.id, entry), res.buffer);
-      entry.outputSha = sha256(res.buffer);
-      m[media.id] = entry;
-      console.log(`${i + 1}/${todo.length} ${filename}  ${media.image.width}px → ${res.width}px`);
+      writeFileSync(outputPath(media.id, e), res.buffer);
+      m[media.id] = { ...e, status: 'ready', outputSha: sha256(res.buffer), preparedAt: new Date().toISOString() };
+      console.log(`${i + 1}/${todo.length} ${e.filename}  ${media.image.width}px → ${res.width}px`);
     }
     saveManifest(m);
   }
-  saveManifest(m);
   console.log(`\n${todo.length} prepared. Look at them with \`npm run images -- review\`, or publish them.`);
 }
 
@@ -389,11 +422,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const confirm = args.includes('--confirm');
   const [cmd, arg] = args.filter((a) => !a.startsWith('--'));
   try {
-    if (cmd === 'prepare' && arg) await prepare(arg);
+    if (cmd === 'backup' && arg) await backup(arg);
+    else if (cmd === 'prepare' && arg) await prepare(arg);
     else if (cmd === 'review') review();
     else if (cmd === 'publish') await publish(confirm);
     else if (cmd === 'restore' && arg) await restore(arg, confirm);
-    else die('usage: npm run images -- prepare <collection> | review | publish [--confirm] | restore <product> [--confirm]');
+    else die('usage: npm run images -- backup <collection> | prepare <collection> | review | publish [--confirm] | restore <product> [--confirm]');
   } catch (err) {
     die(err.message);
   }

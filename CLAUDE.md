@@ -59,8 +59,8 @@ a hidden development theme on the production store (never live), so it is safe t
 `npm run pull`, `npm run push`, `npm run preview` and anything with `theme push`
 need confirmation from the user first.
 
-`npm run images -- prepare|review` is safe: it only reads the shop and writes to the
-private backup repo. `npm run images -- publish --confirm` and
+`npm run images -- backup|prepare|review` is safe: it only reads the shop and writes
+to the private backup repo. `npm run images -- publish --confirm` and
 `npm run images -- restore <product> --confirm` **replace files in the live shop** —
 run them without `--confirm` first, show the user the list, and get an explicit yes
 for that run. Never carry a yes over to the next batch.

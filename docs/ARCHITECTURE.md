@@ -424,11 +424,13 @@ checkout, else the worktree's directory name.
 ### D21 — Product images are upscaled locally, originals kept in a private repo
 
 `npm run images` (`scripts/images.mjs`) raises low-resolution product photos with Real-ESRGAN running on this
-machine: no upload to a third party, no licence cost. `prepare` backs the original up and upscales it, `review`
+machine: no upload to a third party, no licence cost. `backup` saves every low-res original in a collection before anything is processed, `prepare` backs the
+original up and upscales it, `review`
 serves a phone page to look at each before/after and approve or reject it, `publish` replaces the bytes in the
 shop, `restore` puts the original back.
 
-- **Source bytes come from `MediaImage.originalSource`, never the CDN URL.** Unsized public CDN URLs are
+- **Source bytes come from `MediaImage.originalSource`, never the CDN URL** (confirmed against the live store
+  2026-12-13; the field returns a download URL for the file exactly as uploaded). Unsized public CDN URLs are
   re-encoded, so a backup taken from one is not the file that was uploaded and a restore would not be
   byte-identical.
 - **Everything is keyed by Shopify media ID, not by product.** Products share image files.
