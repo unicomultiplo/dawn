@@ -424,10 +424,10 @@ checkout, else the worktree's directory name.
 ### D21 — Product images are upscaled locally, originals kept in a private repo
 
 `npm run images` (`scripts/images.mjs`) raises low-resolution product photos with Real-ESRGAN running on this
-machine: no upload to a third party, no licence cost. `backup` saves every low-res original in a collection before anything is processed, `prepare` backs the
-original up and upscales it, `review`
-serves a phone page to look at each before/after and approve or reject it, `publish` replaces the bytes in the
-shop, `restore` puts the original back.
+machine: no upload to a third party, no licence cost. `backup <collection>` saves every low-res original before
+anything is processed, `prepare <collection>` upscales the next 25, `review` serves a phone page of before/after
+on the Tailscale address, `publish [product]` replaces the bytes in the shop, `restore <product>` puts the
+original back. `backup` and `prepare` cover **every** image of every ACTIVE product, main images sorted first.
 
 - **Source bytes come from `MediaImage.originalSource`, never the CDN URL** (confirmed against the live store
   2026-12-13; the field returns a download URL for the file exactly as uploaded). Unsized public CDN URLs are
@@ -446,6 +446,24 @@ shop, `restore` puts the original back.
   would replace, and writes nothing without `--confirm`. Ask them for that confirmation on every run.
 - What gets published is the exact file that was prepared: `publish` refuses an output whose SHA-256 no longer
   matches the one recorded at `prepare`.
+- **Never trust `fileStatus` to tell you an update landed.** It stays `READY` until Shopify *starts* processing,
+  so a poll right after `fileUpdate` passes immediately and reads the OLD bytes. Wait until the bytes at
+  `originalSource.url` hash to what you uploaded. This silently recorded 50 wrong hashes before it was caught,
+  which would have made `restore` refuse those images.
+- **Talk to the Admin API over `fetch`, not `shopify store execute`.** Each CLI call costs ~2s of process start
+  and one image needs four of them. The token `store auth` saved is in
+  `~/.config/shopify-cli-store-nodejs/config.json` — but that store splits keys on dots, so the domain is nested
+  one object per dot; find the session by its own `store` field. It is an *online* token and expires.
+- **The upscaler reloads its 33 MB model on every invocation**, so give it a directory, not one file: ~1.3s per
+  image instead of ~2.7s, byte-identical output.
+
+### D22 — `shopify store auth` can be completed from a phone
+
+The CLI only ever listens on `127.0.0.1`, and has no device-code flow, so there is no mobile login. It does
+work second-hand: it hands the authorization URL to `xdg-open`, so capture it there, open it on the phone,
+approve, and the redirect to `http://127.0.0.1:13387/auth/callback?code=…` will fail on the phone — copy that
+URL and replay it with `curl` on the PC. The waiting CLI takes the code and finishes. The callback port is
+fixed at 13387 and the window times out after a few minutes.
 
 ---
 

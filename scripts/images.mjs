@@ -20,7 +20,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, w
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
-import { mainRoot, cliArgs } from './checkout.mjs';
+import { mainRoot } from './checkout.mjs';
 
 const STORE = 'a1cd90-81.myshopify.com';
 const BACKUP = join(dirname(mainRoot), 'store-backups');
@@ -82,55 +82,106 @@ const outputPath = (id, e) => join(BACKUP, 'out', `${shortId(id)}-${e.filename}`
 
 // ------------------------------------------------------------------ admin
 
-/** Admin GraphQL. The CLI exits 0 on userErrors, so check them here. */
-function gql(query, variables = {}, { mutation = false } = {}) {
-  const out = run('node', [
-    ...cliArgs,
-    'store',
-    'execute',
-    '--store',
-    STORE,
-    '--json',
-    ...(mutation ? ['--allow-mutations'] : []),
-    '--query',
-    query,
-    '--variables',
-    JSON.stringify(variables),
-  ]);
-  // --json prints the `data` object itself, and exits 0 even when a mutation
-  // returned userErrors, so dig those out of the payload.
-  const body = JSON.parse(out.slice(out.indexOf('{')));
-  if (body.errors) throw new Error(`GraphQL: ${JSON.stringify(body.errors)}`);
-  const data = body.data ?? body;
-  const errs = JSON.stringify(data).match(/"userErrors":\[[^\]]+\]/g);
-  if (errs) throw new Error(`userErrors: ${errs.join(' ')}`);
-  return data;
+const CLI_LOGIN = join(homedir(), '.config/shopify-cli-store-nodejs/config.json');
+const API = '2025-10';
+const CONCURRENCY = 4; // parallel writes; Shopify throttles well before this hurts
+
+/**
+ * The online token `shopify store auth` saved. Talking to the Admin API over
+ * fetch instead of spawning the CLI is ~10x faster: each CLI call costs ~2s of
+ * process start, and a single image needs four of them.
+ */
+function storeToken() {
+  if (!existsSync(CLI_LOGIN)) die(`not logged in — run:  npm run shopify -- store auth --store ${STORE} --scopes read_products,write_files`);
+  // The CLI's config store splits keys on dots, so the store domain is buried
+  // one object per dot. Find the session by its own `store` field instead.
+  const found = [];
+  (function walk(o) {
+    if (!o || typeof o !== 'object') return;
+    if (o.accessToken && o.store === STORE) found.push(o);
+    else Object.values(o).forEach(walk);
+  })(JSON.parse(readFileSync(CLI_LOGIN, 'utf8')));
+  const session = found.sort((a, b) => new Date(b.expiresAt) - new Date(a.expiresAt))[0];
+  if (!session) die(`no stored login for ${STORE} — run store auth again`);
+  if (new Date(session.expiresAt) <= new Date()) die(`the login expired at ${session.expiresAt} — run store auth again`);
+  return session.accessToken;
 }
+let TOKEN;
+
+/** Admin GraphQL. userErrors never raise an HTTP error, so check them here. */
+async function gql(query, variables = {}) {
+  TOKEN ??= storeToken();
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(`https://${STORE}/admin/api/${API}/graphql.json`, {
+      method: 'POST',
+      headers: { 'X-Shopify-Access-Token': TOKEN, 'content-type': 'application/json' },
+      body: JSON.stringify({ query, variables }),
+    });
+    const body = await res.json().catch(() => ({ errors: `${res.status} ${res.statusText}` }));
+    // The cost bucket refills over time, so a throttled call is worth retrying.
+    const throttled = JSON.stringify(body.errors ?? '').includes('THROTTLED') || res.status === 429;
+    if (throttled && attempt < 5) {
+      await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+      continue;
+    }
+    if (body.errors) throw new Error(`GraphQL: ${JSON.stringify(body.errors)}`);
+    const errs = JSON.stringify(body.data).match(/"userErrors":\[[^\]]+\]/g);
+    if (errs) throw new Error(`userErrors: ${errs.join(' ')}`);
+    return body.data;
+  }
+}
+
+/** Run `fn` over `items`, `limit` at a time; stop starting new ones on failure. */
+async function mapLimit(items, limit, fn) {
+  let next = 0;
+  let failed = null;
+  const worker = async () => {
+    while (!failed) {
+      const i = next++;
+      if (i >= items.length) return;
+      try {
+        await fn(items[i], i);
+      } catch (err) {
+        failed ??= err;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  if (failed) throw failed;
+}
+
+const MEDIA_CAP = 100; // images per product; anything beyond is reported, not silently dropped
 
 const Q_PRODUCTS = `query($id:ID!,$cursor:String){collection(id:$id){products(first:50,after:$cursor){
   pageInfo{hasNextPage endCursor}
-  nodes{handle status featuredMedia{... on MediaImage{id image{width height url} originalSource{url}}}}}}}`;
+  nodes{handle status featuredMedia{... on MediaImage{id}}
+   media(first:${MEDIA_CAP}){pageInfo{hasNextPage} nodes{... on MediaImage{id image{width height} originalSource{url}}}}}}}}`;
 
-/** Media of ACTIVE products in collection order, main image only. */
-function collectionMedia(handle) {
-  const found = gql(`query($q:String!){collections(first:1,query:$q){nodes{id handle}}}`, { q: `handle:${handle}` });
+/** Every image of every ACTIVE product in the collection, main images first. */
+async function collectionMedia(handle) {
+  const found = await gql(`query($q:String!){collections(first:1,query:$q){nodes{id handle}}}`, { q: `handle:${handle}` });
   const col = found.collections.nodes[0];
   if (!col) die(`no collection with handle "${handle}"`);
   const out = [];
   let cursor = null;
   for (;;) {
-    const page = gql(Q_PRODUCTS, { id: col.id, cursor }).collection.products;
+    const page = (await gql(Q_PRODUCTS, { id: col.id, cursor })).collection.products;
     for (const p of page.nodes) {
-      const m = p.featuredMedia;
-      if (p.status === 'ACTIVE' && m?.id && m.image) out.push({ ...m, handle: p.handle });
+      if (p.status !== 'ACTIVE') continue;
+      if (p.media.pageInfo.hasNextPage) console.log(`  note: ${p.handle} has more than ${MEDIA_CAP} images; the rest are not covered`);
+      for (const m of p.media.nodes) {
+        if (m?.id && m.image) out.push({ ...m, handle: p.handle, isMain: m.id === p.featuredMedia?.id });
+      }
     }
-    if (!page.pageInfo.hasNextPage) return out;
+    if (!page.pageInfo.hasNextPage) break;
     cursor = page.pageInfo.endCursor;
   }
+  // Main images are what a shopper sees in the grid, so they go first.
+  return out.sort((a, b) => Number(b.isMain) - Number(a.isMain));
 }
 
 async function fetchBytes(url) {
-  const res = await fetch(url);
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
   return Buffer.from(await res.arrayBuffer());
 }
@@ -173,42 +224,38 @@ async function restoreColour(upBuf, refBuf, width, height) {
 
 const SKIP = new Set(['gif', 'avif', 'heif']);
 
-/** → { buffer } for a file in the original's format, or { skip: reason }. */
-async function upscaleImage(origBuf, tools) {
+/** Upright sRGB PNG for the upscaler, which is also the colour reference. */
+async function normalise(origBuf, dest) {
   const meta = await sharp(origBuf).metadata();
   if (SKIP.has(meta.format)) return { skip: meta.format };
   if (meta.hasAlpha && !(await sharp(origBuf).stats()).isOpaque) return { skip: 'transparent' };
+  // The upscaler ignores EXIF and ICC, so normalise first; the reference has to
+  // be in the same orientation as the output for the colour merge to line up.
+  await sharp(origBuf).rotate().removeAlpha().toColourspace('srgb').png().toFile(dest);
+  return { format: meta.format };
+}
 
-  const dir = mkdtempSync(join(tmpdir(), 'uem-images-'));
-  try {
-    const inPng = join(dir, 'in.png');
-    const outPng = join(dir, 'out.png');
-    // The upscaler ignores EXIF and ICC, so normalise first; this file is also
-    // the colour reference, which must be the same orientation as the output.
-    await sharp(origBuf).rotate().removeAlpha().toColourspace('srgb').png().toFile(inPng);
-    run(tools.bin, ['-i', inPng, '-o', outPng, '-s', '4', '-m', tools.models, '-n', 'realesrgan-x4plus']);
-    const upBuf = await sharp(outPng).resize({ width: WIDTH, withoutEnlargement: true }).png().toBuffer();
-    const up = await sharp(upBuf).metadata();
-    const merged = await restoreColour(upBuf, readFileSync(inPng), up.width, up.height);
-    const buffer = await (meta.format === 'jpeg'
-      ? merged.jpeg({ quality: 90, chromaSubsampling: '4:4:4' }).toBuffer()
-      : meta.format === 'webp'
-        ? merged.webp({ quality: 92 }).toBuffer()
-        : merged.png({ compressionLevel: 9 }).toBuffer());
-    return { buffer, width: up.width, height: up.height };
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+/** Fit to WIDTH, put the original's colour back, encode in the source format. */
+async function finish(upscaled, reference, format) {
+  const upBuf = await sharp(upscaled).resize({ width: WIDTH, withoutEnlargement: true }).png().toBuffer();
+  const { width, height } = await sharp(upBuf).metadata();
+  const merged = await restoreColour(upBuf, readFileSync(reference), width, height);
+  const buffer = await (format === 'jpeg'
+    ? merged.jpeg({ quality: 90, chromaSubsampling: '4:4:4' }).toBuffer()
+    : format === 'webp'
+      ? merged.webp({ quality: 92 }).toBuffer()
+      : merged.png({ compressionLevel: 9 }).toBuffer());
+  return { buffer, width };
 }
 
 // -------------------------------------------------------- backup / prepare
 
 /** Low-res main images of a collection, one entry per media id. */
-function lowResMedia(handle, m) {
+async function lowResMedia(handle, m) {
   // One media file can be the main image of several products, so collect the
   // handles per media id: `restore` has to name every product it affects.
   const byMedia = new Map();
-  for (const x of collectionMedia(handle)) {
+  for (const x of await collectionMedia(handle)) {
     if (byMedia.has(x.id)) byMedia.get(x.id).handles.push(x.handle);
     else byMedia.set(x.id, { ...x, handles: [x.handle] });
   }
@@ -233,7 +280,7 @@ async function backupOne(media, m) {
 async function backup(handle) {
   const m = loadManifest();
   mkdirSync(join(BACKUP, 'originals'), { recursive: true });
-  const todo = lowResMedia(handle, m).filter((x) => !m[x.id]?.originalSha);
+  const todo = (await lowResMedia(handle, m)).filter((x) => !m[x.id]?.originalSha);
   if (!todo.length) return console.log('every low-res main image in this collection is already backed up');
   for (const [i, media] of todo.entries()) {
     await backupOne(media, m);
@@ -247,28 +294,52 @@ async function backup(handle) {
 async function prepare(handle) {
   const tools = await ensureTools();
   const m = loadManifest();
-  const todo = lowResMedia(handle, m)
+  const todo = (await lowResMedia(handle, m))
     .filter((x) => !m[x.id] || m[x.id].status === 'backed-up')
     .slice(0, BATCH);
   if (!todo.length) return console.log('nothing left to prepare in this collection');
   mkdirSync(join(BACKUP, 'originals'), { recursive: true });
   mkdirSync(join(BACKUP, 'out'), { recursive: true });
 
-  for (const [i, media] of todo.entries()) {
-    const orig = await backupOne(media, m);
-    const e = m[media.id];
-    const res = await upscaleImage(orig, tools);
-    if (res.skip) {
-      m[media.id] = { ...e, status: 'skipped', reason: res.skip };
-      console.log(`${i + 1}/${todo.length} skip ${e.filename} (${res.skip})`);
-    } else {
-      writeFileSync(outputPath(media.id, e), res.buffer);
-      m[media.id] = { ...e, status: 'ready', outputSha: sha256(res.buffer), preparedAt: new Date().toISOString() };
-      console.log(`${i + 1}/${todo.length} ${e.filename}  ${media.image.width}px → ${res.width}px`);
-    }
+  const dir = mkdtempSync(join(tmpdir(), 'uem-images-'));
+  const inDir = join(dir, 'in');
+  const outDir = join(dir, 'out');
+  mkdirSync(inDir);
+  mkdirSync(outDir);
+  try {
+    const jobs = [];
+    await mapLimit(todo, 8, async (media) => {
+      const orig = await backupOne(media, m);
+      const e = m[media.id];
+      const name = `${shortId(media.id)}.png`;
+      const res = await normalise(orig, join(inDir, name));
+      if (res.skip) {
+        m[media.id] = { ...e, status: 'skipped', reason: res.skip };
+        console.log(`skip ${e.filename} (${res.skip})`);
+      } else {
+        jobs.push({ id: media.id, name, format: res.format, from: media.image.width });
+      }
+    });
     saveManifest(m);
+    if (!jobs.length) return;
+
+    // One run for the whole batch: the upscaler reloads a 33 MB model on every
+    // invocation, which costs more than upscaling a small image. Output is
+    // byte-identical either way.
+    run(tools.bin, ['-i', inDir, '-o', outDir, '-s', '4', '-m', tools.models, '-n', 'realesrgan-x4plus']);
+
+    let done = 0;
+    await mapLimit(jobs, 4, async (j) => {
+      const e = m[j.id];
+      const { buffer, width } = await finish(join(outDir, j.name), join(inDir, j.name), j.format);
+      writeFileSync(outputPath(j.id, e), buffer);
+      m[j.id] = { ...e, status: 'ready', outputSha: sha256(buffer), preparedAt: new Date().toISOString() };
+      saveManifest(m);
+      console.log(`${++done}/${jobs.length} ${e.filename}  ${j.from}px → ${width}px`);
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
-  console.log(`\n${todo.length} prepared. Look at them with \`npm run images -- review\`, or publish them.`);
 }
 
 // ------------------------------------------------------------------ review
@@ -356,13 +427,13 @@ const Q_FILE = `query($id:ID!){node(id:$id){... on MediaImage{fileStatus image{u
 async function writeImage(id, entry, buffer, expectSha) {
   const live = await gql(Q_FILE, { id });
   const current = sha256(await fetchBytes(live.node.originalSource.url));
-  if (current !== expectSha) die(`${entry.filename}: the shop's copy changed (${current.slice(0, 12)}…) — not overwriting`);
+  if (current !== expectSha) throw new Error(`${entry.filename}: the shop's copy changed (${current.slice(0, 12)}…) — not overwriting`);
 
   const mime = mimeOf(entry.filename);
-  const staged = gql(
-    M_STAGE,
-    { input: [{ resource: 'IMAGE', filename: entry.filename, mimeType: mime, httpMethod: 'POST', fileSize: String(buffer.length) }] },
-    { mutation: true },
+  const staged = (
+    await gql(M_STAGE, {
+      input: [{ resource: 'IMAGE', filename: entry.filename, mimeType: mime, httpMethod: 'POST', fileSize: String(buffer.length) }],
+    })
   ).stagedUploadsCreate.stagedTargets[0];
 
   const form = new FormData();
@@ -372,14 +443,19 @@ async function writeImage(id, entry, buffer, expectSha) {
   if (!up.ok) throw new Error(`staged upload: ${up.status} ${await up.text()}`);
 
   // No `filename`: fileUpdate leaves position, alt and variant links alone.
-  gql(M_UPDATE, { files: [{ id, originalSource: staged.resourceUrl }] }, { mutation: true });
-  for (let i = 0; i < 30; i++) {
-    const f = gql(Q_FILE, { id }).node;
-    if (f.fileStatus === 'READY') return sha256(await fetchBytes(f.originalSource.url));
+  await gql(M_UPDATE, { files: [{ id, originalSource: staged.resourceUrl }] });
+
+  // `fileStatus` stays READY until Shopify starts processing, so polling it can
+  // pass before the swap and record the OLD bytes. Wait for the bytes instead:
+  // originalSource returns exactly what was uploaded, so this is an exact match.
+  const want = sha256(buffer);
+  for (let i = 0; i < 40; i++) {
+    await new Promise((r) => setTimeout(r, 1500));
+    const f = (await gql(Q_FILE, { id })).node;
     if (f.fileStatus === 'FAILED') throw new Error(`${entry.filename}: Shopify reported FAILED`);
-    await new Promise((r) => setTimeout(r, 2000));
+    if (f.fileStatus === 'READY' && sha256(await fetchBytes(f.originalSource.url)) === want) return want;
   }
-  throw new Error(`${entry.filename}: still not READY after 60s`);
+  throw new Error(`${entry.filename}: the new bytes were not live after 60s`);
 }
 
 async function publish(handle, confirm) {
@@ -392,14 +468,16 @@ async function publish(handle, confirm) {
   if (!confirm) return console.log(`\n${todo.length} image(s) would be replaced. Re-run with --confirm to write them.`);
 
   pushBackups();
-  for (const [id, e] of todo) {
+  let done = 0;
+  await mapLimit(todo, CONCURRENCY, async ([id, e]) => {
     const buffer = readFileSync(outputPath(id, e));
-    // What gets published is the exact file that was prepared and seen, nothing else.
-    if (sha256(buffer) !== e.outputSha) die(`${e.filename}: output changed since it was prepared`);
-    m[id] = { ...e, liveSha: await writeImage(id, e, buffer, e.liveSha ?? e.originalSha), status: 'published', publishedAt: new Date().toISOString() };
+    // What gets published is the exact file that was prepared, nothing else.
+    if (sha256(buffer) !== e.outputSha) throw new Error(`${e.filename}: output changed since it was prepared`);
+    const liveSha = await writeImage(id, e, buffer, e.liveSha ?? e.originalSha);
+    m[id] = { ...e, liveSha, status: 'published', publishedAt: new Date().toISOString() };
     saveManifest(m);
-    console.log(`✓ ${e.filename}`);
-  }
+    console.log(`${++done}/${todo.length} ✓ ${e.filename}`);
+  });
 }
 
 async function restore(handle, confirm) {
@@ -410,13 +488,15 @@ async function restore(handle, confirm) {
   if (!confirm) return console.log(`\n${todo.length} image(s) would go back to the original. Re-run with --confirm to write them.`);
 
   pushBackups();
-  for (const [id, e] of todo) {
+  let done = 0;
+  await mapLimit(todo, CONCURRENCY, async ([id, e]) => {
     const buffer = readFileSync(originalPath(id, e));
-    if (sha256(buffer) !== e.originalSha) die(`${e.filename}: the backup does not match its recorded hash`);
-    m[id] = { ...e, liveSha: await writeImage(id, e, buffer, e.liveSha), status: 'restored', restoredAt: new Date().toISOString() };
+    if (sha256(buffer) !== e.originalSha) throw new Error(`${e.filename}: the backup does not match its recorded hash`);
+    const liveSha = await writeImage(id, e, buffer, e.liveSha);
+    m[id] = { ...e, liveSha, status: 'restored', restoredAt: new Date().toISOString() };
     saveManifest(m);
-    console.log(`✓ ${e.filename} restored`);
-  }
+    console.log(`${++done}/${todo.length} ✓ ${e.filename} restored`);
+  });
 }
 
 // -------------------------------------------------------------------- main
@@ -437,4 +517,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
 }
 
-export { ensureTools, upscaleImage, loadManifest, saveManifest, originalPath, outputPath, sha256 };
+export { ensureTools, normalise, finish, loadManifest, saveManifest, originalPath, outputPath, sha256, gql, fetchBytes, mapLimit };

@@ -50,8 +50,9 @@ confirming with the user. `npm run dev` and `npm run push` are safe: `dev` uses 
 hidden development theme per checkout, `push` an unpublished theme.
 
 The one script that can change the live shop is `npm run images`, and only with
-`--confirm`: `images publish` replaces product image files, `images restore` puts
-the originals back. Both print what they would change when run without the flag.
+`--confirm`: `images publish [product]` replaces product image files, `images
+restore <product>` puts the originals back. Both print what they would change when
+run without the flag.
 **Ask the user before every `--confirm` run**, each time — a previous yes doesn't
 carry over ([D21](docs/ARCHITECTURE.md#d21--product-images-are-upscaled-locally-originals-kept-in-a-private-repo)).
 
