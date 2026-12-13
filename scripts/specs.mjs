@@ -406,8 +406,18 @@ review page: ${join(DIR, 'review.html')}`);
 
 const identity = (key) => ({ namespace: key.split('.')[0], key: key.split('.')[1] });
 const Q_VALUES = `query($ids:[ID!]!){nodes(ids:$ids){... on Product{id ${VALUES}}}}`;
-const M_SET = `mutation($metafields:[MetafieldsSetInput!]!){metafieldsSet(metafields:$metafields){userErrors{field message code}}}`;
-const M_DELETE = `mutation($metafields:[MetafieldIdentifierInput!]!){metafieldsDelete(metafields:$metafields){userErrors{field message}}}`;
+// Each request costs a ~2 s CLI start, so send many at once. More would outrun Shopify's rate limit.
+const PER_CALL = 100;
+
+/** One request holding as many 25-field mutations as `inputs` needs. */
+function mutate(exec, name, type, errors, inputs) {
+  const groups = [];
+  for (let i = 0; i < inputs.length; i += 25) groups.push(inputs.slice(i, i + 25));
+  if (!groups.length) return;
+  const vars = groups.map((_, i) => `$v${i}:[${type}!]!`).join(',');
+  const body = groups.map((_, i) => `m${i}:${name}(metafields:$v${i}){userErrors{${errors}}}`).join(' ');
+  exec(`mutation(${vars}){${body}}`, Object.fromEntries(groups.map((g, i) => [`v${i}`, g])), true);
+}
 
 /** Write rows whose fields still hold `from`; anything edited since is left alone. */
 function write(rows, exec = gql) {
@@ -416,7 +426,7 @@ function write(rows, exec = gql) {
   const holds = (values, r, c, side) => canon(values.get(r.pid)?.[c.key]?.value ?? null) === canon(c[side]);
   for (let i = 0; i < rows.length; ) {
     const batch = [];
-    for (let size = 0; i < rows.length && size + rows[i].changes.length <= 25; i++) {
+    for (let size = 0; i < rows.length && size + rows[i].changes.length <= PER_CALL; i++) {
       size += rows[i].changes.length;
       batch.push(rows[i]);
     }
@@ -432,7 +442,7 @@ function write(rows, exec = gql) {
         .filter((c) => c.to !== null)
         .map((c) => ({ ownerId: r.pid, ...identity(c.key), type: FIELDS[c.key][1], value: c.to, compareDigest: now.get(r.pid)[c.key]?.compareDigest ?? null })),
     );
-    if (sets.length) exec(M_SET, { metafields: sets }, true);
+    mutate(exec, 'metafieldsSet', 'MetafieldsSetInput', 'field message code', sets);
     const deleting = ok.filter((r) => r.changes.some((c) => c.to === null));
     if (deleting.length) {
       // metafieldsDelete has no compareDigest, so read again right before it.
@@ -440,7 +450,7 @@ function write(rows, exec = gql) {
       const gone = deleting.flatMap((r) =>
         r.changes.filter((c) => c.to === null && holds(fresh, r, c, 'from')).map((c) => ({ ownerId: r.pid, ...identity(c.key) })),
       );
-      if (gone.length) exec(M_DELETE, { metafields: gone }, true);
+      mutate(exec, 'metafieldsDelete', 'MetafieldIdentifierInput', 'field message', gone);
     }
     result.written.push(...ok);
     console.log(`  ${i}/${rows.length}`);
