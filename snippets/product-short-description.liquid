@@ -1,0 +1,28 @@
+{%- comment -%}
+  The product's short description, four lines at most until opened (see product-short-description.js).
+  Usage: {% render 'product-short-description', product: product, block: block %}
+{%- endcomment -%}
+{%- liquid
+  assign text = product.metafields.custom.short_description.value
+  # Some are saved as HTML: converting their source line breaks would add a blank line per tag.
+  unless text contains '</'
+    assign text = text | newline_to_br
+  endunless
+-%}
+{%- if text != blank -%}
+  <short-description class="short-description" {{ block.shopify_attributes }}>
+    <div class="short-description__text is-clamped" id="ShortDescription-{{ product.id }}">{{ text }}</div>
+    <button
+      type="button"
+      class="text-toggle"
+      data-more="{{ 'products.product.short_description.read_all' | t }}"
+      data-less="{{ 'products.product.short_description.show_less' | t }}"
+      aria-expanded="false"
+      aria-controls="ShortDescription-{{ product.id }}"
+      hidden
+    >
+      <span>{{ 'products.product.short_description.read_all' | t }}</span>
+      {{- 'icon-caret.svg' | inline_asset_content -}}
+    </button>
+  </short-description>
+{%- endif -%}

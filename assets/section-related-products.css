@@ -5,3 +5,37 @@
 .related-products__heading {
   margin: 0 0 3rem;
 }
+
+/* Card text lines up with the image edge. */
+.related-products .card__content,
+.related-products .card__information {
+  padding-inline: 0;
+}
+
+.related-products .card__heading {
+  font-size: 1.5rem;
+}
+
+/* One row that swipes sideways; about 44% per card so a third peeks. The negative margin lets it scroll to the screen edge. */
+@media screen and (max-width: 749px) {
+  .related-products .product-grid {
+    flex-wrap: nowrap;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    overflow-x: auto;
+    scroll-padding-inline: 1.5rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .related-products .product-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .related-products .product-grid .grid__item {
+    flex: 0 0 44%;
+    width: 44%;
+    max-width: none;
+    scroll-snap-align: start;
+  }
+}

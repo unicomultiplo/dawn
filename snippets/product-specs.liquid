@@ -1,10 +1,10 @@
-{%- comment -%}Spec rows for the product-details tabs. Prints nothing when the product has none.{%- endcomment -%}
+{%- comment -%}Spec rows for the product-details section. Prints nothing when the product has none.{%- endcomment -%}
 {%- liquid
   assign shopify_keys   = "material,color-pattern,tableware-material,shape,drinkware-material,furniture-fixture-features,cookware-bakeware-material,edge-type,lumber-wood-type,dinnerware-pieces-included,theme,decoration-material,flatware-material,fabric,food-storage-material,furniture-fixture-material,recommended-age-group,toy-game-material,mounting-type,light-temperature,bulb-type,bulb-size,accessory-size,fabric-structure,occasion,heating-instructions,cleaning-instructions,finish,cover-material,throw-pillow-shape,filler-material,power-source,lighting-features" | split: ","
   assign shopify_labels = "Materiale,Colore,Materiale stoviglie,Forma,Materiale bicchieri,Funzionalità mobili,Materiale pentole,Tipo di bordo,Tipo di legno,Stoviglie incluse,Tema,Materiale decorazione,Materiale posate,Tessuto,Materiale conservazione alimenti,Materiale mobili,Fascia d'età,Materiale giocattolo,Tipo di montaggio,Temperatura luce,Tipo lampadina,Dimensioni lampadina,Dimensioni accessorio,Struttura tessuto,Evento,Istruzioni riscaldamento,Istruzioni pulizia,Finish,Materiale rivestimento,Forma cuscino,Materiale imbottitura,Fonte alimentazione,Funzionalità illuminazione" | split: ","
 -%}
 
-<dl class="product-specs">
+{%- capture rows -%}
 
   {%- comment -%}── Metafield shopify.* (metaobject) ─────────────────────────{%- endcomment -%}
   {%- for key in shopify_keys -%}
@@ -18,7 +18,8 @@
     {%- endfor -%}
     {%- if parts != blank -%}
       <div class="product-specs__row">
-        <strong>{{ lbl }}</strong> {{ parts }}
+        <dt>{{ lbl }}</dt>
+        <dd>{{ parts }}</dd>
       </div>
     {%- endif -%}
   {%- endfor -%}
@@ -31,8 +32,8 @@
     {%- assign measure = product.metafields.custom[key].value -%}
     {%- if measure == blank -%}{%- continue -%}{%- endif -%}
     <div class="product-specs__row">
-      <strong>{{ measure_labels[forloop.index0] }}</strong>
-      {% render 'measure-number', measure: measure %} {{ measure.unit | downcase }}
+      <dt>{{ measure_labels[forloop.index0] }}</dt>
+      <dd>{% render 'measure-number', measure: measure %} {{ measure.unit | downcase }}</dd>
     </div>
   {%- endfor -%}
 
@@ -41,19 +42,21 @@
   {%- assign section_parts = section.id | split: '__' -%}
   {%- if designer_obj != blank -%}
     <div class="product-specs__row">
-      <strong>Designer</strong>
-      {%- comment -%}The designer band is a sibling section of the same template: same id prefix, fixed key. Only the default template has it.{%- endcomment -%}
+      <dt>Designer</dt>
+      <dd>{%- comment -%}The designer band is a sibling section of the same template: same id prefix, fixed key. Only the default template has it.{%- endcomment -%}
       {%- if template.suffix == blank and section_parts.last == 'product_details' -%}
         <a href="#shopify-section-{{ section_parts.first }}__17854038226507317e">{{ designer_obj.nome.value }}</a>
       {%- else -%}
         {{ designer_obj.nome.value }}
-      {%- endif -%}
+      {%- endif -%}</dd>
     </div>
   {%- elsif product.metafields.custom.designer.value != blank -%}
     <div class="product-specs__row">
-      <strong>Designer</strong>
-      {{ product.metafields.custom.designer.value }}
+      <dt>Designer</dt>
+      <dd>{{ product.metafields.custom.designer.value }}</dd>
     </div>
   {%- endif -%}
-
-</dl>
+{%- endcapture -%}
+{%- if rows contains 'product-specs__row' -%}
+  <dl class="product-specs">{{ rows }}</dl>
+{%- endif -%}

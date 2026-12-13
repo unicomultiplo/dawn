@@ -9,7 +9,7 @@
   {% render 'product-media-modal' %}
 {% endcomment %}
 
-<product-modal id="ProductModal-{{ section.id }}" class="product-media-modal media-modal">
+<product-modal id="ProductModal-{{ section.id }}" class="product-media-modal">
   <div
     class="product-media-modal__dialog color-{{ section.settings.color_scheme }} gradient"
     role="dialog"
@@ -30,28 +30,42 @@
       class="product-media-modal__content color-{{ section.settings.color_scheme }} gradient"
       role="document"
       aria-label="{{ 'products.modal.label' | t }}"
-      tabindex="0"
     >
-      {%- liquid
-        if product.selected_or_first_available_variant.featured_media != null
-          assign media = product.selected_or_first_available_variant.featured_media
-          render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: section.settings.hide_variants
-        endif
-      -%}
+      {%- if product.selected_or_first_available_variant.featured_media != null -%}
+        <div class="product-media-modal__slide">
+          {%- render 'product-media',
+            media: product.selected_or_first_available_variant.featured_media,
+            loop: section.settings.enable_video_looping
+          -%}
+        </div>
+      {%- endif -%}
 
       {%- for media in product.media -%}
         {%- liquid
+          assign variant_image = false
           if section.settings.hide_variants and variant_images contains media.src or variant_images contains media.id
             assign variant_image = true
-          else
-            assign variant_image = false
           endif
-
-          unless media.id == product.selected_or_first_available_variant.featured_media.id
-            render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: variant_image
-          endunless
         -%}
+        {%- unless variant_image or media.id == product.selected_or_first_available_variant.featured_media.id -%}
+          <div class="product-media-modal__slide">
+            {%- render 'product-media', media: media, loop: section.settings.enable_video_looping -%}
+          </div>
+        {%- endunless -%}
       {%- endfor -%}
+    </div>
+
+    <button type="button" class="product-media-modal__nav product-media-modal__nav--prev" aria-label="{{ 'general.slider.previous_slide' | t }}">
+      {{ 'icon-caret.svg' | inline_asset_content }}
+    </button>
+    <button type="button" class="product-media-modal__nav product-media-modal__nav--next" aria-label="{{ 'general.slider.next_slide' | t }}">
+      {{ 'icon-caret.svg' | inline_asset_content }}
+    </button>
+    <div class="product-media-modal__counter" role="status">
+      <span class="product-media-modal__current">1</span>
+      <span aria-hidden="true"> / </span>
+      <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
+      <span class="product-media-modal__total"></span>
     </div>
   </div>
 </product-modal>

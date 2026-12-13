@@ -15,7 +15,20 @@
       loading="lazy"
     >
   {%- endif -%}
-  <div class="buy-proxy__price" aria-hidden="true"></div>
+  {%- if mode == 'bar' -%}
+    <div class="buy-proxy__info">
+      <div class="buy-proxy__price" aria-hidden="true"></div>
+      {%- unless product.has_only_default_variant -%}
+        <div class="buy-proxy__variant" aria-hidden="true">{{ variant.options | join: ' / ' }}</div>
+      {%- endunless -%}
+    </div>
+  {%- else -%}
+    <div class="buy-proxy__price" aria-hidden="true"></div>
+  {%- endif -%}
+  <div class="buy-proxy__shipping" aria-hidden="true">
+    {{- 'um-icon-truck.svg' | inline_asset_content -}}
+    <span></span>
+  </div>
   <button
     type="button"
     class="buy-proxy__button button button--primary"

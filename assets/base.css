@@ -666,6 +666,13 @@ h3 .icon-arrow,
   transform: translateX(-0.05rem);
 }
 
+/* Our own icon set, um-icon-*.svg (ARCHITECTURE D19). Components only override the size. */
+.um-icon {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
 .svg-wrapper {
   display: inline-flex;
   justify-content: center;

@@ -11,12 +11,25 @@
 %}
 
 {% style %}
+  /* Page-grid inset (page-width), plus the merchant's extra horizontal padding. */
   .ai-designer-section-{{ ai_gen_id }} {
     display: block;
     width: 100%;
-    max-width: {{ settings.page_width }}px;
+    box-sizing: border-box;
+    max-width: var(--page-width);
     margin: 0 auto;
-    padding: {{ block.settings.section_padding_top }}px {{ block.settings.section_padding_horizontal }}px {{ block.settings.section_padding_bottom }}px;
+    padding: {{ block.settings.section_padding_top }}px calc(1.5rem + {{ block.settings.section_padding_horizontal }}px) {{ block.settings.section_padding_bottom }}px;
+  }
+
+  /* The specs' Designer link jumps to this wrapper: land with the name below the sticky header. */
+  #shopify-section-{{ section.id }} {
+    scroll-margin-top: var(--header-height, 12rem);
+  }
+
+  @media screen and (min-width: 750px) {
+    .ai-designer-section-{{ ai_gen_id }} {
+      padding-inline: calc(5rem + {{ block.settings.section_padding_horizontal }}px);
+    }
   }
 
   .ai-designer-container-{{ ai_gen_id }} {
@@ -58,22 +71,31 @@
   }
 
   .ai-designer-content-{{ ai_gen_id }} {
-    flex: 0 0 {{ 100 | minus: block.settings.image_width }}%;
-    max-width: {{ 100 | minus: block.settings.image_width }}%;
+    /* Fills what the image and the gap leave; a fixed % plus the gap overflowed the row. */
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .ai-designer-name-{{ ai_gen_id }} {
-    font-size: {{ block.settings.heading_size }}px;
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.3;
     margin: 0 0 {{ block.settings.text_spacing }}px;
     color: {{ block.settings.text_color }};
-    font-weight: 600;
   }
 
   .ai-designer-description-{{ ai_gen_id }} {
+    max-width: 64rem;
     font-size: {{ block.settings.text_size }}px;
-    line-height: 1.6;
+    line-height: 1.8;
     margin: 0 0 {{ block.settings.text_spacing }}px;
     color: {{ block.settings.text_color }};
+  }
+
+  @media screen and (min-width: 750px) {
+    .ai-designer-name-{{ ai_gen_id }} {
+      font-size: 2.4rem;
+    }
   }
 
   .ai-designer-buttons-{{ ai_gen_id }} {
@@ -81,50 +103,6 @@
     gap: 12px;
     flex-wrap: wrap;
     margin-top: {{ block.settings.button_spacing }}px;
-  }
-
-  .ai-designer-button-{{ ai_gen_id }} {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 0 {{ block.settings.button_padding_horizontal }}px;
-    font-size: {{ block.settings.button_text_size }}px;
-    font-weight: var(--font-button-weight);
-    letter-spacing: 0;
-    text-decoration: none;
-    border-radius: var(--buttons-radius);
-    border: var(--buttons-border-width) solid;
-    transition: background-color var(--duration-short) ease, border-color var(--duration-short) ease;
-    cursor: pointer;
-  }
-
-  @media (pointer: coarse) {
-    .ai-designer-button-{{ ai_gen_id }} {
-      min-height: 44px;
-    }
-  }
-
-  .ai-designer-button-primary-{{ ai_gen_id }} {
-    background-color: {{ block.settings.button_primary_bg }};
-    color: {{ block.settings.button_primary_color }};
-    border-color: {{ block.settings.button_primary_bg }};
-  }
-
-  .ai-designer-button-primary-{{ ai_gen_id }}:hover {
-    background-color: {{ block.settings.button_primary_bg | color_darken: 10 }};
-    border-color: {{ block.settings.button_primary_bg | color_darken: 10 }};
-  }
-
-  .ai-designer-button-secondary-{{ ai_gen_id }} {
-    background-color: {{ block.settings.button_secondary_bg }};
-    color: {{ block.settings.button_secondary_color }};
-    border-color: {{ block.settings.button_secondary_border }};
-  }
-
-  .ai-designer-button-secondary-{{ ai_gen_id }}:hover {
-    background-color: {{ block.settings.button_secondary_bg | color_darken: 5 }};
-    border-color: {{ block.settings.button_secondary_border | color_darken: 10 }};
   }
 
   .ai-designer-empty-state-{{ ai_gen_id }} {
@@ -147,21 +125,13 @@
     }
 
     .ai-designer-section-{{ ai_gen_id }} {
-      padding: {{ block.settings.section_padding_top | times: 0.7 }}px {{ block.settings.section_padding_horizontal | times: 0.7 }}px {{ block.settings.section_padding_bottom | times: 0.7 }}px;
-    }
-
-    .ai-designer-name-{{ ai_gen_id }} {
-      font-size: {{ block.settings.heading_size | times: 0.8 }}px;
-    }
-
-    .ai-designer-description-{{ ai_gen_id }} {
-      font-size: {{ block.settings.text_size | times: 0.9 }}px;
+      padding-block: {{ block.settings.section_padding_top | times: 0.7 }}px {{ block.settings.section_padding_bottom | times: 0.7 }}px;
     }
   }
 {% endstyle %}
 
+{% if designer_metaobject %}
 <designer-info-{{ ai_gen_id }} class="ai-designer-section-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
-  {% if designer_metaobject %}
     <div class="ai-designer-container-{{ ai_gen_id }}">
       <div class="ai-designer-image-wrapper-{{ ai_gen_id }}">
         {% if designer_metaobject.foto.value %}
@@ -182,7 +152,6 @@
 
       <div class="ai-designer-content-{{ ai_gen_id }}">
         {% if designer_metaobject.nome %}
-         <span style="display: block; font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; color: {{ block.settings.text_color }}; opacity: 0.7; margin-bottom: 10px;">Scopri il designer</span>
          <h2 class="ai-designer-name-{{ ai_gen_id }}">{{ designer_metaobject.nome }}</h2>
         {% endif %}
 
@@ -196,7 +165,7 @@
           {% if designer_metaobject.url_profilo.value %}
             <a
               href="{{ designer_metaobject.url_profilo.value }}"
-              class="ai-designer-button-{{ ai_gen_id }} ai-designer-button-primary-{{ ai_gen_id }}"
+              class="button button--secondary"
             >
               {{ block.settings.button_primary_label }}
             </a>
@@ -206,15 +175,15 @@
                {% assign collection_url = designer_metaobject.collezione.value.url | default: block.settings.button_secondary_link | default: '#' %}
                <a
                   href="{{ collection_url }}"
-                 class="ai-designer-button-{{ ai_gen_id }} ai-designer-button-secondary-{{ ai_gen_id }}">
+                 class="button button--secondary">
                   {{ block.settings.button_secondary_label }}
                  </a>
           {% endif %}
         </div>
       </div>
     </div>
-  {% endif %}
 </designer-info-{{ ai_gen_id }}>
+{% endif %}
 
 <script>
   (function() {
@@ -321,16 +290,6 @@
     },
     {
       "type": "range",
-      "id": "heading_size",
-      "label": "Dimensione nome designer",
-      "min": 16,
-      "max": 48,
-      "step": 2,
-      "unit": "px",
-      "default": 32
-    },
-    {
-      "type": "range",
       "id": "text_size",
       "label": "Dimensione testo descrizione",
       "min": 12,
@@ -376,18 +335,6 @@
       "default": "Scopri il designer"
     },
     {
-      "type": "color",
-      "id": "button_primary_bg",
-      "label": "Colore sfondo",
-      "default": "#121212"
-    },
-    {
-      "type": "color",
-      "id": "button_primary_color",
-      "label": "Colore testo",
-      "default": "#ffffff"
-    },
-    {
       "type": "header",
       "content": "Pulsante secondario"
     },
@@ -409,56 +356,8 @@
       "label": "Link pulsante"
     },
     {
-      "type": "color",
-      "id": "button_secondary_bg",
-      "label": "Colore sfondo",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "button_secondary_color",
-      "label": "Colore testo",
-      "default": "#121212"
-    },
-    {
-      "type": "color",
-      "id": "button_secondary_border",
-      "label": "Colore bordo",
-      "default": "#121212"
-    },
-    {
       "type": "header",
       "content": "Stile pulsanti"
-    },
-    {
-      "type": "range",
-      "id": "button_text_size",
-      "label": "Dimensione testo",
-      "min": 12,
-      "max": 20,
-      "step": 1,
-      "unit": "px",
-      "default": 14
-    },
-    {
-      "type": "range",
-      "id": "button_padding_vertical",
-      "label": "Padding verticale",
-      "min": 8,
-      "max": 24,
-      "step": 2,
-      "unit": "px",
-      "default": 12
-    },
-    {
-      "type": "range",
-      "id": "button_padding_horizontal",
-      "label": "Padding orizzontale",
-      "min": 16,
-      "max": 48,
-      "step": 4,
-      "unit": "px",
-      "default": 24
     },
     {
       "type": "range",
