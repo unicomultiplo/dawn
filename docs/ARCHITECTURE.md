@@ -507,9 +507,7 @@ It renders on every page, whatever the footer's `show_policy` setting says. Don'
 - iubenda binds the click by class when it starts, so the link must be in the server-rendered HTML; one added later by JS
   does nothing. `iubenda-advertising-preferences-link` is there because TCF is on.
 - iubenda itself loads from Google Tag Manager (`GTM-MCQJZCK`), not the theme. The floating button is turned off there,
-  with `floatingPreferencesButtonDisplay: false`, and only once this link is live.
-- The `.iubenda-tp-btn` rules in `section-main-product.css` keep the button off the mobile buy bar until then. Delete
-  them after the Tag Manager change.
+  with `floatingPreferencesButtonDisplay: false`.
 
 ### D25 — GLO is the editor, the theme is the display
 

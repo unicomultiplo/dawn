@@ -2438,22 +2438,19 @@ input:focus-visible + .option-choice {
     padding-inline: 1.6rem;
   }
 
-  /* Floating buttons ride above the bar; translate (not bottom) keeps their own offsets intact. */
-  .whatsapp-button,
-  .iubenda-tp-btn {
+  /* The WhatsApp button rides above the bar; translate (not bottom) keeps its own offset intact. */
+  .whatsapp-button {
     transition: translate 200ms ease-out;
   }
 
-  body.buy-bar-visible .whatsapp-button,
-  body.buy-bar-visible .iubenda-tp-btn {
+  body.buy-bar-visible .whatsapp-button {
     translate: 0 calc(-1 * var(--buy-bar-height, 6.8rem));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .buy-proxy--bar,
-  .whatsapp-button,
-  .iubenda-tp-btn {
+  .whatsapp-button {
     transition: none;
   }
 }
