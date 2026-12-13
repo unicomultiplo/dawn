@@ -24,6 +24,7 @@ Three docs, in the order you'll want them:
 | --- | --- |
 | **[`docs/PREVIEW.md`](docs/PREVIEW.md)** | How to run and *see* the theme. Start here for any visual work. |
 | **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** | Why the theme is built this way. Read before structural changes. |
+| **[`docs/IMAGES.md`](docs/IMAGES.md)** | Runbook for `npm run images`: upscaling product photos and publishing them to the shop. |
 | **[`README.md`](README.md)** | Upstream Dawn's readme, kept unmodified on purpose. Not about this store. |
 
 ---
@@ -52,7 +53,7 @@ hidden development theme per checkout, `push` an unpublished theme.
 The one script that can change the live shop is `npm run images`, and only with
 `--confirm`: `images publish [product]` replaces product image files, `images
 restore <product>` puts the originals back. Both print what they would change when
-run without the flag.
+run without the flag. Read [`docs/IMAGES.md`](docs/IMAGES.md) before using it.
 **Ask the user before every `--confirm` run**, each time — a previous yes doesn't
 carry over ([D21](docs/ARCHITECTURE.md#d21--product-images-are-upscaled-locally-originals-kept-in-a-private-repo)).
 

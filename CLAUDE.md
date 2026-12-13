@@ -5,6 +5,7 @@
 That is the operating manual for this repo; everything in it applies to you. Then, as needed:
 
 - [`docs/PREVIEW.md`](docs/PREVIEW.md) — running the theme and seeing your changes
+- [`docs/IMAGES.md`](docs/IMAGES.md) — upscaling product images (`npm run images`)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — why the theme is built this way
 
 This file only covers things specific to Claude Code.
@@ -60,7 +61,7 @@ a hidden development theme on the production store (never live), so it is safe t
 need confirmation from the user first.
 
 `npm run images -- backup|prepare|review` is safe: it only reads the shop and writes
-to the private backup repo. `npm run images -- publish --confirm` and
+to the private backup repo ([runbook](docs/IMAGES.md)). `npm run images -- publish --confirm` and
 `npm run images -- restore <product> --confirm` **replace files in the live shop** —
 run them without `--confirm` first, show the user the list, and get an explicit yes
 for that run. Never carry a yes over to the next batch.

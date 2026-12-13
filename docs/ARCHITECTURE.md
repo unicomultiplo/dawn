@@ -428,6 +428,7 @@ machine: no upload to a third party, no licence cost. `backup <collection>` save
 anything is processed, `prepare <collection>` upscales the next 25, `review` serves a phone page of before/after
 on the Tailscale address, `publish [product]` replaces the bytes in the shop, `restore <product>` puts the
 original back. `backup` and `prepare` cover **every** image of every ACTIVE product, main images sorted first.
+How to actually run it: [`docs/IMAGES.md`](IMAGES.md).
 
 - **Source bytes come from `MediaImage.originalSource`, never the CDN URL** (confirmed against the live store
   2026-12-13; the field returns a download URL for the file exactly as uploaded). Unsized public CDN URLs are
