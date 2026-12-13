@@ -4,7 +4,7 @@
 //   npm run images -- backup idee-regalo-natale    # save every original first
 //   npm run images -- prepare idee-regalo-natale   # next 25: back up + upscale
 //   npm run images -- review                       # phone page, before/after
-//   npm run images -- publish [--confirm]          # lists, then writes
+//   npm run images -- publish [product] [--confirm]  # lists, then writes
 //   npm run images -- restore <product> [--confirm]
 //
 // `publish` and `restore` without --confirm only list what they would change.
@@ -297,9 +297,9 @@ document.addEventListener('click', async (e) => {
 </script>`;
 
 function reviewRow(id, e) {
-  return `<section data-id="${id}" data-status="${e.status}"><h2>${e.filename}</h2>
-<figure><figcaption>PRIMA</figcaption><img loading=lazy src="/img/${id}/before"></figure>
-<figure><figcaption>DOPO</figcaption><img loading=lazy src="/img/${id}/after"></figure>
+  return `<section data-id="${shortId(id)}" data-status="${e.status}"><h2>${e.filename}</h2>
+<figure><figcaption>PRIMA</figcaption><img loading=lazy src="/img/${shortId(id)}/before"></figure>
+<figure><figcaption>DOPO</figcaption><img loading=lazy src="/img/${shortId(id)}/after"></figure>
 <div class=btns><button class=ok data-d=approved>Approva</button><button class=no data-d=rejected>Scarta</button></div>
 </section>`;
 }
@@ -311,14 +311,16 @@ function review() {
   if (!/^100\./.test(ip)) die(`tailscale ip -4 gave "${ip}"`);
 
   const server = createServer((req, res) => {
-    const [, kind, id, which] = req.url.split('?')[0].split('/');
+    // URLs carry the short id: a full `gid://...` would break the path.
+    const [, kind, short, which] = req.url.split('?')[0].split('/');
     const m = loadManifest();
-    if (kind === 'img' && m[id]) {
+    const id = Object.keys(m).find((k) => shortId(k) === short);
+    if (kind === 'img' && id) {
       const file = which === 'before' ? originalPath(id, m[id]) : outputPath(id, m[id]);
       res.writeHead(200, { 'content-type': mimeOf(m[id].filename), 'cache-control': 'max-age=3600' });
       return res.end(readFileSync(file));
     }
-    if (kind === 'decide' && req.method === 'POST' && m[id]) {
+    if (kind === 'decide' && req.method === 'POST' && id) {
       m[id] = { ...m[id], status: which, decidedAt: new Date().toISOString() };
       saveManifest(m);
       res.writeHead(204).end();
@@ -380,9 +382,11 @@ async function writeImage(id, entry, buffer, expectSha) {
   throw new Error(`${entry.filename}: still not READY after 60s`);
 }
 
-async function publish(confirm) {
+async function publish(handle, confirm) {
   const m = loadManifest();
-  const todo = Object.entries(m).filter(([, e]) => e.status === 'approved' || e.status === 'ready');
+  const todo = Object.entries(m).filter(
+    ([, e]) => (e.status === 'approved' || e.status === 'ready') && (!handle || e.products.includes(handle)),
+  );
   if (!todo.length) return console.log('nothing prepared to publish');
   for (const [id, e] of todo) console.log(`  ${e.products.join(', ')}  ${e.filename}`);
   if (!confirm) return console.log(`\n${todo.length} image(s) would be replaced. Re-run with --confirm to write them.`);
@@ -425,9 +429,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (cmd === 'backup' && arg) await backup(arg);
     else if (cmd === 'prepare' && arg) await prepare(arg);
     else if (cmd === 'review') review();
-    else if (cmd === 'publish') await publish(confirm);
+    else if (cmd === 'publish') await publish(arg, confirm);
     else if (cmd === 'restore' && arg) await restore(arg, confirm);
-    else die('usage: npm run images -- backup <collection> | prepare <collection> | review | publish [--confirm] | restore <product> [--confirm]');
+    else die('usage: npm run images -- backup <collection> | prepare <collection> | review | publish [product] [--confirm] | restore <product> [--confirm]');
   } catch (err) {
     die(err.message);
   }
