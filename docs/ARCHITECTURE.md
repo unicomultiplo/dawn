@@ -421,6 +421,25 @@ checkout, else the worktree's directory name.
 
 `snippets/whatsapp-button.liquid` replaces the third-party app. The number is the theme setting `whatsapp_number` (empty hides the button); clicks go to GA4 as `whatsapp_click`. Keep the app embed disabled in `config/settings_data.json`, or two buttons show. `z-index: 2` is deliberate: below the header group (3), filter drawer (100) and cart drawer (1000), above page content; on mobile product pages it rides above the buy bar by `translate`.
 
+### D22 — Product spec fields are filled from the descriptions
+
+`npm run specs` (`scripts/specs.mjs`) makes the size, capacity, material and designer fields behind the spec table
+match each active product's text. The description is taken as right: a clear value overwrites the field unreviewed.
+Only doubts, and overwrites stated only in the title or short description, wait for review. A flat item's second
+side goes in Profondità. Products whose variants differ in size get no sizes. Shop data, extractions, rejected rows
+and backups live in the private `store-backups/specs/`, never in this repo.
+
+Rerun after adding or editing products (only new or changed texts cost a model call):
+
+1. `npm run specs`, then open the review page it prints.
+2. `npm run specs -- apply` lists the automatic rows; add `--confirm` to write them.
+3. `npm run specs -- apply --reviewed --reject 12,45` lists them plus the review rows you did not reject; add
+   `--confirm` to write.
+4. `npm run specs -- restore --confirm` undoes the last apply.
+
+The extraction rules are the prompt in the script; after changing them, empty `items` in `state.json`, or saved
+extractions are reused.
+
 ---
 
 ## 3. Known drift & cleanup backlog

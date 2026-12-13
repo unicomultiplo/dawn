@@ -48,6 +48,8 @@ the Shopify admin, or via an explicit
 `npm run shopify -- theme push -e production --theme <id>` — and only after
 confirming with the user. `npm run dev` and `npm run push` are safe: `dev` uses one
 hidden development theme per checkout, `push` an unpublished theme.
+**Ask the user before every `npm run specs -- apply|restore --confirm`**: it writes product data to the
+live shop ([D22](docs/ARCHITECTURE.md#d22--product-spec-fields-are-filled-from-the-descriptions)).
 
 **`npm run pull` overwrites local files** with whatever is on the live theme.
 Confirm before running it, especially on a dirty tree.
