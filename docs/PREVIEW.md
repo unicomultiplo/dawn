@@ -170,6 +170,10 @@ npm run browser -- close
 `npm run browser` passes `--session-name`, which only keeps cookies apart; agents running in parallel share one
 browser and steal each other's tab. Give each its own with `node_modules/.bin/agent-browser --session <name> …`.
 
+`set device` does not turn on `(pointer: coarse)`. Take the URL from `agent-browser --session <name> get cdp-url`, attach to the page
+over that websocket and send `Emulation.setTouchEmulationEnabled {enabled: true, maxTouchPoints: 1}`; it lasts only while that
+connection stays open, so run the checks (`Runtime.evaluate`) on the same connection.
+
 `impeccable detect <url>` times out against `npm run dev` (the page never goes network-idle). Scan a running
 Chrome instead: launch it with `--remote-debugging-port=<p>`, open the page, then
 `.claude/skills/impeccable/scripts/impeccable detect --json --cdp <p> --target <url part>`.

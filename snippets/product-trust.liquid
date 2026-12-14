@@ -11,16 +11,19 @@
     {%- if threshold > 0 -%}
       <li id="TrustShipping-{{ section.id }}">
         {{- 'um-icon-truck.svg' | inline_asset_content -}}
-        {%- if basket_total >= threshold -%}
-          {{ 'products.product.trust.shipping_free' | t }}
-        {%- else -%}
-          <span class="product-trust__shipping">
-            <span>{{ 'products.product.trust.shipping_over' | t: amount: threshold_money }}</span>
-            {%- if shop.shipping_policy.body != blank -%}
-              <a href="{{ shop.shipping_policy.url }}" class="product-trust__link">{{ 'products.product.trust.shipping_costs' | t }}</a>
-            {%- endif -%}
-          </span>
-        {%- endif -%}
+        {%- assign free = false -%}
+        {%- if basket_total >= threshold %}{% assign free = true %}{% endif -%}
+        <span
+          class="product-trust__shipping"
+          data-gap="{{ threshold | minus: cart.total_price }}"
+          data-price="{{ product.selected_or_first_available_variant.price }}"
+        >
+          <span data-free{% unless free %} hidden{% endunless %}>{{ 'products.product.trust.shipping_free' | t }}</span>
+          <span data-over{% if free %} hidden{% endif %}>{{ 'products.product.trust.shipping_over' | t: amount: threshold_money }}</span>
+          {%- if shop.shipping_policy.body != blank -%}
+            <a href="{{ shop.shipping_policy.url }}" class="product-trust__link" data-over{% if free %} hidden{% endif %}>{{ 'products.product.trust.shipping_costs' | t }}</a>
+          {%- endif -%}
+        </span>
       </li>
     {%- endif -%}
     <li>{{- 'um-icon-gift.svg' | inline_asset_content -}}{{ 'products.product.trust.gift' | t }}</li>

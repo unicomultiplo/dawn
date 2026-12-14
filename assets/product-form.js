@@ -45,6 +45,7 @@ if (!customElements.get('product-form')) {
         const variantId = formData.get('id');
         const quantity = parseInt(formData.get('quantity')) || 1;
         const linesUpdateDeferred = this.createCartLinesUpdateEvent(variantId, quantity);
+        let added = false;
 
         fetch(`${routes.cart_add_url}`, config)
           .then((response) => response.json())
@@ -59,6 +60,8 @@ if (!customElements.get('product-form')) {
               this.handleErrorMessage(response.description);
               this.dispatchCartErrorEvent(response.description || response.message, 'INVALID');
               linesUpdateDeferred?.reject(new Error(response.description || response.message));
+              // A 422 for too many units can still add some; recipient-form errors (an object) add nothing.
+              if (this.cart && typeof response.errors !== 'object') this.refreshAfterPartialAdd();
 
               const soldOutMessage = this.submitButton.querySelector('.sold-out-message');
               if (!soldOutMessage) return;
@@ -74,6 +77,7 @@ if (!customElements.get('product-form')) {
             }
 
             this.resolveCartLinesUpdate(linesUpdateDeferred);
+            added = true;
 
             const startMarker = CartPerformance.createStartingMarker('add:wait-for-subscribers');
             if (!this.error)
@@ -112,12 +116,28 @@ if (!customElements.get('product-form')) {
           })
           .finally(() => {
             this.submitButton.classList.remove('loading');
-            if (this.cart && this.cart.classList.contains('is-empty')) this.cart.classList.remove('is-empty');
+            if (added && this.cart?.classList.contains('is-empty')) this.cart.classList.remove('is-empty');
             if (!this.error) this.submitButton.removeAttribute('aria-disabled');
             this.querySelector('.loading__spinner').classList.add('hidden');
 
             CartPerformance.measureFromEvent("add:user-action", evt);
           });
+      }
+
+      // Not source 'product-form': recipient-form.js would reset the gift-card form. No drawer opening: the error must stay in view.
+      refreshAfterPartialAdd() {
+        Promise.all([
+          fetch(`${routes.cart_url}.js`).then((response) => response.json()),
+          fetch(`${routes.cart_url}?section_id=cart-icon-bubble`).then((response) => response.text()),
+        ])
+          .then(([cartData, html]) => {
+            const bubble = document.getElementById('cart-icon-bubble');
+            const source = new DOMParser().parseFromString(html, 'text/html').querySelector('.shopify-section');
+            if (bubble && source) bubble.innerHTML = source.innerHTML;
+            this.cart?.classList.toggle('is-empty', cartData.item_count === 0);
+            publish(PUB_SUB_EVENTS.cartUpdate, { source: 'product-form-error', cartData });
+          })
+          .catch((e) => console.error(e));
       }
 
       handleErrorMessage(errorMessage = false) {

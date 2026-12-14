@@ -65,7 +65,7 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
   }
 
   resetQuantityInput(id) {
-    const input = this.querySelector(`#Quantity-${id}`);
+    const input = this.querySelector(`.quantity__input[data-index="${id}"]`);
     input.value = input.getAttribute('value');
     this.isEnterPressed = false;
   }
@@ -82,7 +82,8 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     const index = event.target.dataset.index;
     let message = '';
 
-    if (inputValue < event.target.dataset.min) {
+    // 0 removes the line, so the minimum does not apply to it.
+    if (inputValue !== 0 && inputValue < event.target.dataset.min) {
       message = window.quickOrderListStrings.min_error.replace('[min]', event.target.dataset.min);
     } else if (inputValue > parseInt(event.target.max)) {
       message = window.quickOrderListStrings.max_error.replace('[max]', event.target.max);
@@ -106,6 +107,8 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
   }
 
   onChange(event) {
+    // Corrected back to what the line already holds: nothing to send, and a re-render would erase the limit message.
+    if (event.target.matches('.quantity__input') && event.target.value === event.target.getAttribute('value')) return;
     this.validateQuantity(event);
   }
 
@@ -210,6 +213,10 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
           if (parsedState.errors) {
             quantityElement.value = quantityElement.getAttribute('value');
             this.updateLiveRegions(line, parsedState.errors);
+            // enableLoading blurred the control: give focus back to the one that was used.
+            (document.getElementById(`CartItem-${line}`) || document.getElementById(`CartDrawer-Item-${line}`))
+              ?.querySelector(`[name="${name}"]`)
+              ?.focus();
             return;
           }
 

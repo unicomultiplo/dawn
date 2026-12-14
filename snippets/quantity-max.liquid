@@ -1,0 +1,13 @@
+{%- comment -%}
+  Prints the most units of a variant that can be in one order, or nothing when there is no limit.
+  Usage: {% render 'quantity-max', variant: variant %}
+{%- endcomment -%}
+{%- liquid
+  assign max = variant.quantity_rule.max
+  if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0
+    if max == null or variant.inventory_quantity < max
+      assign max = variant.inventory_quantity
+    endif
+  endif
+  echo max
+-%}

@@ -177,6 +177,11 @@
         "max_of": "Max {{ quantity }}",
         "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}</span> in cart",
         "in_cart_aria_label": "Quantity ({{ quantity }} in cart)",
+        "sets_label": "Number of sets",
+        "sets_in_cart_aria_label": "Number of sets ({{ quantity }} in cart)",
+        "limit_reached": "Maximum available: {{ quantity }}",
+        "limit_last": "Last one available",
+        "limit_in_cart": "You already have all available units in your cart",
         "note": "View quantity rules"
       },
       "volume_pricing": {
@@ -204,6 +209,7 @@
       "share": "Share this product",
       "show_all_options": "Show all ({{ count }})",
       "change_selection": "Change selection",
+      "change_quantity": "Change quantity",
       "sold_out": "Sold out",
       "similar_products": "Discover similar products",
       "unavailable": "Unavailable",

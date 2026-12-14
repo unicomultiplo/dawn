@@ -15,6 +15,8 @@ if (!customElements.get('product-info')) {
         super();
 
         this.quantityInput = this.querySelector('.quantity__input');
+        // Registered here, not in connectedCallback: it must run before product-buy-proxy.js's listener on this element.
+        this.addEventListener('change', () => this.updateQuantityDependents());
       }
 
       connectedCallback() {
@@ -217,10 +219,9 @@ if (!customElements.get('product-info')) {
           updateSourceFromDestination('Sku', ({ classList }) => classList.contains('hidden'));
           updateSourceFromDestination('Inventory', ({ innerText }) => innerText === '');
           updateSourceFromDestination('Volume');
-          updateSourceFromDestination('TrustShipping');
           updateSourceFromDestination('Price-Per-Item', ({ classList }) => classList.contains('hidden'));
 
-          this.updateQuantityRules(this.sectionId, html);
+          this.updateQuantityRules(this.sectionId, html, true);
           this.querySelector(`#Quantity-Rules-${this.dataset.section}`)?.classList.remove('hidden');
           this.querySelector(`#Volume-Note-${this.dataset.section}`)?.classList.remove('hidden');
 
@@ -338,7 +339,8 @@ if (!customElements.get('product-info')) {
         if (modalContent && newModalContent) modalContent.innerHTML = newModalContent.innerHTML;
       }
 
-      setQuantityBoundries() {
+      // keepValue: a variant change keeps the shopper's quantity inside the new limits; after an add it goes back to the minimum.
+      setQuantityBoundries(keepValue) {
         const data = {
           cartQuantity: this.quantityInput.dataset.cartQuantity ? parseInt(this.quantityInput.dataset.cartQuantity) : 0,
           min: this.quantityInput.dataset.min ? parseInt(this.quantityInput.dataset.min) : 1,
@@ -347,7 +349,8 @@ if (!customElements.get('product-info')) {
         };
 
         let min = data.min;
-        const max = data.max === null ? data.max : data.max - data.cartQuantity;
+        // Never below the minimum: with every unit already in the cart the field would read 0 and "add" nothing.
+        const max = data.max === null ? data.max : Math.max(data.max - data.cartQuantity, data.min);
         if (max !== null) min = Math.min(min, max);
         if (data.cartQuantity >= data.min) min = Math.min(min, data.step);
 
@@ -358,9 +361,27 @@ if (!customElements.get('product-info')) {
         } else {
           this.quantityInput.removeAttribute('max');
         }
-        this.quantityInput.value = min;
+        const kept = parseInt(this.quantityInput.value);
+        this.quantityInput.value = keepValue && kept > 0 ? Math.min(Math.max(kept, min), max ?? kept) : min;
 
+        this.updateQuantityDependents();
         publish(PUB_SUB_EVENTS.quantityUpdate, undefined);
+      }
+
+      updateQuantityDependents() {
+        if (!this.quantityInput) return;
+        // The date applies from data-from-quantity units (what is in the cart counts).
+        const notice = this.querySelector('.shipping-notice[data-from-quantity]');
+        const quantity = parseInt(this.quantityInput.value) + (parseInt(this.quantityInput.dataset.cartQuantity) || 0);
+        // Past data-max nothing more can be added, so no date applies.
+        if (notice)
+          notice.hidden =
+            quantity < parseInt(notice.dataset.fromQuantity) || quantity > parseInt(this.quantityInput.dataset.max);
+        // Free shipping when the cart plus the chosen units reaches the threshold (data-gap is what the cart still lacks).
+        const trust = this.querySelector('[data-gap]');
+        if (!trust) return;
+        const free = Number(trust.dataset.price) * Number(this.quantityInput.value) >= Number(trust.dataset.gap);
+        trust.querySelectorAll('[data-free], [data-over]').forEach((el) => (el.hidden = el.hasAttribute('data-free') !== free));
       }
 
       fetchQuantityRules() {
@@ -378,9 +399,13 @@ if (!customElements.get('product-info')) {
           .finally(() => this.querySelector('.quantity__rules-cart .loading__spinner').classList.add('hidden'));
       }
 
-      updateQuantityRules(sectionId, html) {
+      updateQuantityRules(sectionId, html, keepValue) {
         if (!this.quantityInput) return;
-        this.setQuantityBoundries();
+
+        // The cart total changes with every cart update, and the row depends on it.
+        const trust = this.querySelector(`#TrustShipping-${this.dataset.section}`);
+        const trustUpdated = html.getElementById(`TrustShipping-${sectionId}`);
+        if (trust && trustUpdated) trust.innerHTML = trustUpdated.innerHTML;
 
         const quantityFormUpdated = html.getElementById(`Quantity-Form-${sectionId}`);
         const selectors = ['.quantity__input', '.quantity__rules', '.quantity__label'];
@@ -415,6 +440,8 @@ if (!customElements.get('product-info')) {
             }
           }
         }
+        // After the copy: the limits come from the new data-* attributes.
+        this.setQuantityBoundries(keepValue);
       }
 
       get productForm() {

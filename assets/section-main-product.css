@@ -1819,7 +1819,7 @@ media-gallery .product__media-list .product-media-container .deferred-media__pos
 }
 
 .product__info-container > .qty-disclaimer {
-  margin-top: 2.4rem;
+  margin-top: 1.2rem;
 }
 
 .product__info-container > product-options {
@@ -1829,12 +1829,6 @@ media-gallery .product__media-list .product-media-container .deferred-media__pos
 .product__info-container > .product-form__quantity,
 .product__info-container > div:has(> product-form, > .product-form) {
   margin-top: 2.4rem;
-}
-
-/* The notice belongs to the button below it. */
-.product__info-container > .qty-disclaimer:has(.shipping-notice) + .product-form__quantity,
-.product__info-container > .qty-disclaimer:has(.shipping-notice) ~ div:has(> product-form, > .product-form) {
-  margin-top: 1.2rem;
 }
 
 .product__info-container > .product-trust {
@@ -1860,6 +1854,7 @@ media-gallery .product__media-list .product-media-container .deferred-media__pos
 .product__info-container > .shopify-app-block:not(:has(img, p, span, a, button)),
 .product__info-container > div:has(> .installment):not(:has(shopify-payment-terms)),
 .product__info-container > .qty-disclaimer:not(:has(p)),
+.product__info-container > .qty-disclaimer:has(> .shipping-notice[hidden]),
 .product__info-container > div[id^='sku-']:not(:has(p)) {
   display: none;
 }
@@ -1900,6 +1895,10 @@ media-gallery .product__media-list .product-media-container .deferred-media__pos
   align-items: center;
   background: color-mix(in srgb, var(--highlight-color) 18%, rgb(var(--color-background)));
   color: rgb(var(--color-foreground));
+}
+
+.shipping-notice[hidden] {
+  display: none;
 }
 
 .shipping-notice {
@@ -2398,36 +2397,18 @@ input:focus-visible + .option-choice {
     display: none;
   }
 
-  /* One row: "Quantità" left, stepper right. */
+  /* Like the option rows above: the label on top, the stepper under it on the left. */
   body.buy-bar-visible product-info:has(.buy-proxy--bar) .product__info-container > .product-form__quantity {
     flex: 0 0 100%;
     margin-right: 0;
-  }
-
-  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    column-gap: 1.2rem;
   }
 
   body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity .quantity__label {
     position: static;
     width: auto;
     height: auto;
-    margin: 0;
+    margin: 0 0 1.2rem;
     clip-path: none;
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity .price-per-item__container {
-    flex: none;
-  }
-
-  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity .quantity__rules {
-    flex: 0 0 100%;
   }
 
   /* The form only holds its error (and the gift-card recipient form): full width, no space when empty. */
@@ -2442,6 +2423,7 @@ input:focus-visible + .option-choice {
   }
 
   /* The hidden main button is disabled while a variant loads; only a real sold out hides these. */
+  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity,
   body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-trust {
     display: block;
   }
@@ -2457,7 +2439,8 @@ input:focus-visible + .option-choice {
     text-decoration: none;
   }
 
-  product-options {
+  product-options,
+  .product-form__quantity {
     scroll-margin-top: calc(var(--header-height, 0px) + 1.6rem);
   }
 
@@ -2522,6 +2505,20 @@ input:focus-visible + .option-choice {
   body.buy-bar-visible .whatsapp-button {
     translate: 0 calc(-1 * var(--buy-bar-height, 6.8rem));
   }
+}
+
+/* Empty until the stepper hits the available quantity; no gap while empty. */
+.quantity__limit {
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: rgb(var(--color-foreground));
+}
+
+.quantity__limit:not(:empty) {
+  margin-top: 0.8rem;
 }
 
 /* Touch: the stepper's ± buttons keep their look but get a 44px hit area. */

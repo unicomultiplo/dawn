@@ -6,8 +6,17 @@ class ProductBuyProxy extends HTMLElement {
     this.image = this.querySelector('img');
     if (!this.info || !this.button) return;
     this.main = this.info.querySelector('button[name="add"]');
+    this.field = this.info.querySelector('input[name="quantity"]');
 
     this.button.addEventListener('click', () => {
+      if (this.full) {
+        const drawer = document.querySelector('cart-drawer');
+        if (drawer) drawer.open(this.button);
+        else location.href = routes.cart_url;
+        return;
+      }
+      // iOS does not blur a field on a tap: blur it so its change corrects the value before the form is sent.
+      if (document.activeElement === this.field) this.field.blur();
       // The main button is disabled while a variant loads; syncButton() sends this tap on once it is ready.
       this.tapWaiting = Boolean(this.main?.disabled);
       if (this.tapWaiting) this.setLoading(true);
@@ -18,10 +27,22 @@ class ProductBuyProxy extends HTMLElement {
       if (String(data.variant?.id) === this.info.querySelector('input[name="id"]')?.value) this.sync(data.variant);
     });
     // Shoppers changing the quantity fire change; product-info.js resets it silently (after every add) and publishes instead.
-    this.onQuantityChange = () => this.syncLabel();
+    this.onQuantityChange = (event) => {
+      this.syncLabel();
+      this.syncPrice();
+      this.syncShipping();
+      if (event?.target?.name === 'quantity') this.announce();
+    };
+    // While typing only the label and the price follow; the date and the announcement wait for change.
+    this.onQuantityInput = () => {
+      this.syncLabel();
+      this.syncPrice();
+    };
     this.info.addEventListener('change', this.onQuantityChange);
+    this.info.addEventListener('input', this.onQuantityInput);
     this.unsubscribeQuantity = subscribe(PUB_SUB_EVENTS.quantityUpdate, this.onQuantityChange);
     this.initChoice();
+    this.unitPrice = Number(this.dataset.price);
     this.sync();
     this.watchMainButton();
     // Keeps --buy-bar-height right when the variant line or the shipping strip changes the bar's height.
@@ -51,8 +72,16 @@ class ProductBuyProxy extends HTMLElement {
     );
     name.textContent = [...this.linked, name.textContent.trim()].filter(Boolean).join(' / ');
     if (!this.info.querySelector('product-options')) {
-      this.querySelector('a.buy-proxy__info').removeAttribute('href');
-      this.querySelector('.visually-hidden').remove();
+      // No options: the block leads to the quantity instead.
+      const link = this.querySelector('a.buy-proxy__info');
+      const hidden = link.querySelector('.visually-hidden');
+      if (this.field) {
+        link.href = `#${this.field.closest('.product-form__quantity').id}`;
+        name.textContent = hidden.dataset.quantityText;
+      } else {
+        link.removeAttribute('href');
+      }
+      hidden.remove();
     }
   }
 
@@ -61,6 +90,7 @@ class ProductBuyProxy extends HTMLElement {
     this.unsubscribeError?.();
     this.unsubscribeQuantity?.();
     this.info?.removeEventListener('change', this.onQuantityChange);
+    this.info?.removeEventListener('input', this.onQuantityInput);
     this.mutationObserver?.disconnect();
     this.observer?.disconnect();
     this.resizeObserver?.disconnect();
@@ -68,12 +98,10 @@ class ProductBuyProxy extends HTMLElement {
   }
 
   sync(variant) {
-    const price = this.info.querySelector('[id^="price-"]');
-    if (price) this.querySelector('.buy-proxy__price').innerHTML = price.innerHTML;
+    if (variant) this.unitPrice = variant.price;
+    this.syncPrice();
     this.syncButton();
-    // Every way to buy shows the shipping date: the bar lets a phone buy without scrolling past the notice.
-    this.querySelector('.buy-proxy__shipping span').textContent =
-      this.info.querySelector('.shipping-notice__title')?.textContent.trim() ?? '';
+    this.syncShipping();
     const name = this.querySelector('.buy-proxy__variant');
     if (name && variant) name.textContent = [...this.linked, variant.options.join(' / ')].join(' / ');
     const src = variant?.featured_media?.preview_image?.src;
@@ -82,6 +110,47 @@ class ProductBuyProxy extends HTMLElement {
       url.searchParams.set('width', '112');
       this.image.src = url.href;
     }
+  }
+
+  // Bar, from 2 units: just the total (no compare-at), in the mirrored price's markup so it keeps its style.
+  syncPrice() {
+    const price = this.info.querySelector('[id^="price-"]');
+    const quantity = this.quantity;
+    const target = this.querySelector('.buy-proxy__price');
+    if (this.dataset.mode === 'bar' && quantity > 1 && this.unitPrice) {
+      target.innerHTML = `<div class="price price--large"><div class="price__container"><div class="price__regular"><span class="price-item price-item--regular">${this.money(quantity)}</span></div></div></div>`;
+    } else if (price) {
+      target.innerHTML = price.innerHTML;
+    }
+  }
+
+  money(quantity) {
+    // de-DE, not it-IT: Italian leaves "1234,50" ungrouped, the shop's format is "1.234,50".
+    const total = ((this.unitPrice * quantity) / 100).toLocaleString('de-DE', { minimumFractionDigits: 2 });
+    return this.dataset.zeroPrice.replace('0,00', total);
+  }
+
+  // Whole number inside the field's limits; empty or 0 counts as 1, the normal label and price.
+  get quantity() {
+    const quantity = Math.round(Number(this.field?.value));
+    if (!(quantity > 0)) return 1;
+    return Math.min(Math.max(quantity, Number(this.field.min)), Number(this.field.max) || quantity);
+  }
+
+  // Every unit is already in the cart: the bar leads to it instead of adding.
+  get full() {
+    return this.dataset.mode === 'bar' && this.field?.dataset.max - this.field?.dataset.cartQuantity <= 0;
+  }
+
+  announce() {
+    const status = this.querySelector('[role="status"]');
+    if (status) status.textContent = `${this.button.firstElementChild.textContent}, ${this.money(this.quantity)}`;
+  }
+
+  // Every way to buy shows the shipping date: the bar lets a phone buy without scrolling past the notice.
+  syncShipping() {
+    this.querySelector('.buy-proxy__shipping span').textContent =
+      this.info.querySelector('.shipping-notice:not([hidden]) .shipping-notice__title')?.textContent.trim() ?? '';
   }
 
   syncButton() {
@@ -97,11 +166,13 @@ class ProductBuyProxy extends HTMLElement {
 
   syncLabel() {
     if (!this.main) return;
-    const quantity = Number(this.info.querySelector('input[name="quantity"]')?.value);
+    const quantity = this.quantity;
     this.button.firstElementChild.textContent =
-      !this.button.disabled && quantity > 1
-        ? this.button.dataset.quantityLabel.replace('{{ quantity }}', quantity)
-        : this.main.querySelector('span')?.textContent.trim();
+      !this.button.disabled && this.full
+        ? this.button.dataset.viewCartLabel
+        : !this.button.disabled && quantity > 1
+          ? this.button.dataset.quantityLabel.replace('{{ quantity }}', quantity)
+          : this.main.querySelector('span')?.textContent.trim();
   }
 
   setLoading(loading) {

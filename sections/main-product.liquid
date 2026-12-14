@@ -314,11 +314,20 @@
                       | item_count_for_variant: product.selected_or_first_available_variant.id
                     -%}
                     {% # theme-check-enable %}
+                    {%- liquid
+                      assign label_key = 'products.product.quantity.label'
+                      assign in_cart_key = 'products.product.quantity.in_cart_aria_label'
+                      assign title_words = product.title | downcase | split: ' '
+                      if title_words contains 'set'
+                        assign label_key = 'products.product.quantity.sets_label'
+                        assign in_cart_key = 'products.product.quantity.sets_in_cart_aria_label'
+                      endif
+                    -%}
                     <span class="visually-hidden" id="quantity-label-{{ section.id }}">
                       {%- if cart_qty > 0 -%}
-                        {{- 'products.product.quantity.in_cart_aria_label' | t: quantity: cart_qty -}}
+                        {{- in_cart_key | t: quantity: cart_qty -}}
                       {%- else -%}
-                        {{- 'products.product.quantity.label' | t -}}
+                        {{- label_key | t -}}
                       {%- endif -%}
                     </span>
                     <label
@@ -326,7 +335,7 @@
                       for="Quantity-{{ section.id }}"
                       aria-labelledby="quantity-label-{{ section.id }}"
                     >
-                      <span aria-hidden="true">{{ 'products.product.quantity.label' | t }}</span>
+                      <span aria-hidden="true">{{ label_key | t }}</span>
                       <span class="quantity__rules-cart{% if cart_qty == 0 %} hidden{% endif %}" aria-hidden="true">
                         {%- render 'loading-spinner' -%}
                         <span
@@ -349,14 +358,18 @@
                         <input
                           class="quantity__input"
                           type="number"
+                          inputmode="numeric"
                           name="quantity"
                           id="Quantity-{{ section.id }}"
                           data-cart-quantity="{{ cart_qty }}"
                           data-min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
                           min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
-                          {% if product.selected_or_first_available_variant.quantity_rule.max != null %}
-                            data-max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
-                            max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+                          {%- capture max_quantity -%}
+                            {%- render 'quantity-max', variant: product.selected_or_first_available_variant -%}
+                          {%- endcapture -%}
+                          {% if max_quantity != blank %}
+                            data-max="{{ max_quantity }}"
+                            max="{{ max_quantity }}"
                           {% endif %}
                           step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
                           value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
@@ -459,6 +472,12 @@
                         </price-per-item>
                       {%- endif -%}
                     </div>
+                    <p
+                      class="quantity__limit"
+                      role="status"
+                      data-last="{{ 'products.product.quantity.limit_last' | t | escape }}"
+                      data-full="{{ 'products.product.quantity.limit_in_cart' | t | escape }}"
+                    ></p>
                     <div class="quantity__rules caption" id="Quantity-Rules-{{ section.id }}">
                       {%- if product.selected_or_first_available_variant.quantity_rule.increment > 1 -%}
                         <span class="divider">
