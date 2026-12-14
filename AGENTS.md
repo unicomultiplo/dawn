@@ -60,6 +60,10 @@ run without the flag. Read [`docs/IMAGES.md`](docs/IMAGES.md) before using it.
 **Ask the user before every `--confirm` run**, each time — a previous yes doesn't
 carry over ([D21](docs/ARCHITECTURE.md#d21--product-images-are-upscaled-locally-originals-kept-in-a-private-repo)).
 
+**Connecting two products?** Versions of one product: a GLO group. Products that go well together: Shopify complementary
+products ("Completa con"). A discount for buying both: a Shopify automatic discount. Never a GLO bundle, and never turn
+GLO's app embed on ([D26](docs/ARCHITECTURE.md#d26--which-tool-connects-two-products)).
+
 **`npm run pull` overwrites local files** with whatever is on the live theme.
 Confirm before running it, especially on a dirty tree.
 

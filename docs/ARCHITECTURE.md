@@ -526,6 +526,25 @@ an identical member set was already drawn (signatures are delimited, so a group 
 `--radius-thumb` and a 10 % border. A member whose stored handle has drifted is missing on pages that lack the GLO product
 metafield; re-saving the group in GLO fixes it.
 
+### D26 — Which tool connects two products
+
+Three tools connect products, each for one job. Don't use one for another's, and don't build a fourth in the theme.
+
+| The two products are… | Use | The theme shows |
+| --- | --- | --- |
+| versions of one product: colour, size, decoration, pieces of one set | a GLO product group | a row in the options selector (D25) |
+| different things that go well together (print + frame, candle + holder) | complementary products, in Shopify's Search & Discovery app | a card in "Completa con" |
+| cheaper when bought together | a Shopify automatic discount | the discount, in the cart |
+
+- **GLO groups** appear without a theme change once 2 members are published. The theme follows the group's order, photo or text
+  style and "Show on Product", and a variant option's "show on collection" setting for card photos. Nothing else from GLO
+  displays: other swatch looks, custom swatches and **bundles** need the app embed, which stays off.
+- **Complementary products** go one way, so set the pair on both products. The data belongs to the shop, not to a theme: the
+  live theme shows it at once, whatever branch you are on.
+- **No one-button bundle box.** It was considered to replace GLO's two bundles (two products each, no discount) and rejected: we
+  found no evidence that it sells more than the cards, it needs new code, and GLO allows a product in only one bundle.
+  Reopen it if the shop's order reports show a pair regularly selling together, or if a pair gets a set price.
+
 ---
 
 ## 3. Known drift & cleanup backlog
