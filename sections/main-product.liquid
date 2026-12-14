@@ -573,6 +573,7 @@
                     section_id: section.id,
                     show_pickup_availability: true
                   -%}
+                  {%- render 'product-buy-proxy', product: product, mode: 'bar' -%}
                   {%- unless product.available -%}
                     {%- assign similar_collection = product.collections | sort: 'products_count' | first -%}
                     {%- if similar_collection != blank -%}
@@ -781,7 +782,6 @@
       </div>
 
       {% render 'product-media-modal', variant_images: variant_images %}
-      {% render 'product-buy-proxy', product: product, mode: 'bar' %}
 
       {% assign popups = section.blocks | where: 'type', 'popup' %}
       {%- for block in popups -%}

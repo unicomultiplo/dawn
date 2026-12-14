@@ -1,6 +1,6 @@
 {%- comment -%}
   Second add-to-cart button that clicks the main one (see product-buy-proxy.js).
-  Usage: {% render 'product-buy-proxy', product: product, mode: 'box' %}   mode: 'box' (sticky aside) or 'bar' (mobile bottom bar)
+  Usage: {% render 'product-buy-proxy', product: product, mode: 'box' %}   mode: 'box' (sticky aside) or 'bar' (below 750px: fixed, replaces the main button)
 {%- endcomment -%}
 {%- assign variant = product.selected_or_first_available_variant -%}
 {%- assign proxy_image = variant.featured_image | default: product.featured_image -%}
@@ -33,8 +33,10 @@
   <button
     type="button"
     class="buy-proxy__button button button--primary"
+    data-quantity-label="{{ 'products.product.add_quantity_to_cart' | t | escape }}"
     {% unless variant.available %}disabled{% endunless %}
   >
     <span>{% if variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+    {%- render 'loading-spinner' -%}
   </button>
 </product-buy-proxy>
