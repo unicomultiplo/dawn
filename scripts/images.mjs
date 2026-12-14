@@ -108,16 +108,36 @@ function storeToken() {
 }
 let TOKEN;
 
+/** Retry when the network drops. fetch raises TypeError for that; HTTP and API errors still fail at once. */
+async function retry(fn) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (!(err instanceof TypeError) || attempt > 5) throw err;
+      console.log(`  network error (${err.cause?.code ?? err.message}), retry ${attempt}/5`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
+}
+
 /** Admin GraphQL. userErrors never raise an HTTP error, so check them here. */
 async function gql(query, variables = {}) {
   TOKEN ??= storeToken();
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch(`https://${STORE}/admin/api/${API}/graphql.json`, {
-      method: 'POST',
-      headers: { 'X-Shopify-Access-Token': TOKEN, 'content-type': 'application/json' },
-      body: JSON.stringify({ query, variables }),
+    const [res, body] = await retry(async () => {
+      const r = await fetch(`https://${STORE}/admin/api/${API}/graphql.json`, {
+        method: 'POST',
+        headers: { 'X-Shopify-Access-Token': TOKEN, 'content-type': 'application/json' },
+        body: JSON.stringify({ query, variables }),
+      });
+      const text = await r.text();
+      try {
+        return [r, JSON.parse(text)];
+      } catch {
+        return [r, { errors: `${r.status} ${r.statusText}` }];
+      }
     });
-    const body = await res.json().catch(() => ({ errors: `${res.status} ${res.statusText}` }));
     // The cost bucket refills over time, so a throttled call is worth retrying.
     const throttled = JSON.stringify(body.errors ?? '').includes('THROTTLED') || res.status === 429;
     if (throttled && attempt < 5) {
@@ -180,10 +200,12 @@ async function collectionMedia(handle) {
   return out.sort((a, b) => Number(b.isMain) - Number(a.isMain));
 }
 
-async function fetchBytes(url) {
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return Buffer.from(await res.arrayBuffer());
+function fetchBytes(url) {
+  return retry(async () => {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
+    return Buffer.from(await res.arrayBuffer());
+  });
 }
 
 // --------------------------------------------------------------- upscaling
@@ -427,6 +449,9 @@ const Q_FILE = `query($id:ID!){node(id:$id){... on MediaImage{fileStatus image{u
 async function writeImage(id, entry, buffer, expectSha) {
   const live = await gql(Q_FILE, { id });
   const current = sha256(await fetchBytes(live.node.originalSource.url));
+  const want = sha256(buffer);
+  // An earlier run can die after the swap but before the manifest records it.
+  if (current === want) return want;
   if (current !== expectSha) throw new Error(`${entry.filename}: the shop's copy changed (${current.slice(0, 12)}…) — not overwriting`);
 
   const mime = mimeOf(entry.filename);
@@ -439,7 +464,7 @@ async function writeImage(id, entry, buffer, expectSha) {
   const form = new FormData();
   for (const p of staged.parameters) form.append(p.name, p.value);
   form.append('file', new Blob([buffer], { type: mime }), entry.filename);
-  const up = await fetch(staged.url, { method: 'POST', body: form });
+  const up = await retry(() => fetch(staged.url, { method: 'POST', body: form }));
   if (!up.ok) throw new Error(`staged upload: ${up.status} ${await up.text()}`);
 
   // No `filename`: fileUpdate leaves position, alt and variant links alone.
@@ -448,7 +473,6 @@ async function writeImage(id, entry, buffer, expectSha) {
   // `fileStatus` stays READY until Shopify starts processing, so polling it can
   // pass before the swap and record the OLD bytes. Wait for the bytes instead:
   // originalSource returns exactly what was uploaded, so this is an exact match.
-  const want = sha256(buffer);
   for (let i = 0; i < 40; i++) {
     await new Promise((r) => setTimeout(r, 1500));
     const f = (await gql(Q_FILE, { id })).node;
