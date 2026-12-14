@@ -2365,29 +2365,85 @@ input:focus-visible + .option-choice {
   .buy-proxy--box {
     display: none;
   }
+}
 
+@media screen and (max-width: 749px) {
   .buy-proxy--bar {
     position: fixed;
     right: 0;
     bottom: 0;
     left: 0;
     z-index: 15;
-    display: grid;
     grid-template-columns: minmax(min-content, 1fr) minmax(0, 22rem);
     align-items: center;
     column-gap: 1.6rem;
     padding: 1.2rem 1.5rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid rgba(var(--color-foreground), 0.1);
     background: rgb(var(--color-background));
-    visibility: hidden;
-    transform: translateY(100%);
-    transition: transform 200ms ease-out, visibility 0s linear 200ms;
   }
 
   .buy-proxy--bar.is-visible {
-    visibility: visible;
+    display: grid;
+  }
+
+  /* The slide-in leaves a transform on the wrapper, and a transformed ancestor makes the fixed bar scroll with the page. */
+  .product__info-wrapper.scroll-trigger.animate--slide-in:has(.buy-proxy--bar) {
+    animation: none;
     transform: none;
-    transition-delay: 0s;
+    opacity: 1;
+  }
+
+  /* The bar is the only buy button here. The quick-add popup has no bar, so it keeps its own. */
+  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__submit {
+    display: none;
+  }
+
+  /* One row: "Quantità" left, stepper right. */
+  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product__info-container > .product-form__quantity {
+    flex: 0 0 100%;
+    margin-right: 0;
+  }
+
+  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 1.2rem;
+  }
+
+  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity .quantity__label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip-path: none;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity .price-per-item__container {
+    flex: none;
+  }
+
+  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity .quantity__rules {
+    flex: 0 0 100%;
+  }
+
+  /* The form only holds its error (and the gift-card recipient form): full width, no space when empty. */
+  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product__info-container > div:has(> product-form, > .product-form) {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product__info-container > div:has(> product-form, > .product-form):is(:has(recipient-form), :has(.product-form__error-message-wrapper:not([hidden]))) {
+    margin-top: 1.2rem;
+  }
+
+  /* The hidden main button is disabled while a variant loads; only a real sold out hides these. */
+  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-trust {
+    display: block;
   }
 
   /* Compare-at and sale price stay on one line; the button gives way instead. */
@@ -2450,23 +2506,21 @@ input:focus-visible + .option-choice {
   .buy-proxy--bar .buy-proxy__button {
     min-width: 0;
     min-height: 4.4rem;
-    padding-inline: 1.6rem;
+    padding-inline: 0.8rem;
+  }
+
+  /* The stepper scrolls past the WhatsApp button and must win: its "+" sits in the same corner. */
+  body.buy-bar-visible .whatsapp-button {
+    z-index: 1;
+  }
+
+  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity .quantity {
+    z-index: 2;
   }
 
   /* The WhatsApp button rides above the bar; translate (not bottom) keeps its own offset intact. */
-  .whatsapp-button {
-    transition: translate 200ms ease-out;
-  }
-
   body.buy-bar-visible .whatsapp-button {
     translate: 0 calc(-1 * var(--buy-bar-height, 6.8rem));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .buy-proxy--bar,
-  .whatsapp-button {
-    transition: none;
   }
 }
 
