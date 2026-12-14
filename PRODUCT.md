@@ -27,7 +27,7 @@ unicoemultiplo.com ("U&M") is an online design and homeware shop with about 2,60
 
 - The store team, who are not developers, compose and rearrange pages in the Shopify theme editor. Homepage, collection and landing templates change often and land in the repo as `Update from Shopify for theme Main` commits.
 - The commercial calendar is promo-heavy. Seasonal campaigns (Black Friday, Natale, San Valentino, Pasqua, January sales) regularly take over the homepage, the announcement bar and banners.
-- Service promises appear across the site: free delivery and returns from €79; cards, PayPal, bank transfer, cash on delivery and Klarna; support by chat, phone, email and WhatsApp.
+- Service promises appear across the site: free delivery from €79 (returns are paid by the customer); cards, PayPal, bank transfer, cash on delivery and Klarna; support by chat, phone, email and WhatsApp.
 - There is a newsletter with a 10% sign-up incentive ("Per iscritti Unici vantaggi Multipli").
 
 ## Capabilities and Constraints

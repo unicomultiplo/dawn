@@ -42,7 +42,7 @@ typography:
     letterSpacing: "0.1rem"
 rounded:
   none: "0px"
-  card: "2px"
+  card: "8px"
   control: "6px"
   thumb: "6px"
   button: "8px"
@@ -116,7 +116,7 @@ The table is re-laid every season. Campaign bands (Black Friday, Natale, San Val
 **Key Characteristics:**
 - White and near-black chrome; colour comes from products, photography and campaigns.
 - A single sans-serif family (Roboto 400) for everything, with Dawn's open letter-spacing.
-- Softly rounded controls (8px buttons, 6px fields and menu tiles), 12px panels and pill badges; near-square product cards and square catalogue media.
+- Softly rounded controls (8px buttons, 6px fields and menu tiles), 8px cards and photos, 12px panels and pill badges; only full-width bands are square.
 - Flat: no shadows anywhere.
 - Black is the action colour; the logo yellow is the only brand accent.
 
@@ -182,10 +182,10 @@ The system is completely flat. Every shadow setting in the theme editor (buttons
 
 ## Shapes
 
-The shape language is soft at the edges and square at the centre. Buttons have 8px corners; other controls (inputs, option choices, quantity selectors) have 6px, and badges are full pills (40px). This is the friendly note the system relies on. Product cards are almost square (2px), and media, collection cards, blog cards and text boxes are square (0). Interface panels take 12px (`--radius-panel`): the header dropdown, the search panel, the cart and account summary panels, info boxes, address cards, the add-address panel and the product page's photo frame. Thumbnails inside or under those surfaces (cart and order rows, the product gallery) take 6px (`--radius-thumb`). A panel that runs edge to edge on a phone drops its corners, and drawers stay square because they slide in from the screen edge. Media keeps a faint 1px border at 5% opacity.
+The shape language is gently soft everywhere. Buttons have 8px corners; other controls (inputs, option choices, quantity selectors) have 6px, and badges are full pills (40px). This is the friendly note the system relies on. Product, collection and blog cards, photos and text boxes take 8px, like the buttons, from the theme editor's corner settings. A photo rounds all four corners, except in a tinted card, where the card is the visible shape. Anything that runs edge to edge (hero, banners) stays square. Interface panels take 12px (`--radius-panel`): the header dropdown, the search panel, the cart and account summary panels, info boxes, address cards, the add-address panel and the product page's photo frame. Thumbnails inside or under those surfaces (cart and order rows, the product gallery) take 6px (`--radius-thumb`). A panel that runs edge to edge on a phone drops its corners, and drawers stay square because they slide in from the screen edge. Media keeps a faint 1px border at 5% opacity.
 
 ### Named Rules
-**The Soft Tool, Square Table Rule.** The tool is soft: anything you touch (buttons, fields, pills, badges) and every interface panel around it (menus, cart, account) gets rounded corners, 12px for panels and 6px for their thumbnails. The product page's gallery follows it too: the photo frame is a 12px panel and its thumbnails 6px tiles, like the option tiles. The table is square: the merchandise and editorial imagery (product cards, collection and blog cards, banners) stays square or 2px, so the photography reads like a catalogue page.
+**The Soft Table Rule.** Anything you touch (buttons, fields, pills, badges) and every interface panel around it (menus, cart, account) gets rounded corners, 12px for panels and 6px for their thumbnails. The product page's gallery follows it too: the photo frame is a 12px panel and its thumbnails 6px tiles, like the option tiles. Cards, photos and text boxes take the buttons' 8px, and nothing but pills and round icons goes above 12px, so the shop reads soft without looking like an app. Full-width bands stay square.
 
 ## Components
 
@@ -202,14 +202,14 @@ Friendly, solid and plain.
 - Labels often end with an arrow ("→") to signal moving forward to a collection or article.
 
 ### Chips / Quick links
-- **Style:** rows of ink buttons near the top of a collection ("Natale con Seletti", "Idee regalo sotto 50€") act as the occasion, brand and budget shortcuts. They share the primary buttons' 8px corners and 36px height.
+- **Style:** rows of ink buttons near the top of a collection ("Natale con Seletti", "Idee regalo sotto 50€") act as the occasion, brand and budget shortcuts. They share the primary buttons' 8px corners and 36px height. On the homepage they follow a 24px title, "Cerchi un regalo?", because budgets and recipients alone don't say they are gift shortcuts: beside the chips from 990px, above them below that, where the chips wrap instead of scrolling so none is hidden.
 
 ### Badges
 - **Style:** pill (40px), paper background, ink text, top right of the card image. Sale badges show a percentage ("-10%"), and sale and sold-out badges use the same scheme.
 
 ### Cards / Containers
-- **Product card:** "card" style, paper background, 2px corners, no border, no shadow, no image padding, left-aligned text, vendor shown. Products with a photo option show up to four 38px variant photos under the price, then "+N" (three on phones when there are more than four); each is a plain link to that variant. Not in "Completa con".
-- **Collection and blog cards:** square, with no border or shadow. Blog cards use the "standard" style, with text below the image.
+- **Product card:** "card" style, paper background, 8px corners on the photo, no border, no shadow, no image padding, left-aligned text, vendor shown. Products with a photo option show up to four 38px variant photos under the price, then "+N" (three on phones when there are more than four); each is a plain link to that variant. Not in "Completa con".
+- **Collection and blog cards:** 8px corners, with no border or shadow. Blog cards use the "standard" style, with text below the image.
 
 ### Inputs / Fields
 - **Style:** the outline button's border: a real 1px border at 25% of the text colour, 6px radius, paper background, 44px tall (the main-action height), 16px side padding. Dawn's floating label stays inside the field. Text fields, selects, the cart note, price filters, search, newsletter and account forms all share it.
@@ -285,7 +285,7 @@ Friendly, solid and plain.
 - **Don't** add shadows. The system is flat.
 - **Don't** introduce a second typeface, bold display weights, or medium weight outside button labels. Hierarchy comes from size.
 - **Don't** use campaign red, steel blue or other one-off scheme colours outside a campaign section.
-- **Don't** round catalogue or editorial imagery (product cards, collection and blog cards, banners) beyond 2px. Interface panels and the product page's photo frame take 12px, their thumbnails 6px, from `--radius-panel` and `--radius-thumb`.
+- **Don't** round cards and photos beyond 8px or panels beyond 12px, and don't round full-width bands. Small thumbnails take 6px (`--radius-thumb`).
 - **Don't** put a text-only tile in an image grid. Move its link to the section button, so every tile has an image.
 - **Don't** mix icon sets in one list. Our own icons are 24-grid line drawings with a 1.5 stroke (`um-icon-*.svg`, ARCHITECTURE D19).
 - **Don't** type "→" into a label where Dawn already draws an arrow icon.
@@ -300,7 +300,7 @@ Friendly, solid and plain.
 - **The 6px campaign line returns, reversing #10.** #10 removed the empty 40px red stripe under the header; the user then asked for a thin line in its place. It is 6px (first tried at 4px, which read as a hairline), not sticky, and uses a colour scheme rather than a hard-coded colour.
 - **The campaign menu item is a header setting plus a colour scheme**, not per-handle custom CSS. Only the label is painted, with 6px corners.
 - **The header menu is tint tiles, not underlines.** Top-level items, dropdown rows and drawer rows share one 6px tile with 6% hover and 10% open/current tints. Reversing Dawn's underline is deliberate and applies to every menu state.
-- **Interface panels take 12px, catalogue imagery stays square** (reverses the earlier "cards at most 2px" rule for the interface). Menu popups, the cart and account panels, info boxes and address cards share `--radius-panel` (12px), and row thumbnails `--radius-thumb` (6px); 2px panels next to 8px buttons read as unfinished. Product cards and banners stay square so the shop doesn't look like an app.
+- **Panels take 12px, cards and photos 8px (user-approved; reverses "catalogue imagery stays square").** 12px on every photo read as slightly too round. Once the product page went soft, square photos made the homepage and collections look like another site. Menu popups, the cart and account panels, info boxes and address cards share `--radius-panel` (12px), and row thumbnails `--radius-thumb` (6px); 2px panels next to 8px buttons read as unfinished.
 - **Fields follow the outline button.** A real 1px border at 25%, ink plus a 3px 50% ring on focus, 44px tall. Floating labels stay (the user chose a restyle over moving labels above the field). 25% is below 3:1 for the boundary; the label inside the field identifies it.
 - **Checkboxes take the fields' border, not ink.** An ink border at rest read heavier than the 25% fields and outline buttons beside it; like shadcn, the checkbox now shares the input border and turns ink only when checked or focused.
 - **The filter drawer is a shadcn sheet built from menu tiles.** Its rows reuse the header menu's tiles and its footer uses real buttons (the clear link became an outline button). Its buttons are forced to ink because the collection grid's scheme painted "Applica" steel blue, which is a campaign colour.
