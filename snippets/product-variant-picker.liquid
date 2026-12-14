@@ -11,10 +11,10 @@
 {%- capture linked_rows -%}
   {%- render 'product-linked-options', product: product -%}
 {%- endcapture -%}
-{%- unless linked_rows == blank and product.has_only_default_variant -%}
+{%- unless linked_rows == blank and product.variants.size == 1 -%}
 <product-options id="ProductOptions-{{ section.id }}" class="product-options" {{ block.shopify_attributes }}>
   {{ linked_rows }}
-  {%- unless product.has_only_default_variant -%}
+  {%- unless product.variants.size == 1 -%}
   <variant-selects
     id="variant-selects-{{ section.id }}"
     data-section="{{ section.id }}"
