@@ -1,0 +1,38 @@
+{% comment %}
+  Small variant photos under a product card, for options GLO shows on collection pages: up to four, three on phones when there are more.
+
+  Accepts:
+  - card_product: {Object} product object.
+{% endcomment %}
+{%- liquid
+  for option in card_product.options_with_values
+    assign globo_option = shop.metafields.globo.options.value | find: 'name', option.name
+    if option.values.size < 2 or globo_option.settings.enable_collection != true or globo_option.display_style == 3
+      continue
+    endif
+    assign photos = option.values | map: 'variant' | map: 'featured_media' | compact
+    if photos.size == option.values.size
+      assign values = option.values
+      assign name = option.name
+      break
+    endif
+  endfor
+-%}
+{%- if values -%}
+  <ul class="card__variants list-unstyled" aria-label="{{ name | escape }}">
+    {%- for value in values limit: 4 -%}
+      <li class="card__variant{% unless value.available %} card__variant--out{% endunless %}{% if values.size > 4 and forloop.last %} small-hide{% endif %}">
+        <a href="{{ value.variant.url }}">
+          {{- value.variant.featured_media | image_url: width: 120 | image_tag: width: 38, height: 38, widths: '40, 80, 120', sizes: '38px', alt: value, loading: 'lazy' -}}
+          {%- unless value.available -%}
+            <span class="visually-hidden">{{ 'products.product.sold_out' | t }}</span>
+          {%- endunless -%}
+        </a>
+      </li>
+    {%- endfor -%}
+    {%- if values.size > 4 -%}
+      <li class="caption-large small-hide">+{{ values.size | minus: 4 }}</li>
+      <li class="caption-large medium-hide large-up-hide">+{{ values.size | minus: 3 }}</li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}

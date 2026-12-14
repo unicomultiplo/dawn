@@ -14,7 +14,7 @@
     assign key = 'product_group_' | append: group_id
     assign group = shop.metafields.globo[key].value
     assign ids = group.products | map: 'id'
-    unless ids contains pid
+    unless ids contains pid and group.show_product != false
       continue
     endunless
 

@@ -208,7 +208,7 @@ Friendly, solid and plain.
 - **Style:** pill (40px), paper background, ink text, top right of the card image. Sale badges show a percentage ("-10%"), and sale and sold-out badges use the same scheme.
 
 ### Cards / Containers
-- **Product card:** "card" style, paper background, 2px corners, no border, no shadow, no image padding, left-aligned text, vendor shown.
+- **Product card:** "card" style, paper background, 2px corners, no border, no shadow, no image padding, left-aligned text, vendor shown. Products with a photo option show up to four 38px variant photos under the price, then "+N" (three on phones when there are more than four); each is a plain link to that variant. Not in "Completa con".
 - **Collection and blog cards:** square, with no border or shadow. Blog cards use the "standard" style, with text below the image.
 
 ### Inputs / Fields

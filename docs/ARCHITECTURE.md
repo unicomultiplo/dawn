@@ -517,7 +517,8 @@ disabled**: it re-injects its own selector and hides `variant-selects`. `snippet
 `shop.metafields.globo.product_group_ids` (the live groups; the other `product_group_*` metafields are orphans),
 `shop.metafields.globo.product_group_<id>` (`option_name`, `style`, `products[]`) and, for live titles, prices and photos,
 the product's `globo-color-swatch--product-groups.gcs_product_groups` (match by id; `all_products[handle]` only as
-fallback, 20 per page). `shop.metafields.globo.options` gives each variant option's `display_style` (3 = text chips).
+fallback, 20 per page). `shop.metafields.globo.options` gives each variant option's `display_style` (3 = text chips) and `settings.enable_collection`,
+which decides the photos under product cards (`snippets/card-variant-photos.liquid`). A group's `show_product: false` hides its row.
 A group is skipped when fewer than 2 members are published (a deleted member matches nothing in either lookup) or when
 an identical member set was already drawn (signatures are delimited, so a group inside a larger one still draws). Linked rows stay outside `variant-selects`, which `product-info.js` replaces on every variant change;
 `assets/product-options.js` keeps the "show all" state and the scroll position across a link.
