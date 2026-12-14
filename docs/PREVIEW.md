@@ -84,6 +84,9 @@ delete the remote dev theme (it expires on its own). To delete it now:
 a `User verification code` and an `accounts.shopify.com/activate-with-code` link,
 give the user that link; the command continues once they approve.
 
+If a running `npm run dev` starts answering **401 on every page**, its storefront session expired: stop it and start it
+again. It resyncs in seconds and needs no new login.
+
 To avoid that prompt, a human adds a Theme Access token once:
 
 > Shopify admin → Apps → Theme Access → Add user → copy the emailed `shptka_…`
@@ -287,6 +290,11 @@ Products: `seletti-hybrid-tazze-da-te` (variants, long description, specs), `bit
 `brandani-calipso-mug-set-2-pz-stoneware`, `1518-seletti-hybrid-vaso-melania`,
 `5074-seletti-my-moon-lamp-lampada-seduta-indoor-outdoor`,
 `joseph-joseph-ceppo-coltelli-con-forbici`, `brabantia-appendiabiti-linn`
+
+Options selector (D25): `2465-seletti-kintsugi-piatto-piano-piccolo` (linked products plus variants),
+`vanilla-fly-cuscino-velluto-retro-velluto-arctic-dusk` (over 12 linked, "Mostra tutte"), `4177-knindustrie-700-posto-tavola-set-4-posate`
+(text chips with prices). `5430-seletti-diesel-piatti-classic-on-acid` has "Completa con", the easiest way to reach the quick-add popup:
+most collection pages show no quick-add button.
 
 Collections: `cucina-e-tavola-piatti`, `cucina-e-tavola-bicchieri-e-calici`,
 `cucina-e-tavola-posate`, `seletti`, `brandani`, `knindustrie`, `bitossi-home`,

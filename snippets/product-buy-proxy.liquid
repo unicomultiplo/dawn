@@ -16,12 +16,13 @@
     >
   {%- endif -%}
   {%- if mode == 'bar' -%}
-    <div class="buy-proxy__info">
+    <a class="buy-proxy__info" href="#ProductOptions-{{ section.id }}">
+      <span class="visually-hidden">{{ 'products.product.change_selection' | t }}</span>
       <div class="buy-proxy__price" aria-hidden="true"></div>
-      {%- unless product.has_only_default_variant -%}
-        <div class="buy-proxy__variant" aria-hidden="true">{{ variant.options | join: ' / ' }}</div>
-      {%- endunless -%}
-    </div>
+      <div class="buy-proxy__variant">
+        {%- unless product.variants.size == 1 -%}{{ variant.options | join: ' / ' }}{%- endunless -%}
+      </div>
+    </a>
   {%- else -%}
     <div class="buy-proxy__price" aria-hidden="true"></div>
   {%- endif -%}

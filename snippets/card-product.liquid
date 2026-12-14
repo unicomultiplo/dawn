@@ -212,6 +212,9 @@
               {%- endif -%}
 
               {% render 'price', product: card_product, price_class: '', show_compare_at_price: true, hide_currency: hide_currency %}
+              {%- unless horizontal_class -%}
+                {% render 'card-variant-photos', card_product: card_product %}
+              {%- endunless -%}
               {%- if card_product.quantity_price_breaks_configured? -%}
                 {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
                   {% liquid

@@ -183,8 +183,8 @@ From `config/settings_data.json`:
 | Page width | **1400 px** (Dawn default 1200) |
 | Section spacing | 16 |
 | Grid gaps | 20 / 20 |
-| Corner radius | 6 px — buttons, variant pills, inputs |
-| Borders | 1 px, full opacity, on buttons / pills / inputs |
+| Corner radius | 6 px — buttons, option choices (`--radius-thumb`), inputs |
+| Borders | 1 px, full opacity, on buttons / inputs; option choices 10 % |
 | **Shadows** | **all opacities 0 — the theme is entirely flat** |
 | Cards | `card` style, 0 border, 2 px radius (product/collection), no padding, left-aligned |
 | Badges | top-right, `badge_corner_radius: 40` (pill) |
@@ -509,6 +509,42 @@ It renders on every page, whatever the footer's `show_policy` setting says. Don'
 - iubenda itself loads from Google Tag Manager (`GTM-MCQJZCK`), not the theme. The floating button is turned off there,
   with `floatingPreferencesButtonDisplay: false`.
 
+### D25 — GLO is the editor, the theme is the display
+
+The GLO app stays the merchants' editor for linked products, but its storefront display is off: its two app blocks are
+out of `templates/product.json` and its app embed is disabled in `config/settings_data.json`. **The embed must stay
+disabled**: it re-injects its own selector and hides `variant-selects`. `snippets/product-linked-options.liquid` reads
+`shop.metafields.globo.product_group_ids` (the live groups; the other `product_group_*` metafields are orphans),
+`shop.metafields.globo.product_group_<id>` (`option_name`, `style`, `products[]`) and, for live titles, prices and photos,
+the product's `globo-color-swatch--product-groups.gcs_product_groups` (match by id; `all_products[handle]` only as
+fallback, 20 per page). `shop.metafields.globo.options` gives each variant option's `display_style` (3 = text chips) and `settings.enable_collection`,
+which decides the photos under product cards (`snippets/card-variant-photos.liquid`). A group's `show_product: false` hides its row.
+A group is skipped when fewer than 2 members are published (a deleted member matches nothing in either lookup) or when
+an identical member set was already drawn (signatures are delimited, so a group inside a larger one still draws). Linked rows stay outside `variant-selects`, which `product-info.js` replaces on every variant change;
+`assets/product-options.js` keeps the "show all" state and the scroll position across a link.
+`variant_pills_*` no longer affects anything and the block's `swatch_shape` only its dropdown; the choices use
+`--radius-thumb` and a 10 % border. A member whose stored handle has drifted is missing on pages that lack the GLO product
+metafield; re-saving the group in GLO fixes it.
+
+### D26 — Which tool connects two products
+
+Three tools connect products, each for one job. Don't use one for another's, and don't build a fourth in the theme.
+
+| The two products are… | Use | The theme shows |
+| --- | --- | --- |
+| versions of one product: colour, size, decoration, pieces of one set | a GLO product group | a row in the options selector (D25) |
+| different things that go well together (print + frame, candle + holder) | complementary products, in Shopify's Search & Discovery app | a card in "Completa con" |
+| cheaper when bought together | a Shopify automatic discount | the discount, in the cart |
+
+- **GLO groups** appear without a theme change once 2 members are published. The theme follows the group's order, photo or text
+  style and "Show on Product", and a variant option's "show on collection" setting for card photos. Nothing else from GLO
+  displays: other swatch looks, custom swatches and **bundles** need the app embed, which stays off.
+- **Complementary products** go one way, so set the pair on both products. The data belongs to the shop, not to a theme: the
+  live theme shows it at once, whatever branch you are on.
+- **No one-button bundle box.** It was considered to replace GLO's two bundles (two products each, no discount) and rejected: we
+  found no evidence that it sells more than the cards, it needs new code, and GLO allows a product in only one bundle.
+  Reopen it if the shop's order reports show a pair regularly selling together, or if a pair gets a set price.
+
 ---
 
 ## 3. Known drift & cleanup backlog
@@ -553,6 +589,7 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 
 17. 34 format-only divergences ([D11](#d11-dont-reformat-vendored-dawn-files)).
 18. All 30 Dawn buyer locales + 21 schema locales retained for a single-language store.
+20. Dead after D25, left for Dawn syncs: the `--pill` and `--swatch` rules and `.label-unavailable` in `component-product-variant-picker.css`, and the locale key `variant_sold_out_or_unavailable`.
 
 **Historical curiosity:** `templates/robots.txt.liquid` blocks `/catalogsearch/` — a **Magento** URL pattern, left over from a pre-Shopify migration.
 

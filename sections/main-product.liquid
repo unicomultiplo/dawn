@@ -19,7 +19,6 @@
 
   {% unless product.has_only_default_variant %}
     {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
-    {{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
     {{ 'component-swatch.css' | asset_url | stylesheet_tag }}
   {% endunless %}
   {%- if product.quantity_price_breaks_configured? -%}
@@ -43,7 +42,7 @@
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-buy-proxy.js' | asset_url }}" defer="defer"></script>
-  <script src="{{ 'product-swatch-state.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-options.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-short-description.js' | asset_url }}" defer="defer"></script>
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>

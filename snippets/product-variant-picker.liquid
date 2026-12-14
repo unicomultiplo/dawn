@@ -8,7 +8,13 @@
   Usage:
   {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
 {% endcomment %}
-{%- unless product.has_only_default_variant -%}
+{%- capture linked_rows -%}
+  {%- render 'product-linked-options', product: product -%}
+{%- endcapture -%}
+{%- unless linked_rows == blank and product.variants.size == 1 -%}
+<product-options id="ProductOptions-{{ section.id }}" class="product-options" {{ block.shopify_attributes }}>
+  {{ linked_rows }}
+  {%- unless product.variants.size == 1 -%}
   <variant-selects
     id="variant-selects-{{ section.id }}"
     data-section="{{ section.id }}"
@@ -19,23 +25,25 @@
     {% # theme-check-disable %}
     data-selected-price-amount="{{ product.selected_or_first_available_variant.price | default: 0 | money_amount | escape }}"
     {% # theme-check-enable %}
-    {{ block.shopify_attributes }}
   >
     {%- for option in product.options_with_values -%}
       {%- liquid
         assign swatch_count = option.values | map: 'swatch' | compact | size
         assign picker_type = block.settings.picker_type
 
-        if swatch_count > 0 and block.settings.swatch_shape != 'none'
-          if block.settings.picker_type == 'dropdown'
-            assign picker_type = 'swatch_dropdown'
-          else
-            assign picker_type = 'swatch'
-          endif
+        if swatch_count > 0 and block.settings.swatch_shape != 'none' and picker_type == 'dropdown'
+          assign picker_type = 'swatch_dropdown'
+        endif
+
+        assign photos = option.values | map: 'variant' | map: 'featured_media' | compact
+        assign globo_option = shop.metafields.globo.options.value | find: 'name', option.name
+        assign tiles = false
+        if photos.size == option.values.size and globo_option.display_style != 3
+          assign tiles = true
         endif
       -%}
-      {%- if picker_type == 'swatch' -%}
-        <fieldset class="js product-form__input product-form__input--swatch">
+      {%- if picker_type == 'button' -%}
+        <fieldset class="js product-form__input product-options__row">
           <legend class="form__label">
             {{ option.name }}:
             <span data-selected-value>
@@ -46,17 +54,8 @@
             product: product,
             option: option,
             block: block,
-            picker_type: picker_type
-          %}
-        </fieldset>
-      {%- elsif picker_type == 'button' -%}
-        <fieldset class="js product-form__input product-form__input--pill">
-          <legend class="form__label">{{ option.name }}</legend>
-          {% render 'product-variant-options',
-            product: product,
-            option: option,
-            block: block,
-            picker_type: picker_type
+            picker_type: picker_type,
+            tiles: tiles
           %}
         </fieldset>
       {%- else -%}
@@ -98,4 +97,6 @@
       {{ product.selected_or_first_available_variant | json }}
     </script>
   </variant-selects>
+  {%- endunless -%}
+</product-options>
 {%- endunless -%}

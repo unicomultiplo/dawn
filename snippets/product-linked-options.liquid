@@ -1,0 +1,156 @@
+{% comment %}
+  Rows for products the GLO app links together (its editor stays; the theme draws the choices).
+
+  Accepts:
+  - product: {Object} product object.
+{% endcomment %}
+{%- liquid
+  assign siblings = product.metafields['globo-color-swatch--product-groups'].gcs_product_groups.value
+  assign pid = product.id | append: ''
+  assign seen = '|'
+-%}
+{%- for group_id in shop.metafields.globo.product_group_ids.value -%}
+  {%- liquid
+    assign key = 'product_group_' | append: group_id
+    assign group = shop.metafields.globo[key].value
+    assign ids = group.products | map: 'id'
+    unless ids contains pid and group.show_product != false
+      continue
+    endunless
+
+    assign signature = ids | sort | join: ',' | prepend: '|' | append: '|'
+    if seen contains signature
+      continue
+    endif
+    assign seen = seen | append: signature
+
+    assign members = '' | split: ''
+    for entry in group.products
+      assign member_id = entry.id | plus: 0
+      assign found = siblings | where: 'id', member_id
+      if found.size == 0
+        assign found = all_products[entry.handle] | where: 'id', member_id
+      endif
+      assign members = members | concat: found
+    endfor
+    if members.size < 2
+      continue
+    endif
+
+    assign photos = members | map: 'featured_media' | compact
+    assign tiles = false
+    if group.style != 2 and group.style != '2' and photos.size == members.size
+      assign tiles = true
+    endif
+
+    assign lows = members | map: 'price_min'
+    assign highs = members | map: 'price_max'
+    assign prices = lows | concat: highs | uniq
+    assign differ = false
+    if prices.size > 1
+      assign differ = true
+    endif
+
+    assign selected_at = members | find_index: 'id', product.id
+    assign limit = 12
+    if selected_at >= limit
+      assign limit = 11
+    endif
+
+    assign titles = members | map: 'title'
+    assign common = ''
+    assign lead = ''
+    assign all_words = titles | join: ' ' | downcase | split: ' ' | uniq
+    for word in all_words
+      assign count = 0
+      for title in titles
+        assign words = title | downcase | split: ' '
+        if words contains word
+          assign count = count | plus: 1
+        endif
+      endfor
+      assign count_x10 = count | times: 10
+      assign size_x7 = titles.size | times: 7
+      if count == titles.size
+        assign common = common | append: word | append: '~'
+      elsif count_x10 >= size_x7
+        assign lead = lead | append: word | append: '~'
+      endif
+    endfor
+    assign common = common | split: '~'
+    assign lead = lead | split: '~'
+
+    assign legend = group.option_name | strip | append: '~' | remove: ':~' | remove: '~'
+    assign legend_id = 'linked-' | append: group_id | append: '-' | append: section.id
+    assign current_label = ''
+  -%}
+  {%- capture items -%}
+    {%- for member in members -%}
+      {%- liquid
+        assign label = '~'
+        assign title_words = member.title | split: ' '
+        assign leading = true
+        for word in title_words
+          assign lower = word | downcase
+          if common contains lower
+            if lower == '-'
+              assign leading = false
+            endif
+          elsif leading and lead contains lower
+            if lower == '-'
+              assign leading = false
+            endif
+          else
+            assign leading = false
+            assign label = label | append: ' ' | append: word
+          endif
+        endfor
+        assign label = label | append: ' ~' | remove: '~ - ' | remove: ' - ~' | remove: '~' | strip | default: member.title
+        if member.id == product.id
+          assign current_label = label
+        endif
+
+        assign price = null
+        if differ
+          assign price = member.price_min | money
+          if member.price_varies
+            assign price = 'products.product.price.from_price_html' | t: price: price
+          endif
+        endif
+        assign safe_label = label | escape
+        assign sold_out = true
+        if member.available
+          assign sold_out = false
+        endif
+      -%}
+      <span class="product-options__item"{% if forloop.index0 >= limit and forloop.index0 != selected_at %} data-extra{% endif %}>
+        <a
+          {% unless member.id == product.id %}
+            href="{{ member.url }}"
+          {% endunless %}
+          class="option-choice option-choice--{% if tiles %}photo{% else %}text{% endif %}{% unless member.available %} option-choice--out{% endunless %}"
+          {% if member.id == product.id %}
+            aria-current="page"
+          {% endif %}
+        >
+          {%- render 'product-option-choice',
+            photo: tiles,
+            image: member.featured_media,
+            label: safe_label,
+            price: price,
+            sold_out: sold_out
+          -%}
+        </a>
+      </span>
+    {%- endfor -%}
+  {%- endcapture -%}
+  <div class="product-form__input product-options__row" role="group" aria-labelledby="{{ legend_id }}">
+    <span class="form__label" id="{{ legend_id }}">{{ legend | escape }}: {{ current_label | escape }}</span>
+    {{ items }}
+    {%- if members.size > 12 -%}
+      <button type="button" class="product-options__more option-choice option-choice--text">
+        {{- 'products.product.show_all_options' | t: count: members.size -}}
+      </button>
+    {%- endif -%}
+  </div>
+{%- endfor -%}

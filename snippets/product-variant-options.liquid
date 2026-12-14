@@ -6,6 +6,7 @@
   - option: {Object} current product_option object.
   - block: {Object} block object.
   - picker_type: {String} type of picker to dispay
+  - tiles: {Boolean} photo tiles instead of text chips (button picker)
 
 
   Usage:
@@ -14,10 +15,23 @@
     option: option,
     block: block
     picker_type: picker_type
+    tiles: tiles
   %}
 {% endcomment %}
 {%- liquid
   assign product_form_id = 'product-form-' | append: section.id
+
+  assign differ = false
+  assign variant_prices = option.values | map: 'variant' | map: 'price' | uniq
+  if variant_prices.size > 1
+    assign differ = true
+  endif
+
+  assign selected_at = option.values | find_index: 'selected', true
+  assign limit = 12
+  if selected_at >= limit
+    assign limit = 11
+  endif
 -%}
 
 {%- for value in option.values -%}
@@ -53,52 +67,45 @@
     data-option-name="{{ option.name | escape }}"
   {%- endcapture -%}
 
-  {%- capture label_unavailable -%}
-    <span class="visually-hidden label-unavailable">
-      {{- 'products.product.variant_sold_out_or_unavailable' | t -}}
-    </span>
-  {%- endcapture -%}
-
   {% assign escaped_value = value | escape %}
 
-  {%- if picker_type == 'swatch' -%}
-    {%- capture help_text -%}
-      <span class="visually-hidden">{{ escaped_value }}</span>
-      {{ label_unavailable }}
-    {%- endcapture -%}
-
-    {%
-      render 'swatch-input',
-      id: input_id,
-      name: input_name,
-      value: escaped_value,
-      swatch: value.swatch,
-      product_form_id: product_form_id,
-      checked: value.selected,
-      visually_disabled: option_disabled,
-      shape: block.settings.swatch_shape,
-      help_text: help_text,
-      additional_props: input_dataset
-    %}
-  {%- elsif picker_type == 'button' -%}
-    <input
-      type="radio"
-      id="{{ input_id }}"
-      name="{{ input_name | escape }}"
-      value="{{ escaped_value }}"
-      form="{{ product_form_id }}"
-      {% if value.selected %}
-        checked
+  {%- if picker_type == 'button' -%}
+    <span
+      class="product-options__item"
+      {% if forloop.index0 >= limit and forloop.index0 != selected_at %}
+        data-extra
       {% endif %}
-      {% if option_disabled %}
-        class="disabled"
-      {% endif %}
-      {{ input_dataset }}
     >
-    <label for="{{ input_id }}">
-      {{ value -}}
-      {{ label_unavailable }}
-    </label>
+      <input
+        type="radio"
+        id="{{ input_id }}"
+        name="{{ input_name | escape }}"
+        value="{{ escaped_value }}"
+        form="{{ product_form_id }}"
+        {% if value.selected %}
+          checked
+        {% endif %}
+        {% if option_disabled %}
+          class="disabled"
+        {% endif %}
+        {{ input_dataset }}
+      >
+      <label
+        for="{{ input_id }}"
+        class="option-choice option-choice--{% if tiles %}photo{% else %}text{% endif %}{% if option_disabled %} option-choice--out{% endif %}"
+      >
+        {%- if differ -%}
+          {%- assign choice_price = value.variant.price | money -%}
+        {%- endif -%}
+        {%- render 'product-option-choice',
+          photo: tiles,
+          image: value.variant.featured_media,
+          label: escaped_value,
+          price: choice_price,
+          sold_out: option_disabled
+        -%}
+      </label>
+    </span>
   {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}
     <option
       id="{{ input_id }}"
@@ -122,3 +129,8 @@
     </option>
   {%- endif -%}
 {%- endfor -%}
+{%- if picker_type == 'button' and option.values.size > 12 -%}
+  <button type="button" class="product-options__more option-choice option-choice--text">
+    {{- 'products.product.show_all_options' | t: count: option.values.size -}}
+  </button>
+{%- endif -%}
