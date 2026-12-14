@@ -38,7 +38,8 @@
     background: {{ block.settings.fallback_color }};
   }
 
-  .ai-natale-hero-{{ ai_gen_id }}__shade {
+  div.ai-natale-hero-{{ ai_gen_id }}__shade {
+    display: block; /* base.css hides empty divs */
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, {{ block.settings.overlay_opacity | divided_by: 100.0 }});

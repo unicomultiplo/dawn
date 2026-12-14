@@ -3902,6 +3902,10 @@ h3,
   text-wrap: pretty;
 }
 
+.rich-text__blocks.left > .rich-text__text {
+  margin-inline: 0 auto;
+}
+
 /* Floating WhatsApp button. z-index 2 keeps it under the header (3), drawers and overlays; it rides
    above the mobile buy bar via section-main-product.css. */
 .whatsapp-button {

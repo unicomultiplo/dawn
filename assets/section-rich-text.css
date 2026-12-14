@@ -8,6 +8,11 @@
   width: calc(100% - 4rem / var(--font-body-scale));
 }
 
+/* Left-aligned text starts on the page edge, like the photos below it. */
+.rich-text--full-width .rich-text__wrapper--left {
+  width: 100%;
+}
+
 .rich-text:not(.rich-text--full-width) .rich-text__wrapper {
   margin: auto;
   width: calc(100% - 8rem / var(--font-body-scale));

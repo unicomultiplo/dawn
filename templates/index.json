@@ -172,7 +172,7 @@
           "type": "column",
           "settings": {
             "title": "",
-            "text": "<p>EXTRA VERGINE – STUDIO AMEBE</p><h1><strong>Divinamente originale</strong></h1><p>Non la solita oliera. La figura della Madonna si trasforma in un oggetto di design sorprendente, tra tradizione italiana, cultura pop e ironia.</p><p>Un'idea regalo per chi ama distinguersi.</p><p></p>",
+            "text": "<p>EXTRA VERGINE – STUDIO AMEBE</p><h2>Divinamente originale</h2><p>Non la solita oliera. La figura della Madonna si trasforma in un oggetto di design sorprendente, tra tradizione italiana, cultura pop e ironia.</p><p>Un'idea regalo per chi ama distinguersi.</p><p></p>",
             "link_label": "Scopri Extra Vergine",
             "link": "https://www.unicoemultiplo.com/products/amebe-extra-vergine-oliera-di-design-in-vetro-a-forma-di-madonna-200-ml"
           }
@@ -183,8 +183,10 @@
         "column_r7gR4e"
       ],
       "custom_css": [
-        "@media screen and (min-width: 990px) {.multicolumn-list {align-items: center; }}",
-        ".multicolumn-card__info {padding-bottom: 0;}"
+        "@media screen and (min-width: 990px) {.multicolumn-list {align-items: center; } .multicolumn-card__info {padding-left: 4rem; }}",
+        ".multicolumn-card__info {padding-bottom: 0;}",
+        ".rte h2 {font-size: 3rem;}",
+        "@media screen and (min-width: 750px) {.rte h2 {font-size: 4rem; }}"
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
@@ -260,18 +262,18 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Il Natale, tra tavola e regali",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "Scopri il blog",
-        "button_link": "https://www.unicoemultiplo.com/blogs/regalare-per-stupire?utm_source=homepage&utm_medium=banner&utm_campaign=articoli-natale&utm_content=blog-regalare-per-stupire",
+        "button_link": "shopify://blogs/blog",
         "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
         "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "padding_top": 36,
+        "padding_top": 56,
         "padding_bottom": 36
       }
     },
@@ -282,7 +284,7 @@
           "type": "heading",
           "settings": {
             "heading": "Turbo Moka Duetto&nbsp;",
-            "heading_size": "h1"
+            "heading_size": "h2"
           }
         },
         "caption_dUkFjL": {
@@ -307,12 +309,12 @@
       ],
       "name": "t:sections.rich-text.presets.name",
       "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
+        "desktop_content_position": "left",
+        "content_alignment": "left",
         "color_scheme": "",
         "full_width": true,
         "padding_top": 56,
-        "padding_bottom": 0
+        "padding_bottom": 24
       }
     },
     "collage_dNW4nf": {
@@ -364,7 +366,8 @@
       "name": "Separator Line",
       "settings": {
         "line_thickness": 1
-      }
+      },
+      "disabled": true
     },
     "rich_text_7Vggwn": {
       "type": "rich-text",
@@ -373,7 +376,7 @@
           "type": "heading",
           "settings": {
             "heading": "Lo stile che dà forma alle tue idee",
-            "heading_size": "h1"
+            "heading_size": "h2"
           }
         },
         "text_pKQTaL": {
@@ -389,12 +392,12 @@
       ],
       "name": "t:sections.rich-text.presets.name",
       "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
+        "desktop_content_position": "left",
+        "content_alignment": "left",
         "color_scheme": "",
         "full_width": true,
-        "padding_top": 0,
-        "padding_bottom": 32
+        "padding_top": 56,
+        "padding_bottom": 24
       }
     },
     "multicolumn_pyNBEg": {
@@ -406,7 +409,7 @@
             "image": "shopify://shop_images/Tavola.2.jpg",
             "title": "",
             "text": "",
-            "link_label": "Tavola: mai uguale!",
+            "link_label": "Tavola",
             "link": "shopify://collections/cucina-e-tavola"
           }
         },
@@ -416,7 +419,7 @@
             "image": "shopify://shop_images/Vassoi-e-taglieri.2.jpg",
             "title": "",
             "text": "",
-            "link_label": "Vassoi e Taglieri: dalla cucina alla tavola!",
+            "link_label": "Vassoi e taglieri",
             "link": "shopify://collections/cucina-e-tavola-vassoi-e-piatti-portata"
           }
         },
@@ -426,7 +429,7 @@
             "image": "shopify://shop_images/Cucina.jpg",
             "title": "",
             "text": "",
-            "link_label": "Cucina: tra utilità e Arte",
+            "link_label": "Pentole e padelle",
             "link": "shopify://collections/cucina-e-tavola-pentole-padelle-tegami"
           }
         },
@@ -436,7 +439,7 @@
             "image": "shopify://shop_images/Illuminazione.jpg",
             "title": "",
             "text": "",
-            "link_label": "Illuminazione: non la solita!",
+            "link_label": "Illuminazione",
             "link": "shopify://collections/lampade"
           }
         },
@@ -446,7 +449,7 @@
             "image": "shopify://shop_images/Idee-regalo_6915b911-fabf-419d-9ccd-2ac540e33078.jpg",
             "title": "",
             "text": "",
-            "link_label": "Idee Regalo per sorprendere",
+            "link_label": "Idee regalo",
             "link": "shopify://collections/idee-regalo"
           }
         },
@@ -456,7 +459,7 @@
             "image": "shopify://shop_images/Bagno.jpg",
             "title": "",
             "text": "",
-            "link_label": "Per un Bagno funzionale",
+            "link_label": "Bagno",
             "link": "shopify://collections/complementi-arredo-bagno"
           }
         }
@@ -476,15 +479,18 @@
         "image_ratio": "square",
         "button_label": "",
         "button_link": "",
-        "columns_desktop": 6,
-        "column_alignment": "center",
+        "columns_desktop": 3,
+        "column_alignment": "left",
         "background_style": "none",
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
         "columns_mobile": "2",
-        "swipe_on_mobile": true,
+        "swipe_on_mobile": false,
         "padding_top": 0,
         "padding_bottom": 0
-      }
+      },
+      "custom_css": [
+        ".media--square {padding-bottom: 75%;}"
+      ]
     },
     "multicolumn_9TN369": {
       "type": "multicolumn",
@@ -577,7 +583,7 @@
           "type": "heading",
           "settings": {
             "heading": "I brand che definiscono il tuo stile",
-            "heading_size": "h1"
+            "heading_size": "h2"
           }
         },
         "text_VRF4TV": {
@@ -592,12 +598,12 @@
         "text_VRF4TV"
       ],
       "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
+        "desktop_content_position": "left",
+        "content_alignment": "left",
         "color_scheme": "",
         "full_width": true,
         "padding_top": 56,
-        "padding_bottom": 0
+        "padding_bottom": 20
       }
     },
     "multicolumn_w64iw4": {
@@ -710,7 +716,8 @@
         "full_width": true,
         "padding_top": 56,
         "padding_bottom": 0
-      }
+      },
+      "disabled": true
     },
     "multicolumn_ftmdQK": {
       "type": "multicolumn",
@@ -792,7 +799,8 @@
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
-      }
+      },
+      "disabled": true
     },
     "separator_RxMG4P": {
       "type": "separator",
@@ -869,7 +877,7 @@
           "type": "heading",
           "settings": {
             "heading": "Iscriviti alla nostra Newsletter",
-            "heading_size": "h1"
+            "heading_size": "h2"
           }
         },
         "paragraph_7FqTVq": {
@@ -903,13 +911,13 @@
     "featured_collection_6FgbJX",
     "separator_UazLhC",
     "multicolumn_wWHAJb",
-    "multicolumn_CUbU6b",
-    "rich_text_T6YApy",
-    "collage_dNW4nf",
-    "separator_jwXVJA",
     "rich_text_7Vggwn",
     "multicolumn_pyNBEg",
     "multicolumn_9TN369",
+    "rich_text_T6YApy",
+    "collage_dNW4nf",
+    "multicolumn_CUbU6b",
+    "separator_jwXVJA",
     "rich_text_3WWRXG",
     "multicolumn_w64iw4",
     "rich_text_f8tWty",

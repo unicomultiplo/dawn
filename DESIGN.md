@@ -171,7 +171,7 @@ The header has the logo (180px wide on desktop, so it doesn't outweigh the 13px 
 
 Section spacing and composition on editor-managed templates belong to the merchant. New sections must offer padding settings rather than hard-code spacing.
 
-On the homepage, vertical rhythm comes from section padding, not separators: chapter headings (rich-text sections) take 56px top padding. `spacing_sections` stays at 16px because it also spaces collection and product pages.
+On the homepage, vertical rhythm comes from section padding, not separators: chapter headings (rich-text sections) take 56px top padding. `spacing_sections` stays at 16px because it also spaces collection and product pages. Section headings are 24px (20px on phones) and left-aligned, with their text and photos on the same left edge; only the hero and the one featured object ("Divinamente originale", 40px) are louder, and only the newsletter, the service promises and full-width bands are centred. Categories come before the editorial sections, and there is one blog section.
 
 ## Elevation & Depth
 
@@ -293,6 +293,7 @@ Friendly, solid and plain.
 
 ## Decisions
 
+- **Homepage section headings match the product page: 24px, left-aligned (user-approved).** Seven 40px headings, mostly centred, gave every section the same weight and made the page look like another site. One featured object may stay large.
 - **The mobile sticky add-to-cart bar moves the WhatsApp button above it (user-approved).**
 - **Below 750px the bottom bar never hides or moves while scrolling; it replaces the button in the page (user-approved).** Swapping the two on scroll made the bar leave and come back. It is absent only when sold out, where the page shows "Esaurito" instead.
 - **Cookie preferences are a plain footer link, "Rivedi le tue scelte sui cookie", beside the policy links; no floating cookie button** (ARCHITECTURE D24).
