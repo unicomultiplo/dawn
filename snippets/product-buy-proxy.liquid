@@ -20,7 +20,7 @@
       <span class="visually-hidden">{{ 'products.product.change_selection' | t }}</span>
       <div class="buy-proxy__price" aria-hidden="true"></div>
       <div class="buy-proxy__variant">
-        {%- unless product.has_only_default_variant -%}{{ variant.options | join: ' / ' }}{%- endunless -%}
+        {%- unless product.variants.size == 1 -%}{{ variant.options | join: ' / ' }}{%- endunless -%}
       </div>
     </a>
   {%- else -%}
