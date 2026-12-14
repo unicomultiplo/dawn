@@ -29,13 +29,13 @@
             "christmas_url": "shopify://pages/natale",
             "table_label": "La tavola di Natale",
             "table_url": "shopify://pages/la-tavola-di-natale",
-            "fallback_color": "#CC0033",
-            "text_color": "#FFFFFF",
-            "accent_color": "#FFFFFF",
+            "fallback_color": "#cc0033",
+            "text_color": "#ffffff",
+            "accent_color": "#ffffff",
             "button_color": "#000000",
-            "button_text_color": "#FFFFFF",
-            "button_hover_color": "#CC0033",
-            "button_hover_text_color": "#FFFFFF"
+            "button_text_color": "#ffffff",
+            "button_hover_color": "#cc0033",
+            "button_hover_text_color": "#ffffff"
           },
           "blocks": {}
         }
@@ -71,6 +71,7 @@
         },
         "feedaty_official_merchant_widget_NUgJYx": {
           "type": "shopify://apps/feedaty-official/blocks/merchant-widget/1597c10b-7e15-4dee-9287-4aa2114f0e9c",
+          "disabled": true,
           "settings": {
             "merchant_code": "10215169",
             "data_variant": "200x150-3",
