@@ -129,7 +129,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Accessori e complementi per una casa da vivere ogni giorno",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -464,7 +464,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "I migliori brand di design da regalare per casa e cucina",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -589,7 +589,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee Regalo per la casa perfette per persone e momenti diversi",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -634,7 +634,7 @@
             "title": "",
             "text": "<p><strong>IDEE PER LA COPPIA →</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/tempo-libero?filter.v.price.gte=40&filter.v.price.lte=110&sort_by=manual"
+            "link": "/collections/tempo-libero?filter.v.price.gte=40&filter.v.price.lte=110&sort_by=manual"
           }
         }
       },

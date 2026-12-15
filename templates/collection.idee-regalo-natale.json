@@ -128,7 +128,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Come scegliere un regalo di Natale originale",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -190,7 +190,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -235,7 +235,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Natale con i brand più iconici",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -270,7 +270,7 @@
             "title": "",
             "text": "<p><strong>Idee Regalo Bitossi Home</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/bitossi-home/?#shopify-section-template--24628389380361__multicolumn_Webjiz"
+            "link": "/collections/bitossi-home/?#shopify-section-template--24628389380361__multicolumn_Webjiz"
           }
         },
         "column_eWhFdX": {
@@ -280,7 +280,7 @@
             "title": "",
             "text": "<p><strong>Idee Regalo Seletti</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/seletti?#shopify-section-template--24714007544073__collection_list_qftGfx"
+            "link": "/collections/seletti?#shopify-section-template--24714007544073__collection_list_qftGfx"
           }
         },
         "column_7376Y9": {
@@ -290,7 +290,7 @@
             "title": "",
             "text": "<p><strong>Idee Regalo KnIndustrie</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/knindustrie/?#shopify-section-template--25423978430729__multicolumn_gaht3W"
+            "link": "/collections/knindustrie/?#shopify-section-template--25423978430729__multicolumn_gaht3W"
           }
         }
       },
@@ -305,7 +305,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -386,7 +386,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -455,7 +455,7 @@
             "title": "",
             "text": "<h3><strong>SECRET SANTA</strong></h3><p>Sorprendi il tuo collega, anche quello che non conosci!</p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/idee-regalo-natale?filter.v.price.gte=0&filter.v.price.lte=35&sort_by=manual"
+            "link": "/collections/idee-regalo-natale?filter.v.price.gte=0&filter.v.price.lte=35&sort_by=manual"
           }
         },
         "column_WBYfbH": {
@@ -555,7 +555,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Consigli per rendere speciale il Natale, il tuo e quello di chi ami",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -617,7 +617,7 @@
         "image_height": "small",
         "desktop_image_width": "small",
         "image_layout": "alternate-left",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "text_style": "body",
         "button_style": "secondary",
         "desktop_content_position": "middle",

@@ -271,7 +271,7 @@ A card in `sections/multicolumn.liquid` has exactly one link, never one inside a
 - **Link and label:** the card is a `<div>` and the label's link covers it with `::after`.
 - **No link:** a plain `<div>`.
 
-Multicolumn is the most-used section on the site (256 instances in `templates/` and `sections/`), so check a few pages
+Multicolumn is the most-used section on the site (371 instances in `templates/` and `sections/`), so check a few pages
 after touching it.
 
 ### D11 — Don't reformat vendored Dawn files
@@ -567,7 +567,7 @@ sections for the bands. No metafields, no live-shop writes.
   filter equivalent on the page (Gift Card, the brand hubs, a brand's lines and categories on the Natale-by-brand pages, seasonal collections).
 - **Regalo and Campagna bands:** the layout rules are in [DESIGN.md "Collection pages"](../DESIGN.md#collection-pages). Below the grid each page keeps
   its own sections in their main order (no merging, no block moves): text sections (`multicolumn` prose, `rich-text`, `image-with-text`, `multirow`) in
-  `scheme-1` (paper), tile rows (`multicolumn` whose columns all have images, `collection-list`) in `scheme-2` (linen), the second of two touching tile rows
+  `scheme-1` (paper), tile rows (`multicolumn` whose every non-empty column has an image, `collection-list`) in `scheme-2` (linen), the second of two touching tile rows
   in paper. The campaign band is one or more consecutive sections (slideshow, image-banner, rich-text) in `scheme-1464a208-…`, the help band is `multirow`
   in `scheme-0b9374bb-…`. Merchant text is moved, never rewritten.
 - **CSS scope:** phone swipe rows and the grid row gap are under `main[data-template='collection']`, never in `base.css`.
