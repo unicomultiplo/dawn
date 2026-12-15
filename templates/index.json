@@ -479,18 +479,15 @@
         "image_ratio": "square",
         "button_label": "",
         "button_link": "",
-        "columns_desktop": 3,
-        "column_alignment": "left",
+        "columns_desktop": 6,
+        "column_alignment": "center",
         "background_style": "none",
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
         "columns_mobile": "2",
-        "swipe_on_mobile": false,
+        "swipe_on_mobile": true,
         "padding_top": 0,
         "padding_bottom": 0
-      },
-      "custom_css": [
-        ".media--square {padding-bottom: 75%;}"
-      ]
+      }
     },
     "multicolumn_9TN369": {
       "type": "multicolumn",
