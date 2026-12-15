@@ -264,7 +264,7 @@ Which URL to open, and which file to edit.
 | Homepage | `/` | `templates/index.json`, `sections/slideshow.liquid`, `sections/multicolumn.liquid` |
 | Product page | `/products/seletti-hybrid-tazze-da-te` | `sections/main-product.liquid`, `assets/section-main-product.css` |
 | Product cards / grid tiles | any collection URL | `snippets/card-product.liquid`, `assets/component-card.css` |
-| Collection / PLP | `/collections/cucina-e-tavola-piatti` | `sections/main-collection-product-grid.liquid`, `sections/main-collection-banner.liquid`, `assets/template-collection.css` |
+| Collection / PLP | `/collections/cucina-e-tavola-piatti` | `sections/main-collection-product-grid.liquid`, `sections/main-collection-banner.liquid`, `assets/template-collection.css`, `assets/collection-page.css` |
 | Filters / facets | `/collections/seletti` | `snippets/facets.liquid`, `assets/component-facets.css`, `assets/facets.js` |
 | Cart page | `/cart` | `sections/main-cart-items.liquid`, `assets/component-cart-items.css` |
 | Cart drawer | with items in the cart, any page then `eval "document.querySelector('#cart-icon-bubble').click()"` (add to cart does not always open it at 390px) | `snippets/cart-drawer.liquid`, `assets/component-cart-drawer.css` |
@@ -290,7 +290,7 @@ Suffixed templates render on **any** resource of that type via `?view=`:
 /pages/<any-page>?view=contact                      → templates/page.contact.json
 ```
 
-This works through the dev proxy, so you can check any of the 41 collection
+This works through the dev proxy, so you can check any of the 44 collection
 templates, 15 page templates and 8 article templates **without knowing which
 resource it's assigned to in the admin.** This is the fastest way to review
 merchandised layouts.

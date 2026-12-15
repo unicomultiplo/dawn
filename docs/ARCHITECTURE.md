@@ -556,7 +556,7 @@ sections for the bands. No metafields, no live-shop writes.
 
 - **Lead:** `main-collection-banner` derives it from `collection.description`: the first sentence of the first `<p>` that has
   text, else of the whole stripped description; plain text, clamped to 2 lines on phones and 3 above. `show_collection_description`
-  turns it off. The banner also loads `collection-page.css` for every collection template.
+  turns it off. The banner also loads `collection-page.css`, so every collection template whose banner is enabled gets it.
 - **Description:** rendered whole below the grid in a 68ch column. An inline script hides every element after the first text
   paragraph (class `hidden`, not a pixel limit: images have no size until they load) behind one "Leggi di più" button; no JS or
   nothing to hide shows it all. The banner link and `#collection-description` open it. The description's `<h1>` renders as `<h2>`.

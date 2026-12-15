@@ -113,6 +113,8 @@ main[data-template='collection'] .product-grid {
     overflow-x: auto;
     scrollbar-width: none;
     white-space: nowrap;
+    /* overflow clips the focus ring otherwise. */
+    padding-block: 0.4rem;
   }
 
   .collection-shortcuts__trust {
