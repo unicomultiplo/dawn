@@ -18,66 +18,57 @@
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
       }
     },
-    "collection_list_9xnNba": {
-      "type": "collection-list",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "featured_collection_dCLJTD": {
-          "type": "featured_collection",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-per-casa-e-cucina"
+            "label": "Casa e cucina",
+            "query": "filter.p.tag=Idee+Regalo+Casa+e+Cucina"
           }
         },
-        "featured_collection_4nAkVX": {
-          "type": "featured_collection",
+        "chip_2": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-sotto-100-euro"
+            "label": "Sotto 100€",
+            "query": "filter.v.price.lte=100"
           }
         },
-        "featured_collection_PqQKW8": {
-          "type": "featured_collection",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-per-lei"
+            "label": "Per lei",
+            "query": "filter.p.tag=Idee+Regalo+per+Lei"
           }
         },
-        "featured_collection_XNtLxB": {
-          "type": "featured_collection",
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-per-lui"
+            "label": "Per lui",
+            "query": "filter.p.tag=Idee+Regalo+per+Lui"
           }
         },
-        "featured_collection_N3nwBf": {
-          "type": "featured_collection",
+        "chip_5": {
+          "type": "chip",
           "settings": {
-            "collection": "buoni-regalo-e-gift-card-unico-multiplo"
-          }
-        },
-        "featured_collection_8TcULz": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "vluv"
+            "label": "Gift Card",
+            "link": "/collections/buoni-regalo-e-gift-card-unico-multiplo"
           }
         }
       },
       "block_order": [
-        "featured_collection_dCLJTD",
-        "featured_collection_4nAkVX",
-        "featured_collection_PqQKW8",
-        "featured_collection_XNtLxB",
-        "featured_collection_N3nwBf",
-        "featured_collection_8TcULz"
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5"
       ],
-      "name": "t:sections.collection-list.presets.name",
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_ratio": "square",
-        "columns_desktop": 6,
-        "color_scheme": "",
-        "show_view_all": false,
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -100,106 +91,7 @@
         "padding_bottom": 36
       }
     },
-    "multicolumn_rFLwme": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_eFtpnU": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>Scegliere un <strong>regalo per mamma e papà </strong>significa pensare a qualcosa che possano vivere insieme, giorno dopo giorno. <br/>Accessori per la casa, oggetti per la tavola, dettagli per la cucina e complementi di design diventano<strong> idee regalo perfette</strong> per accompagnare i piccoli rituali della <strong>quotidianità</strong>: una colazione lenta, una cena in famiglia, un brindisi speciale o un momento di relax.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_7XMNfm": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-genitori-1.webp",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_tfnRnb": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>In questa selezione trovi regali per genitori pensati per unire utilità, estetica e valore affettivo. <strong>Oggetti belli da usare</strong>, facili da inserire in casa e scelti per trasformare anche i gesti più semplici in qualcosa da ricordare.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_eFtpnU",
-        "column_7XMNfm",
-        "column_tfnRnb"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Regali per mamma e papà: idee da condividere ogni giorno",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_tNwL4w": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_8bzYje": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_wqV3kq": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Idee regalo per mamma e papà, per ogni stile di casa<br/></strong></h3><p><strong>Scegliere un regalo</strong> per i genitori diventa più semplice con proposte trasversali, curate e facili da abbinare a stili diversi. <strong>Accessori </strong>decorativi, <strong>oggetti </strong>per la <strong>cucina</strong>, complementi per il living e<strong> idee utili </strong>che trovano spazio nella quotidianità con naturalezza.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_8bzYje",
-        "column_wqV3kq"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_NkmqAE": {
+    "tiles_idee": {
       "type": "multicolumn",
       "blocks": {
         "column_Q4dkcn": {
@@ -259,85 +151,9 @@
             "title": "",
             "text": "<p><strong>Tappeti<br/></strong>Il Regalo che veste la casa <strong>→</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/complementi-arredo-tessili-casa?filter.v.price.gte=&filter.v.price.lte=&filter.p.tag=Tappeti&sort_by=created-descending"
-          }
-        }
-      },
-      "block_order": [
-        "column_Q4dkcn",
-        "column_7qTfqm",
-        "column_3P9tX6",
-        "column_Lw7xMN",
-        "column_h6qL4f",
-        "column_4aqcfn"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "portrait",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 20
-      }
-    },
-    "multicolumn_iybDdk": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_kYf7AU": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
+            "link": "/collections/complementi-arredo-tessili-casa?filter.v.price.gte=&filter.v.price.lte=&filter.p.tag=Tappeti&sort_by=created-descending"
           }
         },
-        "column_PrRA4K": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Regali per la tavola e la cucina da vivere insieme<br/></strong></h3><p>La <strong>cucina </strong>è uno degli spazi più condivisi della <strong>casa</strong>: per questo gli accessori per cucinare, servire e apparecchiare diventano <strong>idee regalo perfette</strong> per mamma e papà.<br/><br/>Piatti, bicchieri, caraffe, utensili e accessori da cucina <strong>aiutano </strong>a creare<strong> momenti conviviali</strong> e trasformano ogni occasione in qualcosa di <strong>speciale</strong>, dalla cena quotidiana al pranzo in famiglia.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_kYf7AU",
-        "column_PrRA4K"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_LPTCMh": {
-      "type": "multicolumn",
-      "blocks": {
         "column_HFUX4k": {
           "type": "column",
           "settings": {
@@ -397,83 +213,7 @@
             "link_label": "",
             "link": "shopify://collections/knindustrie-accessori-tavola"
           }
-        }
-      },
-      "block_order": [
-        "column_HFUX4k",
-        "column_TYXyPL",
-        "column_8b8LKj",
-        "column_DL7dhm",
-        "column_dJDEHi",
-        "column_aCBCHW"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "portrait",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "button_label": "",
-        "button_link": "shopify://blogs/regalare-per-stupire/cosa-regalare-ai-genitori-per-natale",
-        "color_scheme": "scheme-934f4db6-65d6-4f16-a648-b72cb007f849",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 16
-      }
-    },
-    "multicolumn_FK3mQN": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_xpxJnb": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
         },
-        "column_GpWGL8": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Idee originali per sorprendere i genitori con qualcosa di diverso<br/></strong></h3><p>Per chi cerca un<strong> regalo meno prevedibile</strong>, le proposte di design permettono di scegliere oggetti decorativi, accessori <strong>particolari </strong>e dettagli capaci di lasciare il segno.</p><p><strong>Vasi, complementi ironici, oggetti artistici e accessori ricercati diventano idee regalo perfette </strong>per genitori che amano arredare la casa con personalità e attenzione ai dettagli.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_xpxJnb",
-        "column_GpWGL8"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_NBhDQA": {
-      "type": "multicolumn",
-      "blocks": {
         "column_3qth6P": {
           "type": "column",
           "settings": {
@@ -533,127 +273,7 @@
             "link_label": "",
             "link": "shopify://collections/vluv"
           }
-        }
-      },
-      "block_order": [
-        "column_3qth6P",
-        "column_79zfLw",
-        "column_HLMBiV",
-        "column_RRWRxh",
-        "column_DtRt7W",
-        "column_fYPem3"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "portrait",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "button_label": "",
-        "button_link": "shopify://pages/i-nostri-brand",
-        "color_scheme": "scheme-934f4db6-65d6-4f16-a648-b72cb007f849",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 16
-      }
-    },
-    "multicolumn_xMxCQk": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_PbpGDq": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>Un regalo può diventare un modo concreto per dire grazie. Non serve necessariamente qualcosa di importante: spesso sono gli oggetti scelti con cura a raccontare meglio affetto, riconoscenza e attenzione.</p>",
-            "link_label": "",
-            "link": ""
-          }
         },
-        "column_FiX3rb": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_PbpGDq",
-        "column_FiX3rb"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Regali per ringraziare i genitori con un gesto significativo",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_HCtt3r": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_rWzAYW": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_mC3mfy": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Cose da regalare ai genitori che restano nel tempo</strong></h3><p>Gli oggetti destinati a durare diventano parte della casa e delle abitudini quotidiane. Per questo materiali di qualità, design senza tempo e funzionalità sono elementi centrali nella scelta di un regalo per mamma e papà.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_rWzAYW",
-        "column_mC3mfy"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_BPydwh": {
-      "type": "multicolumn",
-      "blocks": {
         "column_taiFrM": {
           "type": "column",
           "settings": {
@@ -713,83 +333,7 @@
             "link_label": "",
             "link": "shopify://collections/complementi-arredo-vasi"
           }
-        }
-      },
-      "block_order": [
-        "column_taiFrM",
-        "column_6rUh37",
-        "column_fnnNen",
-        "column_qFDe3V",
-        "column_B8Qj4B",
-        "column_Yp8XbM"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "columns_desktop": 6,
-        "column_alignment": "left",
-        "background_style": "primary",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 16,
-        "padding_bottom": 16
-      }
-    },
-    "multicolumn_PrRDxf": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_b4MVpG": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
         },
-        "column_Pk3kCL": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Regalo di coppia per genitori: idee utili ma speciali</strong><br/></h3><p>I regali condivisi funzionano perché entrano davvero nella vita quotidiana della coppia. L’ideale è scegliere oggetti utili, ma con una componente estetica o progettuale che li renda speciali.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_b4MVpG",
-        "column_Pk3kCL"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_XyYVY3": {
-      "type": "multicolumn",
-      "blocks": {
         "column_FbWiA7": {
           "type": "column",
           "settings": {
@@ -839,82 +383,7 @@
             "link_label": "",
             "link": "shopify://collections/vluv"
           }
-        }
-      },
-      "block_order": [
-        "column_FbWiA7",
-        "column_VTEPcL",
-        "column_t9pXFb",
-        "column_CqVmJL",
-        "column_WGHhge"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "columns_desktop": 5,
-        "column_alignment": "left",
-        "background_style": "primary",
-        "button_label": "Scopri tutti i Nostri Brand ->",
-        "button_link": "shopify://pages/i-nostri-brand",
-        "color_scheme": "scheme-934f4db6-65d6-4f16-a648-b72cb007f849",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 16
-      }
-    },
-    "multicolumn_hmFfjw": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_Qe4zDB": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
         },
-        "column_A6jWqe": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Idee regalo eleganti per occasioni importanti</strong></h3><p><br/>Un regalo elegante per i genitori non deve essere necessariamente formale. Può essere raffinato, originale, affettuoso o sorprendente: l’importante è che sembri scelto proprio per loro. Un oggetto con una bella storia, una forma riconoscibile o una funzione quotidiana può diventare il modo più naturale per celebrare un legame speciale.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_Qe4zDB",
-        "column_A6jWqe"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_8Bf6AX": {
-      "type": "multicolumn",
-      "blocks": {
         "column_RNYcdq": {
           "type": "column",
           "settings": {
@@ -964,125 +433,7 @@
             "link_label": "",
             "link": "shopify://collections/idee-regalo-san-valentino"
           }
-        }
-      },
-      "block_order": [
-        "column_RNYcdq",
-        "column_766j3r",
-        "column_QmNpN4",
-        "column_zb9DJg",
-        "column_detGP7"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "portrait",
-        "columns_desktop": 5,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 20
-      }
-    },
-    "multicolumn_ifUFPk": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_dnmcaB": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
         },
-        "column_c9Rdtq": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>Scegliere il regalo giusto per i genitori diventa molto più semplice quando puoi orientarti tra proposte chiare, divise per stile, occasione e fascia di prezzo. Un piccolo pensiero, un oggetto utile per la casa o un regalo di coppia più importante possono avere lo stesso valore: quello di raccontare attenzione, affetto e voglia di sorprendere.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_dnmcaB",
-        "column_c9Rdtq"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Idee regalo per genitori per ogni gusto e budget",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "rich_text_AAdtP9": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_d6haDa": {
-          "type": "heading",
-          "settings": {
-            "heading": "<strong>Piccole idee regalo per i genitori</strong>",
-            "heading_size": "h2"
-          }
-        },
-        "text_JVwBTF": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Anche un pensiero semplice può essere speciale se scelto con attenzione. Le idee regalo accessibili permettono di trovare oggetti belli, utili e curati senza affrontare una spesa importante.</p>"
-          }
-        },
-        "button_YakFQ6": {
-          "type": "button",
-          "settings": {
-            "button_label": "Idee Regalo Sotto 50€",
-            "button_link": "shopify://collections/idee-regalo-economiche",
-            "button_style_secondary": false,
-            "button_label_2": "Idee Regalo Sotto 100€",
-            "button_link_2": "shopify://collections/idee-regalo-regali-sotto-100-euro",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_d6haDa",
-        "text_JVwBTF",
-        "button_YakFQ6"
-      ],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "scheme-2",
-        "full_width": false,
-        "padding_top": 40,
-        "padding_bottom": 40
-      }
-    },
-    "multicolumn_pUhwyU": {
-      "type": "multicolumn",
-      "blocks": {
         "column_bxTfzN": {
           "type": "column",
           "settings": {
@@ -1145,6 +496,40 @@
         }
       },
       "block_order": [
+        "column_Q4dkcn",
+        "column_7qTfqm",
+        "column_3P9tX6",
+        "column_Lw7xMN",
+        "column_h6qL4f",
+        "column_4aqcfn",
+        "column_HFUX4k",
+        "column_TYXyPL",
+        "column_8b8LKj",
+        "column_DL7dhm",
+        "column_dJDEHi",
+        "column_aCBCHW",
+        "column_3qth6P",
+        "column_79zfLw",
+        "column_HLMBiV",
+        "column_RRWRxh",
+        "column_DtRt7W",
+        "column_fYPem3",
+        "column_taiFrM",
+        "column_6rUh37",
+        "column_fnnNen",
+        "column_qFDe3V",
+        "column_B8Qj4B",
+        "column_Yp8XbM",
+        "column_FbWiA7",
+        "column_VTEPcL",
+        "column_t9pXFb",
+        "column_CqVmJL",
+        "column_WGHhge",
+        "column_RNYcdq",
+        "column_766j3r",
+        "column_QmNpN4",
+        "column_zb9DJg",
+        "column_detGP7",
         "column_bxTfzN",
         "column_fqk7i3",
         "column_miyPBj",
@@ -1152,25 +537,179 @@
         "column_jqKzxk",
         "column_bMtbXt"
       ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
+      "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
-        "image_ratio": "portrait",
+        "image_ratio": "square",
+        "button_label": "Scopri tutti i Nostri Brand ->",
+        "button_link": "shopify://pages/i-nostri-brand",
         "columns_desktop": 6,
         "column_alignment": "center",
-        "background_style": "primary",
-        "button_label": "",
-        "button_link": "shopify://collections/idee-regalo-economiche",
-        "color_scheme": "scheme-934f4db6-65d6-4f16-a648-b72cb007f849",
+        "background_style": "none",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 20
+        "padding_top": 36,
+        "padding_bottom": 36
       }
+    },
+    "guide_idee": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_eFtpnU": {
+          "type": "column",
+          "settings": {
+            "title": "Regali per mamma e papà: idee da condividere ogni giorno",
+            "text": "<p>Scegliere un <strong>regalo per mamma e papà </strong>significa pensare a qualcosa che possano vivere insieme, giorno dopo giorno. <br/>Accessori per la casa, oggetti per la tavola, dettagli per la cucina e complementi di design diventano<strong> idee regalo perfette</strong> per accompagnare i piccoli rituali della <strong>quotidianità</strong>: una colazione lenta, una cena in famiglia, un brindisi speciale o un momento di relax.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_tfnRnb": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>In questa selezione trovi regali per genitori pensati per unire utilità, estetica e valore affettivo. <strong>Oggetti belli da usare</strong>, facili da inserire in casa e scelti per trasformare anche i gesti più semplici in qualcosa da ricordare.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_wqV3kq": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Idee regalo per mamma e papà, per ogni stile di casa<br/></strong></h3><p><strong>Scegliere un regalo</strong> per i genitori diventa più semplice con proposte trasversali, curate e facili da abbinare a stili diversi. <strong>Accessori </strong>decorativi, <strong>oggetti </strong>per la <strong>cucina</strong>, complementi per il living e<strong> idee utili </strong>che trovano spazio nella quotidianità con naturalezza.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_PrRA4K": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Regali per la tavola e la cucina da vivere insieme<br/></strong></h3><p>La <strong>cucina </strong>è uno degli spazi più condivisi della <strong>casa</strong>: per questo gli accessori per cucinare, servire e apparecchiare diventano <strong>idee regalo perfette</strong> per mamma e papà.<br/><br/>Piatti, bicchieri, caraffe, utensili e accessori da cucina <strong>aiutano </strong>a creare<strong> momenti conviviali</strong> e trasformano ogni occasione in qualcosa di <strong>speciale</strong>, dalla cena quotidiana al pranzo in famiglia.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_GpWGL8": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Idee originali per sorprendere i genitori con qualcosa di diverso<br/></strong></h3><p>Per chi cerca un<strong> regalo meno prevedibile</strong>, le proposte di design permettono di scegliere oggetti decorativi, accessori <strong>particolari </strong>e dettagli capaci di lasciare il segno.</p><p><strong>Vasi, complementi ironici, oggetti artistici e accessori ricercati diventano idee regalo perfette </strong>per genitori che amano arredare la casa con personalità e attenzione ai dettagli.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_PbpGDq": {
+          "type": "column",
+          "settings": {
+            "title": "Regali per ringraziare i genitori con un gesto significativo",
+            "text": "<p>Un regalo può diventare un modo concreto per dire grazie. Non serve necessariamente qualcosa di importante: spesso sono gli oggetti scelti con cura a raccontare meglio affetto, riconoscenza e attenzione.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_mC3mfy": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Cose da regalare ai genitori che restano nel tempo</strong></h3><p>Gli oggetti destinati a durare diventano parte della casa e delle abitudini quotidiane. Per questo materiali di qualità, design senza tempo e funzionalità sono elementi centrali nella scelta di un regalo per mamma e papà.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_Pk3kCL": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Regalo di coppia per genitori: idee utili ma speciali</strong><br/></h3><p>I regali condivisi funzionano perché entrano davvero nella vita quotidiana della coppia. L’ideale è scegliere oggetti utili, ma con una componente estetica o progettuale che li renda speciali.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_A6jWqe": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Idee regalo eleganti per occasioni importanti</strong></h3><p><br/>Un regalo elegante per i genitori non deve essere necessariamente formale. Può essere raffinato, originale, affettuoso o sorprendente: l’importante è che sembri scelto proprio per loro. Un oggetto con una bella storia, una forma riconoscibile o una funzione quotidiana può diventare il modo più naturale per celebrare un legame speciale.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_c9Rdtq": {
+          "type": "column",
+          "settings": {
+            "title": "Idee regalo per genitori per ogni gusto e budget",
+            "text": "<p>Scegliere il regalo giusto per i genitori diventa molto più semplice quando puoi orientarti tra proposte chiare, divise per stile, occasione e fascia di prezzo. Un piccolo pensiero, un oggetto utile per la casa o un regalo di coppia più importante possono avere lo stesso valore: quello di raccontare attenzione, affetto e voglia di sorprendere.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "rich_text_AAdtP9": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Piccole idee regalo per i genitori</strong>",
+            "text": "<p>Anche un pensiero semplice può essere speciale se scelto con attenzione. Le idee regalo accessibili permettono di trovare oggetti belli, utili e curati senza affrontare una spesa importante.</p><p><a href=\"shopify://collections/idee-regalo-regali-sotto-100-euro\">Idee Regalo Sotto 100€</a></p>",
+            "link_label": "Idee Regalo Sotto 50€",
+            "link": "shopify://collections/idee-regalo-economiche"
+          }
+        },
+        "column_7XMNfm": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-genitori-1.webp",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_eFtpnU",
+        "column_tfnRnb",
+        "column_wqV3kq",
+        "column_PrRA4K",
+        "column_GpWGL8",
+        "column_PbpGDq",
+        "column_mC3mfy",
+        "column_Pk3kCL",
+        "column_A6jWqe",
+        "column_c9Rdtq",
+        "rich_text_AAdtP9",
+        "column_7XMNfm"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "custom_css": [
+        "a {color: #598db2;}"
+      ]
     },
     "image_banner_fNqNdc": {
       "type": "image-banner",
@@ -1193,7 +732,7 @@
           "type": "buttons",
           "settings": {
             "button_label_1": "Regali Importanti",
-            "button_link_1": "https://www.unicoemultiplo.com/collections/idee-regalo?filter.v.price.gte=150&filter.v.price.lte=1620&sort_by=manual",
+            "button_link_1": "/collections/idee-regalo?filter.v.price.gte=150&filter.v.price.lte=1620&sort_by=manual",
             "button_style_secondary_1": false,
             "button_label_2": "",
             "button_link_2": "",
@@ -1220,41 +759,15 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
-    },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      },
-      "custom_css": [
-        "a {color: #598db2;}"
-      ]
     }
   },
   "order": [
     "banner",
-    "collection_list_9xnNba",
+    "collection_shortcuts",
     "product-grid",
-    "multicolumn_rFLwme",
-    "multicolumn_tNwL4w",
-    "multicolumn_NkmqAE",
-    "multicolumn_iybDdk",
-    "multicolumn_LPTCMh",
-    "multicolumn_FK3mQN",
-    "multicolumn_NBhDQA",
-    "multicolumn_xMxCQk",
-    "multicolumn_HCtt3r",
-    "multicolumn_BPydwh",
-    "multicolumn_PrRDxf",
-    "multicolumn_XyYVY3",
-    "multicolumn_hmFfjw",
-    "multicolumn_8Bf6AX",
-    "multicolumn_ifUFPk",
-    "rich_text_AAdtP9",
-    "multicolumn_pUhwyU",
-    "image_banner_fNqNdc",
-    "collection_description"
+    "tiles_idee",
+    "guide_idee",
+    "collection_description",
+    "image_banner_fNqNdc"
   ]
 }

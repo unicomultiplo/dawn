@@ -18,96 +18,65 @@
         "color_scheme": "scheme-1"
       }
     },
-    "multicolumn_ReMqxa": {
-      "type": "multicolumn",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "column_tPBKRt": {
-          "type": "column",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/Seletti-logo.jpg",
-            "title": "",
-            "text": "<p><strong>Esplora <br/></strong>Tutte le collezioni <strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/seletti"
+            "label": "Esplora Tutte le collezioni",
+            "link": "/collections/seletti"
           }
         },
-        "column_VkXjaD": {
-          "type": "column",
+        "chip_2": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/designer-marcantonio-loveinbloom-natale-corretta.gif",
-            "title": "",
-            "text": "<p><strong>Love in Bloom</strong></p><p>Romanticismo Pop <strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/love-in-bloom-seletti"
+            "label": "Love in Bloom Romanticismo Pop",
+            "link": "/collections/love-in-bloom-seletti"
           }
         },
-        "column_NTb3HH": {
-          "type": "column",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/La-tavola-di-Natale-Seletti.webp",
-            "title": "",
-            "text": "<p><strong>Classic on Acid</strong></p><p>La tavola distorta<strong> →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/seletti-diesel-living-seletti-classics-on-acid"
+            "label": "Classic on Acid La tavola distorta",
+            "link": "/collections/seletti-diesel-living-seletti-classics-on-acid"
           }
         },
-        "column_XJqBn9": {
-          "type": "column",
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/seletti-toiletpaper-snakes-2.jpg",
-            "title": "",
-            "text": "<p><strong>Toiletpaper&nbsp;</strong><br/>L’irriverenza per definizione<strong> →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/seletti-catalogo-prodotti-toiletpaper"
+            "label": "Toiletpaper L’irriverenza per definizione",
+            "link": "/collections/seletti-catalogo-prodotti-toiletpaper"
           }
         },
-        "column_k8bKVg": {
-          "type": "column",
+        "chip_5": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/seletti-colazione-tazza-decorata-piatti.webp",
-            "title": "",
-            "text": "<p><strong>Hybrid&nbsp;</strong></p><p>Carattere doppio <strong>→</strong><br/></p>",
-            "link_label": "",
-            "link": "shopify://collections/seletti-catalogo-prodotti-hybrid"
+            "label": "Hybrid Carattere doppio",
+            "link": "/collections/seletti-catalogo-prodotti-hybrid"
           }
         },
-        "column_ipi3J4": {
-          "type": "column",
+        "chip_6": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/seletti-lampada-topolino-bianco.webp",
-            "title": "",
-            "text": "<p><strong>Oggetti luce</strong></p><p>&nbsp;Pensieri Luminoso <strong>→</strong><br/></p>",
-            "link_label": "",
-            "link": "shopify://collections/oggetto-luce-seletti"
+            "label": "Oggetti luce Pensieri Luminoso",
+            "link": "/collections/oggetto-luce-seletti"
           }
         }
       },
       "block_order": [
-        "column_tPBKRt",
-        "column_VkXjaD",
-        "column_NTb3HH",
-        "column_XJqBn9",
-        "column_k8bKVg",
-        "column_ipi3J4"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
       ],
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "portrait",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -130,51 +99,81 @@
         "padding_bottom": 36
       }
     },
-    "multicolumn_w3YReB": {
-      "type": "multicolumn",
+    "slideshow_HNxCmk": {
+      "type": "slideshow",
       "blocks": {
-        "column_Ej4CCk": {
-          "type": "column",
+        "slide_MmcpKy": {
+          "type": "slide",
           "settings": {
-            "title": "<strong>Regali di Natale firmati Seletti per stupire chi ami</strong>",
-            "text": "<p>Dimentica i soliti regali: con <strong>Seletti</strong> il Natale diventa un’esplosione di creatività, ironia e colore. Regali eccentrici, <strong>un po’ folli e irresistibilmente pop</strong>, perfetti per chi ama <strong>oggetti fuori dal comune</strong> e per chi vuole portare un tocco d’arte in casa. Con Seletti, anche il gesto del dono diventa un piccolo atto di design: qualcosa che fa sorridere, stupisce e resta impresso nel tempo.</p>",
-            "link_label": "",
-            "link": ""
+            "image": "shopify://shop_images/Seletti-classics-on-acid.webp",
+            "image_overlay_opacity": 0,
+            "heading": "Seletti Diesel Classic on Acid",
+            "heading_size": "h2",
+            "subheading": "La Tavola di Natale Distorta",
+            "button_label": "Scoprila ora!",
+            "link": "shopify://products/seletti-diesel-living-classic-on-acid-piatti-frutta",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
           }
         },
-        "column_UJ8fax": {
-          "type": "column",
+        "slide_gw7i8P": {
+          "type": "slide",
           "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
+            "image": "shopify://shop_images/La_Filosofia_Kintsugi-11.webp",
+            "image_overlay_opacity": 0,
+            "heading": "Seletti Piatti Kintsugi",
+            "heading_size": "h2",
+            "subheading": "La bellezza dell’imperfezione",
+            "button_label": "Scopri tutta la Collezione",
+            "link": "shopify://collections/seletti-catalogo-prodotti-kintsugi",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
+          }
+        },
+        "slide_HFBXrU": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Cat-Hybrid-collection.webp",
+            "image_overlay_opacity": 0,
+            "heading": "Seletti Hybrid",
+            "heading_size": "h2",
+            "subheading": "Due mondi lontani in un solo piatto",
+            "button_label": "Scopri tutta la collezione!",
+            "link": "shopify://collections/seletti-diesel-living-seletti-classics-on-acid",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
           }
         }
       },
       "block_order": [
-        "column_Ej4CCk",
-        "column_UJ8fax"
+        "slide_MmcpKy",
+        "slide_gw7i8P",
+        "slide_HFBXrU"
       ],
-      "name": "t:sections.multicolumn.presets.name",
       "settings": {
-        "title": "Idee regalo e collezioni Seletti per il Natale",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 24
+        "layout": "grid",
+        "slide_height": "small",
+        "slider_visual": "numbers",
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "show_text_below": false,
+        "accessibility_info": ""
       }
     },
-    "multicolumn_CzbkJY": {
+    "tiles_idee": {
       "type": "multicolumn",
       "blocks": {
         "column_nyFVmn": {
@@ -236,83 +235,7 @@
             "link_label": "",
             "link": "shopify://products/seletti-specchio-liberty-mirror-man"
           }
-        }
-      },
-      "block_order": [
-        "column_nyFVmn",
-        "column_pGiJCT",
-        "column_ndCVHY",
-        "column_JhWbxd",
-        "column_XT3DP6",
-        "column_n9aHqf"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 32
-      }
-    },
-    "multicolumn_6gAN6j": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_gfxHib": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Catalogo e collezioni natalizie Seletti da scoprire online</strong>",
-            "text": "<p>Scopri online il <strong>catalogo natalizio Seletti</strong>: collezioni in edizione limitata, novità di stagione e pezzi cult da collezione.<br/>Ogni oggetto è pensato per chi vuole regalare (o regalarsi) qualcosa di davvero unico: design italiano, spirito irriverente e una buona dose di creatività sotto l’albero.</p>",
-            "link_label": "",
-            "link": ""
-          }
         },
-        "column_eYnXjJ": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_gfxHib",
-        "column_eYnXjJ"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_p4rTcB": {
-      "type": "multicolumn",
-      "blocks": {
         "column_bHceix": {
           "type": "column",
           "settings": {
@@ -362,82 +285,7 @@
             "link_label": "",
             "link": "shopify://collections/seletti-toiletpaper-jewels"
           }
-        }
-      },
-      "block_order": [
-        "column_bHceix",
-        "column_aYRmQx",
-        "column_Utyc7X",
-        "column_NAPUkJ",
-        "column_CJWXXU"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 5,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 32
-      }
-    },
-    "multicolumn_jVdUi6": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_fGMJpc": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Oggetti Seletti per un Natale fuori dagli schemi</strong>",
-            "text": "<p>Per chi non si accontenta dei soliti regali, Seletti propone un Natale <strong>fuori dagli schemi</strong>, dove ironia e colore sostituiscono la tradizione.<br/>Dalle tazze con motivi surreali ai soprammobili più eccentrici, ogni dettaglio contribuisce a creare un’atmosfera natalizia in perfetto stile Seletti: <strong>artistica, divertente e pop</strong>.</p>",
-            "link_label": "",
-            "link": ""
-          }
         },
-        "column_PGetmF": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_fGMJpc",
-        "column_PGetmF"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_KqFwpn": {
-      "type": "multicolumn",
-      "blocks": {
         "column_dEnp8D": {
           "type": "column",
           "settings": {
@@ -497,78 +345,182 @@
             "link_label": "",
             "link": "shopify://products/seletti-specchio-circus-mirror-superhero"
           }
+        },
+        "column_q4eRbi": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Seletti-logo.jpg",
+            "title": "",
+            "text": "<p><strong>Esplora il Brand</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/seletti"
+          }
+        },
+        "column_JtzmEN": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/seletti-natale-christmas-gift-idee-regalo.webp",
+            "title": "",
+            "text": "<p><strong>OBJECTS - Idee Regalo</strong></p>",
+            "link_label": "",
+            "link": "/collections/seletti?#shopify-section-template--24714007544073__collection_list_qftGfx"
+          }
+        },
+        "column_Y3ngfa": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Seletti-hybrid-tavola-di-natale.webp",
+            "title": "",
+            "text": "<p><strong>TABLEWARE - Arte della Tavola</strong></p>",
+            "link_label": "",
+            "link": "/collections/seletti?#shopify-section-template--24714007544073__collection_list_pekHrY"
+          }
+        },
+        "column_nJ9RBW": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/bic-lamp-seletti-new2026_1.webp",
+            "title": "",
+            "text": "<p><strong>LIGHTING - Oggetti Luce</strong></p>",
+            "link_label": "",
+            "link": "/collections/seletti?#shopify-section-template--24714007544073__collection_list_ky7KpY"
+          }
+        },
+        "column_VgWL4f": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/superforniture-seletti-new-2025.webp",
+            "title": "",
+            "text": "<p><strong>&nbsp;NEW! &nbsp;SUPERfurniture</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/superfurniture-seletti"
+          }
         }
       },
       "block_order": [
+        "column_nyFVmn",
+        "column_pGiJCT",
+        "column_ndCVHY",
+        "column_JhWbxd",
+        "column_XT3DP6",
+        "column_n9aHqf",
+        "column_bHceix",
+        "column_aYRmQx",
+        "column_Utyc7X",
+        "column_NAPUkJ",
+        "column_CJWXXU",
         "column_dEnp8D",
         "column_XHtcmP",
         "column_HBzzj3",
         "column_64LbyE",
         "column_FPgrd6",
-        "column_CKqdec"
+        "column_CKqdec",
+        "column_q4eRbi",
+        "column_JtzmEN",
+        "column_Y3ngfa",
+        "column_nJ9RBW",
+        "column_VgWL4f"
       ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
+      "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
         "button_link": "",
         "columns_desktop": 6,
         "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "background_style": "none",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 20
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
-    "multicolumn_xAgMMd": {
+    "guide_idee": {
       "type": "multicolumn",
       "blocks": {
+        "multicolumn_w3YReB_t": {
+          "type": "column",
+          "settings": {
+            "title": "Idee regalo e collezioni Seletti per il Natale",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_Ej4CCk": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Regali di Natale firmati Seletti per stupire chi ami</strong>",
+            "text": "<p>Dimentica i soliti regali: con <strong>Seletti</strong> il Natale diventa un’esplosione di creatività, ironia e colore. Regali eccentrici, <strong>un po’ folli e irresistibilmente pop</strong>, perfetti per chi ama <strong>oggetti fuori dal comune</strong> e per chi vuole portare un tocco d’arte in casa. Con Seletti, anche il gesto del dono diventa un piccolo atto di design: qualcosa che fa sorridere, stupisce e resta impresso nel tempo.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_gfxHib": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Catalogo e collezioni natalizie Seletti da scoprire online</strong>",
+            "text": "<p>Scopri online il <strong>catalogo natalizio Seletti</strong>: collezioni in edizione limitata, novità di stagione e pezzi cult da collezione.<br/>Ogni oggetto è pensato per chi vuole regalare (o regalarsi) qualcosa di davvero unico: design italiano, spirito irriverente e una buona dose di creatività sotto l’albero.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_fGMJpc": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Oggetti Seletti per un Natale fuori dagli schemi</strong>",
+            "text": "<p>Per chi non si accontenta dei soliti regali, Seletti propone un Natale <strong>fuori dagli schemi</strong>, dove ironia e colore sostituiscono la tradizione.<br/>Dalle tazze con motivi surreali ai soprammobili più eccentrici, ogni dettaglio contribuisce a creare un’atmosfera natalizia in perfetto stile Seletti: <strong>artistica, divertente e pop</strong>.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
         "column_ExJ4ph": {
           "type": "column",
           "settings": {
-            "title": "",
+            "title": "Tavola e decorazioni di Natale con lo stile Seletti",
             "text": "<p>Il <strong>Natale secondo Seletti</strong> non è mai convenzionale. È una tavola che sorprende, funzionale ma con un’<strong>anima eccentrica</strong>, dove ogni dettaglio diventa occasione di stupore e creatività.</p><p>Che si tratti del pranzo di Natale o di una cena tra amici, la tavola firmata Seletti invita a <strong>giocare </strong>con lo stile e a <strong>mescolare</strong> forme, texture e simboli pop. Piatti, bicchieri, centrotavola e oggetti décor si trasformano in <strong>elementi scenografici</strong>, capaci di dare vita a un’atmosfera unica, tra ironia, colore e design contemporaneo..</p>",
             "link_label": "",
             "link": ""
           }
         },
-        "column_KUHCxg": {
+        "column_Pjyd9t": {
           "type": "column",
           "settings": {
-            "title": "",
-            "text": "",
+            "title": "<strong>Tavola di Natale Seletti tra ironia e colore</strong>",
+            "text": "<p>La <strong>tavola secondo Seletti</strong> non conosce regole. È un <strong>mix esplosivo</strong> di ironia, colori e forme inaspettate: la creatività si serve senza limiti.<br/><strong>Piatti, bicchieri e posate diventano protagonist</strong>i di una tavola che non ha paura di esagerare. Gli elementi si mescolano come in un collage visivo fatto di colori accesi, contrasti audaci e dettagli dorati che catturano la luce.<br/>Per Seletti, anche un pranzo di Natale diventa una performance: ironica, audace e teatrale. <strong>La tavola di Seletti</strong> non si limita a ospitare:<strong> mette in scena</strong> &nbsp;- perché la vera eleganza, dopotutto, è saper osare.</p>",
             "link_label": "",
             "link": ""
           }
         }
       },
       "block_order": [
+        "multicolumn_w3YReB_t",
+        "column_Ej4CCk",
+        "column_gfxHib",
+        "column_fGMJpc",
         "column_ExJ4ph",
-        "column_KUHCxg"
+        "column_Pjyd9t"
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
-        "title": "Tavola e decorazioni di Natale con lo stile Seletti",
-        "heading_size": "h1",
+        "title": "",
+        "heading_size": "h2",
         "image_width": "full",
-        "image_ratio": "adapt",
+        "image_ratio": "square",
         "button_label": "",
         "button_link": "",
-        "columns_desktop": 1,
+        "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "padding_top": 24,
-        "padding_bottom": 0
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "dual_images_PgFJyJ": {
@@ -589,124 +541,6 @@
         "right_bottom_link": "shopify://collections/seletti-diesel-living-seletti-classics-on-acid",
         "right_bottom_text": "Seletti - Classics on Acid",
         "margin_top": 32
-      }
-    },
-    "multicolumn_tim83c": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_Pjyd9t": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Tavola di Natale Seletti tra ironia e colore</strong>",
-            "text": "<p>La <strong>tavola secondo Seletti</strong> non conosce regole. È un <strong>mix esplosivo</strong> di ironia, colori e forme inaspettate: la creatività si serve senza limiti.<br/><strong>Piatti, bicchieri e posate diventano protagonist</strong>i di una tavola che non ha paura di esagerare. Gli elementi si mescolano come in un collage visivo fatto di colori accesi, contrasti audaci e dettagli dorati che catturano la luce.<br/>Per Seletti, anche un pranzo di Natale diventa una performance: ironica, audace e teatrale. <strong>La tavola di Seletti</strong> non si limita a ospitare:<strong> mette in scena</strong> &nbsp;- perché la vera eleganza, dopotutto, è saper osare.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_yQhiCE": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_Pjyd9t",
-        "column_yQhiCE"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
-    "slideshow_HNxCmk": {
-      "type": "slideshow",
-      "blocks": {
-        "slide_MmcpKy": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/Seletti-classics-on-acid.webp",
-            "image_overlay_opacity": 0,
-            "heading": "Seletti Diesel Classic on Acid",
-            "heading_size": "h2",
-            "subheading": "La Tavola di Natale Distorta",
-            "button_label": "Scoprila ora!",
-            "link": "shopify://products/seletti-diesel-living-classic-on-acid-piatti-frutta",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        },
-        "slide_gw7i8P": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/La_Filosofia_Kintsugi-11.webp",
-            "image_overlay_opacity": 0,
-            "heading": "Seletti Piatti Kintsugi",
-            "heading_size": "h2",
-            "subheading": "La bellezza dell’imperfezione",
-            "button_label": "Scopri tutta la Collezione",
-            "link": "shopify://collections/seletti-catalogo-prodotti-kintsugi",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        },
-        "slide_HFBXrU": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/Cat-Hybrid-collection.webp",
-            "image_overlay_opacity": 0,
-            "heading": "Seletti Hybrid",
-            "heading_size": "h2",
-            "subheading": "Due mondi lontani in un solo piatto",
-            "button_label": "Scopri tutta la collezione!",
-            "link": "shopify://collections/seletti-diesel-living-seletti-classics-on-acid",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        }
-      },
-      "block_order": [
-        "slide_MmcpKy",
-        "slide_gw7i8P",
-        "slide_HFBXrU"
-      ],
-      "settings": {
-        "layout": "grid",
-        "slide_height": "small",
-        "slider_visual": "numbers",
-        "auto_rotate": true,
-        "change_slides_speed": 5,
-        "image_behavior": "none",
-        "show_text_below": true,
-        "accessibility_info": ""
       }
     },
     "collection_list_iWB7qW": {
@@ -768,111 +602,23 @@
         "heading_size": "h1",
         "image_ratio": "portrait",
         "columns_desktop": 6,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
         "padding_bottom": 0
       }
-    },
-    "multicolumn_4KcTrQ": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_q4eRbi": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Seletti-logo.jpg",
-            "title": "",
-            "text": "<p><strong>Esplora il Brand</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/seletti"
-          }
-        },
-        "column_JtzmEN": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/seletti-natale-christmas-gift-idee-regalo.webp",
-            "title": "",
-            "text": "<p><strong>OBJECTS - Idee Regalo</strong></p>",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/seletti?#shopify-section-template--24714007544073__collection_list_qftGfx"
-          }
-        },
-        "column_Y3ngfa": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Seletti-hybrid-tavola-di-natale.webp",
-            "title": "",
-            "text": "<p><strong>TABLEWARE - Arte della Tavola</strong></p>",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/seletti?#shopify-section-template--24714007544073__collection_list_pekHrY"
-          }
-        },
-        "column_nJ9RBW": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/bic-lamp-seletti-new2026_1.webp",
-            "title": "",
-            "text": "<p><strong>LIGHTING - Oggetti Luce</strong></p>",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/seletti?#shopify-section-template--24714007544073__collection_list_ky7KpY"
-          }
-        },
-        "column_VgWL4f": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/superforniture-seletti-new-2025.webp",
-            "title": "",
-            "text": "<p><strong>&nbsp;NEW! &nbsp;SUPERfurniture</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/superfurniture-seletti"
-          }
-        }
-      },
-      "block_order": [
-        "column_q4eRbi",
-        "column_JtzmEN",
-        "column_Y3ngfa",
-        "column_nJ9RBW",
-        "column_VgWL4f"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 5,
-        "column_alignment": "center",
-        "background_style": "none",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 20,
-        "padding_bottom": 20
-      }
     }
   },
   "order": [
     "banner",
-    "multicolumn_ReMqxa",
+    "collection_shortcuts",
     "product-grid",
-    "multicolumn_w3YReB",
-    "multicolumn_CzbkJY",
-    "multicolumn_6gAN6j",
-    "multicolumn_p4rTcB",
-    "multicolumn_jVdUi6",
-    "multicolumn_KqFwpn",
-    "multicolumn_xAgMMd",
-    "dual_images_PgFJyJ",
-    "multicolumn_tim83c",
     "slideshow_HNxCmk",
-    "collection_list_iWB7qW",
-    "multicolumn_4KcTrQ"
+    "tiles_idee",
+    "guide_idee",
+    "dual_images_PgFJyJ",
+    "collection_list_iWB7qW"
   ]
 }

@@ -9,16 +9,6 @@
  */
 {
   "sections": {
-    "custom_liquid_VhzcN4": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<div class=\"page-width\" aria-label=\"Link rapidi Natale\">\n  <nav class=\"xmas-quick-links\">\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-regali-per-lei\" class=\"button button--primary button--small\">Idee Regalo per Lei</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-regali-per-lui\" class=\"button button--primary button--small\">Idee Regalo per Lui</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-san-valentino\" class=\"button button--primary button--small\">Idee regalo Romantiche</a>\n <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-per-casa-e-cucina\" class=\"button button--primary button--small\">Idee Regalo per Casa e Cucina</a>\n <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-economiche\" class=\"button button--primary button--small\">Idee regalo sotto 50€</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-regali-sotto-100-euro\" class=\"button button--primary button--small\">Idee regalo sotto 100€</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-regali-sotto-150-euro\" class=\"button button--primary button--small\">Idee regalo sotto 150€</a> \n<a href=\"https://www.unicoemultiplo.com/collections/buoni-regalo-e-gift-card-unico-multiplo\" class=\"button button--primary button--small\">Gift Card</a>\n  </nav>\n</div>\n\n<style>\n  .xmas-quick-links {\n    display:flex;\n    flex-wrap:wrap;\n    gap:.5rem;\n    margin:.5rem 0 1rem;\n  }\n  /* Optional: bottoni a tutta larghezza su mobile */\n  @media (max-width: 749px) {\n    .xmas-quick-links a {\n      width: 100%;\n      justify-content: center;\n    }\n  }\n</style>",
-        "color_scheme": "scheme-1",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "banner": {
       "type": "main-collection-banner",
       "custom_css": [],
@@ -26,6 +16,83 @@
         "show_collection_description": true,
         "show_collection_image": false,
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
+      }
+    },
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo per Lei",
+            "query": "filter.p.tag=Idee+Regalo+per+Lei"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo per Lui",
+            "query": "filter.p.tag=Idee+Regalo+per+Lui"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Romantiche",
+            "query": "filter.p.tag=Regali+S.+Valentino"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo per Casa e Cucina",
+            "query": "filter.p.tag=Idee+Regalo+Casa+e+Cucina"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo sotto 50€",
+            "query": "filter.v.price.lte=50"
+          }
+        },
+        "chip_6": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo sotto 100€",
+            "query": "filter.v.price.lte=100"
+          }
+        },
+        "chip_7": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo sotto 150€",
+            "query": "filter.v.price.lte=150"
+          }
+        },
+        "chip_8": {
+          "type": "chip",
+          "settings": {
+            "label": "Gift Card",
+            "link": "/collections/buoni-regalo-e-gift-card-unico-multiplo"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6",
+        "chip_7",
+        "chip_8"
+      ],
+      "settings": {
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -48,154 +115,7 @@
         "padding_bottom": 36
       }
     },
-    "multicolumn_jEaAiD": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_gM9GAP": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_qUMMa4": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>La <strong>laurea </strong>o il <strong>diploma </strong>non sono soltanto un <strong>traguardo </strong>da celebrare, ma un passaggio di vita pieno di <strong>emozioni</strong>, <strong>sogni </strong>e <strong>nuovi inizi</strong>. Il regalo giusto, quindi, deve parlare alla persona che lo riceve: ai suoi gusti, alle sue ambizioni e al modo in cui sta per affrontare la prossima fase del suo percorso. Che si tratti di un’amica, di un partner, di un figlio o di un parente, ogni proposta qui raccolta è pensata per <strong>valorizzare la personalità</strong> di chi festeggia e trasformare il momento in un <strong>ricordo da custodire.</strong></p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_gM9GAP",
-        "column_qUMMa4"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "<strong>Idee regalo di laurea e diploma per chi festeggia</strong>",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 32,
-        "padding_bottom": 0
-      }
-    },
-    "multirow_c3DGJh": {
-      "type": "multirow",
-      "blocks": {
-        "row_GLrVUe": {
-          "type": "row",
-          "settings": {
-            "image": "shopify://shop_images/regali-per-laurea-diploma-nuove-conquiste.webp",
-            "caption": "",
-            "heading": "",
-            "text": "<h3><strong>Regali di laurea e diploma per lei, tra stile e dettagli curati</strong></h3><p><strong>Per lei</strong>, il regalo perfetto è qualcosa che unisce eleganza e personalità: accessori raffinati, oggetti di design che valorizzano la nuova fase della vita, idee utili per lo studio o per l’ufficio.<strong> Soluzioni pensate per sorprenderla con gusto</strong>, senza rinunciare alla funzionalità.<br/></p>",
-            "button_label": "Scopri Idee Regalo per Lei",
-            "button_link": "shopify://collections/idee-regalo-regali-per-lei"
-          }
-        },
-        "row_9NQAgr": {
-          "type": "row",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-diploma-laurea-unico-e-multiplo.webp",
-            "caption": "",
-            "heading": "",
-            "text": "<h3><strong>Regali di laurea e diploma per lui, pratici e con carattere</strong></h3><p><strong>Per lui</strong>, la scelta punta sulla qualità e sull’utilità. Accessori da scrivania, oggetti funzionali, idee tech o elementi di design che possono accompagnarlo nel lavoro, nello studio o nella vita quotidiana.<strong> Regali che raccontano personalità e ambizione</strong>.</p>",
-            "button_label": "Scopri Idee Regalo per Lui",
-            "button_link": "shopify://collections/idee-regalo-regali-per-lui"
-          }
-        },
-        "row_UPAhRk": {
-          "type": "row",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-san-valentino-unico-e-multiplo.webp",
-            "caption": "",
-            "heading": "",
-            "text": "<h3><strong>Regali romantici di laurea e diploma per il partner</strong></h3><p><strong>Per il partner,</strong> scegli un regalo che unisca emozione, simbolo e valore. Oggetti che raccontano la vostra storia, che accompagnano i nuovi progetti e che restano nel tempo. <strong>Soluzioni perfette per dire: “Sono fiero di te”</strong>.<br/></p>",
-            "button_label": "Scopri Idee Regalo Romantiche",
-            "button_link": "shopify://collections/idee-regalo-san-valentino"
-          }
-        }
-      },
-      "block_order": [
-        "row_GLrVUe",
-        "row_9NQAgr",
-        "row_UPAhRk"
-      ],
-      "name": "t:sections.multirow.presets.name",
-      "settings": {
-        "image_height": "small",
-        "desktop_image_width": "small",
-        "heading_size": "h1",
-        "text_style": "body",
-        "button_style": "secondary",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "image_layout": "alternate-left",
-        "section_color_scheme": "",
-        "row_color_scheme": "",
-        "mobile_content_alignment": "left",
-        "padding_top": 0,
-        "padding_bottom": 36
-      }
-    },
-    "multicolumn_qLLKQj": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_746nNM": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_PGkWma": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>Un dono pensato per questo traguardo non è soltanto un ricordo da conservare, ma può diventare un alleato concreto nella vita quotidiana: un accessorio che facilita studio e lavoro, un oggetto che migliora la postazione di scrittura, un elemento d’arredo che rende speciale il nuovo appartamento. <strong>Abbiamo selezionato idee che uniscono utilità, design e valore simbolico</strong>, per dare sostegno ai progetti futuri e accompagna­re al meglio questo <strong>nuovo capitolo</strong>.<br/><br/></p><h3><strong>Oggetti di design per ricordare il traguardo accademico</strong></h3><p><br/>Pezzi iconici, collezioni firmate e oggetti contemporanei che trasformano un momento importante in un ricordo da mostrare con orgoglio. Dettagli che arredano e durano nel tempo.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_746nNM",
-        "column_PGkWma"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "<strong>Regali di laurea e diploma che accompagnano i nuovi inizi</strong>",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 32,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_wDET3k": {
+    "tiles_idee": {
       "type": "multicolumn",
       "blocks": {
         "column_cQLFkJ": {
@@ -247,174 +167,7 @@
             "link_label": "",
             "link": "shopify://collections/printworks"
           }
-        }
-      },
-      "block_order": [
-        "column_cQLFkJ",
-        "column_CWEJdV",
-        "column_Yafq3C",
-        "column_mPJdWC",
-        "column_7Xkjqn"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "columns_desktop": 5,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 16
-      }
-    },
-    "multicolumn_zjRVV7": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_qkzFRw": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/kikkerland-memo-idea-regalo-natale-cnydKuYmO-transformed_1.jpg",
-            "title": "",
-            "text": "<h3><strong>Accessori da scrivania e studio per il dopo laurea</strong></h3><p><br/>Organizer, lampade, strumenti funzionali e piccoli accessori che migliorano la postazione di studio e lavoro. Idee perfette per chi inizia un nuovo percorso professionale.<br/><br/><em><strong>Vai alla categoria Ufficio </strong></em><strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/tempo-libero"
-          }
         },
-        "column_DDbJAJ": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/seletti-lucky-temple-oggetto-decorativo-31.webp",
-            "title": "",
-            "text": "<h3><strong>Idee per la casa di chi festeggia la laurea</strong></h3><p><br/>Per chi si trasferisce, rinnova gli spazi o vuole creare un ambiente accogliente, le idee per la casa sono sempre un successo: accessori intelligenti, arredi decorativi e oggetti conviviali.<br/><br/><em><strong>Scopri Idee Regalo Casa e Cucina</strong></em><em> </em><strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-per-casa-e-cucina"
-          }
-        }
-      },
-      "block_order": [
-        "column_qkzFRw",
-        "column_DDbJAJ"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "square",
-        "columns_desktop": 2,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "padding_top": 20,
-        "padding_bottom": 20
-      }
-    },
-    "rich_text_H9k83a": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_GHqMQJ": {
-          "type": "heading",
-          "settings": {
-            "heading": "Buoni regalo e Gift Card U&M per un pensiero di laurea versatile",
-            "heading_size": "h2"
-          }
-        },
-        "text_UadaJa": {
-          "type": "text",
-          "settings": {
-            "text": "<p><em>Quando la scelta diventa difficile, la soluzione più elegante è lasciare libertà.</em><br/><br/>Quando i gusti non sono così facili da interpretare, la <strong>Gift Card Unico & Multiplo è la scelta più elegante.</strong> Offre libertà, flessibilità e la certezza di donare qualcosa che verrà davvero apprezzato.<br/></p>"
-          }
-        },
-        "button_bh33Gd": {
-          "type": "button",
-          "settings": {
-            "button_label": "Vai ai Buoni Regalo",
-            "button_link": "shopify://collections/buoni-regalo-e-gift-card-unico-multiplo",
-            "button_style_secondary": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_GHqMQJ",
-        "text_UadaJa",
-        "button_bh33Gd"
-      ],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "scheme-2",
-        "full_width": false,
-        "padding_top": 40,
-        "padding_bottom": 40
-      }
-    },
-    "multicolumn_UQ9K6k": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_bbP8MQ": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_fQhWTF": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>Ogni regalo è importante, indipendentemente dalla cifra. Ecco perché abbiamo organizzato le nostre proposte in fasce di prezzo chiare, così puoi trovare facilmente ciò che cerchi senza rinunciare a qualità e stile. Che tu voglia fare un piccolo pensiero che esprima affetto o un regalo più importante per celebrare un traguardo speciale, troverai soluzioni curate, ben fatte e adatte a tutte le esigenze.<br/><br/></p><h3><strong>Idee regalo di laurea sotto 50€, 100€ o 150€</strong><br/></h3><p>Tre percorsi rapidi e intuitivi che ti aiutano a individuare subito il regalo ideale.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_bbP8MQ",
-        "column_fQhWTF"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "<strong>Regali di laurea e diploma per ogni budget</strong>",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 20,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_Xztgwd": {
-      "type": "multicolumn",
-      "blocks": {
         "column_e6RcQG": {
           "type": "column",
           "settings": {
@@ -447,28 +200,157 @@
         }
       },
       "block_order": [
+        "column_cQLFkJ",
+        "column_CWEJdV",
+        "column_Yafq3C",
+        "column_mPJdWC",
+        "column_7Xkjqn",
         "column_e6RcQG",
         "column_daCtFW",
         "column_TBmfVd"
       ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 6,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "guide_idee": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_qUMMa4": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Idee regalo di laurea e diploma per chi festeggia</strong>",
+            "text": "<p>La <strong>laurea </strong>o il <strong>diploma </strong>non sono soltanto un <strong>traguardo </strong>da celebrare, ma un passaggio di vita pieno di <strong>emozioni</strong>, <strong>sogni </strong>e <strong>nuovi inizi</strong>. Il regalo giusto, quindi, deve parlare alla persona che lo riceve: ai suoi gusti, alle sue ambizioni e al modo in cui sta per affrontare la prossima fase del suo percorso. Che si tratti di un’amica, di un partner, di un figlio o di un parente, ogni proposta qui raccolta è pensata per <strong>valorizzare la personalità</strong> di chi festeggia e trasformare il momento in un <strong>ricordo da custodire.</strong></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_PGkWma": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Regali di laurea e diploma che accompagnano i nuovi inizi</strong>",
+            "text": "<p>Un dono pensato per questo traguardo non è soltanto un ricordo da conservare, ma può diventare un alleato concreto nella vita quotidiana: un accessorio che facilita studio e lavoro, un oggetto che migliora la postazione di scrittura, un elemento d’arredo che rende speciale il nuovo appartamento. <strong>Abbiamo selezionato idee che uniscono utilità, design e valore simbolico</strong>, per dare sostegno ai progetti futuri e accompagna­re al meglio questo <strong>nuovo capitolo</strong>.<br/><br/></p><h3><strong>Oggetti di design per ricordare il traguardo accademico</strong></h3><p><br/>Pezzi iconici, collezioni firmate e oggetti contemporanei che trasformano un momento importante in un ricordo da mostrare con orgoglio. Dettagli che arredano e durano nel tempo.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "rich_text_H9k83a": {
+          "type": "column",
+          "settings": {
+            "title": "Buoni regalo e Gift Card U&M per un pensiero di laurea versatile",
+            "text": "<p><em>Quando la scelta diventa difficile, la soluzione più elegante è lasciare libertà.</em><br/><br/>Quando i gusti non sono così facili da interpretare, la <strong>Gift Card Unico & Multiplo è la scelta più elegante.</strong> Offre libertà, flessibilità e la certezza di donare qualcosa che verrà davvero apprezzato.<br/></p>",
+            "link_label": "Vai ai Buoni Regalo",
+            "link": "shopify://collections/buoni-regalo-e-gift-card-unico-multiplo"
+          }
+        },
+        "column_fQhWTF": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Regali di laurea e diploma per ogni budget</strong>",
+            "text": "<p>Ogni regalo è importante, indipendentemente dalla cifra. Ecco perché abbiamo organizzato le nostre proposte in fasce di prezzo chiare, così puoi trovare facilmente ciò che cerchi senza rinunciare a qualità e stile. Che tu voglia fare un piccolo pensiero che esprima affetto o un regalo più importante per celebrare un traguardo speciale, troverai soluzioni curate, ben fatte e adatte a tutte le esigenze.<br/><br/></p><h3><strong>Idee regalo di laurea sotto 50€, 100€ o 150€</strong><br/></h3><p>Tre percorsi rapidi e intuitivi che ti aiutano a individuare subito il regalo ideale.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "row_GLrVUe": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/regali-per-laurea-diploma-nuove-conquiste.webp",
+            "title": "",
+            "text": "<h3><strong>Regali di laurea e diploma per lei, tra stile e dettagli curati</strong></h3><p><strong>Per lei</strong>, il regalo perfetto è qualcosa che unisce eleganza e personalità: accessori raffinati, oggetti di design che valorizzano la nuova fase della vita, idee utili per lo studio o per l’ufficio.<strong> Soluzioni pensate per sorprenderla con gusto</strong>, senza rinunciare alla funzionalità.<br/></p>",
+            "link_label": "Scopri Idee Regalo per Lei",
+            "link": "shopify://collections/idee-regalo-regali-per-lei"
+          }
+        },
+        "row_9NQAgr": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-diploma-laurea-unico-e-multiplo.webp",
+            "title": "",
+            "text": "<h3><strong>Regali di laurea e diploma per lui, pratici e con carattere</strong></h3><p><strong>Per lui</strong>, la scelta punta sulla qualità e sull’utilità. Accessori da scrivania, oggetti funzionali, idee tech o elementi di design che possono accompagnarlo nel lavoro, nello studio o nella vita quotidiana.<strong> Regali che raccontano personalità e ambizione</strong>.</p>",
+            "link_label": "Scopri Idee Regalo per Lui",
+            "link": "shopify://collections/idee-regalo-regali-per-lui"
+          }
+        },
+        "row_UPAhRk": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-san-valentino-unico-e-multiplo.webp",
+            "title": "",
+            "text": "<h3><strong>Regali romantici di laurea e diploma per il partner</strong></h3><p><strong>Per il partner,</strong> scegli un regalo che unisca emozione, simbolo e valore. Oggetti che raccontano la vostra storia, che accompagnano i nuovi progetti e che restano nel tempo. <strong>Soluzioni perfette per dire: “Sono fiero di te”</strong>.<br/></p>",
+            "link_label": "Scopri Idee Regalo Romantiche",
+            "link": "shopify://collections/idee-regalo-san-valentino"
+          }
+        },
+        "column_qkzFRw": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/kikkerland-memo-idea-regalo-natale-cnydKuYmO-transformed_1.jpg",
+            "title": "",
+            "text": "<h3><strong>Accessori da scrivania e studio per il dopo laurea</strong></h3><p><br/>Organizer, lampade, strumenti funzionali e piccoli accessori che migliorano la postazione di studio e lavoro. Idee perfette per chi inizia un nuovo percorso professionale.<br/><br/><em><strong>Vai alla categoria Ufficio </strong></em><strong>→</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/tempo-libero"
+          }
+        },
+        "column_DDbJAJ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/seletti-lucky-temple-oggetto-decorativo-31.webp",
+            "title": "",
+            "text": "<h3><strong>Idee per la casa di chi festeggia la laurea</strong></h3><p><br/>Per chi si trasferisce, rinnova gli spazi o vuole creare un ambiente accogliente, le idee per la casa sono sempre un successo: accessori intelligenti, arredi decorativi e oggetti conviviali.<br/><br/><em><strong>Scopri Idee Regalo Casa e Cucina</strong></em><em> </em><strong>→</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-per-casa-e-cucina"
+          }
+        }
+      },
+      "block_order": [
+        "column_qUMMa4",
+        "column_PGkWma",
+        "rich_text_H9k83a",
+        "column_fQhWTF",
+        "row_GLrVUe",
+        "row_9NQAgr",
+        "row_UPAhRk",
+        "column_qkzFRw",
+        "column_DDbJAJ"
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
         "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
         "padding_bottom": 36
       }
     },
@@ -520,29 +402,15 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
-    },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
     }
   },
   "order": [
     "banner",
-    "custom_liquid_VhzcN4",
+    "collection_shortcuts",
     "product-grid",
-    "multicolumn_jEaAiD",
-    "multirow_c3DGJh",
-    "multicolumn_qLLKQj",
-    "multicolumn_wDET3k",
-    "multicolumn_zjRVV7",
-    "rich_text_H9k83a",
-    "multicolumn_UQ9K6k",
-    "multicolumn_Xztgwd",
-    "image_banner_iRzdG6",
-    "collection_description"
+    "tiles_idee",
+    "guide_idee",
+    "collection_description",
+    "image_banner_iRzdG6"
   ]
 }

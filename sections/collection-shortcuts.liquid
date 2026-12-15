@@ -20,7 +20,12 @@
       <ul class="collection-shortcuts__chips" role="list">
         {%- for block in section.blocks -%}
           <li {{ block.shopify_attributes }}>
-            <a class="button button--secondary button--small" href="{{ collection.url }}?{{ block.settings.query }}">{{ block.settings.label }}</a>
+            {%- if block.settings.link != blank -%}
+              {%- assign chip_href = block.settings.link -%}
+            {%- else -%}
+              {%- capture chip_href -%}{{ collection.url }}?{{ block.settings.query }}{%- endcapture -%}
+            {%- endif -%}
+            <a class="button button--secondary button--small" href="{{ chip_href }}">{{ block.settings.label }}</a>
           </li>
         {%- endfor -%}
       </ul>
@@ -88,6 +93,12 @@
           "type": "text",
           "id": "label",
           "label": "Label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Only for chips with no filter equivalent; replaces the filter query"
         },
         {
           "type": "text",

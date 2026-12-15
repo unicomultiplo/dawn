@@ -9,66 +9,74 @@
  */
 {
   "sections": {
-    "collection_list_rE9hxw": {
-      "type": "collection-list",
+    "banner": {
+      "type": "main-collection-banner",
+      "custom_css": [],
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
+      }
+    },
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "featured_collection_axLyHc": {
-          "type": "featured_collection",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-san-valentino"
+            "label": "Sotto 50€",
+            "query": "filter.v.price.lte=50"
           }
         },
-        "featured_collection_7hzQpq": {
-          "type": "featured_collection",
+        "chip_2": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-compleanno"
+            "label": "Sotto 100€",
+            "query": "filter.v.price.lte=100"
           }
         },
-        "featured_collection_nmpFde": {
-          "type": "featured_collection",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-economiche"
+            "label": "Sotto 150€",
+            "query": "filter.v.price.lte=150"
           }
         },
-        "featured_collection_hEzeF4": {
-          "type": "featured_collection",
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-sotto-100-euro"
+            "label": "Compleanno",
+            "query": "filter.p.tag=Compleanno+Idee+Regalo"
           }
         },
-        "featured_collection_eKYXKU": {
-          "type": "featured_collection",
+        "chip_5": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-sotto-150-euro"
+            "label": "San Valentino",
+            "query": "filter.p.tag=Regali+S.+Valentino"
           }
         },
-        "featured_collection_YEaihV": {
-          "type": "featured_collection",
+        "chip_6": {
+          "type": "chip",
           "settings": {
-            "collection": "oggetto-decorativo-regalo-seletti"
+            "label": "Oggetto decorativo Seletti",
+            "query": "filter.p.tag=Oggetto+Decorativo+Seletti"
           }
         }
       },
       "block_order": [
-        "featured_collection_axLyHc",
-        "featured_collection_7hzQpq",
-        "featured_collection_nmpFde",
-        "featured_collection_hEzeF4",
-        "featured_collection_eKYXKU",
-        "featured_collection_YEaihV"
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
       ],
-      "name": "t:sections.collection-list.presets.name",
       "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_ratio": "square",
-        "columns_desktop": 6,
-        "color_scheme": "",
-        "show_view_all": false,
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -91,148 +99,7 @@
         "padding_bottom": 36
       }
     },
-    "banner": {
-      "type": "main-collection-banner",
-      "custom_css": [],
-      "settings": {
-        "show_collection_description": true,
-        "show_collection_image": false,
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
-      }
-    },
-    "multicolumn_nEp8EE": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_LPw6bA": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Cosa regalare a un uomo?</strong>",
-            "text": "<p>Per scegliere un regalo adatto a un uomo parti da tre elementi<strong>: il suo stile, le sue passioni e l’occasione. </strong></p><p>Se ama la <strong>casa </strong>e il <strong>design</strong>, funzionano lampade, oggetti decorativi, accessori per la tavola e complementi originali.</p><p> Se preferisce <strong>regali utili</strong>, punta su articoli per caffè, cocktail, <strong>viaggio</strong>, <strong>scrivania o tempo libero</strong>. </p><p>Per un <strong>fidanzato o un marito </strong>scegli un regalo più personale; per un <strong>amico, un collega o un fratello </strong>funziona meglio un oggetto pratico, ironico o sorprendente.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_jCfNXF": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_LPw6bA",
-        "column_jCfNXF"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
-    "image_with_text_bkAqWb": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_DzJgYi": {
-          "type": "heading",
-          "settings": {
-            "heading": "Idee regalo pensate su misura per lui",
-            "heading_size": "h1"
-          }
-        },
-        "text_beWgtQ": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Ogni uomo<strong> ha il suo stile, i suoi interessi</strong> e un’idea diversa di cosa sia “utile” o “speciale”. Scegliere un regalo davvero azzeccato significa partire da <strong>chi è</strong>, dal suo modo di vivere e dal valore che dà alle cose.</p><h3><strong>Un regalo per il fidanzato o per il marito che non sia mai banale</strong></h3><p>Sorprendere chi ami ogni volta è possibile, basta puntare su oggetti che uniscano <strong>design, significato e cura del dettaglio</strong>.<br/>Pensa ad un accessorio con un dettaglio simbolico, a un orologio dal fascino senza tempo, o a un’esperienza da condividere: il regalo perfetto è quello che racconta la vostra storia.<br/></p>",
-            "text_style": "body"
-          }
-        },
-        "button_LfpcHc": {
-          "type": "button",
-          "settings": {
-            "button_label": "Regali Romantici",
-            "button_link": "shopify://collections/idee-regalo-san-valentino",
-            "button_style_secondary": true
-          }
-        }
-      },
-      "block_order": [
-        "heading_DzJgYi",
-        "text_beWgtQ",
-        "button_LfpcHc"
-      ],
-      "name": "t:sections.image-with-text.presets.name",
-      "settings": {
-        "image": "shopify://shop_images/regali-per-lui-romantici-idee-originali.webp",
-        "height": "small",
-        "desktop_image_width": "small",
-        "layout": "text_first",
-        "desktop_content_position": "top",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "section_color_scheme": "",
-        "color_scheme": "",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 0,
-        "padding_bottom": 36
-      }
-    },
-    "image_with_text_berWQ6": {
-      "type": "image-with-text",
-      "blocks": {
-        "text_PRVmpp": {
-          "type": "text",
-          "settings": {
-            "text": "<h3><strong>Regali affettuosi per un amico speciale o un fratello</strong></h3><p>Per chi condivide momenti e risate con te, scegli <strong>idee leggere ma memorabili</strong>: un gadget tecnologico, un accessorio lifestyle o un piccolo oggetto ironico ma di qualità.<br/>Sono <strong>regali pensati per stupire senza prendersi troppo sul serio</strong>, perfetti per dire “ti voglio bene” con spontaneità.</p>",
-            "text_style": "body"
-          }
-        },
-        "button_yJcbNF": {
-          "type": "button",
-          "settings": {
-            "button_label": "Idee Regalo",
-            "button_link": "shopify://collections/tempo-libero",
-            "button_style_secondary": true
-          }
-        }
-      },
-      "block_order": [
-        "text_PRVmpp",
-        "button_yJcbNF"
-      ],
-      "name": "t:sections.image-with-text.presets.name",
-      "settings": {
-        "image": "shopify://shop_images/seletti-magna-graecia-man-busto-in-terracotta-1.webp",
-        "height": "small",
-        "desktop_image_width": "small",
-        "layout": "image_first",
-        "desktop_content_position": "top",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "section_color_scheme": "",
-        "color_scheme": "",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_AYtpXd": {
+    "tiles_idee": {
       "type": "multicolumn",
       "blocks": {
         "column_kWrcdV": {
@@ -294,83 +161,7 @@
             "link_label": "",
             "link": "shopify://collections/printworks"
           }
-        }
-      },
-      "block_order": [
-        "column_kWrcdV",
-        "column_TWqyNA",
-        "column_pwpce8",
-        "column_9FBxwU",
-        "column_dBWiUb",
-        "column_xRN3iJ"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 16,
-        "padding_bottom": 16
-      }
-    },
-    "multicolumn_nx7Xxp": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_xNGhAX": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
         },
-        "column_kjXNnf": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>Ogni momento importante merita un pensiero costruito su misura. Che sia una <strong>ricorrenza romantica</strong> o un <strong>evento da festeggiare</strong>, un regalo ben scelto diventa un ricordo. Ciò che conta davvero è <strong>l’attenzione con cui scegli</strong>, la capacità di trovare un dono che racconti qualcosa di personale e autentico.</p><h3><strong><br/>Compleanno o onomastico: le migliori idee regalo per lui<br/></strong></h3><p>Per il collega, l’amico di sempre o il papà, <strong>scegli qualcosa che rispecchi la sua personalità</strong>: un accessorio elegante per il tempo libero, un set per la cura personale o un gadget originale. Regalare <strong>con gusto</strong> significa conoscere chi hai davanti.<br/><br/></p><h3><strong>Regali uomo per San Valentino o un anniversario da non dimenticare<br/></strong></h3><p>Quando il regalo deve dire qualcosa in più, punta su un pensiero <strong>emozionale e personale</strong>.<br/>Un oggetto personalizzato, un’esperienza da vivere insieme o un dettaglio simbolico diventano il modo migliore per celebrare <strong>l’amore e la complicità</strong>.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_xNGhAX",
-        "column_kjXNnf"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Idee regalo per lui adatte a ogni occasione",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_gzzEF9": {
-      "type": "multicolumn",
-      "blocks": {
         "column_3TqetN": {
           "type": "column",
           "settings": {
@@ -410,185 +201,7 @@
             "link_label": "",
             "link": "shopify://collections/idee-regalo-laurea-e-diploma"
           }
-        }
-      },
-      "block_order": [
-        "column_3TqetN",
-        "column_kHGzxE",
-        "column_UDxhRD",
-        "column_xj8dtt"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "columns_desktop": 4,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 16,
-        "padding_bottom": 16
-      }
-    },
-    "multicolumn_hMt3Yz": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_a3fNUy": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>Non serve spendere una fortuna per fare bella figura: ciò che conta è <strong>l’attenzione con cui scegli</strong>. Ecco alcune idee ordinate per budget, per aiutarti a trovare il giusto equilibrio tra valore e originalità.<br/>Che tu stia cercando <strong>un’idea regalo economica per un uomo</strong>, un pensiero sotto i 50€, o un regalo più importante ma sempre accessibile, qui trovi <strong>proposte suddivise per fascia di prezzo</strong>, studiate per aiutarti a trovare il giusto equilibrio tra <strong>valore, gusto e originalità</strong>.<br/>Dalle <strong>idee regalo utili</strong> per tutti i giorni, agli oggetti di design, ai <strong>regali originali e personalizzati</strong> per sorprendere con stile: lasciati ispirare e scopri quanto può essere facile scegliere <strong>il regalo perfetto per lui</strong>, anche con un budget contenuto.</p>",
-            "link_label": "",
-            "link": ""
-          }
         },
-        "column_dATfYx": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_a3fNUy",
-        "column_dATfYx"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Idee regalo per lui, suddivise per fascia di prezzo",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 24,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_8GyJR6": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_e8kLBb": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-sotto-i-50-euro-economiche.webp",
-            "title": "",
-            "text": "<p>Oggetti pensati per la quotidianità, che uniscono <strong>funzionalità e design contemporaneo. </strong>Piccole attenzioni che fanno la differenza.<br/><strong><br/>Regali sotto i 50€ →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-economiche"
-          }
-        },
-        "column_qK8FFJ": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/regali-per-lui-originali.webp",
-            "title": "",
-            "text": "<p>Proposte pensate per chi ama <strong>regalare emozioni e design</strong>, restando in una fascia di prezzo accessibile.<strong> <br/><br/>Regali sotto i 100€ →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-regali-sotto-100-euro"
-          }
-        },
-        "column_HxiTxx": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-seletti-design.webp",
-            "title": "",
-            "text": "<p>Accessori lifestyle, complementi d’arredo e pezzi di design selezionati <strong>per chi ama le cose belle</strong>, pratiche e di valore.<strong> <br/><br/>Regali sotto i 150 € →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-regali-sotto-150-euro"
-          }
-        }
-      },
-      "block_order": [
-        "column_e8kLBb",
-        "column_qK8FFJ",
-        "column_HxiTxx"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "square",
-        "columns_desktop": 3,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_LjNpMM": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_wJ9JHV": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_wwXbEw": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>Un <strong>regalo economico per uomo</strong> può essere semplice solo nel prezzo, non nell’effetto. L’importante è scegliere un oggetto con <strong>carattere, qualità e un tocco di originalità</strong>, come quelli che trovi nella selezione di <strong>Unico & Multiplo</strong>.<br/>Dalle <strong>fragranze d’ambiente</strong> ai <strong>piccoli oggetti di design</strong>, dagli <strong>accessori da scrivania</strong> ai <strong>dettagli decorativi per la casa</strong>: ogni proposta nasce per essere apprezzata, indipendentemente dal costo.<br/>Regalare bene, infatti, significa <strong>scegliere con gusto e attenzione</strong> ciò che rappresenta chi riceve il dono</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_wJ9JHV",
-        "column_wwXbEw"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Regali economici per lui che fanno comunque una gran figura",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_dNWMPk": {
-      "type": "multicolumn",
-      "blocks": {
         "column_bRMHqc": {
           "type": "column",
           "settings": {
@@ -641,30 +254,165 @@
         }
       },
       "block_order": [
+        "column_kWrcdV",
+        "column_TWqyNA",
+        "column_pwpce8",
+        "column_9FBxwU",
+        "column_dBWiUb",
+        "column_xRN3iJ",
+        "column_3TqetN",
+        "column_kHGzxE",
+        "column_UDxhRD",
+        "column_xj8dtt",
         "column_bRMHqc",
         "column_fjrXxP",
         "column_kJdGya",
         "column_Ea9f4F",
         "column_Uj6UcT"
       ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
+      "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
         "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
-        "columns_desktop": 5,
-        "column_alignment": "center",
-        "background_style": "primary",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-1",
+        "columns_desktop": 6,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 16,
-        "padding_bottom": 16
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "guide_idee": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_LPw6bA": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Cosa regalare a un uomo?</strong>",
+            "text": "<p>Per scegliere un regalo adatto a un uomo parti da tre elementi<strong>: il suo stile, le sue passioni e l’occasione. </strong></p><p>Se ama la <strong>casa </strong>e il <strong>design</strong>, funzionano lampade, oggetti decorativi, accessori per la tavola e complementi originali.</p><p> Se preferisce <strong>regali utili</strong>, punta su articoli per caffè, cocktail, <strong>viaggio</strong>, <strong>scrivania o tempo libero</strong>. </p><p>Per un <strong>fidanzato o un marito </strong>scegli un regalo più personale; per un <strong>amico, un collega o un fratello </strong>funziona meglio un oggetto pratico, ironico o sorprendente.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_kjXNnf": {
+          "type": "column",
+          "settings": {
+            "title": "Idee regalo per lui adatte a ogni occasione",
+            "text": "<p>Ogni momento importante merita un pensiero costruito su misura. Che sia una <strong>ricorrenza romantica</strong> o un <strong>evento da festeggiare</strong>, un regalo ben scelto diventa un ricordo. Ciò che conta davvero è <strong>l’attenzione con cui scegli</strong>, la capacità di trovare un dono che racconti qualcosa di personale e autentico.</p><h3><strong><br/>Compleanno o onomastico: le migliori idee regalo per lui<br/></strong></h3><p>Per il collega, l’amico di sempre o il papà, <strong>scegli qualcosa che rispecchi la sua personalità</strong>: un accessorio elegante per il tempo libero, un set per la cura personale o un gadget originale. Regalare <strong>con gusto</strong> significa conoscere chi hai davanti.<br/><br/></p><h3><strong>Regali uomo per San Valentino o un anniversario da non dimenticare<br/></strong></h3><p>Quando il regalo deve dire qualcosa in più, punta su un pensiero <strong>emozionale e personale</strong>.<br/>Un oggetto personalizzato, un’esperienza da vivere insieme o un dettaglio simbolico diventano il modo migliore per celebrare <strong>l’amore e la complicità</strong>.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_wwXbEw": {
+          "type": "column",
+          "settings": {
+            "title": "Regali economici per lui che fanno comunque una gran figura",
+            "text": "<p>Un <strong>regalo economico per uomo</strong> può essere semplice solo nel prezzo, non nell’effetto. L’importante è scegliere un oggetto con <strong>carattere, qualità e un tocco di originalità</strong>, come quelli che trovi nella selezione di <strong>Unico & Multiplo</strong>.<br/>Dalle <strong>fragranze d’ambiente</strong> ai <strong>piccoli oggetti di design</strong>, dagli <strong>accessori da scrivania</strong> ai <strong>dettagli decorativi per la casa</strong>: ogni proposta nasce per essere apprezzata, indipendentemente dal costo.<br/>Regalare bene, infatti, significa <strong>scegliere con gusto e attenzione</strong> ciò che rappresenta chi riceve il dono</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "image_with_text_bkAqWb": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/regali-per-lui-romantici-idee-originali.webp",
+            "title": "Idee regalo pensate su misura per lui",
+            "text": "<p>Ogni uomo<strong> ha il suo stile, i suoi interessi</strong> e un’idea diversa di cosa sia “utile” o “speciale”. Scegliere un regalo davvero azzeccato significa partire da <strong>chi è</strong>, dal suo modo di vivere e dal valore che dà alle cose.</p><h3><strong>Un regalo per il fidanzato o per il marito che non sia mai banale</strong></h3><p>Sorprendere chi ami ogni volta è possibile, basta puntare su oggetti che uniscano <strong>design, significato e cura del dettaglio</strong>.<br/>Pensa ad un accessorio con un dettaglio simbolico, a un orologio dal fascino senza tempo, o a un’esperienza da condividere: il regalo perfetto è quello che racconta la vostra storia.<br/></p>",
+            "link_label": "Regali Romantici",
+            "link": "shopify://collections/idee-regalo-san-valentino"
+          }
+        },
+        "image_with_text_berWQ6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/seletti-magna-graecia-man-busto-in-terracotta-1.webp",
+            "title": "",
+            "text": "<h3><strong>Regali affettuosi per un amico speciale o un fratello</strong></h3><p>Per chi condivide momenti e risate con te, scegli <strong>idee leggere ma memorabili</strong>: un gadget tecnologico, un accessorio lifestyle o un piccolo oggetto ironico ma di qualità.<br/>Sono <strong>regali pensati per stupire senza prendersi troppo sul serio</strong>, perfetti per dire “ti voglio bene” con spontaneità.</p>",
+            "link_label": "Idee Regalo",
+            "link": "shopify://collections/tempo-libero"
+          }
+        },
+        "column_a3fNUy": {
+          "type": "column",
+          "settings": {
+            "title": "Idee regalo per lui, suddivise per fascia di prezzo",
+            "text": "<p>Non serve spendere una fortuna per fare bella figura: ciò che conta è <strong>l’attenzione con cui scegli</strong>. Ecco alcune idee ordinate per budget, per aiutarti a trovare il giusto equilibrio tra valore e originalità.<br/>Che tu stia cercando <strong>un’idea regalo economica per un uomo</strong>, un pensiero sotto i 50€, o un regalo più importante ma sempre accessibile, qui trovi <strong>proposte suddivise per fascia di prezzo</strong>, studiate per aiutarti a trovare il giusto equilibrio tra <strong>valore, gusto e originalità</strong>.<br/>Dalle <strong>idee regalo utili</strong> per tutti i giorni, agli oggetti di design, ai <strong>regali originali e personalizzati</strong> per sorprendere con stile: lasciati ispirare e scopri quanto può essere facile scegliere <strong>il regalo perfetto per lui</strong>, anche con un budget contenuto.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_e8kLBb": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-sotto-i-50-euro-economiche.webp",
+            "title": "",
+            "text": "<p>Oggetti pensati per la quotidianità, che uniscono <strong>funzionalità e design contemporaneo. </strong>Piccole attenzioni che fanno la differenza.<br/><strong><br/>Regali sotto i 50€ →</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-economiche"
+          }
+        },
+        "column_qK8FFJ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/regali-per-lui-originali.webp",
+            "title": "",
+            "text": "<p>Proposte pensate per chi ama <strong>regalare emozioni e design</strong>, restando in una fascia di prezzo accessibile.<strong> <br/><br/>Regali sotto i 100€ →</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-regali-sotto-100-euro"
+          }
+        },
+        "column_HxiTxx": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-seletti-design.webp",
+            "title": "",
+            "text": "<p>Accessori lifestyle, complementi d’arredo e pezzi di design selezionati <strong>per chi ama le cose belle</strong>, pratiche e di valore.<strong> <br/><br/>Regali sotto i 150 € →</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-regali-sotto-150-euro"
+          }
+        }
+      },
+      "block_order": [
+        "column_LPw6bA",
+        "column_kjXNnf",
+        "column_wwXbEw",
+        "image_with_text_bkAqWb",
+        "image_with_text_berWQ6",
+        "column_a3fNUy",
+        "column_e8kLBb",
+        "column_qK8FFJ",
+        "column_HxiTxx"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "collapsible_content_QkNdac": {
@@ -783,30 +531,14 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
-    },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
     }
   },
   "order": [
     "banner",
-    "collection_list_rE9hxw",
+    "collection_shortcuts",
     "product-grid",
-    "multicolumn_nEp8EE",
-    "image_with_text_bkAqWb",
-    "image_with_text_berWQ6",
-    "multicolumn_AYtpXd",
-    "multicolumn_nx7Xxp",
-    "multicolumn_gzzEF9",
-    "multicolumn_hMt3Yz",
-    "multicolumn_8GyJR6",
-    "multicolumn_LjNpMM",
-    "multicolumn_dNWMPk",
+    "tiles_idee",
+    "guide_idee",
     "collection_description",
     "collapsible_content_QkNdac",
     "image_banner_Y4zkTQ"

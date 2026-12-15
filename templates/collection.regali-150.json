@@ -18,15 +18,65 @@
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
       }
     },
-    "custom_liquid_YVhqVc": {
-      "type": "custom-liquid",
-      "custom_css": [],
-      "name": "t:sections.custom-liquid.presets.name",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo Seletti",
+            "link": "/collections/seletti"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo KnIndustrie",
+            "link": "/collections/knindustrie"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo Bitossi Home",
+            "link": "/collections/bitossi-home"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Sposi",
+            "query": "filter.p.tag=Idee+Regalo+per+gli+Sposi"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Laurea e Diploma",
+            "query": "filter.p.tag=Idee+Regalo+Laurea+e+Diploma"
+          }
+        },
+        "chip_6": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Romantiche",
+            "query": "filter.p.tag=Regali+S.+Valentino"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
+      ],
       "settings": {
-        "custom_liquid": "<div class=\"page-width\" aria-label=\"Link rapidi Natale\">\n  <nav class=\"xmas-quick-links\">\n    <a href=\"https://www.unicoemultiplo.com/collections/seletti\" class=\"button button--primary button--small\">Idee Regalo Seletti</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/knindustrie\" class=\"button button--primary button--small\">Idee Regalo KnIndustrie</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/bitossi-home\" class=\"button button--primary button--small\">Idee Regalo Bitossi Home</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-sposi?filter.v.price.gte=&filter.v.price.lte=165&sort_by=manual\" class=\"button button--primary button--small\">Idee regalo Sposi</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-laurea-e-diploma?filter.v.price.gte=&filter.v.price.lte=165&sort_by=created-descending\" class=\"button button--primary button--small\">Idee regalo Laurea e Diploma</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-san-valentino?filter.v.price.gte=&filter.v.price.lte=165&sort_by=manual\" class=\"button button--primary button--small\">Idee regalo Romantiche</a>\n  </nav>\n</div>\n\n<style>\n  .xmas-quick-links {\n    display:flex;\n    flex-wrap:wrap;\n    gap:.5rem;\n    margin:.5rem 0 1rem;\n  }\n  /* Optional: bottoni a tutta larghezza su mobile */\n  @media (max-width: 749px) {\n    .xmas-quick-links a {\n      width: 100%;\n      justify-content: center;\n    }\n  }\n</style>",
-        "color_scheme": "scheme-1",
-        "padding_top": 40,
-        "padding_bottom": 52
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -49,356 +99,7 @@
         "padding_bottom": 36
       }
     },
-    "multicolumn_jEaAiD": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_gM9GAP": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_qUMMa4": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p><em>Quando l'evento è speciale, la fascia dei 150€ permette di scegliere doni simbolici e di valore.<br/></em>Con un budget di 150 €, puoi scegliere <strong>regali simbolici e di valore</strong>, perfetti per dire grazie, augurare fortuna o celebrare chi ami con eleganza. Puoi spaziare tra <strong>marchi iconici e collezioni di tendenza</strong> — come <em>Seletti</em>, <em>KnIndustrie</em> e <em>Bitossi</em> — per trovare <strong>regali raffinati, ironici o funzionali</strong> in base all’occasione e al legame che vuoi celebrare.<br/>Un anniversario, una laurea o una nuova casa diventano il momento ideale per regalare qualcosa che resti nel tempo, curato nei dettagli e nel pensiero.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_gM9GAP",
-        "column_qUMMa4"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Momenti e ricorrenze da celebrare con un regalo che conta",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 32,
-        "padding_bottom": 0
-      }
-    },
-    "multirow_c3DGJh": {
-      "type": "multirow",
-      "blocks": {
-        "row_GLrVUe": {
-          "type": "row",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-sposi-nozze-oro-argento.webp",
-            "caption": "",
-            "heading": "",
-            "text": "<h3><strong>Idee regalo per matrimoni e anniversari di nozze importanti</strong></h3><p>Un matrimonio, un anniversario o una ricorrenza speciale non sono solo eventi da ricordare: sono <strong>storie da celebrare con oggetti che restano nel tempo</strong>.<br/>Con un budget fino a 150 €, puoi scegliere <strong>idee regalo di design per coppie e sposi</strong> che uniscono estetica e valore affettivo.</p><ul><li><strong>Accessori per la tavola e la cucina</strong> firmati <em>KnIndustrie</em>, eleganti e funzionali.<br/></li><li><strong>Vasi decorativi, sculture e oggetti ironici di design</strong> <em>Seletti</em>, perfetti per chi ama sorprendere con un tocco contemporaneo.<br/></li><li><strong>Articoli per la casa Bitossi Home</strong> dal gusto artistico e raffinato, ideali per ambienti moderni.<br/></li></ul><p>Sono <strong>regali simbolici e raffinati</strong>, perfetti per le <strong>nozze d’argento o d’oro</strong>, ma anche per coppie giovani che apprezzano la qualità e la creatività del design italiano.<br/></p>",
-            "button_label": "Idee Regalo Sposi",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-sposi?filter.v.price.gte=&filter.v.price.lte=162&sort_by=price-descending"
-          }
-        },
-        "row_9NQAgr": {
-          "type": "row",
-          "settings": {
-            "image": "shopify://shop_images/regali-di-compleanno-importanti.webp",
-            "caption": "",
-            "heading": "",
-            "text": "<h3><strong>Regali di compleanno importanti, dal diciottesimo alle tappe speciali</strong></h3><p>Ci sono compleanni che segnano una svolta: i 18 anni, i 30, i 50… o semplicemente un nuovo capitolo della vita.<br/><br/>Le <strong>idee regalo sotto i 150 €</strong> ti permettono di scegliere qualcosa di <strong>memorabile, utile e curato</strong>, adatto sia a lui che a lei. Dalle <strong>lampade di design</strong> che illuminano gli ambienti con stile, ai <strong>complementi d’arredo originali e fino a accessori lifestyle di tendenza</strong>, ogni oggetto diventa un simbolo di rinnovamento.<br/><br/>Che sia un <strong>regalo di compleanno per un amico, un collega o un partner</strong>, l’importante è che parli di chi lo dona e di chi lo riceve, con la stessa eleganza che contraddistingue ogni scelta di <em>Unico & Multiplo</em>.</p>",
-            "button_label": "Idee Regalo Compleanno",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-compleanno?filter.v.price.gte=&filter.v.price.lte=162&sort_by=manual"
-          }
-        },
-        "row_UPAhRk": {
-          "type": "row",
-          "settings": {
-            "image": "shopify://shop_images/san-valentino-idee-regalo-romantiche-originali.webp",
-            "caption": "",
-            "heading": "",
-            "text": "<h3><strong>Sorprese romantiche per San Valentino e anniversari</strong></h3><p>Con <strong>un budget sotto i 150 euro</strong>, puoi trovare <strong>idee regalo per anniversario o San Valentino</strong> che uniscono eleganza, intimità e design.</p><p>Dalle <strong>candele profumate di alta gamma</strong> agli <strong>oggetti simbolici per la casa condivisa</strong>, ogni proposta è pensata per rappresentare il legame unico che vi unisce. Puoi scegliere tra <strong>profumi per l’ambiente dal design contemporaneo</strong>, <strong>lampade dal tocco artistico</strong>, o un <strong>oggetto personalizzato</strong> che diventa un ricordo concreto.</p><p>Sono regali perfetti per <strong>lui, per lei o per la coppia</strong> capaci di comunicare sentimenti sinceri attraverso <strong>forme, colori e materiali che evocano emozioni</strong>.<br/></p>",
-            "button_label": "Idee Regalo San Valentino",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-san-valentino?filter.v.price.gte=&filter.v.price.lte=160&sort_by=manual"
-          }
-        },
-        "row_LTJhEF": {
-          "type": "row",
-          "settings": {
-            "image": "shopify://shop_images/laurea-diploma-master-regali-originali.webp",
-            "caption": "",
-            "heading": "",
-            "text": "<h3><strong>Regali per laurea, diploma e nuove conquiste</strong></h3><p>Ogni traguardo rappresenta un nuovo inizio, e un <strong>regalo di design sotto i 150 euro</strong> è perfetto per accompagnarlo. Dalle <strong>penne o accessori da scrivania</strong> dal design essenziale, ai <strong>set decorativi per la casa o l’ufficio</strong>, fino agli <strong>oggetti simbolici che ispirano successo e fiducia</strong>, ogni proposta è pensata per celebrare la crescita personale e professionale.</p><p>Un regalo per una laurea o un diploma è anche un augurio: quello di <strong>iniziare un nuovo percorso con entusiasmo, passione e determinazione</strong>.<br/>Con 150 €, puoi scegliere <strong>un oggetto utile, duraturo e distintivo</strong>, che parli di chi riceve e di chi dona, senza mai sembrare formale o impersonale.</p>",
-            "button_label": "Idee Regalo Laurea",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-laurea-e-diploma?filter.v.price.gte=&filter.v.price.lte=160&sort_by=created-descending"
-          }
-        }
-      },
-      "block_order": [
-        "row_GLrVUe",
-        "row_9NQAgr",
-        "row_UPAhRk",
-        "row_LTJhEF"
-      ],
-      "name": "t:sections.multirow.presets.name",
-      "settings": {
-        "image_height": "medium",
-        "desktop_image_width": "small",
-        "heading_size": "h1",
-        "text_style": "body",
-        "button_style": "secondary",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "image_layout": "alternate-left",
-        "section_color_scheme": "",
-        "row_color_scheme": "",
-        "mobile_content_alignment": "left",
-        "padding_top": 0,
-        "padding_bottom": 36
-      }
-    },
-    "multicolumn_HVEdWC": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_47i7Ak": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_46wGzw": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>Un regalo scelto bene non è questione di prezzo, ma di intenzione. Con 150 € puoi dedicare qualcosa di bello, utile e duraturo alle persone più importanti: <strong>partner, genitori, amici o colleghi speciali</strong>.<br/>Che si tratti di un pensiero per il partner, per un genitore o per un amico speciale, un regalo sotto i 150 € diventa <strong>un modo autentico per comunicare affetto e riconoscenza</strong>.Sono proposte pensate per ogni tipo di legame - dall’amore alla gratitudine, dall’amicizia alla stima - accomunate da una stessa idea: <strong>regalare bene, con stile e senza eccessi</strong>.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_47i7Ak",
-        "column_46wGzw"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Regali fino a 150€ per le persone più importanti",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 32,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_NT6a7n": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_fnCG6f": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-originali-per-lui.webp",
-            "title": "",
-            "text": "<h3><strong>Idee Regalo per il tuo Lui</strong></h3><p><br/>Perfetti per partner, fratelli, colleghi o amici che apprezzano regali <strong>curati, di qualità e con personalità</strong>.<br/><strong>Idee regalo sotto i 150€</strong> che uniscono funzionalità ed estetica.<br/><br/><strong>IDEE PER LUI →</strong></p>",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/idee-regalo-regali-per-lui?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=created-descending"
-          }
-        },
-        "column_fLrJCK": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-sotto-50-100-150-euro.webp",
-            "title": "",
-            "text": "<h3><strong>Idee Regalo per la tua Lei</strong></h3><p><br/>Perfette per compagne, sorelle, amiche o colleghe che amano la bellezza autentica e i gesti pensati con cura.<br/>Idee sotto i 150€ ideali per chi ama il design e le piccole attenzioni quotidiane.<br/><br/><strong>IDEE PER LEI →</strong></p>",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/idee-regalo-regali-per-lei?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=manual"
-          }
-        }
-      },
-      "block_order": [
-        "column_fnCG6f",
-        "column_fLrJCK"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "<strong>Regali per lei e per lui, dal partner agli amici più vicini</strong>",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 2,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 36
-      }
-    },
-    "multicolumn_cVegTa": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_wH383f": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_4mWVUt": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<p>Se cerchi un regalo che sorprenda, il design è la risposta giusta.<br/>Le nostre <strong>idee regalo sotto i 150 €</strong> includono <strong>lampade artistiche, vasi scultorei, complementi d’arredo ironici o raffinati, accessori lifestyle e oggetti decorativi unici</strong>, perfetti per chi ama distinguersi.<br/>Dalle linee divertenti e pop di <em>Seletti</em> alla sobrietà elegante di <em>KnIndustrie</em>, fino alle nuance artistiche di <em>Bitossi</em>, ogni oggetto è <strong>una piccola opera d’arte da vivere ogni giorno</strong>.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_wH383f",
-        "column_4mWVUt"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Regali di design e oggetti particolari sotto i 150€",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 32,
-        "padding_bottom": 0
-      }
-    },
-    "image_banner_46BVie": {
-      "type": "image-banner",
-      "blocks": {
-        "heading_N7HrfG": {
-          "type": "heading",
-          "settings": {
-            "heading": "<strong>Regali di design e oggetti particolari sotto i 150€</strong>",
-            "heading_size": "h2"
-          }
-        },
-        "text_XaakUe": {
-          "type": "text",
-          "settings": {
-            "text": "Le nostre <strong>idee regalo sotto i 150 €</strong> includono <strong>lampade artistiche, vasi scultorei, complementi d’arredo ironici o raffinati, accessori lifestyle e oggetti decorativi unici</strong>, perfetti per chi ama distinguersi  Dalle linee divertenti e pop di <em>Seletti</em> alla sobrietà elegante di <em>KnIndustrie</em>, fino alle nuance artistiche di <em>Bitossi</em>, ogni oggetto è <strong>una piccola opera d’arte da vivere ogni giorno</strong>.",
-            "text_style": "body"
-          }
-        },
-        "buttons_qyXqBH": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Oggetti di design",
-            "button_link_1": "https://www.unicoemultiplo.com/collections/complementi-arredo?filter.v.price.gte=80&filter.v.price.lte=160&filter.p.tag=Natale+2025&sort_by=manual",
-            "button_style_secondary_1": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_N7HrfG",
-        "text_XaakUe",
-        "buttons_qyXqBH"
-      ],
-      "name": "t:sections.image-banner.presets.name",
-      "settings": {
-        "image": "shopify://shop_images/vitamin-seletti-unico_-e-multiplo_528777c9-832a-4355-9284-2dcdf2312db2.png",
-        "image_overlay_opacity": 0,
-        "image_height": "small",
-        "desktop_content_position": "middle-center",
-        "show_text_box": true,
-        "desktop_content_alignment": "center",
-        "color_scheme": "",
-        "image_behavior": "none",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": true,
-        "show_text_below": true
-      }
-    },
-    "image_with_text_QpGaP9": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_VqyA9m": {
-          "type": "heading",
-          "settings": {
-            "heading": "",
-            "heading_size": "h1"
-          }
-        },
-        "text_7zBPJX": {
-          "type": "text",
-          "settings": {
-            "text": "<h3><strong>Proposte per la Casa o per iniziare una Nuova Attività</strong></h3><p>Un nuovo spazio, una nuova vita, un nuovo inizio: ogni cambiamento merita un oggetto che lo accompagni!<br/><br/>I <strong>regali sotto i 150 € per la casa o per una nuova attività</strong> sono perfetti per chi vuole unire <strong>praticità e stile</strong>, scegliendo <strong>accessori d’arredo, set da cucina o articoli decorativi</strong> che portano armonia negli ambienti.<br/><br/>Ideali per una <strong>coppia che inizia una convivenza</strong>, per un <strong>amico che apre un’attività</strong> o per chi ama <strong>rinnovare i propri spazi</strong> con oggetti che non passano inosservati.</p>",
-            "text_style": "body"
-          }
-        },
-        "button_rMbGpE": {
-          "type": "button",
-          "settings": {
-            "button_label": "Idee Regalo Casa & Cucina",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-per-casa-e-cucina?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=manual",
-            "button_style_secondary": true
-          }
-        }
-      },
-      "block_order": [
-        "heading_VqyA9m",
-        "text_7zBPJX",
-        "button_rMbGpE"
-      ],
-      "name": "t:sections.image-with-text.presets.name",
-      "settings": {
-        "image": "shopify://shop_images/idee-regalo-casa-nuova-e-cucina.webp",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "image_first",
-        "desktop_content_position": "top",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "section_color_scheme": "",
-        "color_scheme": "",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "multicolumn_wDET3k": {
+    "tiles_idee": {
       "type": "multicolumn",
       "blocks": {
         "column_ggxnNz": {
@@ -470,25 +171,186 @@
         "column_mPJdWC",
         "column_7Xkjqn"
       ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
+      "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "<strong>Idee regalo utili ma belle, entro i 150€ - </strong>Utili e di qualità",
         "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "primary",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-1",
+        "columns_desktop": 6,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 16,
-        "padding_bottom": 16
+        "padding_top": 36,
+        "padding_bottom": 36
       }
+    },
+    "guide_idee": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_qUMMa4": {
+          "type": "column",
+          "settings": {
+            "title": "Momenti e ricorrenze da celebrare con un regalo che conta",
+            "text": "<p><em>Quando l'evento è speciale, la fascia dei 150€ permette di scegliere doni simbolici e di valore.<br/></em>Con un budget di 150 €, puoi scegliere <strong>regali simbolici e di valore</strong>, perfetti per dire grazie, augurare fortuna o celebrare chi ami con eleganza. Puoi spaziare tra <strong>marchi iconici e collezioni di tendenza</strong> — come <em>Seletti</em>, <em>KnIndustrie</em> e <em>Bitossi</em> — per trovare <strong>regali raffinati, ironici o funzionali</strong> in base all’occasione e al legame che vuoi celebrare.<br/>Un anniversario, una laurea o una nuova casa diventano il momento ideale per regalare qualcosa che resti nel tempo, curato nei dettagli e nel pensiero.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_4mWVUt": {
+          "type": "column",
+          "settings": {
+            "title": "Regali di design e oggetti particolari sotto i 150€",
+            "text": "<p>Se cerchi un regalo che sorprenda, il design è la risposta giusta.<br/>Le nostre <strong>idee regalo sotto i 150 €</strong> includono <strong>lampade artistiche, vasi scultorei, complementi d’arredo ironici o raffinati, accessori lifestyle e oggetti decorativi unici</strong>, perfetti per chi ama distinguersi.<br/>Dalle linee divertenti e pop di <em>Seletti</em> alla sobrietà elegante di <em>KnIndustrie</em>, fino alle nuance artistiche di <em>Bitossi</em>, ogni oggetto è <strong>una piccola opera d’arte da vivere ogni giorno</strong>.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "row_GLrVUe": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-sposi-nozze-oro-argento.webp",
+            "title": "",
+            "text": "<h3><strong>Idee regalo per matrimoni e anniversari di nozze importanti</strong></h3><p>Un matrimonio, un anniversario o una ricorrenza speciale non sono solo eventi da ricordare: sono <strong>storie da celebrare con oggetti che restano nel tempo</strong>.<br/>Con un budget fino a 150 €, puoi scegliere <strong>idee regalo di design per coppie e sposi</strong> che uniscono estetica e valore affettivo.</p><ul><li><strong>Accessori per la tavola e la cucina</strong> firmati <em>KnIndustrie</em>, eleganti e funzionali.<br/></li><li><strong>Vasi decorativi, sculture e oggetti ironici di design</strong> <em>Seletti</em>, perfetti per chi ama sorprendere con un tocco contemporaneo.<br/></li><li><strong>Articoli per la casa Bitossi Home</strong> dal gusto artistico e raffinato, ideali per ambienti moderni.<br/></li></ul><p>Sono <strong>regali simbolici e raffinati</strong>, perfetti per le <strong>nozze d’argento o d’oro</strong>, ma anche per coppie giovani che apprezzano la qualità e la creatività del design italiano.<br/></p>",
+            "link_label": "Idee Regalo Sposi",
+            "link": "/collections/idee-regalo-sposi?filter.v.price.gte=&filter.v.price.lte=162&sort_by=price-descending"
+          }
+        },
+        "row_9NQAgr": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/regali-di-compleanno-importanti.webp",
+            "title": "",
+            "text": "<h3><strong>Regali di compleanno importanti, dal diciottesimo alle tappe speciali</strong></h3><p>Ci sono compleanni che segnano una svolta: i 18 anni, i 30, i 50… o semplicemente un nuovo capitolo della vita.<br/><br/>Le <strong>idee regalo sotto i 150 €</strong> ti permettono di scegliere qualcosa di <strong>memorabile, utile e curato</strong>, adatto sia a lui che a lei. Dalle <strong>lampade di design</strong> che illuminano gli ambienti con stile, ai <strong>complementi d’arredo originali e fino a accessori lifestyle di tendenza</strong>, ogni oggetto diventa un simbolo di rinnovamento.<br/><br/>Che sia un <strong>regalo di compleanno per un amico, un collega o un partner</strong>, l’importante è che parli di chi lo dona e di chi lo riceve, con la stessa eleganza che contraddistingue ogni scelta di <em>Unico & Multiplo</em>.</p>",
+            "link_label": "Idee Regalo Compleanno",
+            "link": "/collections/idee-regalo-compleanno?filter.v.price.gte=&filter.v.price.lte=162&sort_by=manual"
+          }
+        },
+        "row_UPAhRk": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/san-valentino-idee-regalo-romantiche-originali.webp",
+            "title": "",
+            "text": "<h3><strong>Sorprese romantiche per San Valentino e anniversari</strong></h3><p>Con <strong>un budget sotto i 150 euro</strong>, puoi trovare <strong>idee regalo per anniversario o San Valentino</strong> che uniscono eleganza, intimità e design.</p><p>Dalle <strong>candele profumate di alta gamma</strong> agli <strong>oggetti simbolici per la casa condivisa</strong>, ogni proposta è pensata per rappresentare il legame unico che vi unisce. Puoi scegliere tra <strong>profumi per l’ambiente dal design contemporaneo</strong>, <strong>lampade dal tocco artistico</strong>, o un <strong>oggetto personalizzato</strong> che diventa un ricordo concreto.</p><p>Sono regali perfetti per <strong>lui, per lei o per la coppia</strong> capaci di comunicare sentimenti sinceri attraverso <strong>forme, colori e materiali che evocano emozioni</strong>.<br/></p>",
+            "link_label": "Idee Regalo San Valentino",
+            "link": "/collections/idee-regalo-san-valentino?filter.v.price.gte=&filter.v.price.lte=160&sort_by=manual"
+          }
+        },
+        "row_LTJhEF": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/laurea-diploma-master-regali-originali.webp",
+            "title": "",
+            "text": "<h3><strong>Regali per laurea, diploma e nuove conquiste</strong></h3><p>Ogni traguardo rappresenta un nuovo inizio, e un <strong>regalo di design sotto i 150 euro</strong> è perfetto per accompagnarlo. Dalle <strong>penne o accessori da scrivania</strong> dal design essenziale, ai <strong>set decorativi per la casa o l’ufficio</strong>, fino agli <strong>oggetti simbolici che ispirano successo e fiducia</strong>, ogni proposta è pensata per celebrare la crescita personale e professionale.</p><p>Un regalo per una laurea o un diploma è anche un augurio: quello di <strong>iniziare un nuovo percorso con entusiasmo, passione e determinazione</strong>.<br/>Con 150 €, puoi scegliere <strong>un oggetto utile, duraturo e distintivo</strong>, che parli di chi riceve e di chi dona, senza mai sembrare formale o impersonale.</p>",
+            "link_label": "Idee Regalo Laurea",
+            "link": "/collections/idee-regalo-laurea-e-diploma?filter.v.price.gte=&filter.v.price.lte=160&sort_by=created-descending"
+          }
+        },
+        "image_banner_46BVie": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/vitamin-seletti-unico_-e-multiplo_528777c9-832a-4355-9284-2dcdf2312db2.png",
+            "title": "<strong>Regali di design e oggetti particolari sotto i 150€</strong>",
+            "text": "<p>Le nostre <strong>idee regalo sotto i 150 €</strong> includono <strong>lampade artistiche, vasi scultorei, complementi d’arredo ironici o raffinati, accessori lifestyle e oggetti decorativi unici</strong>, perfetti per chi ama distinguersi  Dalle linee divertenti e pop di <em>Seletti</em> alla sobrietà elegante di <em>KnIndustrie</em>, fino alle nuance artistiche di <em>Bitossi</em>, ogni oggetto è <strong>una piccola opera d’arte da vivere ogni giorno</strong>.</p>",
+            "link_label": "Oggetti di design",
+            "link": "/collections/complementi-arredo?filter.v.price.gte=80&filter.v.price.lte=160&filter.p.tag=Natale+2025&sort_by=manual"
+          }
+        },
+        "image_with_text_QpGaP9": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-casa-nuova-e-cucina.webp",
+            "title": "",
+            "text": "<h3><strong>Proposte per la Casa o per iniziare una Nuova Attività</strong></h3><p>Un nuovo spazio, una nuova vita, un nuovo inizio: ogni cambiamento merita un oggetto che lo accompagni!<br/><br/>I <strong>regali sotto i 150 € per la casa o per una nuova attività</strong> sono perfetti per chi vuole unire <strong>praticità e stile</strong>, scegliendo <strong>accessori d’arredo, set da cucina o articoli decorativi</strong> che portano armonia negli ambienti.<br/><br/>Ideali per una <strong>coppia che inizia una convivenza</strong>, per un <strong>amico che apre un’attività</strong> o per chi ama <strong>rinnovare i propri spazi</strong> con oggetti che non passano inosservati.</p>",
+            "link_label": "Idee Regalo Casa & Cucina",
+            "link": "/collections/idee-regalo-per-casa-e-cucina?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=manual"
+          }
+        },
+        "multicolumn_NT6a7n_t": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Regali per lei e per lui, dal partner agli amici più vicini</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_46wGzw": {
+          "type": "column",
+          "settings": {
+            "title": "Regali fino a 150€ per le persone più importanti",
+            "text": "<p>Un regalo scelto bene non è questione di prezzo, ma di intenzione. Con 150 € puoi dedicare qualcosa di bello, utile e duraturo alle persone più importanti: <strong>partner, genitori, amici o colleghi speciali</strong>.<br/>Che si tratti di un pensiero per il partner, per un genitore o per un amico speciale, un regalo sotto i 150 € diventa <strong>un modo autentico per comunicare affetto e riconoscenza</strong>.Sono proposte pensate per ogni tipo di legame - dall’amore alla gratitudine, dall’amicizia alla stima - accomunate da una stessa idea: <strong>regalare bene, con stile e senza eccessi</strong>.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_fnCG6f": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-originali-per-lui.webp",
+            "title": "",
+            "text": "<h3><strong>Idee Regalo per il tuo Lui</strong></h3><p><br/>Perfetti per partner, fratelli, colleghi o amici che apprezzano regali <strong>curati, di qualità e con personalità</strong>.<br/><strong>Idee regalo sotto i 150€</strong> che uniscono funzionalità ed estetica.<br/><br/><strong>IDEE PER LUI →</strong></p>",
+            "link_label": "",
+            "link": "/collections/idee-regalo-regali-per-lui?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=created-descending"
+          }
+        },
+        "column_fLrJCK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-sotto-50-100-150-euro.webp",
+            "title": "",
+            "text": "<h3><strong>Idee Regalo per la tua Lei</strong></h3><p><br/>Perfette per compagne, sorelle, amiche o colleghe che amano la bellezza autentica e i gesti pensati con cura.<br/>Idee sotto i 150€ ideali per chi ama il design e le piccole attenzioni quotidiane.<br/><br/><strong>IDEE PER LEI →</strong></p>",
+            "link_label": "",
+            "link": "/collections/idee-regalo-regali-per-lei?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=manual"
+          }
+        }
+      },
+      "block_order": [
+        "column_qUMMa4",
+        "column_4mWVUt",
+        "row_GLrVUe",
+        "row_9NQAgr",
+        "row_UPAhRk",
+        "row_LTJhEF",
+        "image_banner_46BVie",
+        "image_with_text_QpGaP9",
+        "multicolumn_NT6a7n_t",
+        "column_46wGzw",
+        "column_fnCG6f",
+        "column_fLrJCK"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "custom_css": [
+        "a {color: #598db2;}"
+      ]
     },
     "image_banner_iRzdG6": {
       "type": "image-banner",
@@ -538,32 +400,15 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
-    },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      },
-      "custom_css": [
-        "a {color: #598db2;}"
-      ]
     }
   },
   "order": [
     "banner",
-    "custom_liquid_YVhqVc",
+    "collection_shortcuts",
     "product-grid",
-    "multicolumn_jEaAiD",
-    "multirow_c3DGJh",
-    "multicolumn_HVEdWC",
-    "multicolumn_NT6a7n",
-    "multicolumn_cVegTa",
-    "image_banner_46BVie",
-    "image_with_text_QpGaP9",
-    "multicolumn_wDET3k",
-    "image_banner_iRzdG6",
-    "collection_description"
+    "tiles_idee",
+    "guide_idee",
+    "collection_description",
+    "image_banner_iRzdG6"
   ]
 }

@@ -18,96 +18,65 @@
         "color_scheme": "scheme-1"
       }
     },
-    "multicolumn_ReMqxa": {
-      "type": "multicolumn",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "column_tPBKRt": {
-          "type": "column",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/Knidustrie_1.webp",
-            "title": "",
-            "text": "<p><strong>Esplora <br/></strong>Tutte le collezioni <strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/knindustrie"
+            "label": "Esplora Tutte le collezioni",
+            "link": "/collections/knindustrie"
           }
         },
-        "column_k8bKVg": {
-          "type": "column",
+        "chip_2": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/knindustrie-bollitori-matteo-thun-collection-buy-now-1_a3cf6773-f677-487c-8794-6d1e4c71511f.webp",
-            "title": "",
-            "text": "<p><strong>Idee regalo</strong><br/>Design che sorprende <strong>→</strong></p>",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/natale-con-knindustrie?filter.v.price.gte=&filter.v.price.lte=&filter.p.tag=Natale+2025&sort_by=manual"
+            "label": "Idee regalo Design che sorprende",
+            "link": "/collections/natale-con-knindustrie?filter.v.price.gte=&filter.v.price.lte=&filter.p.tag=Natale+2025&sort_by=manual"
           }
         },
-        "column_fRigWa": {
-          "type": "column",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/variante-natalizia-di-idee-regalo-knindustrie.png",
-            "title": "",
-            "text": "<p><strong>Accessori tavola</strong><br/>Dettagli che completano <strong>→</strong><br/></p>",
-            "link_label": "",
-            "link": "shopify://collections/knindustrie-accessori-tavola"
+            "label": "Accessori tavola Dettagli che completano",
+            "link": "/collections/knindustrie-accessori-tavola"
           }
         },
-        "column_XJqBn9": {
-          "type": "column",
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/knindustrie-totem.webp",
-            "title": "",
-            "text": "<p><strong>Bicchieri&nbsp;</strong><br/>Eleganza cristallina<strong> →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/knindustrie-catalogo-prodotti-bicchieri"
+            "label": "Bicchieri Eleganza cristallina",
+            "link": "/collections/knindustrie-catalogo-prodotti-bicchieri"
           }
         },
-        "column_NTb3HH": {
-          "type": "column",
+        "chip_5": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/knindustrie-kn-white-chistmas-dinner-16_2d94e3e4-cddd-49bf-bc85-9a11ffcef3de.webp",
-            "title": "",
-            "text": "<p><strong>Piatti KnIndustrie</strong><br/>Stile essenziale in tavola<strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/knindustrie-catalogo-prodotti-piatti"
+            "label": "Piatti KnIndustrie Stile essenziale in tavola",
+            "link": "/collections/knindustrie-catalogo-prodotti-piatti"
           }
         },
-        "column_zBx8yP": {
-          "type": "column",
+        "chip_6": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/knindustrie-brick-lane-set-24-pz-gold-2.jpg",
-            "title": "",
-            "text": "<p><strong>Posate KnIndustrie</strong><br/>Minimalismo impeccabile <strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/knindustrie-catalogo-prodotti-posate"
+            "label": "Posate KnIndustrie Minimalismo impeccabile",
+            "link": "/collections/knindustrie-catalogo-prodotti-posate"
           }
         }
       },
       "block_order": [
-        "column_tPBKRt",
-        "column_k8bKVg",
-        "column_fRigWa",
-        "column_XJqBn9",
-        "column_NTb3HH",
-        "column_zBx8yP"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
       ],
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -130,61 +99,81 @@
         "padding_bottom": 36
       }
     },
-    "multicolumn_w3YReB": {
-      "type": "multicolumn",
+    "slideshow_HNxCmk": {
+      "type": "slideshow",
       "blocks": {
-        "column_Ej4CCk": {
-          "type": "column",
+        "slide_MmcpKy": {
+          "type": "slide",
           "settings": {
-            "title": "",
-            "text": "<p><strong>Il Natale secondo KnIndustrie</strong> è fatto di oggetti pensati per durare nel tempo, in cui<strong> estetica e funzione</strong> convivono con naturalezza. Non semplici utensili, ma pezzi di design che diventano <strong>protagonisti </strong>della cucina, della tavola e dei momenti condivisi durante le feste.</p>",
-            "link_label": "",
-            "link": ""
+            "image": "shopify://shop_images/knIndustrie-Christmas_News_2025-natale.webp",
+            "image_overlay_opacity": 0,
+            "heading": "<strong>Collezione Groove</strong>",
+            "heading_size": "h2",
+            "subheading": "Ritmo inciso",
+            "button_label": "Scoprila ora!",
+            "link": "shopify://collections/groove-knindustrie",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
           }
         },
-        "column_pemYh3": {
-          "type": "column",
+        "slide_gw7i8P": {
+          "type": "slide",
           "settings": {
-            "title": "<strong>Regali di Natale KnIndustrie: proposte utili e di design</strong>",
-            "text": "<p>Per chi <strong>ama cucinare</strong>, per chi adora ricevere o per chi cerca oggetti che uniscano <strong>stile e praticità</strong>, KnIndustrie offre idee regalo perfette: pentole multifunzionali, teglie eleganti, accessori in vetro e acciaio, vassoi scultorei e utensili che trasformano ogni gesto in un’esperienza. <strong>Regali che stupiscono</strong> perché uniscono design, tecnologia e un’<strong>eleganza</strong> essenziale.</p>",
-            "link_label": "",
-            "link": ""
+            "image": "shopify://shop_images/knIndustrie-Christmas-News-natale2025.webp",
+            "image_overlay_opacity": 0,
+            "heading": "<strong>Lime Line</strong>",
+            "heading_size": "h2",
+            "subheading": "Geometrie in equilibrio",
+            "button_label": "Scopri tutta la Collezione",
+            "link": "shopify://collections/lime-line-knindustrie",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
           }
         },
-        "column_UJ8fax": {
-          "type": "column",
+        "slide_HFBXrU": {
+          "type": "slide",
           "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
+            "image": "shopify://shop_images/natale-knindustrie-2025.webp",
+            "image_overlay_opacity": 0,
+            "heading": "<strong>Bicchieri KnIndustrie</strong>",
+            "heading_size": "h2",
+            "subheading": "Luce in un sorso",
+            "button_label": "Scopri tutta la collezione!",
+            "link": "shopify://products/knindustrie-bicchiere-sparky-lara-caffi",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
           }
         }
       },
       "block_order": [
-        "column_Ej4CCk",
-        "column_pemYh3",
-        "column_UJ8fax"
+        "slide_MmcpKy",
+        "slide_gw7i8P",
+        "slide_HFBXrU"
       ],
-      "name": "t:sections.multicolumn.presets.name",
       "settings": {
-        "title": "Idee regalo di Natale KnIndustrie: design per la cucina e la tavola",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 0
+        "layout": "grid",
+        "slide_height": "small",
+        "slider_visual": "numbers",
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "show_text_below": false,
+        "accessibility_info": ""
       }
     },
-    "multicolumn_CzbkJY": {
+    "tiles_idee": {
       "type": "multicolumn",
       "blocks": {
         "column_pGiJCT": {
@@ -236,82 +225,7 @@
             "link_label": "",
             "link": "shopify://collections/knindustrie-accessori-tavola"
           }
-        }
-      },
-      "block_order": [
-        "column_pGiJCT",
-        "column_nyFVmn",
-        "column_ndCVHY",
-        "column_JhWbxd",
-        "column_XT3DP6"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 5,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 32
-      }
-    },
-    "multicolumn_6gAN6j": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_gfxHib": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Collezioni KnIndustrie per il Natale: il catalogo completo da scoprire</strong>",
-            "text": "<p>Dalle linee iconiche come ABCT e Foodwear ai best seller come The Glass Pot, passando per collezioni dedicate alla tavola e al servizio:<strong> il catalogo KnIndustrie offre soluzioni per ogni stile e occasione. </strong>Perfette per un dono ricercato o per rinnovare la cucina con pezzi versatili e contemporanei.</p>",
-            "link_label": "",
-            "link": ""
-          }
         },
-        "column_eYnXjJ": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_gfxHib",
-        "column_eYnXjJ"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_p4rTcB": {
-      "type": "multicolumn",
-      "blocks": {
         "column_bHceix": {
           "type": "column",
           "settings": {
@@ -361,82 +275,7 @@
             "link_label": "",
             "link": "shopify://collections/knindustrie-catalogo-prodotti-bicchieri"
           }
-        }
-      },
-      "block_order": [
-        "column_bHceix",
-        "column_aYRmQx",
-        "column_Utyc7X",
-        "column_CJWXXU",
-        "column_NAPUkJ"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 5,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 32
-      }
-    },
-    "multicolumn_jVdUi6": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_fGMJpc": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Accessori e oggetti KnIndustrie per un Natale di stile</strong>",
-            "text": "<p>Tra vetro borosilicato, acciaio satinato e lavorazioni di alta qualità, <strong>KnIndustrie</strong> propone oggetti capaci di elevare qualsiasi ambiente. Caraffe, contenitori, centrotavola, pentole trasparenti, taglieri e accessori <strong>professionali</strong>: ogni pezzo è pensato per portare un tocco di <strong>stile minimalista </strong>e <strong>sofisticato</strong> anche durante le feste.</p>",
-            "link_label": "",
-            "link": ""
-          }
         },
-        "column_PGetmF": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_fGMJpc",
-        "column_PGetmF"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_KqFwpn": {
-      "type": "multicolumn",
-      "blocks": {
         "column_dEnp8D": {
           "type": "column",
           "settings": {
@@ -489,74 +328,122 @@
         }
       },
       "block_order": [
+        "column_pGiJCT",
+        "column_nyFVmn",
+        "column_ndCVHY",
+        "column_JhWbxd",
+        "column_XT3DP6",
+        "column_bHceix",
+        "column_aYRmQx",
+        "column_Utyc7X",
+        "column_CJWXXU",
+        "column_NAPUkJ",
         "column_dEnp8D",
         "column_64LbyE",
         "column_XHtcmP",
         "column_HBzzj3",
         "column_CKqdec"
       ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
+      "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
         "button_link": "",
-        "columns_desktop": 5,
+        "columns_desktop": 6,
         "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "background_style": "none",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 20
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
-    "multicolumn_xAgMMd": {
+    "guide_idee": {
       "type": "multicolumn",
       "blocks": {
+        "column_Ej4CCk": {
+          "type": "column",
+          "settings": {
+            "title": "Idee regalo di Natale KnIndustrie: design per la cucina e la tavola",
+            "text": "<p><strong>Il Natale secondo KnIndustrie</strong> è fatto di oggetti pensati per durare nel tempo, in cui<strong> estetica e funzione</strong> convivono con naturalezza. Non semplici utensili, ma pezzi di design che diventano <strong>protagonisti </strong>della cucina, della tavola e dei momenti condivisi durante le feste.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_pemYh3": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Regali di Natale KnIndustrie: proposte utili e di design</strong>",
+            "text": "<p>Per chi <strong>ama cucinare</strong>, per chi adora ricevere o per chi cerca oggetti che uniscano <strong>stile e praticità</strong>, KnIndustrie offre idee regalo perfette: pentole multifunzionali, teglie eleganti, accessori in vetro e acciaio, vassoi scultorei e utensili che trasformano ogni gesto in un’esperienza. <strong>Regali che stupiscono</strong> perché uniscono design, tecnologia e un’<strong>eleganza</strong> essenziale.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_gfxHib": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Collezioni KnIndustrie per il Natale: il catalogo completo da scoprire</strong>",
+            "text": "<p>Dalle linee iconiche come ABCT e Foodwear ai best seller come The Glass Pot, passando per collezioni dedicate alla tavola e al servizio:<strong> il catalogo KnIndustrie offre soluzioni per ogni stile e occasione. </strong>Perfette per un dono ricercato o per rinnovare la cucina con pezzi versatili e contemporanei.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_fGMJpc": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Accessori e oggetti KnIndustrie per un Natale di stile</strong>",
+            "text": "<p>Tra vetro borosilicato, acciaio satinato e lavorazioni di alta qualità, <strong>KnIndustrie</strong> propone oggetti capaci di elevare qualsiasi ambiente. Caraffe, contenitori, centrotavola, pentole trasparenti, taglieri e accessori <strong>professionali</strong>: ogni pezzo è pensato per portare un tocco di <strong>stile minimalista </strong>e <strong>sofisticato</strong> anche durante le feste.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
         "column_ExJ4ph": {
           "type": "column",
           "settings": {
-            "title": "",
+            "title": "Tavola di Natale KnIndustrie: idee per una mise en place contemporanea",
             "text": "<p>La<strong> tavola di Natale</strong> diventa un vero progetto di <strong>stile </strong>grazie a <strong>KnIndustrie</strong>: materiali iconici, superfici metalliche, vetri essenziali e un design pulito che crea un’atmosfera calda, moderna e perfettamente in linea con le festività. L<strong>’arte di apparecchiare </strong>si fonde con l’arte del ricevere.<br/></p>",
             "link_label": "",
             "link": ""
           }
         },
-        "column_KUHCxg": {
+        "column_Pjyd9t": {
           "type": "column",
           "settings": {
-            "title": "",
-            "text": "",
+            "title": "<strong>Mise en place natalizia KnIndustrie: piatti, bicchieri e accessori</strong>",
+            "text": "<p>Per la<strong> tavola delle feste</strong>, <strong>KnIndustrie </strong>propone piatti in ceramica o acciaio, sottopiatti scultorei, bicchieri essenziali e posate dal carattere deciso. Accessori come vassoi, taglieri e ciotole completano la mise en place con <strong>equilibrio e modernità</strong>, creando una scenografia <strong>raffinata e mai eccessiva</strong>.</p>",
             "link_label": "",
             "link": ""
           }
         }
       },
       "block_order": [
+        "column_Ej4CCk",
+        "column_pemYh3",
+        "column_gfxHib",
+        "column_fGMJpc",
         "column_ExJ4ph",
-        "column_KUHCxg"
+        "column_Pjyd9t"
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
-        "title": "Tavola di Natale KnIndustrie: idee per una mise en place contemporanea",
-        "heading_size": "h1",
+        "title": "",
+        "heading_size": "h2",
         "image_width": "full",
-        "image_ratio": "adapt",
+        "image_ratio": "square",
         "button_label": "",
         "button_link": "",
-        "columns_desktop": 1,
+        "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "padding_top": 24,
-        "padding_bottom": 0
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "dual_images_PgFJyJ": {
@@ -575,50 +462,6 @@
         "right_bottom_link": "shopify://collections/knindustrie-catalogo-prodotti-piatti",
         "right_bottom_text": "I Piatti",
         "margin_top": 32
-      }
-    },
-    "multicolumn_tim83c": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_Pjyd9t": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Mise en place natalizia KnIndustrie: piatti, bicchieri e accessori</strong>",
-            "text": "<p>Per la<strong> tavola delle feste</strong>, <strong>KnIndustrie </strong>propone piatti in ceramica o acciaio, sottopiatti scultorei, bicchieri essenziali e posate dal carattere deciso. Accessori come vassoi, taglieri e ciotole completano la mise en place con <strong>equilibrio e modernità</strong>, creando una scenografia <strong>raffinata e mai eccessiva</strong>.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_yQhiCE": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_Pjyd9t",
-        "column_yQhiCE"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 0
       }
     },
     "collection_list_iWB7qW": {
@@ -680,103 +523,23 @@
         "heading_size": "h1",
         "image_ratio": "portrait",
         "columns_desktop": 6,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
         "padding_bottom": 0
       }
-    },
-    "slideshow_HNxCmk": {
-      "type": "slideshow",
-      "blocks": {
-        "slide_MmcpKy": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/knIndustrie-Christmas_News_2025-natale.webp",
-            "image_overlay_opacity": 0,
-            "heading": "<strong>Collezione Groove</strong>",
-            "heading_size": "h2",
-            "subheading": "Ritmo inciso",
-            "button_label": "Scoprila ora!",
-            "link": "shopify://collections/groove-knindustrie",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        },
-        "slide_gw7i8P": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/knIndustrie-Christmas-News-natale2025.webp",
-            "image_overlay_opacity": 0,
-            "heading": "<strong>Lime Line</strong>",
-            "heading_size": "h2",
-            "subheading": "Geometrie in equilibrio",
-            "button_label": "Scopri tutta la Collezione",
-            "link": "shopify://collections/lime-line-knindustrie",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        },
-        "slide_HFBXrU": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/natale-knindustrie-2025.webp",
-            "image_overlay_opacity": 0,
-            "heading": "<strong>Bicchieri KnIndustrie</strong>",
-            "heading_size": "h2",
-            "subheading": "Luce in un sorso",
-            "button_label": "Scopri tutta la collezione!",
-            "link": "shopify://products/knindustrie-bicchiere-sparky-lara-caffi",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        }
-      },
-      "block_order": [
-        "slide_MmcpKy",
-        "slide_gw7i8P",
-        "slide_HFBXrU"
-      ],
-      "settings": {
-        "layout": "grid",
-        "slide_height": "small",
-        "slider_visual": "numbers",
-        "auto_rotate": true,
-        "change_slides_speed": 5,
-        "image_behavior": "none",
-        "show_text_below": true,
-        "accessibility_info": ""
-      }
     }
   },
   "order": [
     "banner",
-    "multicolumn_ReMqxa",
+    "collection_shortcuts",
     "product-grid",
-    "multicolumn_w3YReB",
-    "multicolumn_CzbkJY",
-    "multicolumn_6gAN6j",
-    "multicolumn_p4rTcB",
-    "multicolumn_jVdUi6",
-    "multicolumn_KqFwpn",
-    "multicolumn_xAgMMd",
+    "slideshow_HNxCmk",
+    "tiles_idee",
+    "guide_idee",
     "dual_images_PgFJyJ",
-    "multicolumn_tim83c",
-    "collection_list_iWB7qW",
-    "slideshow_HNxCmk"
+    "collection_list_iWB7qW"
   ]
 }
