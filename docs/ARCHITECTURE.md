@@ -569,7 +569,7 @@ sections for the bands. No metafields, no live-shop writes.
   (`multicolumn`, prose as text columns, then image columns; a text column that introduces image cards stays directly before
   them) and a collection-list band where the page has collection tiles. Then description, FAQ, closing banner, and a logo-yellow
   help band only where help copy already exists (idee-regalo-2). A campaign band (slideshow, image-banner, rich-text in
-  `scheme-1464a208-…`) sits above the chips only where the page already had season content. Merchant text is moved, never
+  `scheme-1464a208-…`) is the first band below the grid, only where the page already had season content. Merchant text is moved, never
   rewritten: a section's title becomes its column's title, `button_label_2` and further buttons become links in the column text.
 - **CSS scope:** phone swipe rows and the grid row gap are under `main[data-template='collection']`, never in `base.css`.
 - `currency_code_enabled` is off sitewide (cards show "€22,00"; the gift-card balance page too).
