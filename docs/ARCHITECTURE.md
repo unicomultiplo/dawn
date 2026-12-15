@@ -168,7 +168,7 @@ the merchant edits them in the theme editor, and metafield definitions can't be 
 - **Category PLPs** — `bicchieri-calici`, `piatti-da-tavola`, `piatti-frutta`, `piatti-brandani`, `posate`, `tumbler`, `tovaglie-tovagliette`, `turbo-moka`, `toilet-seletti`
 - **Seasonal / gifting** — `black-friday`, `san-valentino`, `regali-pasqua`, `idee-regalo-*`, `natale-*`, `regali-{50,100,150}`, `regali-per-{lei,lui,gli-sposi}`, `regalo-{compleanno,genitori}`, `offerte-e-promo`, …
 
-Every one starts with `main-collection-banner` (except the unused `offerte-e-promo`, §3 #21); `collection-description` ([D27](#d27--the-collection-kit)) is the last content band;
+Every one starts with `main-collection-banner` (except the unused `offerte-e-promo`, §3 #21, which has neither banner nor description); `collection-description` ([D27](#d27--the-collection-kit)) is the last content band;
 on gift and campaign pages only the FAQ, the closing banner and the help band follow it. Six templates keep the description off (no lead, no section): `natale-bitossi`, `natale-knindustrie`,
 `natale-seletti`, `cucina-e-tavola-promo`, `seletti-brand`, `turbo-moka`. The middle is merchandising. A new page is made by cloning a reference template (tumbler for Guida, regali-per-lei for Regalo).
 Plus 15 `page.*`, 8 `article.*`, 5 `blog.*`, 3 `product.*` suffixed templates.
