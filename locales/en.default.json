@@ -229,6 +229,8 @@
       "label": "Media gallery"
     },
     "facets": {
+      "load_more": "Show more products",
+      "loaded_count": "{{ loaded }} of {{ total }} products",
       "filter_and_operator_subtitle": "Match all",
       "apply": "Apply",
       "clear": "Clear",

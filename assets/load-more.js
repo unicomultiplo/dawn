@@ -1,0 +1,50 @@
+// The browser does not restore appended cards on Back (bfcache misses here), so the grid and
+// scroll position are kept in sessionStorage under the page URL and put back on back_forward.
+let loaded = false;
+
+const storageKey = () => `load-more:${location.pathname}${location.search}`;
+
+window.addEventListener('pagehide', () => {
+  if (!loaded) return;
+  try {
+    const grid = document.getElementById('product-grid');
+    sessionStorage.setItem(storageKey(), JSON.stringify({ html: grid.innerHTML, y: window.scrollY }));
+  } catch {}
+});
+
+class LoadMore extends HTMLElement {
+  connectedCallback() {
+    this.link = this.querySelector('a');
+    this.link?.addEventListener('click', (event) => {
+      event.preventDefault();
+      this.load();
+    });
+    if (!loaded && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') this.restore();
+  }
+
+  restore() {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey()) || 'null');
+    if (!saved) return;
+    loaded = true;
+    document.getElementById('product-grid').innerHTML = saved.html;
+    window.scrollTo(0, saved.y);
+  }
+
+  async load() {
+    const url = this.link.href;
+    this.link.setAttribute('aria-disabled', 'true');
+    try {
+      const response = await fetch(`${url}${url.includes('?') ? '&' : '?'}section_id=${this.dataset.section}`);
+      if (!response.ok) throw new Error(response.status);
+      const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+      document.getElementById('product-grid').append(...html.querySelectorAll('#product-grid > li'));
+      this.replaceWith(html.querySelector('load-more'));
+      history.replaceState(null, '', url);
+      loaded = true;
+    } catch {
+      window.location.href = url;
+    }
+  }
+}
+
+customElements.define('load-more', LoadMore);

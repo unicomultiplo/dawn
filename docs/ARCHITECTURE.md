@@ -564,6 +564,12 @@ sections for the bands. No metafields, no live-shop writes.
   same collection in place and replace any active filter. Repeated `filter.p.tag` values are **AND, not OR** on this shop, so a
   chip uses one tag (San Valentino is `Regali S. Valentino`). Check a chip's count above 0 on the collection it sits on.
 - **CSS scope:** phone swipe rows and the grid row gap are under `main[data-template='collection']`, never in `base.css`.
+- **Load more:** `main-collection-product-grid` renders a `<load-more>` block (count line, `.pill-bar`, "next page" link) under the
+  grid, with the numbered pagination in `<noscript>`. `assets/load-more.js` fetches the next page with `section_id`, appends its
+  `#product-grid > li`, swaps the block and `replaceState`s the URL. Back does not restore it (no bfcache), so the grid HTML and
+  scrollY go to `sessionStorage` on `pagehide` and return on `back_forward`.
+- **`sold_out_last`** (section setting, on for Guida, Regalo and Campagna templates): two passes over the page's products, available then sold out; it orders within each loaded page only.
+- **Phone shortcut row:** `collection-page.css` turns the slider section right before the grid (`.shopify-section:has(+ [id$='__product-grid']):has(.slider)`) into 44px image chips; Regalo's `collection-shortcuts` row and brand hubs have no slider there and keep their look.
 - `currency_code_enabled` is off sitewide (cards show "€22,00"; the gift-card balance page too).
 
 ---

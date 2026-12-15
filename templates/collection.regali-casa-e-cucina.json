@@ -74,7 +74,8 @@
       "type": "main-collection-product-grid",
       "custom_css": [],
       "settings": {
-        "products_per_page": 36,
+        "products_per_page": 24,
+        "sold_out_last": true,
         "columns_desktop": 4,
         "columns_mobile": "2",
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",

@@ -138,7 +138,8 @@
         "ul[data-id=\"template--23127397794057__product-grid\"] .card__badge .badge {--color-badge-background: var(--highlight-color-rgb); --alpha-badge-border: 0;}"
       ],
       "settings": {
-        "products_per_page": 36,
+        "products_per_page": 24,
+        "sold_out_last": true,
         "columns_desktop": 4,
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
         "image_ratio": "square",

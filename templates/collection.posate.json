@@ -69,7 +69,8 @@
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
-        "products_per_page": 36,
+        "products_per_page": 24,
+        "sold_out_last": true,
         "columns_desktop": 4,
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
         "image_ratio": "square",
@@ -86,43 +87,16 @@
         "padding_bottom": 36
       }
     },
-    "multicolumn_KWHCjy": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_Q3cHjM": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_Q3cHjM"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Come scegliere le posate da tavola per una mise en place curata",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
     "image_with_text_jXdDJq": {
       "type": "image-with-text",
       "blocks": {
+        "heading_KWHCjy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Come scegliere le posate da tavola per una mise en place curata",
+            "heading_size": "h2"
+          }
+        },
         "text_LBjDyp": {
           "type": "text",
           "settings": {
@@ -140,6 +114,7 @@
         }
       },
       "block_order": [
+        "heading_KWHCjy",
         "text_LBjDyp",
         "button_6yBPT7"
       ],
@@ -156,40 +131,6 @@
         "color_scheme": "",
         "image_behavior": "none",
         "mobile_content_alignment": "left",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "multicolumn_JNpC9x": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_RCVfWp": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_RCVfWp"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 1,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
         "padding_top": 0,
         "padding_bottom": 0
       }
@@ -628,14 +569,12 @@
     "banner",
     "collection_list_iHmWdB",
     "product-grid",
-    "multicolumn_KWHCjy",
     "image_with_text_jXdDJq",
-    "multicolumn_JNpC9x",
+    "17841042979f23b035",
     "multicolumn_FnyeXB",
-    "multicolumn_fteU4T",
     "image_with_text_gYmdLm",
     "multicolumn_wDLcLp",
-    "17841042979f23b035",
+    "multicolumn_fteU4T",
     "collection_description",
     "collapsible_content_dP6Ppz",
     "image_banner_hf7WRX"

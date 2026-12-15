@@ -4008,3 +4008,17 @@ h3,
     transition: none;
   }
 }
+
+.pill-bar {
+  height: 0.6rem;
+  border-radius: 100px;
+  background: rgba(var(--color-foreground), 0.1);
+  overflow: hidden;
+}
+
+.pill-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 100px;
+  background: rgb(var(--color-foreground));
+}

@@ -157,16 +157,38 @@
                 "
               >
                 {% assign skip_card_product_styles = false %}
+                {%- liquid
+                  assign passes = 1
+                  assign rendered = 0
+                  if section.settings.sold_out_last
+                    assign passes = 2
+                  endif
+                -%}
+                {%- for pass in (1..passes) -%}
                 {%- for product in collection.products -%}
+                  {%- liquid
+                    assign show = true
+                    if passes == 2
+                      assign show = product.available
+                      if pass == 2
+                        assign show = true
+                        if product.available
+                          assign show = false
+                        endif
+                      endif
+                    endif
+                  -%}
+                  {%- unless show -%}{%- continue -%}{%- endunless -%}
+                  {%- assign rendered = rendered | plus: 1 -%}
                   {% assign lazy_load = false %}
-                  {%- if forloop.index > 2 -%}
+                  {%- if rendered > 2 -%}
                     {%- assign lazy_load = true -%}
                   {%- endif -%}
                   <li
                     class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                     {% if settings.animations_reveal_on_scroll %}
                       data-cascade
-                      style="--animation-order: {{ forloop.index }};"
+                      style="--animation-order: {{ rendered }};"
                     {% endif %}
                   >
                     {% render 'card-product',
@@ -185,10 +207,32 @@
                   </li>
                   {%- assign skip_card_product_styles = true -%}
                 {%- endfor -%}
+                {%- endfor -%}
               </ul>
 
               {%- if paginate.pages > 1 -%}
-                {% render 'pagination', paginate: paginate, anchor: '' %}
+                {%- assign loaded = paginate.current_offset | plus: collection.products.size -%}
+                {%- assign loaded_text = 'products.facets.loaded_count' | t: loaded: loaded, total: paginate.items -%}
+                <script src="{{ 'load-more.js' | asset_url }}" defer="defer"></script>
+                <load-more class="load-more" data-section="{{ section.id }}">
+                  <p class="load-more__count">{{ loaded_text }}</p>
+                  <div
+                    class="pill-bar load-more__bar"
+                    role="progressbar"
+                    aria-label="{{ loaded_text | escape }}"
+                    aria-valuemin="0"
+                    aria-valuemax="{{ paginate.items }}"
+                    aria-valuenow="{{ loaded }}"
+                  >
+                    <span class="pill-bar__fill" style="width: {{ loaded | times: 100.0 | divided_by: paginate.items }}%"></span>
+                  </div>
+                  {%- if paginate.next -%}
+                    <a href="{{ paginate.next.url }}" class="button button--secondary load-more__button">
+                      {{- 'products.facets.load_more' | t -}}
+                    </a>
+                  {%- endif -%}
+                </load-more>
+                <noscript>{% render 'pagination', paginate: paginate, anchor: '' %}</noscript>
               {%- endif -%}
             </div>
           {%- endif -%}
@@ -212,8 +256,14 @@
       "min": 8,
       "max": 36,
       "step": 4,
-      "default": 16,
+      "default": 24,
       "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "sold_out_last",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.sold_out_last.label"
     },
     {
       "type": "range",
