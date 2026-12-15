@@ -57,8 +57,12 @@ npm run images -- backup <collection>     # save every original first. Safe.
 npm run images -- prepare <collection>    # upscale the next 25. Safe.
 npm run images -- review                  # phone page, before/after. Safe.
 npm run images -- publish [product]       # lists; writes only with --confirm
-npm run images -- restore <product>       # lists; writes only with --confirm
+npm run images -- restore <product|image>... # lists; writes only with --confirm
 ```
+
+`restore` takes product handles or single images, several per run. An image is the
+number its files in `originals/` and `out/` start with: restore one photo instead
+of the whole product when only that photo came out wrong.
 
 A normal run through a collection:
 
@@ -164,16 +168,15 @@ print(dict(collections.Counter(e['status'] for e in m.values())))"
 **Done:** `idee-regalo-natale` (833 images live), `bitossi-home` and `brandani`
 (1 086), `seletti` (1 444). Every published file was checked byte-exact.
 
-Deliberately still low-res: 30 unsupported files (transparent, GIF), one image left
-restored from the first end-to-end test, and 93 `rejected` where upscaling did
-damage (linens, rugs, cork, bag leather, the chameleon lamps).
+Deliberately still low-res: 30 unsupported files (transparent, GIF), 93 `rejected`
+where upscaling did damage (linens, rugs, cork, bag leather, the chameleon lamps),
+and 20 `restored`: one from the first end-to-end test, and 19 from the first two
+batches that the texture check marked and a look confirmed (throws, speckled
+glazes, sponges, matt plastic, one mesh). Every marked image of the earlier batches
+has now been looked at.
 
-The two earlier batches went live before the texture check existed: 125 of their
-images would be marked now, nobody has looked at most of them, and at least the
-Marinette Saint-Tropez and Hoff Chalet throws are damaged.
-
-**Prepared next:** `brabantia` and `knindustrie` are backed up and the first 25
-KnIndustrie images are `ready`. ~2 650 low-res images are left in the shop.
+**Prepared next:** `brabantia` and `knindustrie`, 1 352 images `ready`, 161 of them
+marked.
 
 **Unsettled:** whether Google counts plain upscaling as AI-generated and wants the
-IPTC tag. It now applies to 3 363 live images.
+IPTC tag. It now applies to 3 344 live images.
