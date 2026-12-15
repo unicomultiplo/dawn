@@ -581,7 +581,9 @@
         "column_4TknP7",
         "column_eDMtPP"
       ],
-      "custom_css": [],
+      "custom_css": [
+        "a.multicolumn-card {color: inherit; text-decoration: none;}"
+      ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",

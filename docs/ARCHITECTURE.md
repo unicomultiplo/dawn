@@ -169,7 +169,7 @@ the merchant edits them in the theme editor, and metafield definitions can't be 
 - **Seasonal / gifting** — `black-friday`, `san-valentino`, `regali-pasqua`, `idee-regalo-*`, `natale-*`, `regali-{50,100,150}`, `regali-per-{lei,lui,gli-sposi}`, `regalo-{compleanno,genitori}`, `offerte-e-promo`, …
 
 Every one starts with `main-collection-banner`; `collection-description` ([D27](#d27--the-collection-kit)) is the last content band;
-after it come only the FAQ, the closing banner and the help band. Six templates keep the description off (no lead, no section): `natale-bitossi`, `natale-knindustrie`,
+on gift and campaign pages only the FAQ, the closing banner and the help band follow it. Six templates keep the description off (no lead, no section): `natale-bitossi`, `natale-knindustrie`,
 `natale-seletti`, `cucina-e-tavola-promo`, `seletti-brand`, `turbo-moka`. The middle is merchandising. A new page is made by cloning a reference template (tumbler for Guida, regali-per-lei for Regalo).
 Plus 15 `page.*`, 8 `article.*`, 5 `blog.*`, 3 `product.*` suffixed templates.
 
@@ -563,18 +563,17 @@ sections for the bands. No metafields, no live-shop writes.
 - **Chips are plain links** to `collection.url` + a filter query (`filter.v.price.lte=50`, `filter.p.tag=…`): they filter the
   same collection in place and replace any active filter. Repeated `filter.p.tag` values are **AND, not OR** on this shop, so a
   chip uses one tag (San Valentino is `Regali S. Valentino`). Check a chip's count above 0 on the collection it sits on.
-  Budget, occasion and vendor chips filter in place; a chip keeps its `link` setting only where it went to another collection and
-  has no filter equivalent on this page decided in the epic: Gift Card, the brand hubs (Seletti, KnIndustrie, Bitossi Home,
-  Brabantia), and a brand's lines and categories on the three Natale-by-brand pages. A chip also keeps the destination its old link
-  had when that destination has no filter equivalent on the page, including seasonal collections (regali-casa-e-cucina's three
-  Natale-by-brand chips, promo-gennaio's "Luci e addobbi di Natale").
+  Budget, occasion and vendor chips filter in place; a chip keeps its old destination in `link` when that destination has no
+  filter equivalent on the page (Gift Card, the brand hubs, a brand's lines on the Natale-by-brand pages, seasonal collections).
 - **Regalo and Campagna bands:** the layout rules are in [DESIGN.md "Collection pages"](../DESIGN.md#collection-pages). Section types: tile and guide bands are
   `multicolumn`, the collection-list band is `collection-list`, the campaign band is one or more consecutive sections
   (slideshow, image-banner, rich-text) in `scheme-1464a208-…`, the help band is `multirow` in `scheme-0b9374bb-…`. Bands alternate
   `scheme-2` (linen) and `scheme-1` (paper). Merchant text is moved, never rewritten: a section's title becomes its column's title,
   `button_label_2` and further buttons become links in the column text. A merged band's `custom_css` keeps a rule only if every
-  source section had it (Shopify scopes it per section, so a rule from one source would restyle the others' links); the exception
-  is a rule whose selectors only match blocks that came from one source (`.link`, `.animate-arrow` on idee-regalo-natale).
+  source section had it (Shopify scopes it per section, so a rule from one source would restyle the others' links). Exceptions:
+  rules for column links carried from one source apply to every column link in that band (`.link`, `.animate-arrow` on
+  idee-regalo-natale), and guide bands holding whole-card links get `a.multicolumn-card {color: inherit; text-decoration: none;}`
+  so those cards stay ink as on their black-link sources.
 - **CSS scope:** phone swipe rows and the grid row gap are under `main[data-template='collection']`, never in `base.css`.
 - `currency_code_enabled` is off sitewide (cards show "€22,00"; the gift-card balance page too).
 
