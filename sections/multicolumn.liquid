@@ -75,12 +75,30 @@
               style="--animation-order: {{ forloop.index }};"
             {% endif %}
           > 
-            <a 
-              {% if block.settings.link != blank and block.settings.link_label == blank %}
+            {%- liquid
+              assign card_tag = 'div'
+              assign card_name = ''
+              if block.settings.link != blank and block.settings.link_label == blank
+                assign card_tag = 'a'
+                if block.settings.title == blank and block.settings.text == blank and block.settings.image.alt == blank
+                  assign link_path = block.settings.link | split: '?' | first
+                  assign link_handle = link_path | split: '/' | last
+                  if link_path contains '/products/'
+                    assign card_name = all_products[link_handle].title
+                  elsif link_path contains '/collections/'
+                    assign card_name = collections[link_handle].title | split: ' | ' | first
+                  endif
+                endif
+              endif
+            -%}
+            <{{ card_tag }}
+              {% if card_tag == 'a' %}
                 href="{{ block.settings.link }}"
-              {% else %}
-                role="none"
-              {% endif %} class="multicolumn-card content-container"
+              {% endif %}
+              {% if card_name != blank %}
+                aria-label="{{ card_name | escape }}"
+              {% endif %}
+              class="multicolumn-card content-container"
             >
               {%- if block.settings.image != blank -%}
                 {% if section.settings.image_ratio == 'adapt' or section.settings.image_ratio == 'circle' %}
@@ -147,7 +165,7 @@
                   </a>
                 {%- endif -%}
               </div>
-            </a>
+            </{{ card_tag }}>
           </li>
         {%- endfor -%}
       </ul>

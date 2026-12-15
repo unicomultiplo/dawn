@@ -262,16 +262,16 @@ The **disclosures** feature is a bespoke addition spanning
 
 ### D10 — Whole multicolumn card is clickable
 
-`sections/multicolumn.liquid` changed `.multicolumn-card` from `<div>` to `<a>`.
-Three coupled edits make it work:
+A card in `sections/multicolumn.liquid` has exactly one link, never one inside another
+(browsers silently unnest those, which left the photos unclickable):
 
-1. `role="none"` on the non-linked variant;
-2. `assets/base.css` → `a:not([href]):not([role="none"]) { cursor: not-allowed }`;
-3. `assets/section-multicolumn.css` → `.multicolumn-card { display: block }`.
+- **Link, no label:** the card itself is the `<a>`. If it holds only a photo without alt text,
+  its `aria-label` is the linked product's or collection's title.
+- **Link and label:** the card is a `<div>` and the label's link covers it with `::after`.
+- **No link:** a plain `<div>`.
 
-Multicolumn is the most-used section on the site (**368 instances**), so this is
-load-bearing — but the inner content still contains an `<a>` for `link_label`,
-producing **nested anchors**, which is invalid HTML that browsers silently unnest.
+Multicolumn is the most-used section on the site (over 370 instances), so check a few pages
+after touching it.
 
 ### D11 — Don't reformat vendored Dawn files
 
@@ -566,7 +566,6 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 
 6. **Trailing commas in two `{% schema %}` blocks** — `sections/collapsible-content.liquid` and `sections/dual-images.liquid` both fail `JSON.parse`. Shopify tolerates it today; it is invalid JSON.
 7. **Hyphenated Liquid identifiers** — `block.settings.custom-liquid`, `product.metafields.custom.banner-spedizione-in-gg`. Resolves today, one strict-mode change from being parsed as subtraction.
-8. **Nested `<a>`** in `multicolumn.liquid` (see [D10](#d10--whole-multicolumn-card-is-clickable)).
 9. **`-N%` badge covers only some sale-badge render paths** (see [D4](#d4--percentage-discount-badges-instead-of-the-word-sale)).
 
 **Design system**

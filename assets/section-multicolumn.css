@@ -164,12 +164,8 @@
   padding-top: 2.5rem;
 }
 
-.background-none .slider .multicolumn-card__info {
-  padding-left: 0.5rem;
-}
-
-.background-none .slider .multicolumn-card__image-wrapper + .multicolumn-card__info {
-  padding-left: 1.5rem;
+.background-none .multicolumn-card__image-wrapper + .multicolumn-card__info:has(> .link:first-child) {
+  padding-top: 0;
 }
 
 .background-none .multicolumn-list:not(.slider) .center .multicolumn-card__info {
@@ -188,12 +184,6 @@
 }
 
 @media screen and (min-width: 750px) {
-  .background-none .multicolumn-card__image-wrapper {
-    margin-left: 1.5rem;
-    margin-right: 1.5rem;
-  }
-
-  .background-none .multicolumn-list .multicolumn-card__info,
   .background-none .multicolumn-list:not(.slider) .center .multicolumn-card__info {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
@@ -214,6 +204,23 @@
 
 .multicolumn.background-none .multicolumn-card {
   border-radius: 0;
+}
+
+.multicolumn.background-none .multicolumn-card > .multicolumn-card__image-wrapper {
+  border-radius: var(--media-radius);
+  overflow: hidden;
+}
+
+/* The label's link covers the whole card, photo included; links inside the text stay above it. */
+.multicolumn-card__info > .link[href]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.multicolumn-card__info .rte a {
+  position: relative;
+  z-index: 1;
 }
 
 .multicolumn-card__info .link {
