@@ -4,7 +4,10 @@
 {%- endcomment -%}
 {%- assign variant = product.selected_or_first_available_variant -%}
 {%- assign proxy_image = variant.featured_image | default: product.featured_image -%}
-<product-buy-proxy class="buy-proxy buy-proxy--{{ mode }}" data-mode="{{ mode }}" inert>
+<product-buy-proxy class="buy-proxy buy-proxy--{{ mode }}" data-mode="{{ mode }}"
+  {% if mode == 'bar' %}data-price="{{ variant.price }}" data-zero-price="{{ 0 | money | escape }}"{% endif %}
+  inert
+>
   {%- if mode == 'box' and proxy_image -%}
     <img
       class="buy-proxy__image"
@@ -17,7 +20,7 @@
   {%- endif -%}
   {%- if mode == 'bar' -%}
     <a class="buy-proxy__info" href="#ProductOptions-{{ section.id }}">
-      <span class="visually-hidden">{{ 'products.product.change_selection' | t }}</span>
+      <span class="visually-hidden" data-quantity-text="{{ 'products.product.change_quantity' | t | escape }}">{{ 'products.product.change_selection' | t }}</span>
       <div class="buy-proxy__price" aria-hidden="true"></div>
       <div class="buy-proxy__variant">
         {%- unless product.variants.size == 1 -%}{{ variant.options | join: ' / ' }}{%- endunless -%}
@@ -30,10 +33,12 @@
     {{- 'um-icon-truck.svg' | inline_asset_content -}}
     <span></span>
   </div>
+  {%- if mode == 'bar' %}<span class="visually-hidden" role="status"></span>{% endif %}
   <button
     type="button"
     class="buy-proxy__button button button--primary"
     data-quantity-label="{{ 'products.product.add_quantity_to_cart' | t | escape }}"
+    data-view-cart-label="{{ 'sections.cart.view_cart' | t | escape }}"
     {% unless variant.available %}disabled{% endunless %}
   >
     <span>{% if variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>

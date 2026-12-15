@@ -2108,9 +2108,15 @@ textarea {
   pointer-events: none;
 }
 
-.quantity__button:not(.disabled):hover,
 .quantity__button:focus-visible {
   background-color: rgba(var(--color-foreground), 0.06);
+}
+
+/* Touch screens keep :hover after a tap. */
+@media (hover: hover) {
+  .quantity__button:not(.disabled):hover {
+    background-color: rgba(var(--color-foreground), 0.06);
+  }
 }
 
 .quantity__button:not(.disabled):active {

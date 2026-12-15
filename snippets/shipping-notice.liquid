@@ -24,7 +24,8 @@
     endfor
   else
     assign variant = line.variant | default: product.selected_or_first_available_variant
-    assign quantity = line.quantity | default: 1
+    assign from_quantity = variant.inventory_quantity | at_least: 0 | plus: 1
+    assign quantity = line.quantity | default: from_quantity
     if variant.available and variant.inventory_quantity < quantity
       assign days = variant.product.metafields.custom.banner-spedizione-in-gg
     endif
@@ -50,7 +51,11 @@
       <span>{{ title }}</span>
     </p>
   {%- else -%}
-    <div class="shipping-notice">
+    <div
+      class="shipping-notice"
+      data-from-quantity="{{ from_quantity }}"
+      {% if from_quantity > variant.quantity_rule.min %}hidden{% endif %}
+    >
       {{- 'um-icon-truck.svg' | inline_asset_content -}}
       <div>
         <p class="shipping-notice__title">{{ title }}</p>

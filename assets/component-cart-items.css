@@ -683,7 +683,23 @@ cart-remove-button .icon-remove {
   }
 
   .cart-item .quantity__button {
+    position: relative;
     width: 3.2rem;
+  }
+
+  /* 44px hit area on the 32px button: 8px over the number field, 4px outward. */
+  .cart-item .quantity__button::after {
+    content: '';
+    position: absolute;
+    inset: -0.4rem;
+  }
+
+  .cart-item .quantity__button[name='minus']::after {
+    right: -0.8rem;
+  }
+
+  .cart-item .quantity__button[name='plus']::after {
+    left: -0.8rem;
   }
 }
 
@@ -694,6 +710,14 @@ cart-remove-button .icon-remove {
 
   .cart-item .quantity__button {
     width: 3.6rem;
+  }
+
+  .cart-item .quantity__button[name='minus']::after {
+    right: -0.4rem;
+  }
+
+  .cart-item .quantity__button[name='plus']::after {
+    left: -0.4rem;
   }
 }
 

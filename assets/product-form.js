@@ -22,6 +22,8 @@ if (!customElements.get('product-form')) {
         if (this.submitButton.getAttribute('aria-disabled') === 'true') return;
 
         this.handleErrorMessage();
+        // iOS does not blur a field on a tap: blur it so its change corrects the value before it is read.
+        if (document.activeElement?.name === 'quantity') document.activeElement.blur();
 
         this.submitButton.setAttribute('aria-disabled', true);
         this.submitButton.classList.add('loading');
@@ -45,6 +47,7 @@ if (!customElements.get('product-form')) {
         const variantId = formData.get('id');
         const quantity = parseInt(formData.get('quantity')) || 1;
         const linesUpdateDeferred = this.createCartLinesUpdateEvent(variantId, quantity);
+        let added = false;
 
         fetch(`${routes.cart_add_url}`, config)
           .then((response) => response.json())
@@ -59,6 +62,8 @@ if (!customElements.get('product-form')) {
               this.handleErrorMessage(response.description);
               this.dispatchCartErrorEvent(response.description || response.message, 'INVALID');
               linesUpdateDeferred?.reject(new Error(response.description || response.message));
+              // A 422 for too many units can still add some; recipient-form errors (an object) add nothing.
+              if (this.cart && typeof response.errors !== 'object') this.refreshAfterPartialAdd();
 
               const soldOutMessage = this.submitButton.querySelector('.sold-out-message');
               if (!soldOutMessage) return;
@@ -74,6 +79,7 @@ if (!customElements.get('product-form')) {
             }
 
             this.resolveCartLinesUpdate(linesUpdateDeferred);
+            added = true;
 
             const startMarker = CartPerformance.createStartingMarker('add:wait-for-subscribers');
             if (!this.error)
@@ -107,17 +113,34 @@ if (!customElements.get('product-form')) {
           })
           .catch((e) => {
             console.error(e);
+            if (!added) {
+              publish(PUB_SUB_EVENTS.cartError, { source: 'product-form-error' });
+              this.handleErrorMessage(window.cartStrings.error);
+            }
             this.dispatchCartErrorEvent(e.message || 'Network error', 'SERVICE_UNAVAILABLE');
             linesUpdateDeferred?.reject(e);
           })
           .finally(() => {
             this.submitButton.classList.remove('loading');
-            if (this.cart && this.cart.classList.contains('is-empty')) this.cart.classList.remove('is-empty');
+            if (added && this.cart?.classList.contains('is-empty')) this.cart.classList.remove('is-empty');
             if (!this.error) this.submitButton.removeAttribute('aria-disabled');
             this.querySelector('.loading__spinner').classList.add('hidden');
 
             CartPerformance.measureFromEvent("add:user-action", evt);
           });
+      }
+
+      // Not source 'product-form': recipient-form.js would reset the gift-card form. The drawer stays closed: the error must stay in view.
+      refreshAfterPartialAdd() {
+        fetch(`${routes.cart_url}?sections=cart-drawer,cart-icon-bubble`)
+          .then((response) => response.json())
+          .then((sections) => {
+            const drawer = new DOMParser().parseFromString(sections['cart-drawer'], 'text/html').querySelector('cart-drawer');
+            this.cart.classList.toggle('is-empty', drawer.classList.contains('is-empty'));
+            this.cart.renderContents({ sections }, false);
+            publish(PUB_SUB_EVENTS.cartUpdate, { source: 'product-form-error' });
+          })
+          .catch((e) => console.error(e));
       }
 
       handleErrorMessage(errorMessage = false) {

@@ -320,6 +320,7 @@
                                   <input
                                     class="quantity__input"
                                     type="number"
+                                    inputmode="numeric"
                                     data-quantity-variant-id="{{ item.variant.id }}"
                                     data-quantity-line-key="{{ item.key }}"
                                     name="updates[]"
@@ -328,8 +329,9 @@
                                     data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
                                     min="0"
                                     data-min="{{ item.variant.quantity_rule.min }}"
-                                    {% if item.variant.quantity_rule.max != null %}
-                                      max="{{ item.variant.quantity_rule.max }}"
+                                    {%- capture max_quantity -%}{%- render 'quantity-max', variant: item.variant -%}{%- endcapture -%}
+                                    {% if max_quantity != blank %}
+                                      max="{{ max_quantity }}"
                                     {% endif %}
                                     step="{{ item.variant.quantity_rule.increment }}"
                                     {% # theme-check-enable %}

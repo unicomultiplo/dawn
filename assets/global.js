@@ -220,6 +220,14 @@ class QuantityInput extends HTMLElement {
     this.input = this.querySelector('input');
     this.changeEvent = new Event('change', { bubbles: true });
     this.input.addEventListener('change', this.onInputChange.bind(this));
+    // Without this typing 3 makes 13. On click, not focus: WebKit places the cursor after focus and drops the selection.
+    this.input.addEventListener('click', () => this.input.select());
+    // Enter only confirms the number: in the cart it would submit the form, and its submit button is the checkout.
+    this.input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      this.input.blur();
+    });
     this.querySelectorAll('button').forEach((button) =>
       button.addEventListener('click', this.onButtonClick.bind(this)),
     );
@@ -229,7 +237,13 @@ class QuantityInput extends HTMLElement {
 
   connectedCallback() {
     this.validateQtyRules();
-    this.quantityUpdateUnsubscriber = subscribe(PUB_SUB_EVENTS.quantityUpdate, this.validateQtyRules.bind(this));
+    // Not in a cart row: its text also holds server errors, which a product page refresh must not clear.
+    const resetLimit = () => !this.closest('.cart-item') && this.showLimit(false);
+    resetLimit();
+    this.quantityUpdateUnsubscriber = subscribe(PUB_SUB_EVENTS.quantityUpdate, () => {
+      resetLimit();
+      this.validateQtyRules();
+    });
   }
 
   disconnectedCallback() {
@@ -238,12 +252,40 @@ class QuantityInput extends HTMLElement {
     }
   }
 
+  // Runs on the input itself, so it fixes the value before the bubbling listeners (product-info, buy proxy, cart) read it.
   onInputChange(event) {
+    const min = parseInt(this.input.min) || 0;
+    const max = parseInt(this.input.max);
+    let value = parseFloat(this.input.value);
+    let limited = false;
+    if (!(value >= 0)) {
+      value = this.lastValid ?? min;
+    } else {
+      value = Math.max(Math.round(value), min);
+      if (value > max) {
+        value = max;
+        limited = true;
+      }
+    }
+    this.input.value = value;
+    this.showLimit(limited);
     this.validateQtyRules();
+  }
+
+  // Product page: the line under the stepper. Cart row: its error text. Without `on` the product page shows what holds at rest.
+  showLimit(on) {
+    const note = this.closest('.product-form__quantity, .cart-item')?.querySelector('.quantity__limit, .cart-item__error-text');
+    if (!note) return;
+    const { max, dataset } = this.input;
+    const full = dataset.max - dataset.cartQuantity <= 0;
+    const rest = full ? note.dataset.full : max === '1' ? note.dataset.last : '';
+    note.textContent = on && !full ? window.cartStrings.limit.replace('[quantity]', max) : (rest ?? '');
   }
 
   onButtonClick(event) {
     event.preventDefault();
+    // iOS keeps the field focused on a tap: blur it so a typed value is corrected before it is stepped.
+    if (document.activeElement === this.input) this.input.blur();
     const previousValue = this.input.value;
 
     if (event.target.name === 'plus') {
@@ -257,6 +299,9 @@ class QuantityInput extends HTMLElement {
     }
 
     if (previousValue !== this.input.value) this.input.dispatchEvent(this.changeEvent);
+    this.showLimit(
+      event.target.name === 'plus' && previousValue === this.input.value && parseInt(this.input.value) >= parseInt(this.input.max)
+    );
 
     if (this.input.dataset.min === previousValue && event.target.name === 'minus') {
       this.input.value = parseInt(this.input.min);
@@ -265,15 +310,16 @@ class QuantityInput extends HTMLElement {
 
   validateQtyRules() {
     const value = parseInt(this.input.value);
+    if (value >= 0) this.lastValid = value;
+    const setDisabled = (button, disabled) => {
+      button.classList.toggle('disabled', disabled);
+      button.setAttribute('aria-disabled', disabled);
+    };
     if (this.input.min) {
-      const buttonMinus = this.querySelector(".quantity__button[name='minus']");
-      buttonMinus.classList.toggle('disabled', parseInt(value) <= parseInt(this.input.min));
+      setDisabled(this.querySelector(".quantity__button[name='minus']"), value <= parseInt(this.input.min));
     }
-    if (this.input.max) {
-      const max = parseInt(this.input.max);
-      const buttonPlus = this.querySelector(".quantity__button[name='plus']");
-      buttonPlus.classList.toggle('disabled', value >= max);
-    }
+    // Also runs without a max: a variant change can remove it, and + must come back.
+    setDisabled(this.querySelector(".quantity__button[name='plus']"), Boolean(this.input.max) && value >= parseInt(this.input.max));
   }
 }
 

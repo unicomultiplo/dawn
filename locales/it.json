@@ -156,7 +156,12 @@
         "note": "Visualizza regole sulla quantità",
         "min_of": "Min {{ quantity }}",
         "max_of": "Max {{ quantity }}",
-        "in_cart_aria_label": "Quantità ({{ quantity }} nel carrello)"
+        "in_cart_aria_label": "Quantità ({{ quantity }} nel carrello)",
+        "sets_label": "Numero di set",
+        "sets_in_cart_aria_label": "Numero di set ({{ quantity }} nel carrello)",
+        "limit_reached": "Massimo disponibile: {{ quantity }}",
+        "limit_last": "Ultimo disponibile",
+        "limit_in_cart": "Hai già nel carrello tutta la disponibilità"
       },
       "price": {
         "from_price_html": "Da {{ price }}",
@@ -167,6 +172,7 @@
       "share": "Condividi questo prodotto",
       "show_all_options": "Mostra tutte ({{ count }})",
       "change_selection": "Cambia scelta",
+      "change_quantity": "Cambia quantità",
       "sold_out": "Esaurito",
       "similar_products": "Scopri prodotti simili",
       "unavailable": "Non disponibile",
