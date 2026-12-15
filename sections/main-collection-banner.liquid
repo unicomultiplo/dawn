@@ -1,12 +1,12 @@
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+{{ 'collection-page.css' | asset_url | stylesheet_tag }}
 {%- if section.settings.show_collection_description -%}
-  {{ 'collection-page.css' | asset_url | stylesheet_tag }}
   {%- liquid
     assign lead = ''
     assign parts = collection.description | split: '<p'
     for part in parts offset: 1
-      assign text = part | split: '</p>' | first | prepend: '<p' | strip_html | replace: '&nbsp;', ' ' | strip
+      assign text = part | split: '</p>' | first | prepend: '<p' | strip_html | replace: '&nbsp;', ' ' | replace: ' ', ' ' | strip
       if text != blank
         assign lead = text
         break

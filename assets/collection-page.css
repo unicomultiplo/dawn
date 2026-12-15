@@ -16,7 +16,6 @@
   font-weight: 500;
   color: rgb(var(--color-foreground));
   text-decoration: none;
-  cursor: pointer;
 }
 
 .collection-hero__more::after,
@@ -38,7 +37,6 @@
 .collection-shortcuts__trust {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem 2.4rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -49,6 +47,7 @@
 }
 
 .collection-shortcuts__trust {
+  gap: 0.8rem 2.4rem;
   margin-top: 1.6rem;
   font-size: 1.4rem;
 }
@@ -72,13 +71,34 @@
   max-width: 68ch;
 }
 
-.collection-description__more:not([open]) .collection-description__less,
-.collection-description__more[open] .collection-description__all {
+.collection-description__toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+}
+
+.collection-description__toggle[hidden] {
   display: none;
 }
 
-.collection-description__more[open] > summary {
-  margin: 1.6rem 0;
+.collection-description__body.is-collapsed {
+  position: relative;
+  max-height: var(--collapsed-height);
+  overflow: hidden;
+}
+
+.collection-description__body.is-collapsed::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 4rem;
+  background: linear-gradient(to top, rgb(var(--color-background)), transparent);
+}
+
+.collection-description__toggle[aria-expanded='true'] .collection-description__all,
+.collection-description__toggle[aria-expanded='false'] .collection-description__less {
+  display: none;
 }
 
 /* The facets bar already has its own top padding. */
