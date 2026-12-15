@@ -148,8 +148,8 @@ to `~/.agent-browser/`, ~184 MB, once per machine). Diagnose with
 npm run browser -- <command>
 ```
 
-This is `agent-browser` pinned to this checkout's session name (`uem` in main), so cookies and the
-accepted cookie consent persist across calls — and across separate shell
+This is `agent-browser` pinned to this checkout's own browser (`--session`) and saved state (`--session-name`),
+both `uem` in main, so parallel checkouts never share a tab, and cookies and the accepted cookie consent persist across calls — and across separate shell
 invocations. The browser stays alive between commands via a daemon.
 
 ```sh
@@ -166,9 +166,6 @@ npm run browser -- hover '.button'          # then screenshot to see the hover s
 npm run browser -- eval "document.querySelectorAll('.card').length"
 npm run browser -- close
 ```
-
-`npm run browser` passes `--session-name`, which only keeps cookies apart; agents running in parallel share one
-browser and steal each other's tab. Give each its own with `node_modules/.bin/agent-browser --session <name> …`.
 
 `set device` does not turn on `(pointer: coarse)`. Take the URL from `agent-browser --session <name> get cdp-url`, attach to the page
 over that websocket and send `Emulation.setTouchEmulationEnabled {enabled: true, maxTouchPoints: 1}`; it lasts only while that
