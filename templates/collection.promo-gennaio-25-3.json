@@ -187,6 +187,14 @@
         "stack_images_on_mobile": false,
         "show_text_below": false
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
@@ -194,6 +202,7 @@
     "multicolumn_xKWDGN",
     "separator_GmcVx9",
     "product-grid",
-    "image_banner_ibfFpa"
+    "image_banner_ibfFpa",
+    "collection_description"
   ]
 }

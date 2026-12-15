@@ -1,0 +1,105 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: calc({{ section.settings.padding_top }}px * 0.75);
+    padding-bottom: calc({{ section.settings.padding_bottom }}px * 0.75);
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- if collection.description != blank -%}
+  <div id="collection-description" class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width section-{{ section.id }}-padding">
+      <div class="collection-description__column">
+        <div class="collection-description__body rte" id="collection-description-body">
+          {{- collection.description | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' -}}
+        </div>
+        <button
+          type="button"
+          class="text-toggle"
+          data-more="{{ 'sections.collection_description.read_more' | t }}"
+          data-less="{{ 'sections.collection_description.show_less' | t }}"
+          aria-expanded="false"
+          aria-controls="collection-description-body"
+          hidden
+        >
+          <span>{{ 'sections.collection_description.read_more' | t }}</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const body = document.currentScript.parentElement.querySelector('.collection-description__body');
+      const button = body.nextElementSibling;
+      const first = [...body.querySelectorAll('p')].find((p) => p.textContent.trim());
+      // Hide whole elements after the first text paragraph: no pixel limit to get wrong while images load.
+      const rest = [];
+      for (let el = first; el && el !== body; el = el.parentElement) {
+        for (let s = el.nextElementSibling; s; s = s.nextElementSibling) rest.push(s);
+      }
+      const toggle = (open) => {
+        rest.forEach((el) => el.classList.toggle('hidden', !open));
+        button.setAttribute('aria-expanded', open);
+        button.firstElementChild.textContent = button.dataset[open ? 'less' : 'more'];
+      };
+      if (rest.length) {
+        button.hidden = false;
+        toggle(false);
+        button.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') !== 'true'));
+      }
+      document.addEventListener('click', (e) => e.target.closest('a[href="#collection-description"]') && toggle(true));
+      if (location.hash === '#collection-description') toggle(true);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection description",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection description"
+    }
+  ]
+}
+{% endschema %}

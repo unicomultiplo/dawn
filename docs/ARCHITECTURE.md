@@ -159,20 +159,21 @@ Dawn only re-renders a fixed set of section IDs on variant change, so
 `sku-${section}` and `qty-disclaimer-${section}`. **A third dynamic block needs
 another explicit call here** — this is not generic.
 
-### D6 — Merchandising is one template per collection
+### D6 — Collection pages are one template per collection on a small kit
 
-41 hand-built `templates/collection.<suffix>.json` files rather than a generic PLP
-driven by metafields. Three families:
+44 hand-built `templates/collection.<suffix>.json` files (used by 328 collections), not a generic PLP driven by metafields:
+the merchant edits them in the theme editor, and metafield definitions can't be created from here. Three families:
 
 - **Brand PLPs** — `SELETTI`, `seletti-brand`, `brandani`, `brandani-brand`, `knindustrie`, `knindustrie-brand`, `bitossi-home-sc`, `plp-brand-bitossi`, `brabantia`
 - **Category PLPs** — `bicchieri-calici`, `piatti-da-tavola`, `piatti-frutta`, `piatti-brandani`, `posate`, `tumbler`, `tovaglie-tovagliette`, `turbo-moka`, `toilet-seletti`
 - **Seasonal / gifting** — `black-friday`, `san-valentino`, `regali-pasqua`, `idee-regalo-*`, `natale-*`, `regali-{50,100,150}`, `regali-per-{lei,lui,gli-sposi}`, `regalo-{compleanno,genitori}`, `offerte-e-promo`, …
 
+Every one starts with `main-collection-banner`; `collection-description` ([D27](#d27--the-collection-kit)) comes before the FAQ,
+or last where there is none. Six templates keep the description off (no lead, no section): `natale-bitossi`, `natale-knindustrie`,
+`natale-seletti`, `cucina-e-tavola-promo`, `seletti-brand`, `turbo-moka`. The middle is merchandising. A new page is made by cloning a reference template (tumbler for Guida, regali-per-lei for Regalo).
 Plus 15 `page.*`, 8 `article.*`, 5 `blog.*`, 3 `product.*` suffixed templates.
-Stock Dawn ships 20 templates; this theme has 85 + 7 customer templates.
 
-**Why it matters to you:** editing `sections/main-collection-product-grid.liquid`
-changes all 41. Editing one merchandised page means editing its JSON template.
+**Why it matters to you:** editing `sections/main-collection-product-grid.liquid` changes all of them.
 
 ### D7 — Flat visual language
 
@@ -548,6 +549,23 @@ Three tools connect products, each for one job. Don't use one for another's, and
   found no evidence that it sells more than the cards, it needs new code, and GLO allows a product in only one bundle.
   Reopen it if the shop's order reports show a pair regularly selling together, or if a pair gets a set price.
 
+### D27 — The collection kit
+
+`sections/collection-shortcuts.liquid`, `sections/collection-description.liquid` and `assets/collection-page.css`, plus Dawn's
+sections for the bands. No metafields, no live-shop writes.
+
+- **Lead:** `main-collection-banner` derives it from `collection.description`: the first sentence of the first `<p>` that has
+  text, else of the whole stripped description; plain text, clamped to 2 lines on phones and 3 above. `show_collection_description`
+  turns it off. The banner also loads `collection-page.css`, so every collection template whose banner is enabled gets it.
+- **Description:** rendered whole below the grid in a 68ch column. An inline script hides every element after the first text
+  paragraph (class `hidden`, not a pixel limit: images have no size until they load) behind one "Leggi di più" button; no JS or
+  nothing to hide shows it all. The banner link and `#collection-description` open it. The description's `<h1>` renders as `<h2>`.
+- **Chips are plain links** to `collection.url` + a filter query (`filter.v.price.lte=50`, `filter.p.tag=…`): they filter the
+  same collection in place and replace any active filter. Repeated `filter.p.tag` values are **AND, not OR** on this shop, so a
+  chip uses one tag (San Valentino is `Regali S. Valentino`). Check a chip's count above 0 on the collection it sits on.
+- **CSS scope:** phone swipe rows and the grid row gap are under `main[data-template='collection']`, never in `base.css`.
+- `currency_code_enabled` is off sitewide (cards show "€22,00"; the gift-card balance page too).
+
 ---
 
 ## 3. Known drift & cleanup backlog
@@ -583,15 +601,15 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 
 **Untranslated / hard-coded**
 
-14. Italian strings outside the locale system: `"Leggi di più..."` (`main-collection-banner.liquid`), `"Spedito dopo il"` (`main-product.liquid`).
+14. Italian string outside the locale system: `"Spedito dopo il"` (`main-product.liquid`).
 15. `€8,00` COD fee inside a translation string ([D8](#d8--italian-first-selectors-off)).
-16. `main-collection-banner.liquid`'s expandable description hard-codes a `#ffffff` gradient (ignores the section colour scheme), measures height at parse time rather than `DOMContentLoaded` (so it can run before webfonts settle), and leaves an empty `.collection-hero__description__expand button {}` rule plus a `display: flex` immediately overridden by `display: none`.
 
 **Merge friction**
 
 17. 34 format-only divergences ([D11](#d11-dont-reformat-vendored-dawn-files)).
 18. All 30 Dawn buyer locales + 21 schema locales retained for a single-language store.
 20. Dead after D25, left for Dawn syncs: the `--pill` and `--swatch` rules and `.label-unavailable` in `component-product-variant-picker.css`, and the locale key `variant_sold_out_or_unavailable`.
+21. Collection data drift: `idee-regalo-per-comunione-e-cresima` points at template suffix `regalo-comunione-cresima`, which has no file (it renders the default); `collection.offerte-e-promo.json` has no collection; 30 collection templates hard-code `https://www.unicoemultiplo.com/collections/...` in custom-liquid.
 
 **Historical curiosity:** `templates/robots.txt.liquid` blocks `/catalogsearch/` — a **Magento** URL pattern, left over from a pre-Shopify migration.
 

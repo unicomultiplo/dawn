@@ -11,9 +11,7 @@
   "sections": {
     "banner": {
       "type": "main-collection-banner",
-      "custom_css": [
-        "a {color: #598db2;}"
-      ],
+      "custom_css": [],
       "settings": {
         "show_collection_description": true,
         "show_collection_image": false,
@@ -291,6 +289,17 @@
         "padding_top": 0,
         "padding_bottom": 36
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "custom_css": [
+        "a {color: #598db2;}"
+      ]
     }
   },
   "order": [
@@ -299,6 +308,7 @@
     "product-grid",
     "multicolumn_9jBEBY",
     "collection_list_AiEWgM",
-    "collection_list_NV6KWF"
+    "collection_list_NV6KWF",
+    "collection_description"
   ]
 }

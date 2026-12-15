@@ -9,78 +9,6 @@
  */
 {
   "sections": {
-    "custom_liquid_janaYD": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<section class=\"page-width\">\n<div class=\"animate--slide-in scroll-trigger isolate\">\n<h2 class=\"h1\">{{ collection.title }}</h2>\n</div>\n{% if collection.handle == 'idee-regalo-regali-per-lei' %}\n  <div class=\"collection-intro-lei\">\n    <p class=\"collection-intro-lei__lead\">\n      Scopri idee regalo per lei originali, utili e di design,\n      selezionate per sorprendere con stile in ogni occasione.\n    </p>\n\n    <h5 class=\"collection-intro-lei__trust\" aria-label=\"Servizi disponibili\">\n      <span>✔️ Confezione regalo disponibile. </span> </br>\n      <span>✔️ Spedizione gratuita da 79€.</span></br>\n      <span>✔️ Ritiro gratuito in negozio.</span></br>✔️\n      <a href=\"https://wa.me/390733810100\">Assistenza WhatsApp</a>\n    </h5> \n   </div>\n  </div>\n{% endif %}\n</section>",
-        "color_scheme": "scheme-1",
-        "padding_top": 20,
-        "padding_bottom": 0
-      }
-    },
-    "collection_list_jLGpVy": {
-      "type": "collection-list",
-      "blocks": {
-        "featured_collection_MngBwR": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-economiche"
-          }
-        },
-        "featured_collection_T8YPkC": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-regali-sotto-100-euro"
-          }
-        },
-        "featured_collection_D3PPPy": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-regali-sotto-150-euro"
-          }
-        },
-        "featured_collection_3gx3x6": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-san-valentino"
-          }
-        },
-        "featured_collection_NCXTyL": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-compleanno"
-          }
-        },
-        "featured_collection_BmGXdd": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-per-casa-e-cucina"
-          }
-        }
-      },
-      "block_order": [
-        "featured_collection_MngBwR",
-        "featured_collection_T8YPkC",
-        "featured_collection_D3PPPy",
-        "featured_collection_3gx3x6",
-        "featured_collection_NCXTyL",
-        "featured_collection_BmGXdd"
-      ],
-      "name": "t:sections.collection-list.presets.name",
-      "settings": {
-        "title": "Filtra per budget o occasione e trova il regalo più adatto per lei.",
-        "heading_size": "h2",
-        "image_ratio": "square",
-        "columns_desktop": 6,
-        "color_scheme": "scheme-1",
-        "show_view_all": false,
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
@@ -97,52 +25,8 @@
         "enable_filtering": true,
         "filter_type": "drawer",
         "enable_sorting": true,
-        "padding_top": 36,
+        "padding_top": 0,
         "padding_bottom": 36
-      }
-    },
-    "multicolumn_RwLTfX": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_9HVjUW": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Regali per lei scelti senza stress</strong>",
-            "text": "<p>Su Unico & Multiplo trovi <strong>idee regalo per donna originali</strong>, utili e di design. Non ti resta che scegliere il pensiero più adatto.<br/><br/>🎁<em> Confezione regalo disponibile<br/>🚚 Spedizione gratuita da 79€<br/>🏪 Ritiro gratuito </em><a href=\"https://g.page/r/CYBkzXkdeUbGEBA\" title=\"Unico & Multiplo \"><em>in negozio</em></a><em><br/>💬 Consulenza via </em><a href=\"https://wa.me/390733810100\" title=\"WhatsApp\"><em>WhatsApp</em></a><em> per aiutarti a trovare il regalo ideale</em></p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_EVNygw": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_9HVjUW",
-        "column_EVNygw"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 1,
-        "column_alignment": "center",
-        "background_style": "none",
-        "color_scheme": "scheme-0b9374bb-6756-47c5-916e-c23251cf8828",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 20,
-        "padding_bottom": 0
       }
     },
     "banner": {
@@ -883,14 +767,116 @@
         "mobile_content_alignment": "center",
         "show_text_below": true
       }
+    },
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 50€",
+            "query": "filter.v.price.lte=50"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 100€",
+            "query": "filter.v.price.lte=100"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 150€",
+            "query": "filter.v.price.lte=150"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Compleanno",
+            "query": "filter.p.tag=Compleanno+Idee+Regalo"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "San Valentino",
+            "query": "filter.p.tag=Regali+S.+Valentino"
+          }
+        },
+        "chip_6": {
+          "type": "chip",
+          "settings": {
+            "label": "Casa e cucina",
+            "query": "filter.p.tag=Idee+Regalo+Casa+e+Cucina"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
+      ],
+      "settings": {
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
+      }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "multicolumn_RwLTfX": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_9HVjUW": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Regali per lei scelti senza stress</strong>",
+            "text": "<p>Su Unico & Multiplo trovi <strong>idee regalo per donna originali</strong>, utili e di design. Non ti resta che scegliere il pensiero più adatto.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_9HVjUW"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 1,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "scheme-0b9374bb-6756-47c5-916e-c23251cf8828",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
-    "custom_liquid_janaYD",
-    "collection_list_jLGpVy",
+    "banner",
+    "collection_shortcuts",
     "product-grid",
     "multicolumn_RwLTfX",
-    "banner",
     "multicolumn_nEp8EE",
     "image_with_text_bkAqWb",
     "image_with_text_KGfyjb",
@@ -901,6 +887,7 @@
     "multicolumn_AYtpXd",
     "multicolumn_hMt3Yz",
     "multicolumn_DYHtJg",
+    "collection_description",
     "collapsible_content_GXUjYW",
     "image_banner_Y4zkTQ"
   ]

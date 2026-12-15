@@ -13,7 +13,7 @@
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "custom_liquid": "<section class=\"page-width\">\n<div class=\"animate--slide-in scroll-trigger isolate\">\n<h2 class=\"h1\">{{ collection.title }}</h2>\n</div>\n    <p class=\"collection-intro_natale__lead\">\n     <strong>Le idee regalo di Natale </strong>di Unico & Multiplo raccolgono oggetti per casa, cucina, tavola e lifestyle scelti per chi cerca <strong>regali originali, utili e di design.</strong>\n    </p>\n\n    <h5 class=\"collection-intro-lei__trust\" aria-label=\"Servizi disponibili\">\n      <span>✔️ Confezione regalo disponibile. </span>\n      <span>✔️ Spedizione gratuita da 79€.</span>\n      ✔️<a href=\"https://g.page/r/CYBkzXkdeUbGEBA\"> Ritiro gratuito in negozio.</a></span>✔️\n      <a href=\"https://wa.me/390733810100\">Assistenza WhatsApp</a>\n    </h5> \n   </div>\n  </div>\n</section>",
+        "custom_liquid": "<section class=\"page-width\">\n<div class=\"animate--slide-in scroll-trigger isolate\">\n\n</div>\n    <p class=\"collection-intro_natale__lead\">\n     <strong>Le idee regalo di Natale </strong>di Unico & Multiplo raccolgono oggetti per casa, cucina, tavola e lifestyle scelti per chi cerca <strong>regali originali, utili e di design.</strong>\n    </p>\n\n    <h5 class=\"collection-intro-lei__trust\" aria-label=\"Servizi disponibili\">\n      <span>✔️ Confezione regalo disponibile. </span>\n      <span>✔️ Spedizione gratuita da 79€.</span>\n      ✔️<a href=\"https://g.page/r/CYBkzXkdeUbGEBA\"> Ritiro gratuito in negozio.</a></span>✔️\n      <a href=\"https://wa.me/390733810100\">Assistenza WhatsApp</a>\n    </h5> \n   </div>\n  </div>\n</section>",
         "color_scheme": "scheme-2e5c87f5-32a3-471b-8a2f-9099229130c1",
         "padding_top": 0,
         "padding_bottom": 0
@@ -142,9 +142,7 @@
     },
     "banner": {
       "type": "main-collection-banner",
-      "custom_css": [
-        "a {color: #598db2;}"
-      ],
+      "custom_css": [],
       "settings": {
         "show_collection_description": true,
         "show_collection_image": false,
@@ -780,14 +778,25 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "custom_css": [
+        "a {color: #598db2;}"
+      ]
     }
   },
   "order": [
+    "banner",
     "custom_liquid_BQHgjD",
     "custom_liquid_YVhqVc",
     "collection_list_EKQ7V8",
     "product-grid",
-    "banner",
     "multicolumn_jEaAiD",
     "multicolumn_ijxfDd",
     "multicolumn_D3LPdN",
@@ -799,6 +808,7 @@
     "multicolumn_ekRxfr",
     "multicolumn_KpgrDw",
     "multirow_c3DGJh",
+    "collection_description",
     "collapsible_content_zNHMDW"
   ]
 }

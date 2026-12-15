@@ -1,0 +1,101 @@
+.collection-hero__lead {
+  max-width: 60ch;
+  margin: -1rem 0 0;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.7);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Keeps the 44px target without adding height above the grid. */
+.collection-hero__more {
+  display: flex;
+  width: fit-content;
+  margin-block: -0.6rem -1rem;
+  text-decoration: none;
+}
+
+.collection-shortcuts__chips,
+.collection-shortcuts__trust {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collection-shortcuts__chips {
+  gap: 0.8rem;
+}
+
+.collection-shortcuts__trust {
+  gap: 0.8rem 2.4rem;
+  margin-top: 1.6rem;
+  font-size: 1.4rem;
+}
+
+.collection-shortcuts__trust li,
+.collection-shortcuts__trust a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.collection-shortcuts__trust svg {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.collection-description__column {
+  max-width: 68ch;
+}
+
+/* The facets bar already has its own top padding. */
+.shopify-section:has(.collection-shortcuts) + .shopify-section {
+  margin-top: 0;
+}
+
+main[data-template='collection'] .product-grid {
+  row-gap: 4rem;
+}
+
+@media screen and (max-width: 749px) {
+  .collection-hero__lead {
+    -webkit-line-clamp: 2;
+  }
+
+  /* One scrolling line each, so the grid starts above 500px. */
+  .collection-shortcuts__chips,
+  .collection-shortcuts__trust {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    /* overflow clips the focus ring otherwise. */
+    padding-block: 0.4rem;
+  }
+
+  .collection-shortcuts__trust {
+    margin-top: 1.2rem;
+  }
+
+  main[data-template='collection'] .product-grid {
+    row-gap: 2.4rem;
+  }
+
+  /* Swipe rows: 2.3 tiles with the third peeking, no counter or arrows. */
+  main[data-template='collection'] .slider.grid--peek .grid__item {
+    width: calc((100% - 1.5rem) / 2.3 - var(--grid-mobile-horizontal-spacing));
+    min-width: 0;
+  }
+
+  main[data-template='collection'] slider-component .slider-buttons {
+    display: none;
+  }
+}
