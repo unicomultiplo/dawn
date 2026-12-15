@@ -426,7 +426,7 @@ checkout, else the worktree's directory name.
 `npm run images` (`scripts/images.mjs`) raises low-resolution product photos with Real-ESRGAN running on this
 machine: no upload to a third party, no licence cost. `backup <collection>` saves every low-res original before
 anything is processed, `prepare <collection>` upscales the next 25, `review` serves a phone page of before/after
-on the Tailscale address, `publish [product]` replaces the bytes in the shop, `restore <product>` puts the
+on the Tailscale address, `publish [product]` replaces the bytes in the shop, `restore <product|image>...` puts the
 original back. `backup` and `prepare` cover **every** image of every ACTIVE product, main images sorted first.
 How to actually run it: [`docs/IMAGES.md`](IMAGES.md).
 

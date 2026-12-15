@@ -5,7 +5,7 @@
 //   npm run images -- prepare idee-regalo-natale   # next 25: back up + upscale
 //   npm run images -- review                       # phone page, before/after
 //   npm run images -- publish [product] [--confirm]  # lists, then writes
-//   npm run images -- restore <product> [--confirm]
+//   npm run images -- restore <product|image>... [--confirm]
 //
 // `publish` and `restore` without --confirm only list what they would change.
 // Ask the user before every --confirm run: those write to the live shop.
@@ -561,10 +561,13 @@ async function publish(handle, confirm) {
   });
 }
 
-async function restore(handle, confirm) {
+async function restore(targets, confirm) {
   const m = loadManifest();
-  const todo = Object.entries(m).filter(([, e]) => e.status === 'published' && e.products.includes(handle));
-  if (!todo.length) return console.log(`nothing published for "${handle}"`);
+  // A target is a product handle, or one image: the number its backup file names start with.
+  const todo = Object.entries(m).filter(
+    ([id, e]) => e.status === 'published' && targets.some((t) => e.products.includes(t) || shortId(id) === t),
+  );
+  if (!todo.length) return console.log(`nothing published for ${targets.join(', ')}`);
   for (const [, e] of todo) console.log(`  ${e.filename}  used by: ${e.products.join(', ')}`);
   if (!confirm) return console.log(`\n${todo.length} image(s) would go back to the original. Re-run with --confirm to write them.`);
 
@@ -585,14 +588,14 @@ async function restore(handle, confirm) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2);
   const confirm = args.includes('--confirm');
-  const [cmd, arg] = args.filter((a) => !a.startsWith('--'));
+  const [cmd, arg, ...more] = args.filter((a) => !a.startsWith('--'));
   try {
     if (cmd === 'backup' && arg) await backup(arg);
     else if (cmd === 'prepare' && arg) await prepare(arg);
     else if (cmd === 'review') review();
     else if (cmd === 'publish') await publish(arg, confirm);
-    else if (cmd === 'restore' && arg) await restore(arg, confirm);
-    else die('usage: npm run images -- backup <collection> | prepare <collection> | review | publish [product] [--confirm] | restore <product> [--confirm]');
+    else if (cmd === 'restore' && arg) await restore([arg, ...more], confirm);
+    else die('usage: npm run images -- backup <collection> | prepare <collection> | review | publish [product] [--confirm] | restore <product|image>... [--confirm]');
   } catch (err) {
     die(err.message);
   }
