@@ -84,9 +84,7 @@
     },
     "banner": {
       "type": "main-collection-banner",
-      "custom_css": [
-        "h1 {display: none;}"
-      ],
+      "custom_css": [],
       "settings": {
         "show_collection_description": true,
         "show_collection_image": false,

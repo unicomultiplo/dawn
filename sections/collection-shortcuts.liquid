@@ -1,4 +1,3 @@
-{{ 'collection-page.css' | asset_url | stylesheet_tag }}
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: calc({{ section.settings.padding_top }}px * 0.75);
@@ -43,6 +42,9 @@
   "name": "Collection shortcuts",
   "tag": "section",
   "class": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
   "settings": [
     {
       "type": "checkbox",

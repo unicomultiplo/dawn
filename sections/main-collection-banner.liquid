@@ -12,6 +12,9 @@
         break
       endif
     endfor
+    if lead == blank
+      assign lead = collection.description | strip_html | replace: '&nbsp;', ' ' | replace: ' ', ' ' | strip
+    endif
     if lead contains '. '
       assign lead = lead | split: '. ' | first | append: '.'
     endif
