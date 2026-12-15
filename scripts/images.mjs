@@ -29,6 +29,11 @@ const BATCH = 25;
 const LOW_RES = 1000; // a main image narrower than this is worth upscaling
 const WIDTH = 1500; // target width after upscaling
 const BLUR = 12; // px: below this frequency the original's colour wins
+// Above either share, prepare marks the image for a look. A mark is not a
+// rejection: most marked images are fine, and faint linen weave and pot mesh
+// score zero, so fabric and mesh still need a look either way.
+const TEXTURE_LOST = 0.04;
+const TEXTURE_INVENTED = 0.015;
 
 // Pinned downloads. Both SHA-256 are published by the release; the model's own
 // hash is the one measured from Upscayl's `upscayl-standard-4x.bin`.
@@ -244,6 +249,47 @@ async function restoreColour(upBuf, refBuf, width, height) {
   return sharp(out, { raw: { width, height, channels: 3 } });
 }
 
+const PATCH = 32;
+
+/**
+ * Share of 32px patches where the upscale lost the original's fine texture, or
+ * drew a different one. Linen, cork, rug pile and mesh fail this way; colour and
+ * shape checks can't see it.
+ */
+async function textureScore(reference, output) {
+  const { width, height } = await sharp(reference).metadata();
+  const grey = (src, blur) => {
+    const img = sharp(src).resize(width, height, { fit: 'fill' }).greyscale();
+    return (blur ? img.blur(1.5) : img).raw().toBuffer();
+  };
+  const [o, oLow, u, uLow] = await Promise.all([grey(reference), grey(reference, true), grey(output), grey(output, true)]);
+  let lost = 0;
+  let invented = 0;
+  let n = 0;
+  for (let y = 0; y + PATCH <= height; y += PATCH) {
+    for (let x = 0; x + PATCH <= width; x += PATCH) {
+      let eo = 0;
+      let eu = 0;
+      let both = 0;
+      for (let j = 0; j < PATCH; j++) {
+        for (let i = 0; i < PATCH; i++) {
+          const k = (y + j) * width + x + i;
+          const a = o[k] - oLow[k];
+          const b = u[k] - uLow[k];
+          eo += a * a;
+          eu += b * b;
+          both += a * b;
+        }
+      }
+      const area = PATCH * PATCH;
+      n++;
+      if (eo > 4 * area && eu < eo * 0.35) lost++;
+      else if (eo > 9 * area && eu > 9 * area && both / Math.sqrt(eo * eu) < 0.6) invented++;
+    }
+  }
+  return { lost: lost / (n || 1), invented: invented / (n || 1) };
+}
+
 const SKIP = new Set(['gif', 'avif', 'heif']);
 
 /** Upright sRGB PNG for the upscaler, which is also the colour reference. */
@@ -299,15 +345,20 @@ async function backupOne(media, m) {
   return orig;
 }
 
+const Q_SOURCES = `query($ids:[ID!]!){nodes(ids:$ids){... on MediaImage{originalSource{url}}}}`;
+
 async function backup(handle) {
   const m = loadManifest();
   mkdirSync(join(BACKUP, 'originals'), { recursive: true });
   const todo = (await lowResMedia(handle, m)).filter((x) => !m[x.id]?.originalSha);
-  if (!todo.length) return console.log('every low-res main image in this collection is already backed up');
-  for (const [i, media] of todo.entries()) {
-    await backupOne(media, m);
+  if (!todo.length) return console.log('every low-res image in this collection is already backed up');
+  // originalSource URLs are signed for 5 minutes: fetch fresh ones per chunk.
+  for (let i = 0; i < todo.length; i += 50) {
+    const chunk = todo.slice(i, i + 50);
+    const { nodes } = await gql(Q_SOURCES, { ids: chunk.map((x) => x.id) });
+    await mapLimit(chunk, 8, (media, k) => backupOne({ ...media, originalSource: nodes[k].originalSource }, m));
     saveManifest(m);
-    if ((i + 1) % 10 === 0 || i === todo.length - 1) console.log(`  ${i + 1}/${todo.length}`);
+    console.log(`  ${i + chunk.length}/${todo.length}`);
   }
   pushBackups();
   console.log(`\n${todo.length} originals backed up and pushed to the private repo`);
@@ -355,9 +406,11 @@ async function prepare(handle) {
       const e = m[j.id];
       const { buffer, width } = await finish(join(outDir, j.name), join(inDir, j.name), j.format);
       writeFileSync(outputPath(j.id, e), buffer);
-      m[j.id] = { ...e, status: 'ready', outputSha: sha256(buffer), preparedAt: new Date().toISOString() };
+      const t = await textureScore(join(inDir, j.name), buffer);
+      const check = t.lost > TEXTURE_LOST || t.invented > TEXTURE_INVENTED;
+      m[j.id] = { ...e, status: 'ready', outputSha: sha256(buffer), preparedAt: new Date().toISOString(), check };
       saveManifest(m);
-      console.log(`${++done}/${jobs.length} ${e.filename}  ${j.from}px → ${width}px`);
+      console.log(`${++done}/${jobs.length} ${e.filename}  ${j.from}px → ${width}px${check ? '  ← look at this one' : ''}`);
     });
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -390,7 +443,7 @@ document.addEventListener('click', async (e) => {
 </script>`;
 
 function reviewRow(id, e) {
-  return `<section data-id="${shortId(id)}" data-status="${e.status}"><h2>${e.filename}</h2>
+  return `<section data-id="${shortId(id)}" data-status="${e.status}"><h2>${e.check ? '⚠ DA CONTROLLARE · ' : ''}${e.filename}</h2>
 <figure><figcaption>PRIMA</figcaption><img loading=lazy src="/img/${shortId(id)}/before"></figure>
 <figure><figcaption>DOPO</figcaption><img loading=lazy src="/img/${shortId(id)}/after"></figure>
 <div class=btns><button class=ok data-d=approved>Approva</button><button class=no data-d=rejected>Scarta</button></div>
@@ -419,7 +472,9 @@ function review() {
       res.writeHead(204).end();
       return;
     }
-    const pending = Object.entries(m).filter(([, e]) => e.status === 'ready');
+    const pending = Object.entries(m)
+      .filter(([, e]) => e.status === 'ready')
+      .sort(([, a], [, b]) => Number(Boolean(b.check)) - Number(Boolean(a.check)));
     const decided = Object.entries(m).filter(([, e]) => e.status === 'approved' || e.status === 'rejected');
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     res.end(PAGE([...pending, ...decided].map(([id2, e]) => reviewRow(id2, e)).join(''), pending.length));
@@ -489,6 +544,8 @@ async function publish(handle, confirm) {
   );
   if (!todo.length) return console.log('nothing prepared to publish');
   for (const [id, e] of todo) console.log(`  ${e.products.join(', ')}  ${e.filename}`);
+  const marked = todo.filter(([, e]) => e.check && e.status === 'ready').length;
+  if (marked) console.log(`\n${marked} of these are marked for a look and nobody has approved them: open \`review\` first.`);
   if (!confirm) return console.log(`\n${todo.length} image(s) would be replaced. Re-run with --confirm to write them.`);
 
   pushBackups();
@@ -541,4 +598,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
 }
 
-export { ensureTools, normalise, finish, loadManifest, saveManifest, originalPath, outputPath, sha256, gql, fetchBytes, mapLimit };
+export { textureScore, ensureTools, normalise, finish, loadManifest, saveManifest, originalPath, outputPath, sha256, gql, fetchBytes, mapLimit };

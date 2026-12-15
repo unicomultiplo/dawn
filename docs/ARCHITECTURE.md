@@ -457,6 +457,9 @@ How to actually run it: [`docs/IMAGES.md`](IMAGES.md).
   one object per dot; find the session by its own `store` field. It is an *online* token and expires.
 - **The upscaler reloads its 33 MB model on every invocation**, so give it a directory, not one file: ~1.3s per
   image instead of ~2.7s, byte-identical output.
+- **`prepare` marks likely texture damage; it never rejects.** It compares 32px patches of the original and the
+  upscale and marks the image when fine texture was lost or replaced. On the 3 456 images judged so far it marked
+  56 of the 93 rejected and 6% of the fine ones, so a human still decides, and fabric and mesh get a look either way.
 
 ### D22 — Product spec fields are filled from the descriptions
 
