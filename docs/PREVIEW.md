@@ -174,6 +174,13 @@ browser and steal each other's tab. Give each its own with `node_modules/.bin/ag
 over that websocket and send `Emulation.setTouchEmulationEnabled {enabled: true, maxTouchPoints: 1}`; it lasts only while that
 connection stays open, so run the checks (`Runtime.evaluate`) on the same connection.
 
+Safari's engine (iPhone bugs: a tap that loses the click, selection on focus) runs with Playwright's WebKit in podman, since it
+has no Fedora build: `podman run --rm --network host --ipc=host -v <dir>:/work:Z -w /work mcr.microsoft.com/playwright:v<same
+version as your playwright> node <script>`. Put a small proxy in front of `npm run dev` that strips `Secure` (and `Domain`,
+`SameSite=None`) from `Set-Cookie`: WebKit drops the shop's `Secure` cart cookie on plain `http://127.0.0.1`, so every cart call
+starts an empty cart. A cross-origin redirect error for Shopify's `origin_trials` script then shows in the console; it is the proxy,
+not the theme. It still cannot prove iPhone keyboard behaviour: try that on a phone.
+
 `impeccable detect <url>` times out against `npm run dev` (the page never goes network-idle). Scan a running
 Chrome instead: launch it with `--remote-debugging-port=<p>`, open the page, then
 `.claude/skills/impeccable/scripts/impeccable detect --json --cdp <p> --target <url part>`.

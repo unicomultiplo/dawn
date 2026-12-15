@@ -15,8 +15,6 @@ class ProductBuyProxy extends HTMLElement {
         else location.href = routes.cart_url;
         return;
       }
-      // iOS does not blur a field on a tap: blur it so its change corrects the value before the form is sent.
-      if (document.activeElement === this.field) this.field.blur();
       // The main button is disabled while a variant loads; syncButton() sends this tap on once it is ready.
       this.tapWaiting = Boolean(this.main?.disabled);
       if (this.tapWaiting) this.setLoading(true);
@@ -167,12 +165,15 @@ class ProductBuyProxy extends HTMLElement {
   syncLabel() {
     if (!this.main) return;
     const quantity = this.quantity;
-    this.button.firstElementChild.textContent =
+    const label =
       !this.button.disabled && this.full
         ? this.button.dataset.viewCartLabel
         : !this.button.disabled && quantity > 1
           ? this.button.dataset.quantityLabel.replace('{{ quantity }}', quantity)
           : this.main.querySelector('span')?.textContent.trim();
+    // Leaving the field runs this mid-tap, and WebKit drops a click whose target text was rewritten.
+    const text = this.button.firstElementChild;
+    if (text.textContent !== label) text.textContent = label;
   }
 
   setLoading(loading) {

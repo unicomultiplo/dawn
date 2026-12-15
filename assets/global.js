@@ -220,8 +220,8 @@ class QuantityInput extends HTMLElement {
     this.input = this.querySelector('input');
     this.changeEvent = new Event('change', { bubbles: true });
     this.input.addEventListener('change', this.onInputChange.bind(this));
-    // Without this a tap puts the cursor after the number, and typing 3 makes 13.
-    this.input.addEventListener('focus', () => this.input.select());
+    // Without this typing 3 makes 13. On click, not focus: WebKit places the cursor after focus and drops the selection.
+    this.input.addEventListener('click', () => this.input.select());
     // Enter only confirms the number: in the cart it would submit the form, and its submit button is the checkout.
     this.input.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter') return;
@@ -237,9 +237,11 @@ class QuantityInput extends HTMLElement {
 
   connectedCallback() {
     this.validateQtyRules();
-    this.showLimit(false);
+    // Not in a cart row: its text also holds server errors, which a product page refresh must not clear.
+    const resetLimit = () => !this.closest('.cart-item') && this.showLimit(false);
+    resetLimit();
     this.quantityUpdateUnsubscriber = subscribe(PUB_SUB_EVENTS.quantityUpdate, () => {
-      this.showLimit(false);
+      resetLimit();
       this.validateQtyRules();
     });
   }
@@ -273,8 +275,7 @@ class QuantityInput extends HTMLElement {
   // Product page: the line under the stepper. Cart row: its error text. Without `on` the product page shows what holds at rest.
   showLimit(on) {
     const note = this.closest('.product-form__quantity, .cart-item')?.querySelector('.quantity__limit, .cart-item__error-text');
-    // A cart row's text also holds server errors: only a re-render of the row clears it.
-    if (!note || (!on && note.matches('.cart-item__error-text'))) return;
+    if (!note) return;
     const { max, dataset } = this.input;
     const full = dataset.max - dataset.cartQuantity <= 0;
     const rest = full ? note.dataset.full : max === '1' ? note.dataset.last : '';
@@ -283,6 +284,8 @@ class QuantityInput extends HTMLElement {
 
   onButtonClick(event) {
     event.preventDefault();
+    // iOS keeps the field focused on a tap: blur it so a typed value is corrected before it is stepped.
+    if (document.activeElement === this.input) this.input.blur();
     const previousValue = this.input.value;
 
     if (event.target.name === 'plus') {

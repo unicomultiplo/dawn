@@ -22,6 +22,8 @@ if (!customElements.get('product-form')) {
         if (this.submitButton.getAttribute('aria-disabled') === 'true') return;
 
         this.handleErrorMessage();
+        // iOS does not blur a field on a tap: blur it so its change corrects the value before it is read.
+        if (document.activeElement?.name === 'quantity') document.activeElement.blur();
 
         this.submitButton.setAttribute('aria-disabled', true);
         this.submitButton.classList.add('loading');
@@ -111,6 +113,10 @@ if (!customElements.get('product-form')) {
           })
           .catch((e) => {
             console.error(e);
+            if (!added) {
+              publish(PUB_SUB_EVENTS.cartError, { source: 'product-form-error' });
+              this.handleErrorMessage(window.cartStrings.error);
+            }
             this.dispatchCartErrorEvent(e.message || 'Network error', 'SERVICE_UNAVAILABLE');
             linesUpdateDeferred?.reject(e);
           })
@@ -124,18 +130,15 @@ if (!customElements.get('product-form')) {
           });
       }
 
-      // Not source 'product-form': recipient-form.js would reset the gift-card form. No drawer opening: the error must stay in view.
+      // Not source 'product-form': recipient-form.js would reset the gift-card form. The drawer stays closed: the error must stay in view.
       refreshAfterPartialAdd() {
-        Promise.all([
-          fetch(`${routes.cart_url}.js`).then((response) => response.json()),
-          fetch(`${routes.cart_url}?section_id=cart-icon-bubble`).then((response) => response.text()),
-        ])
-          .then(([cartData, html]) => {
-            const bubble = document.getElementById('cart-icon-bubble');
-            const source = new DOMParser().parseFromString(html, 'text/html').querySelector('.shopify-section');
-            if (bubble && source) bubble.innerHTML = source.innerHTML;
-            this.cart?.classList.toggle('is-empty', cartData.item_count === 0);
-            publish(PUB_SUB_EVENTS.cartUpdate, { source: 'product-form-error', cartData });
+        fetch(`${routes.cart_url}?sections=cart-drawer,cart-icon-bubble`)
+          .then((response) => response.json())
+          .then((sections) => {
+            const drawer = new DOMParser().parseFromString(sections['cart-drawer'], 'text/html').querySelector('cart-drawer');
+            this.cart.classList.toggle('is-empty', drawer.classList.contains('is-empty'));
+            this.cart.renderContents({ sections }, false);
+            publish(PUB_SUB_EVENTS.cartUpdate, { source: 'product-form-error' });
           })
           .catch((e) => console.error(e));
       }

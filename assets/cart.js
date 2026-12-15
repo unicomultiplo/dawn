@@ -18,11 +18,13 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     this.lineItemStatusElement =
       document.getElementById('shopping-cart-line-item-status') || document.getElementById('CartDrawer-LineItemStatus');
 
-    const debouncedOnChange = debounce((event) => {
-      this.onChange(event);
-    }, ON_CHANGE_DEBOUNCE_TIMER);
-
-    this.addEventListener('change', debouncedOnChange.bind(this));
+    // One timer per line: a shared one drops the first of two quick changes on different lines.
+    const timers = new Map();
+    this.addEventListener('change', (event) => {
+      const key = event.target.dataset.quantityLineKey;
+      clearTimeout(timers.get(key));
+      timers.set(key, setTimeout(() => this.onChange(event), ON_CHANGE_DEBOUNCE_TIMER));
+    });
   }
 
   cartUpdateUnsubscriber = undefined;
@@ -62,6 +64,10 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     if (this.cartUpdateUnsubscriber) {
       this.cartUpdateUnsubscriber();
     }
+  }
+
+  static lineIndex(key) {
+    return document.querySelector(`.quantity__input[data-quantity-line-key="${key}"]`)?.dataset.index;
   }
 
   resetQuantityInput(id) {
@@ -109,6 +115,13 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
   onChange(event) {
     // Corrected back to what the line already holds: nothing to send, and a re-render would erase the limit message.
     if (event.target.matches('.quantity__input') && event.target.value === event.target.getAttribute('value')) return;
+    // Another change may have re-rendered the rows since: take the line's current number, or stop if it is gone.
+    const key = event.target.dataset.quantityLineKey;
+    if (key) {
+      const index = CartItems.lineIndex(key);
+      if (!index) return;
+      event.target.dataset.index = index;
+    }
     this.validateQuantity(event);
   }
 
@@ -176,7 +189,9 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     this.enableLoading(line);
 
     const action = quantity === 0 ? 'remove' : 'update';
-    const quantityInput = this.querySelector(`#Quantity-${line}`) || this.querySelector(`#Drawer-quantity-${line}`);
+    const quantityInput = event.target.matches?.('.quantity__input')
+      ? event.target
+      : this.querySelector(`#Quantity-${line}`) || this.querySelector(`#Drawer-quantity-${line}`);
     const lineVariantId = variantId || quantityInput?.dataset.quantityVariantId;
     const lineKey = quantityInput?.dataset.quantityLineKey;
     const linesUpdateDeferred = this.createCartLinesUpdateEvent(action, lineVariantId, quantity, lineKey);
@@ -185,17 +200,23 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     const sectionsToRender = this.getSectionsToRender();
 
     const body = JSON.stringify({
-      line,
+      // By key: a line's number shifts when another line is removed first.
+      ...(lineKey ? { id: lineKey } : { line }),
       quantity,
       sections: sectionsToRender.map((section) => section.section),
       sections_url: window.location.pathname,
     });
 
-    fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
+    // One at a time: every answer re-renders all rows, so a late one would bring back old numbers.
+    CartItems.lastChange = (CartItems.lastChange ?? Promise.resolve())
+      .catch(() => {})
+      .then(() => fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } }));
+    CartItems.lastChange
       .then((response) => {
         return response.text();
       })
       .then((state) => {
+        line = (lineKey && CartItems.lineIndex(lineKey)) || line;
         const parsedState = JSON.parse(state);
 
         if (parsedState.errors) {
@@ -237,7 +258,9 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
             );
           });
           const updatedValue = parsedState.items[line - 1] ? parsedState.items[line - 1].quantity : undefined;
-          let message = '';
+          // Keeps "Massimo disponibile" from a corrected number; any other text was cleared by this change.
+          let message =
+            (quantity > 0 && quantityElement?.closest('.cart-item')?.querySelector('.cart-item__error-text')?.textContent.trim()) || '';
           if (items.length === parsedState.items.length && updatedValue !== parseInt(quantityElement.value)) {
             if (typeof updatedValue === 'undefined') {
               message = window.cartStrings.error;
@@ -266,6 +289,7 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
         this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.add('hidden'));
         const errors = document.getElementById('cart-errors') || document.getElementById('CartDrawer-CartErrors');
         if (errors) errors.textContent = window.cartStrings.error;
+        document.querySelectorAll('.cart-item .quantity__input').forEach((input) => (input.value = input.getAttribute('value')));
         this.dispatchCartErrorEvent(window.cartStrings.error, 'SERVICE_UNAVAILABLE');
         linesUpdateDeferred?.reject(e);
       })

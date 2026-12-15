@@ -366,6 +366,7 @@ if (!customElements.get('product-info')) {
 
         this.updateQuantityDependents();
         publish(PUB_SUB_EVENTS.quantityUpdate, undefined);
+        if (keepValue && max && kept > max) this.querySelector('quantity-input')?.showLimit(true);
       }
 
       updateQuantityDependents() {
@@ -392,6 +393,8 @@ if (!customElements.get('product-info')) {
         return fetch(`${this.dataset.url}?variant=${currentVariantId}&section_id=${this.dataset.section}`)
           .then((response) => response.text())
           .then((responseText) => {
+            // Another variant was chosen meanwhile: these limits are not its own.
+            if (currentVariantId !== this.productForm?.variantIdInput?.value) return;
             const html = new DOMParser().parseFromString(responseText, 'text/html');
             this.updateQuantityRules(this.dataset.section, html);
           })

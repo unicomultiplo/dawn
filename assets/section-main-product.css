@@ -2080,6 +2080,12 @@ product-info:has(.product-form__submit:disabled) .product-form__quantity {
   display: none;
 }
 
+/* The button is also disabled while a variant loads; only a real sold out hides these. */
+body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity,
+body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-trust {
+  display: block;
+}
+
 .product__similar {
   margin-top: 1rem;
 }
@@ -2420,12 +2426,6 @@ input:focus-visible + .option-choice {
 
   body.buy-bar-visible product-info:has(.buy-proxy--bar) .product__info-container > div:has(> product-form, > .product-form):is(:has(recipient-form), :has(.product-form__error-message-wrapper:not([hidden]))) {
     margin-top: 1.2rem;
-  }
-
-  /* The hidden main button is disabled while a variant loads; only a real sold out hides these. */
-  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-form__quantity,
-  body.buy-bar-visible product-info:has(.buy-proxy--bar) .product-trust {
-    display: block;
   }
 
   /* Compare-at and sale price stay on one line; the button gives way instead. */
