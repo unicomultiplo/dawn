@@ -168,7 +168,7 @@ the merchant edits them in the theme editor, and metafield definitions can't be 
 - **Category PLPs** — `bicchieri-calici`, `piatti-da-tavola`, `piatti-frutta`, `piatti-brandani`, `posate`, `tumbler`, `tovaglie-tovagliette`, `turbo-moka`, `toilet-seletti`
 - **Seasonal / gifting** — `black-friday`, `san-valentino`, `regali-pasqua`, `idee-regalo-*`, `natale-*`, `regali-{50,100,150}`, `regali-per-{lei,lui,gli-sposi}`, `regalo-{compleanno,genitori}`, `offerte-e-promo`, …
 
-Every one starts with `main-collection-banner`; `collection-description` ([D27](#d27--the-collection-kit)) is the last content band;
+Every one starts with `main-collection-banner` (except the unused `offerte-e-promo`, §3 #21); `collection-description` ([D27](#d27--the-collection-kit)) is the last content band;
 on gift and campaign pages only the FAQ, the closing banner and the help band follow it. Six templates keep the description off (no lead, no section): `natale-bitossi`, `natale-knindustrie`,
 `natale-seletti`, `cucina-e-tavola-promo`, `seletti-brand`, `turbo-moka`. The middle is merchandising. A new page is made by cloning a reference template (tumbler for Guida, regali-per-lei for Regalo).
 Plus 15 `page.*`, 8 `article.*`, 5 `blog.*`, 3 `product.*` suffixed templates.
@@ -564,7 +564,7 @@ sections for the bands. No metafields, no live-shop writes.
   same collection in place and replace any active filter. Repeated `filter.p.tag` values are **AND, not OR** on this shop, so a
   chip uses one tag (San Valentino is `Regali S. Valentino`). Check a chip's count above 0 on the collection it sits on.
   Budget, occasion and vendor chips filter in place; a chip keeps its old destination in `link` when that destination has no
-  filter equivalent on the page (Gift Card, the brand hubs, a brand's lines on the Natale-by-brand pages, seasonal collections).
+  filter equivalent on the page (Gift Card, the brand hubs, a brand's lines and categories on the Natale-by-brand pages, seasonal collections).
 - **Regalo and Campagna bands:** the layout rules are in [DESIGN.md "Collection pages"](../DESIGN.md#collection-pages). Section types: tile and guide bands are
   `multicolumn`, the collection-list band is `collection-list`, the campaign band is one or more consecutive sections
   (slideshow, image-banner, rich-text) in `scheme-1464a208-…`, the help band is `multirow` in `scheme-0b9374bb-…`. Bands alternate
