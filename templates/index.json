@@ -136,7 +136,11 @@
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
-      }
+      },
+      "custom_css": [
+        ".collection__view-all {text-align: left; max-width: var(--page-width); margin-inline: auto; padding-inline: 1.5rem;}",
+        "@media screen and (min-width: 750px) {.collection__view-all {padding-inline: 5rem;}}"
+      ]
     },
     "custom_liquid_Qk7Lnr": {
       "type": "custom-liquid",
@@ -257,7 +261,10 @@
         "column_XkYfGh"
       ],
       "custom_css": [
-        "a {text-decoration: none;}"
+        "a {text-decoration: none;}",
+        ".center:has(> .button) {text-align: left;}",
+        "@media screen and (max-width: 749px) {.center:has(> .button) {padding-inline: 1.5rem;}}",
+        "@media screen and (min-width: 750px) and (max-width: 989px) {.center:has(> .button) {padding-inline: 5rem;}}"
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
@@ -273,7 +280,7 @@
         "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "padding_top": 56,
+        "padding_top": 80,
         "padding_bottom": 36
       }
     },
@@ -313,8 +320,8 @@
         "content_alignment": "left",
         "color_scheme": "",
         "full_width": true,
-        "padding_top": 56,
-        "padding_bottom": 24
+        "padding_top": 80,
+        "padding_bottom": 16
       }
     },
     "collage_dNW4nf": {
@@ -396,8 +403,8 @@
         "content_alignment": "left",
         "color_scheme": "",
         "full_width": true,
-        "padding_top": 56,
-        "padding_bottom": 24
+        "padding_top": 80,
+        "padding_bottom": 16
       }
     },
     "multicolumn_pyNBEg": {
@@ -599,8 +606,8 @@
         "content_alignment": "left",
         "color_scheme": "",
         "full_width": true,
-        "padding_top": 56,
-        "padding_bottom": 20
+        "padding_top": 80,
+        "padding_bottom": 16
       }
     },
     "multicolumn_w64iw4": {
@@ -666,7 +673,10 @@
       ],
       "custom_css": [
         ".media--transparent img {mix-blend-mode: multiply;}",
-        ".multicolumn-card__image-wrapper {margin-left: 0px; margin-right: 0px; padding: 20px; background-color: var(--product-background-color);}"
+        ".multicolumn-card__image-wrapper {margin-left: 0px; margin-right: 0px; padding: 20px; background-color: var(--product-background-color);}",
+        ".center:has(> .button) {text-align: left;}",
+        "@media screen and (max-width: 749px) {.center:has(> .button) {padding-inline: 1.5rem;}}",
+        "@media screen and (min-width: 750px) and (max-width: 989px) {.center:has(> .button) {padding-inline: 5rem;}}"
       ],
       "settings": {
         "title": "",
