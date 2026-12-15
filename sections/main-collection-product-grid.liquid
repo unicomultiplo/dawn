@@ -159,27 +159,21 @@
                 "
               >
                 {% assign skip_card_product_styles = false %}
-                {%- liquid
-                  assign passes = 1
-                  assign rendered = 0
-                  if section.settings.sold_out_last
-                    assign passes = 2
-                  endif
-                -%}
-                {%- for pass in (1..passes) -%}
-                {%- for product in collection.products -%}
-                  {%- if passes == 2 and pass == 1 and product.available == false -%}{%- continue -%}{%- endif -%}
-                  {%- if passes == 2 and pass == 2 and product.available -%}{%- continue -%}{%- endif -%}
-                  {%- assign rendered = rendered | plus: 1 -%}
+                {%- assign grid_products = collection.products -%}
+                {%- if section.settings.sold_out_last -%}
+                  {%- assign sold_out = collection.products | reject: 'available' -%}
+                  {%- assign grid_products = collection.products | where: 'available' | concat: sold_out -%}
+                {%- endif -%}
+                {%- for product in grid_products -%}
                   {% assign lazy_load = false %}
-                  {%- if rendered > 2 -%}
+                  {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}
                   {%- endif -%}
                   <li
                     class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                     {% if settings.animations_reveal_on_scroll %}
                       data-cascade
-                      style="--animation-order: {{ rendered }};"
+                      style="--animation-order: {{ forloop.index }};"
                     {% endif %}
                   >
                     {% render 'card-product',
@@ -197,7 +191,6 @@
                     %}
                   </li>
                   {%- assign skip_card_product_styles = true -%}
-                {%- endfor -%}
                 {%- endfor -%}
               </ul>
 
