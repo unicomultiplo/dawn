@@ -16,12 +16,20 @@
   <div id="collection-description" class="color-{{ section.settings.color_scheme }} gradient">
     <div class="page-width section-{{ section.id }}-padding">
       <div class="collection-description__column">
-        <div class="collection-description__body rte">
+        <div class="collection-description__body rte" id="collection-description-body">
           {{- collection.description | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' -}}
         </div>
-        <button type="button" class="collection-description__toggle" aria-expanded="false" hidden>
-          <span class="collection-description__all">{{ 'sections.collection_description.read_more' | t }}</span>
-          <span class="collection-description__less">{{ 'sections.collection_description.show_less' | t }}</span>
+        <button
+          type="button"
+          class="text-toggle"
+          data-more="{{ 'sections.collection_description.read_more' | t }}"
+          data-less="{{ 'sections.collection_description.show_less' | t }}"
+          aria-expanded="false"
+          aria-controls="collection-description-body"
+          hidden
+        >
+          <span>{{ 'sections.collection_description.read_more' | t }}</span>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
         </button>
       </div>
     </div>
@@ -39,6 +47,7 @@
       const toggle = (open) => {
         rest.forEach((el) => el.classList.toggle('hidden', !open));
         button.setAttribute('aria-expanded', open);
+        button.firstElementChild.textContent = button.dataset[open ? 'less' : 'more'];
       };
       if (rest.length) {
         button.hidden = false;

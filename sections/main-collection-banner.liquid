@@ -41,7 +41,10 @@
       {%- if section.settings.show_collection_description and lead != blank -%}
         <p class="collection-hero__lead">{{ lead }}</p>
         {%- if more > 2 -%}
-          <a class="collection-hero__more" href="#collection-description">{{ 'sections.collection_description.read_more' | t }}</a>
+          <a class="collection-hero__more text-toggle" href="#collection-description">
+            <span>{{ 'sections.collection_description.read_more' | t }}</span>
+            {{- 'icon-caret.svg' | inline_asset_content -}}
+          </a>
         {%- endif -%}
       {%- endif -%}
     </div>
