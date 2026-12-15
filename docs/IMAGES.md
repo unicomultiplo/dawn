@@ -84,7 +84,8 @@ the Wi-Fi and these are the shop's own files. Don't touch the existing
 `tailscale serve` config either.
 
 Review is optional: `publish` takes anything prepared that wasn't rejected or
-skipped. The shop owner decides per batch whether to look.
+skipped. The shop owner decides per batch whether to look. Marked images come
+first, and `publish` says how many of them nobody has approved.
 
 ---
 
@@ -143,9 +144,14 @@ print(dict(collections.Counter(e['status'] for e in m.values())))"
 - **Never take source bytes from a public CDN URL.** They are re-encoded, so a
   backup made from one is not what was uploaded and a restore would not be
   byte-identical. Always `MediaImage.originalSource`.
-- **Check fabric and metal mesh by eye before publishing.** The model smooths linen
-  weave away and turns fine steel mesh into an invented pattern. Reject those in
-  `review`; glass, ceramics, lettering and printed decoration come out well.
+- **Look at what `prepare` marks, and at all fabric and metal mesh.** It marks an
+  image (`← look at this one`, `⚠ DA CONTROLLARE` in `review`) when the upscale lost
+  the original's fine texture or drew a different one: rug pile, cork, leather grain,
+  knit, mesh backings. Most marked images are fine, and faint linen weave, fine pot
+  mesh and the Seletti chameleon's scales score zero, so check those by eye anyway.
+  Glass, ceramics, lettering and printed decoration come out well.
+- **`originalSource` URLs are signed for 5 minutes.** Fetch them right before
+  downloading; `backup` re-reads them per 50 images.
 - **If `publish` stops partway, run it again** (ask first, as always): it does only
   what is left. Dropped connections are retried 5 times before it gives up.
 - **Don't pipe a long run through `tail`** — it buffers everything until the end
@@ -153,17 +159,21 @@ print(dict(collections.Counter(e['status'] for e in m.values())))"
 
 ---
 
-## State as of 2026-12-13
+## State as of 2026-12-15
 
 **Done:** `idee-regalo-natale` (833 images live), `bitossi-home` and `brandani`
-(1 086 live). Every published file was checked byte-exact.
+(1 086), `seletti` (1 444). Every published file was checked byte-exact.
 
-Deliberately still low-res: 11 unsupported files, one image left restored from the
-first end-to-end test, and 25 `rejected` (Smerlo linens, Intreccio placemat, Free
-pasta pot, one Gala tablecloth photo whose source file is already glitched).
+Deliberately still low-res: 30 unsupported files (transparent, GIF), one image left
+restored from the first end-to-end test, and 93 `rejected` where upscaling did
+damage (linens, rugs, cork, bag leather, the chameleon lamps).
 
-**Not started:** ~4 200 images. `seletti`, `brabantia` and `knindustrie` are the
-largest groups left.
+The two earlier batches went live before the texture check existed: 125 of their
+images would be marked now, nobody has looked at most of them, and at least the
+Marinette Saint-Tropez and Hoff Chalet throws are damaged.
+
+**Prepared next:** `brabantia` and `knindustrie` are backed up and the first 25
+KnIndustrie images are `ready`. ~2 650 low-res images are left in the shop.
 
 **Unsettled:** whether Google counts plain upscaling as AI-generated and wants the
-IPTC tag. It now applies to 1 919 live images.
+IPTC tag. It now applies to 3 363 live images.
