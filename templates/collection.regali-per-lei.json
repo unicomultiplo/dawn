@@ -9,6 +9,76 @@
  */
 {
   "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "custom_css": [],
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
+      }
+    },
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 50€",
+            "query": "filter.v.price.lte=50"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 100€",
+            "query": "filter.v.price.lte=100"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 150€",
+            "query": "filter.v.price.lte=150"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Compleanno",
+            "query": "filter.p.tag=Compleanno+Idee+Regalo"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "San Valentino",
+            "query": "filter.p.tag=Regali+S.+Valentino"
+          }
+        },
+        "chip_6": {
+          "type": "chip",
+          "settings": {
+            "label": "Casa e cucina",
+            "query": "filter.p.tag=Idee+Regalo+Casa+e+Cucina"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
+      ],
+      "settings": {
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
+      }
+    },
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
@@ -29,13 +99,627 @@
         "padding_bottom": 36
       }
     },
-    "banner": {
-      "type": "main-collection-banner",
-      "custom_css": [],
+    "multicolumn_RwLTfX": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_9HVjUW": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Regali per lei scelti senza stress</strong>",
+            "text": "<p>Su Unico & Multiplo trovi <strong>idee regalo per donna originali</strong>, utili e di design. Non ti resta che scegliere il pensiero più adatto.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_9HVjUW"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
       "settings": {
-        "show_collection_description": true,
-        "show_collection_image": false,
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 1,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_nEp8EE": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_LPw6bA": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_jCfNXF": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p><strong>Ogni donna è unica</strong>, e anche il suo regalo dovrebbe esserlo.<br/>Il dono giusto nasce da <strong>attenzione, affetto e conoscenza</strong>: valorizza gusti, passioni e piccole abitudini quotidiane, raccontando il legame che vi unisce.<br/>Che si tratti di un <strong>pensiero per un’amica, di un regalo per la mamma o di un gesto d’amore per la tua compagna</strong>, qui trovi ispirazioni adatte a ogni tipo di relazione.</p><p><strong><br/>Idee regalo per lei: esempi utili! </strong></p><p>- Se cerchi un<strong> regalo elegante</strong>, scegli vasi, lampade, profumazioni o accessori per la tavola. </p><p>- Se vuoi un<strong> regalo pratico,</strong> valuta articoli per cucina, beauty, viaggio o scrivania. </p><p>- Se cerchi un<strong> pensiero affettuoso</strong>, punta su un oggetto che richiami una passione, una routine o un momento condiviso.<br/><br/></p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_LPw6bA",
+        "column_jCfNXF"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Idee regalo pensate su misura per Lei",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "image_with_text_bkAqWb": {
+      "type": "image-with-text",
+      "blocks": {
+        "text_beWgtQ": {
+          "type": "text",
+          "settings": {
+            "text": "<h3><strong>Regali affettuosi per un’amica speciale o una sorella</strong></h3><p>Ci sono regali che sanno far ridere, commuovere o semplicemente dire: <em>“questo è proprio da noi”</em>.<br/>Scegli tra <strong>oggetti ironici, colorati e originali</strong>, perfetti per condividere momenti e ricordi con leggerezza.<br/>Un piccolo pensiero, ma pieno di personalità.<br/></p><h3><strong>Un regalo per la mamma che parli anche un po’ di te</strong></h3><p>Per la mamma, ogni regalo è un modo per dire <em>“grazie”</em>.<br/>Scegli oggetti belli e utili che trasmettono <strong>cura, affetto e attenzione</strong>, come un complemento per la casa, un set per la tavola o un accessorio raffinato che la accompagni ogni giorno. Idee pensate per emozionare e rendere omaggio a chi sa donare amore incondizionato.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_LfpcHc": {
+          "type": "button",
+          "settings": {
+            "button_label": "Scopri i Nostri  Consigli",
+            "button_link": "shopify://blogs/regalare-per-stupire/cosa-regalare-per-natale-alla-fidanzata-alla-moglie-o-unamica",
+            "button_style_secondary": true
+          }
+        }
+      },
+      "block_order": [
+        "text_beWgtQ",
+        "button_LfpcHc"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/regalare-per_stupire-amica-moglie-collega.webp",
+        "height": "small",
+        "desktop_image_width": "small",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "image_with_text_KGfyjb": {
+      "type": "image-with-text",
+      "blocks": {
+        "text_LWe9UV": {
+          "type": "text",
+          "settings": {
+            "text": "<h3><strong>Idee regalo per la casa e la cucina adatte al suo stile di vita</strong></h3><p>Per le donne che amano vivere la casa con stile, il regalo perfetto è <strong>bello, funzionale e curato nei dettagli</strong>.<br/>Scopri proposte per la cucina, la tavola e il living: oggetti che accompagnano i gesti di ogni giorno e trasformano la routine in piacere.</p><h3><strong>Cosa regalare alla suocera, alla cognata o alla zia senza essere banali</strong></h3><p>Trovare il giusto equilibrio tra eleganza e simpatia non è facile, ma ci sono idee che mettono tutti d’accordo.<br/>Punta su <strong>soluzioni raffinate, intelligenti o ironiche</strong>, che sanno adattarsi a ogni personalità e occasione: dal piccolo complemento decorativo a un accessorio utile e di design.<br/><br/></p>",
+            "text_style": "body"
+          }
+        },
+        "button_azT8cf": {
+          "type": "button",
+          "settings": {
+            "button_label": "Scopri la collezione Idee Regalo per Casa e Cucina",
+            "button_link": "shopify://collections/idee-regalo-per-casa-e-cucina",
+            "button_style_secondary": true
+          }
+        }
+      },
+      "block_order": [
+        "text_LWe9UV",
+        "button_azT8cf"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/idee-regalo-per-lei-casa-cucina.webp",
+        "height": "small",
+        "desktop_image_width": "small",
+        "layout": "text_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "multicolumn_TUCLxM": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_LVFcCh": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/kikkerland-memo-magnets-magneti-per-memo_6e8c0fd6-40ee-4326-831c-a7558d3a1c85.webp",
+            "title": "",
+            "text": "<p><strong>LIFESTYLE</strong></p><p>Sempre di corsa, ma con stile.</p>",
+            "link_label": "",
+            "link": "shopify://collections/tempo-libero"
+          }
+        },
+        "column_BDT8cY": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/seletti-superfurniture-specchio-da-bagno-supermirror-terrazzo.jpg",
+            "title": "",
+            "text": "<p><strong>SPECCHI</strong></p><p>Lei che sa già quanto vale (ma ami ricordarglielo).</p>",
+            "link_label": "",
+            "link": "shopify://collections/complementi-arredo-specchi-da-parete"
+          }
+        },
+        "column_iXnLgd": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Alzata_in_vetro_arancio_mood_1.webp",
+            "title": "",
+            "text": "<p><strong>CENTROTAVOLA</strong><br/>Il centro dell’attenzione, sempre.</p>",
+            "link_label": "",
+            "link": "shopify://collections/cucina-e-tavola-centrotavola-e-alzate"
+          }
+        },
+        "column_BqDxQq": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5245-kintsugi-vase-medium-vaso.webp",
+            "title": "",
+            "text": "<p><strong>VASI</strong><br/>Scuse perfette per comprarle fiori.</p>",
+            "link_label": "",
+            "link": "shopify://collections/complementi-arredo-vasi"
+          }
+        },
+        "column_ytJUPY": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/knindustrie-oliera-acetiera-3.jpg",
+            "title": "",
+            "text": "<p><strong>OLIERE</strong><br/>Gocce di stile in ogni piatto.</p>",
+            "link_label": "",
+            "link": "shopify://collections/cucina-e-tavola-set-olio-aceto-sale-pepe"
+          }
+        },
+        "column_aePWw4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/marinette-saint-tropez-plaid-pisolino-10.webp",
+            "title": "",
+            "text": "<p><strong>MARINETTE</strong></p><p>Per le vere amanti del pisolino!</p>",
+            "link_label": "",
+            "link": "shopify://collections/marinette-saint-tropez"
+          }
+        }
+      },
+      "block_order": [
+        "column_LVFcCh",
+        "column_BDT8cY",
+        "column_iXnLgd",
+        "column_BqDxQq",
+        "column_ytJUPY",
+        "column_aePWw4"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 6,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "multicolumn_nx7Xxp": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_xNGhAX": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_kjXNnf": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>Ogni evento ha il suo dono ideale: dai momenti romantici alle grandi ricorrenze.<br/>Che si tratti di <strong>un anniversario, un compleanno o una cerimonia</strong>, qui trovi spunti per celebrare ogni tappa della sua storia con gusto e originalità.</p><h3><br/><strong>Regalo per fidanzata o moglie, tra emozione e design</strong></h3><p>Romantico sì, ma mai banale! Scegli tra <strong>idee che raccontano amore con stile</strong>: oggetti di design, accessori eleganti o piccoli gesti simbolici che fanno emozionare.<br/>Regali che uniscono cuore ed estetica, perfetti per chi ama <strong>sorprendere con raffinatezza</strong>.</p><h3><br/><strong>Idee regalo compleanno donna per ogni età e personalità</strong></h3><p>Ogni compleanno merita un’idea su misura: per la ragazza piena di energia, la donna elegante o la creativa sempre in movimento. Dalle proposte più ironiche a quelle raffinate, troverai <strong>regali che rispecchiano la sua personalità</strong>.<br/></p><h3><br/><strong>Regali per damigelle, testimoni e amiche per l’addio al nubilato</strong></h3><p>Piccoli pensieri coordinati per ringraziare chi condivide con lei momenti unici.<strong> Oggetti simbolici, divertenti o utili </strong>che restano come ricordo di un giorno speciale.<br/></p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_xNGhAX",
+        "column_kjXNnf"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Idee regalo per lei perfette per ogni occasione importante",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_gzzEF9": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_3TqetN": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/San-Valentino-Amore-e-Tenerezza.jpg",
+            "title": "",
+            "text": "<p><strong>SAN VALENTINO</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-san-valentino"
+          }
+        },
+        "column_kHGzxE": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/san-valentino-idee-regalo.webp",
+            "title": "",
+            "text": "<p><strong>ANNIVERSARIO</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-sposi"
+          }
+        },
+        "column_xj8dtt": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/regali-per-laurea-diploma-nuove-conquiste.webp",
+            "title": "",
+            "text": "<p><strong>LAUREA</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-laurea-e-diploma"
+          }
+        },
+        "column_UDxhRD": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/regali-di-compleanno-importanti.webp",
+            "title": "",
+            "text": "<p><strong>COMPLEANNO</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-compleanno"
+          }
+        },
+        "column_C76yDx": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-viaggi-tempo-libero_1.webp",
+            "title": "",
+            "text": "<p><strong>VIAGGI</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/tempo-libero"
+          }
+        }
+      },
+      "block_order": [
+        "column_3TqetN",
+        "column_kHGzxE",
+        "column_xj8dtt",
+        "column_UDxhRD",
+        "column_C76yDx"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 5,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "multicolumn_LjNpMM": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_wwXbEw": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>Scegliere un regalo in base al budget <strong>non significa rinunciare al gusto o alla personalità</strong>.<br/>A volte basta un piccolo pensiero curato nei dettagli per trasmettere affetto, altre volte un dono importante per celebrare un momento speciale.<br/>In ogni fascia di prezzo c’è spazio per creatività, originalità e stile: scopri come sorprendere con equilibrio e senza eccessi.<br/><br/></p><h3><strong>Piccoli pensieri scelti con cura per lei</strong><br/></h3><p>I regali più belli non sempre sono i più costosi.<br/>Un oggetto scelto con cuore e attenzione può diventare un ricordo prezioso.<br/>Scopri <strong>idee regalo accessibili ma ricercate</strong>, perfette per un pensiero affettuoso, un ringraziamento o una sorpresa improvvisa.<br/>Dalle <strong>tazze illustrate e dai piccoli oggetti di design</strong> alle <strong>candele profumate e agli accessori decorativi</strong>, ogni proposta è pensata per dire “ti ho pensata” con semplicità e stile.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_wJ9JHV": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_wwXbEw",
+        "column_wJ9JHV"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Idee regalo per Lei, per fascia di prezzo",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_AYtpXd": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_rwd9ii": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/verygoods-candela-1.jpg",
+            "title": "",
+            "text": "<p><strong>CANDELE</strong><br/>Accendono atmosfere (e sorrisi)</p>",
+            "link_label": "",
+            "link": "shopify://collections/illuminazione-candelabri-e-candele"
+          }
+        },
+        "column_aJHXra": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/kikkerland-decorate-your-own-cup-kit-kit-decora-la-tua-tazza_1.webp",
+            "title": "",
+            "text": "<p><strong>EFFETTO \"WOW\"</strong></p><p>Idee regalo che lasciano il segno.</p>",
+            "link_label": "",
+            "link": "shopify://collections/kikkerland"
+          }
+        },
+        "column_9FBxwU": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Doiy-design-scatola_6fad84bf-3209-4700-8a2a-a9fe73f2a740.webp",
+            "title": "",
+            "text": "<p><strong>COLOUR LOVER</strong></p><p>Design pop e ironico, a tutta cromia!</p>",
+            "link_label": "",
+            "link": "shopify://collections/doiy"
+          }
+        },
+        "column_dBWiUb": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Disegnetti-depressetti-portachiavi-AI.jpg",
+            "title": "",
+            "text": "<p><strong>DISEGNETTI DEPRESSETTI</strong></p><p>L’ironia che <em>(forse)</em> salverà la giornata.</p>",
+            "link_label": "",
+            "link": "shopify://collections/disegnetti-depressetti"
+          }
+        },
+        "column_xRN3iJ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/printwork-happily-ever-after-album-fotp-1.webp",
+            "title": "",
+            "text": "<p><strong>PRINTWORKS</strong></p><p>idee regalo da ricordare!</p>",
+            "link_label": "",
+            "link": "shopify://collections/printworks"
+          }
+        },
+        "column_xnyiGU": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bitossi-home-tazze-e-tazzine.webp",
+            "title": "",
+            "text": "<h3><strong>TÈ & CAFFÈ</strong></h3><p>Sveglia il suo sorriso, una tazza alla volta.</p>",
+            "link_label": "",
+            "link": "shopify://collections/cucina-e-tavola-tazze-tazzine-mug"
+          }
+        }
+      },
+      "block_order": [
+        "column_rwd9ii",
+        "column_aJHXra",
+        "column_9FBxwU",
+        "column_dBWiUb",
+        "column_xRN3iJ",
+        "column_xnyiGU"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 6,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "multicolumn_hMt3Yz": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_dATfYx": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_a3fNUy": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Cosa regalare a una donna con meno di 50, 100 o 150 euro</strong><br/></h3><p><br/>Trovare l’equilibrio tra spesa e valore è possibile: basta scegliere con gusto. In questa guida ti aiutiamo a orientarti tra <strong>idee regalo per donna sotto i 50, 100 e 150 euro</strong>, tutte selezionate per stupire con eleganza.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_dATfYx",
+        "column_a3fNUy"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_DYHtJg": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_WrDKkn": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/piccolo-pensiero-regalo-idee.webp",
+            "title": "",
+            "text": "<p>Piccoli oggetti <strong>intelligenti e creativi</strong>: perfetti per amiche, colleghe o occasioni leggere.<br/><br/><strong>Piccoli gesti, grandi sorrisi →</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-economiche"
+          }
+        },
+        "column_4TknP7": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/regali-originali-idee-regalo.webp",
+            "title": "",
+            "text": "<p><strong> </strong>Il <strong>compromesso ideale</strong> tra praticità e design: regali che colpiscono senza esagerare.<br/><br/><strong>Equilibrio perfetto →</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-regali-sotto-100-euro"
+          }
+        },
+        "column_eDMtPP": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-per-lei-originali_-compleanno.webp",
+            "title": "",
+            "text": "<p>Scelte <strong>raffinate</strong> per momenti speciali: oggetti di design  per chi ama estetica e qualità.<br/><br/><strong>Il valore delle grandi occasioni →</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-regali-sotto-150-euro"
+          }
+        }
+      },
+      "block_order": [
+        "column_WrDKkn",
+        "column_4TknP7",
+        "column_eDMtPP"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "collapsible_content_GXUjYW": {
@@ -186,429 +870,23 @@
         "mobile_content_alignment": "center",
         "show_text_below": true
       }
-    },
-    "collection_shortcuts": {
-      "type": "collection-shortcuts",
-      "blocks": {
-        "chip_1": {
-          "type": "chip",
-          "settings": {
-            "label": "Sotto 50€",
-            "query": "filter.v.price.lte=50"
-          }
-        },
-        "chip_2": {
-          "type": "chip",
-          "settings": {
-            "label": "Sotto 100€",
-            "query": "filter.v.price.lte=100"
-          }
-        },
-        "chip_3": {
-          "type": "chip",
-          "settings": {
-            "label": "Sotto 150€",
-            "query": "filter.v.price.lte=150"
-          }
-        },
-        "chip_4": {
-          "type": "chip",
-          "settings": {
-            "label": "Compleanno",
-            "query": "filter.p.tag=Compleanno+Idee+Regalo"
-          }
-        },
-        "chip_5": {
-          "type": "chip",
-          "settings": {
-            "label": "San Valentino",
-            "query": "filter.p.tag=Regali+S.+Valentino"
-          }
-        },
-        "chip_6": {
-          "type": "chip",
-          "settings": {
-            "label": "Casa e cucina",
-            "query": "filter.p.tag=Idee+Regalo+Casa+e+Cucina"
-          }
-        }
-      },
-      "block_order": [
-        "chip_1",
-        "chip_2",
-        "chip_3",
-        "chip_4",
-        "chip_5",
-        "chip_6"
-      ],
-      "settings": {
-        "show_trust": true,
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
-        "padding_top": 0,
-        "padding_bottom": 8
-      }
-    },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "tiles_idee": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_LVFcCh": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/kikkerland-memo-magnets-magneti-per-memo_6e8c0fd6-40ee-4326-831c-a7558d3a1c85.webp",
-            "title": "",
-            "text": "<p><strong>LIFESTYLE</strong></p><p>Sempre di corsa, ma con stile.</p>",
-            "link_label": "",
-            "link": "shopify://collections/tempo-libero"
-          }
-        },
-        "column_BDT8cY": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/seletti-superfurniture-specchio-da-bagno-supermirror-terrazzo.jpg",
-            "title": "",
-            "text": "<p><strong>SPECCHI</strong></p><p>Lei che sa già quanto vale (ma ami ricordarglielo).</p>",
-            "link_label": "",
-            "link": "shopify://collections/complementi-arredo-specchi-da-parete"
-          }
-        },
-        "column_iXnLgd": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Alzata_in_vetro_arancio_mood_1.webp",
-            "title": "",
-            "text": "<p><strong>CENTROTAVOLA</strong><br/>Il centro dell’attenzione, sempre.</p>",
-            "link_label": "",
-            "link": "shopify://collections/cucina-e-tavola-centrotavola-e-alzate"
-          }
-        },
-        "column_BqDxQq": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/5245-kintsugi-vase-medium-vaso.webp",
-            "title": "",
-            "text": "<p><strong>VASI</strong><br/>Scuse perfette per comprarle fiori.</p>",
-            "link_label": "",
-            "link": "shopify://collections/complementi-arredo-vasi"
-          }
-        },
-        "column_ytJUPY": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/knindustrie-oliera-acetiera-3.jpg",
-            "title": "",
-            "text": "<p><strong>OLIERE</strong><br/>Gocce di stile in ogni piatto.</p>",
-            "link_label": "",
-            "link": "shopify://collections/cucina-e-tavola-set-olio-aceto-sale-pepe"
-          }
-        },
-        "column_aePWw4": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/marinette-saint-tropez-plaid-pisolino-10.webp",
-            "title": "",
-            "text": "<p><strong>MARINETTE</strong></p><p>Per le vere amanti del pisolino!</p>",
-            "link_label": "",
-            "link": "shopify://collections/marinette-saint-tropez"
-          }
-        },
-        "column_3TqetN": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/San-Valentino-Amore-e-Tenerezza.jpg",
-            "title": "",
-            "text": "<p><strong>SAN VALENTINO</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-san-valentino"
-          }
-        },
-        "column_kHGzxE": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/san-valentino-idee-regalo.webp",
-            "title": "",
-            "text": "<p><strong>ANNIVERSARIO</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-sposi"
-          }
-        },
-        "column_xj8dtt": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/regali-per-laurea-diploma-nuove-conquiste.webp",
-            "title": "",
-            "text": "<p><strong>LAUREA</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-laurea-e-diploma"
-          }
-        },
-        "column_UDxhRD": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/regali-di-compleanno-importanti.webp",
-            "title": "",
-            "text": "<p><strong>COMPLEANNO</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-compleanno"
-          }
-        },
-        "column_C76yDx": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-viaggi-tempo-libero_1.webp",
-            "title": "",
-            "text": "<p><strong>VIAGGI</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/tempo-libero"
-          }
-        },
-        "column_rwd9ii": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/verygoods-candela-1.jpg",
-            "title": "",
-            "text": "<p><strong>CANDELE</strong><br/>Accendono atmosfere (e sorrisi)</p>",
-            "link_label": "",
-            "link": "shopify://collections/illuminazione-candelabri-e-candele"
-          }
-        },
-        "column_aJHXra": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/kikkerland-decorate-your-own-cup-kit-kit-decora-la-tua-tazza_1.webp",
-            "title": "",
-            "text": "<p><strong>EFFETTO \"WOW\"</strong></p><p>Idee regalo che lasciano il segno.</p>",
-            "link_label": "",
-            "link": "shopify://collections/kikkerland"
-          }
-        },
-        "column_9FBxwU": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Doiy-design-scatola_6fad84bf-3209-4700-8a2a-a9fe73f2a740.webp",
-            "title": "",
-            "text": "<p><strong>COLOUR LOVER</strong></p><p>Design pop e ironico, a tutta cromia!</p>",
-            "link_label": "",
-            "link": "shopify://collections/doiy"
-          }
-        },
-        "column_dBWiUb": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Disegnetti-depressetti-portachiavi-AI.jpg",
-            "title": "",
-            "text": "<p><strong>DISEGNETTI DEPRESSETTI</strong></p><p>L’ironia che <em>(forse)</em> salverà la giornata.</p>",
-            "link_label": "",
-            "link": "shopify://collections/disegnetti-depressetti"
-          }
-        },
-        "column_xRN3iJ": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/printwork-happily-ever-after-album-fotp-1.webp",
-            "title": "",
-            "text": "<p><strong>PRINTWORKS</strong></p><p>idee regalo da ricordare!</p>",
-            "link_label": "",
-            "link": "shopify://collections/printworks"
-          }
-        },
-        "column_xnyiGU": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Bitossi-home-tazze-e-tazzine.webp",
-            "title": "",
-            "text": "<h3><strong>TÈ & CAFFÈ</strong></h3><p>Sveglia il suo sorriso, una tazza alla volta.</p>",
-            "link_label": "",
-            "link": "shopify://collections/cucina-e-tavola-tazze-tazzine-mug"
-          }
-        }
-      },
-      "block_order": [
-        "column_LVFcCh",
-        "column_BDT8cY",
-        "column_iXnLgd",
-        "column_BqDxQq",
-        "column_ytJUPY",
-        "column_aePWw4",
-        "column_3TqetN",
-        "column_kHGzxE",
-        "column_xj8dtt",
-        "column_UDxhRD",
-        "column_C76yDx",
-        "column_rwd9ii",
-        "column_aJHXra",
-        "column_9FBxwU",
-        "column_dBWiUb",
-        "column_xRN3iJ",
-        "column_xnyiGU"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 5,
-        "column_alignment": "center",
-        "background_style": "none",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "guide_idee": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_9HVjUW": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Regali per lei scelti senza stress</strong>",
-            "text": "<p>Su Unico & Multiplo trovi <strong>idee regalo per donna originali</strong>, utili e di design. Non ti resta che scegliere il pensiero più adatto.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_jCfNXF": {
-          "type": "column",
-          "settings": {
-            "title": "Idee regalo pensate su misura per Lei",
-            "text": "<p><strong>Ogni donna è unica</strong>, e anche il suo regalo dovrebbe esserlo.<br/>Il dono giusto nasce da <strong>attenzione, affetto e conoscenza</strong>: valorizza gusti, passioni e piccole abitudini quotidiane, raccontando il legame che vi unisce.<br/>Che si tratti di un <strong>pensiero per un’amica, di un regalo per la mamma o di un gesto d’amore per la tua compagna</strong>, qui trovi ispirazioni adatte a ogni tipo di relazione.</p><p><strong><br/>Idee regalo per lei: esempi utili! </strong></p><p>- Se cerchi un<strong> regalo elegante</strong>, scegli vasi, lampade, profumazioni o accessori per la tavola. </p><p>- Se vuoi un<strong> regalo pratico,</strong> valuta articoli per cucina, beauty, viaggio o scrivania. </p><p>- Se cerchi un<strong> pensiero affettuoso</strong>, punta su un oggetto che richiami una passione, una routine o un momento condiviso.<br/><br/></p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_kjXNnf": {
-          "type": "column",
-          "settings": {
-            "title": "Idee regalo per lei perfette per ogni occasione importante",
-            "text": "<p>Ogni evento ha il suo dono ideale: dai momenti romantici alle grandi ricorrenze.<br/>Che si tratti di <strong>un anniversario, un compleanno o una cerimonia</strong>, qui trovi spunti per celebrare ogni tappa della sua storia con gusto e originalità.</p><h3><br/><strong>Regalo per fidanzata o moglie, tra emozione e design</strong></h3><p>Romantico sì, ma mai banale! Scegli tra <strong>idee che raccontano amore con stile</strong>: oggetti di design, accessori eleganti o piccoli gesti simbolici che fanno emozionare.<br/>Regali che uniscono cuore ed estetica, perfetti per chi ama <strong>sorprendere con raffinatezza</strong>.</p><h3><br/><strong>Idee regalo compleanno donna per ogni età e personalità</strong></h3><p>Ogni compleanno merita un’idea su misura: per la ragazza piena di energia, la donna elegante o la creativa sempre in movimento. Dalle proposte più ironiche a quelle raffinate, troverai <strong>regali che rispecchiano la sua personalità</strong>.<br/></p><h3><br/><strong>Regali per damigelle, testimoni e amiche per l’addio al nubilato</strong></h3><p>Piccoli pensieri coordinati per ringraziare chi condivide con lei momenti unici.<strong> Oggetti simbolici, divertenti o utili </strong>che restano come ricordo di un giorno speciale.<br/></p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_wwXbEw": {
-          "type": "column",
-          "settings": {
-            "title": "Idee regalo per Lei, per fascia di prezzo",
-            "text": "<p>Scegliere un regalo in base al budget <strong>non significa rinunciare al gusto o alla personalità</strong>.<br/>A volte basta un piccolo pensiero curato nei dettagli per trasmettere affetto, altre volte un dono importante per celebrare un momento speciale.<br/>In ogni fascia di prezzo c’è spazio per creatività, originalità e stile: scopri come sorprendere con equilibrio e senza eccessi.<br/><br/></p><h3><strong>Piccoli pensieri scelti con cura per lei</strong><br/></h3><p>I regali più belli non sempre sono i più costosi.<br/>Un oggetto scelto con cuore e attenzione può diventare un ricordo prezioso.<br/>Scopri <strong>idee regalo accessibili ma ricercate</strong>, perfette per un pensiero affettuoso, un ringraziamento o una sorpresa improvvisa.<br/>Dalle <strong>tazze illustrate e dai piccoli oggetti di design</strong> alle <strong>candele profumate e agli accessori decorativi</strong>, ogni proposta è pensata per dire “ti ho pensata” con semplicità e stile.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_bkAqWb": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/regalare-per_stupire-amica-moglie-collega.webp",
-            "title": "",
-            "text": "<h3><strong>Regali affettuosi per un’amica speciale o una sorella</strong></h3><p>Ci sono regali che sanno far ridere, commuovere o semplicemente dire: <em>“questo è proprio da noi”</em>.<br/>Scegli tra <strong>oggetti ironici, colorati e originali</strong>, perfetti per condividere momenti e ricordi con leggerezza.<br/>Un piccolo pensiero, ma pieno di personalità.<br/></p><h3><strong>Un regalo per la mamma che parli anche un po’ di te</strong></h3><p>Per la mamma, ogni regalo è un modo per dire <em>“grazie”</em>.<br/>Scegli oggetti belli e utili che trasmettono <strong>cura, affetto e attenzione</strong>, come un complemento per la casa, un set per la tavola o un accessorio raffinato che la accompagni ogni giorno. Idee pensate per emozionare e rendere omaggio a chi sa donare amore incondizionato.</p>",
-            "link_label": "Scopri i Nostri  Consigli",
-            "link": "shopify://blogs/regalare-per-stupire/cosa-regalare-per-natale-alla-fidanzata-alla-moglie-o-unamica"
-          }
-        },
-        "column_KGfyjb": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-per-lei-casa-cucina.webp",
-            "title": "",
-            "text": "<h3><strong>Idee regalo per la casa e la cucina adatte al suo stile di vita</strong></h3><p>Per le donne che amano vivere la casa con stile, il regalo perfetto è <strong>bello, funzionale e curato nei dettagli</strong>.<br/>Scopri proposte per la cucina, la tavola e il living: oggetti che accompagnano i gesti di ogni giorno e trasformano la routine in piacere.</p><h3><strong>Cosa regalare alla suocera, alla cognata o alla zia senza essere banali</strong></h3><p>Trovare il giusto equilibrio tra eleganza e simpatia non è facile, ma ci sono idee che mettono tutti d’accordo.<br/>Punta su <strong>soluzioni raffinate, intelligenti o ironiche</strong>, che sanno adattarsi a ogni personalità e occasione: dal piccolo complemento decorativo a un accessorio utile e di design.<br/><br/></p>",
-            "link_label": "Scopri la collezione Idee Regalo per Casa e Cucina",
-            "link": "shopify://collections/idee-regalo-per-casa-e-cucina"
-          }
-        },
-        "column_a3fNUy": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Cosa regalare a una donna con meno di 50, 100 o 150 euro</strong><br/></h3><p><br/>Trovare l’equilibrio tra spesa e valore è possibile: basta scegliere con gusto. In questa guida ti aiutiamo a orientarti tra <strong>idee regalo per donna sotto i 50, 100 e 150 euro</strong>, tutte selezionate per stupire con eleganza.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_WrDKkn": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/piccolo-pensiero-regalo-idee.webp",
-            "title": "",
-            "text": "<p>Piccoli oggetti <strong>intelligenti e creativi</strong>: perfetti per amiche, colleghe o occasioni leggere.<br/><br/><strong>Piccoli gesti, grandi sorrisi →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-economiche"
-          }
-        },
-        "column_4TknP7": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/regali-originali-idee-regalo.webp",
-            "title": "",
-            "text": "<p><strong> </strong>Il <strong>compromesso ideale</strong> tra praticità e design: regali che colpiscono senza esagerare.<br/><br/><strong>Equilibrio perfetto →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-regali-sotto-100-euro"
-          }
-        },
-        "column_eDMtPP": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-per-lei-originali_-compleanno.webp",
-            "title": "",
-            "text": "<p>Scelte <strong>raffinate</strong> per momenti speciali: oggetti di design  per chi ama estetica e qualità.<br/><br/><strong>Il valore delle grandi occasioni →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-regali-sotto-150-euro"
-          }
-        }
-      },
-      "block_order": [
-        "column_9HVjUW",
-        "column_jCfNXF",
-        "column_kjXNnf",
-        "column_wwXbEw",
-        "column_bkAqWb",
-        "column_KGfyjb",
-        "column_a3fNUy",
-        "column_WrDKkn",
-        "column_4TknP7",
-        "column_eDMtPP"
-      ],
-      "custom_css": [
-        "a.multicolumn-card {color: inherit; text-decoration: none;}"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 3,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
     }
   },
   "order": [
     "banner",
     "collection_shortcuts",
     "product-grid",
-    "tiles_idee",
-    "guide_idee",
+    "multicolumn_RwLTfX",
+    "multicolumn_nEp8EE",
+    "image_with_text_bkAqWb",
+    "image_with_text_KGfyjb",
+    "multicolumn_TUCLxM",
+    "multicolumn_nx7Xxp",
+    "multicolumn_gzzEF9",
+    "multicolumn_LjNpMM",
+    "multicolumn_AYtpXd",
+    "multicolumn_hMt3Yz",
+    "multicolumn_DYHtJg",
     "collection_description",
     "collapsible_content_GXUjYW",
     "image_banner_Y4zkTQ"

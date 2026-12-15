@@ -91,7 +91,51 @@
         "padding_bottom": 36
       }
     },
-    "tiles_idee": {
+    "multicolumn_w3YReB": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_Ej4CCk": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p><strong>Bitossi porta a tavola lo spirito del Natale </strong>con collezioni inconfondibili, cataloghi ricchi di spunti e idee regalo capaci di sorprendere. Tra design contemporaneo e spirito festivo rivisitato, ogni collezione è un modo diverso di vivere la casa durante le feste. <strong>Un mix di libertà creativa e calore autentico</strong>, per un Natale che non assomiglia a nessun altro — se non al tuo.<br/><br/></p><h3><strong>Regali di Natale Bitossi Home dal carattere unico</strong></h3><p>Hai presente quel regalo che non si dimentica? Bitossi lo fa in porcellana, vetro o ceramica — con un guizzo creativo che conquista al primo sguardo. Perfetti per chi ama circondarsi di oggetti con anima, ironia e personalità.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_UJ8fax": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_Ej4CCk",
+        "column_UJ8fax"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Idee e collezioni Bitossi Home per un Natale creativo",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_CzbkJY": {
       "type": "multicolumn",
       "blocks": {
         "column_nyFVmn": {
@@ -143,7 +187,82 @@
             "link_label": "",
             "link": "shopify://collections/piatti-pizza-bitossi-home"
           }
+        }
+      },
+      "block_order": [
+        "column_nyFVmn",
+        "column_pGiJCT",
+        "column_ndCVHY",
+        "column_JhWbxd",
+        "column_XT3DP6"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 5,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 32
+      }
+    },
+    "multicolumn_6gAN6j": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_gfxHib": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Catalogo e collezioni di Natale Bitossi Home da scoprire </strong>",
+            "text": "<p><strong>Bitossi Home</strong> rinnova la sua visione del Natale con collezioni che raccontano <strong>nuove emozioni attraverso forme, colori e dettagli inattesi</strong>. Tra palette raffinate e decori sorprendenti, i pezzi diventano veri e propri racconti da portare in tavola o da regalare. <br/>Insieme ai grandi classici, questo Natale ti aspettano <strong>linee che esprimono personalità, ironia e gusto per il dettaglio.</strong></p>",
+            "link_label": "",
+            "link": ""
+          }
         },
+        "column_eYnXjJ": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_gfxHib",
+        "column_eYnXjJ"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_p4rTcB": {
+      "type": "multicolumn",
+      "blocks": {
         "column_bHceix": {
           "type": "column",
           "settings": {
@@ -193,7 +312,82 @@
             "link_label": "",
             "link": "shopify://collections/sogno-bitossi-home"
           }
+        }
+      },
+      "block_order": [
+        "column_bHceix",
+        "column_aYRmQx",
+        "column_Utyc7X",
+        "column_CJWXXU",
+        "column_NAPUkJ"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 5,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 32
+      }
+    },
+    "multicolumn_jVdUi6": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_fGMJpc": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Idee per un Natale colorato firmato Bitossi Home</strong>",
+            "text": "<p>Il Natale secondo Bitossi Home è una celebrazione libera, eclettica, piena di carattere. Tra <strong>piatti illustrati</strong>, <strong>posate dorate con dettagli smaltati</strong>, <strong>scritte pop</strong>, <strong>forme irriverenti</strong> e piccoli oggetti che sembrano usciti da una galleria d’arte contemporanea, ogni prodotto è un modo per <strong>sorprendere, giocare e decorare senza regole prestabilite</strong>. Che tu stia apparecchiando la tavola delle feste o cercando un regalo fuori dal coro, qui trovi idee che mescolano <strong>grafica, ironia e design</strong> con quella leggerezza elegante che rende ogni dettaglio... inconfondibilmente <strong>Bitossi</strong>.</p>",
+            "link_label": "",
+            "link": ""
+          }
         },
+        "column_PGetmF": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_fGMJpc",
+        "column_PGetmF"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_KqFwpn": {
+      "type": "multicolumn",
+      "blocks": {
         "column_dEnp8D": {
           "type": "column",
           "settings": {
@@ -256,16 +450,6 @@
         }
       },
       "block_order": [
-        "column_nyFVmn",
-        "column_pGiJCT",
-        "column_ndCVHY",
-        "column_JhWbxd",
-        "column_XT3DP6",
-        "column_bHceix",
-        "column_aYRmQx",
-        "column_Utyc7X",
-        "column_CJWXXU",
-        "column_NAPUkJ",
         "column_dEnp8D",
         "column_XHtcmP",
         "column_HBzzj3",
@@ -276,96 +460,65 @@
       "custom_css": [
         "a {color: black; text-decoration: none;}"
       ],
-      "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h2",
+        "heading_size": "h1",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
         "button_link": "",
         "columns_desktop": 6,
         "column_alignment": "center",
-        "background_style": "none",
+        "background_style": "primary",
         "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 0,
+        "padding_bottom": 20
       }
     },
-    "guide_idee": {
+    "multicolumn_xAgMMd": {
       "type": "multicolumn",
       "blocks": {
-        "column_Ej4CCk": {
-          "type": "column",
-          "settings": {
-            "title": "Idee e collezioni Bitossi Home per un Natale creativo",
-            "text": "<p><strong>Bitossi porta a tavola lo spirito del Natale </strong>con collezioni inconfondibili, cataloghi ricchi di spunti e idee regalo capaci di sorprendere. Tra design contemporaneo e spirito festivo rivisitato, ogni collezione è un modo diverso di vivere la casa durante le feste. <strong>Un mix di libertà creativa e calore autentico</strong>, per un Natale che non assomiglia a nessun altro — se non al tuo.<br/><br/></p><h3><strong>Regali di Natale Bitossi Home dal carattere unico</strong></h3><p>Hai presente quel regalo che non si dimentica? Bitossi lo fa in porcellana, vetro o ceramica — con un guizzo creativo che conquista al primo sguardo. Perfetti per chi ama circondarsi di oggetti con anima, ironia e personalità.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_gfxHib": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Catalogo e collezioni di Natale Bitossi Home da scoprire </strong>",
-            "text": "<p><strong>Bitossi Home</strong> rinnova la sua visione del Natale con collezioni che raccontano <strong>nuove emozioni attraverso forme, colori e dettagli inattesi</strong>. Tra palette raffinate e decori sorprendenti, i pezzi diventano veri e propri racconti da portare in tavola o da regalare. <br/>Insieme ai grandi classici, questo Natale ti aspettano <strong>linee che esprimono personalità, ironia e gusto per il dettaglio.</strong></p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_fGMJpc": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Idee per un Natale colorato firmato Bitossi Home</strong>",
-            "text": "<p>Il Natale secondo Bitossi Home è una celebrazione libera, eclettica, piena di carattere. Tra <strong>piatti illustrati</strong>, <strong>posate dorate con dettagli smaltati</strong>, <strong>scritte pop</strong>, <strong>forme irriverenti</strong> e piccoli oggetti che sembrano usciti da una galleria d’arte contemporanea, ogni prodotto è un modo per <strong>sorprendere, giocare e decorare senza regole prestabilite</strong>. Che tu stia apparecchiando la tavola delle feste o cercando un regalo fuori dal coro, qui trovi idee che mescolano <strong>grafica, ironia e design</strong> con quella leggerezza elegante che rende ogni dettaglio... inconfondibilmente <strong>Bitossi</strong>.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
         "column_ExJ4ph": {
           "type": "column",
           "settings": {
-            "title": "Tavola e offerte Bitossi Home per il Natale",
+            "title": "",
             "text": "<p>La tavola natalizia è il <strong>cuore delle feste</strong>: Bitossi la veste con accessori vivaci, decorazioni pop e proposte a portata di tutti. <strong>Piatti </strong>decorati, <strong>bicchieri </strong>che brillano e <strong>accessori </strong>che diventano conversazione. E quest’anno, anche con proposte speciali e offerte dedicate per rendere unico ogni dettaglio -<strong> senza rinunciare allo stile.</strong></p>",
             "link_label": "",
             "link": ""
           }
         },
-        "column_Pjyd9t": {
+        "column_KUHCxg": {
           "type": "column",
           "settings": {
-            "title": "<strong>Tavola di Natale Bitossi Home tra colore e creatività</strong>",
-            "text": "<p>Con Bitossi Home la tavola non segue regole.<br/><strong>Piatti illustrati, bordi irregolari, decori fuori dal comune</strong>: ogni elemento è pensato per essere combinato, sovrapposto, reinterpretato. <br/>Bitossi Home è per chi ama <strong>mescolare piatti diversi</strong>, giocare con <strong>colori accesi</strong>, cambiare disposizione ogni volta. Ci sono <strong>piatti illustrati</strong>, con bordi mossi o finiture opache, da accostare senza paura.<br/><strong>Bicchieri in vetro colorato</strong>, che portano luce e movimento sulla tavola.<br/><strong>Posate dorate o smaltate</strong>, che bastano da sole a rendere speciale anche il piatto più semplice.<br/>E poi <strong>alzate, candelabri, oggetti decorativi</strong>: tutto contribuisce a costruire un’atmosfera viva, personale. </p><p><em>La tavola delle feste non dev’essere perfetta: dev’essere tua. E con Bitossi, lo è sempre.</em></p>",
+            "title": "",
+            "text": "",
             "link_label": "",
             "link": ""
           }
         }
       },
       "block_order": [
-        "column_Ej4CCk",
-        "column_gfxHib",
-        "column_fGMJpc",
         "column_ExJ4ph",
-        "column_Pjyd9t"
+        "column_KUHCxg"
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
-        "title": "",
-        "heading_size": "h2",
+        "title": "Tavola e offerte Bitossi Home per il Natale",
+        "heading_size": "h1",
         "image_width": "full",
-        "image_ratio": "square",
+        "image_ratio": "adapt",
         "button_label": "",
         "button_link": "",
-        "columns_desktop": 3,
+        "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 24,
+        "padding_bottom": 0
       }
     },
     "dual_images_PgFJyJ": {
@@ -386,6 +539,50 @@
         "right_bottom_link": "shopify://collections/bitossi-home-funky-table-tavola-scomposta",
         "right_bottom_text": "La Tavola Scomposta",
         "margin_top": 32
+      }
+    },
+    "multicolumn_tim83c": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_Pjyd9t": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Tavola di Natale Bitossi Home tra colore e creatività</strong>",
+            "text": "<p>Con Bitossi Home la tavola non segue regole.<br/><strong>Piatti illustrati, bordi irregolari, decori fuori dal comune</strong>: ogni elemento è pensato per essere combinato, sovrapposto, reinterpretato. <br/>Bitossi Home è per chi ama <strong>mescolare piatti diversi</strong>, giocare con <strong>colori accesi</strong>, cambiare disposizione ogni volta. Ci sono <strong>piatti illustrati</strong>, con bordi mossi o finiture opache, da accostare senza paura.<br/><strong>Bicchieri in vetro colorato</strong>, che portano luce e movimento sulla tavola.<br/><strong>Posate dorate o smaltate</strong>, che bastano da sole a rendere speciale anche il piatto più semplice.<br/>E poi <strong>alzate, candelabri, oggetti decorativi</strong>: tutto contribuisce a costruire un’atmosfera viva, personale. </p><p><em>La tavola delle feste non dev’essere perfetta: dev’essere tua. E con Bitossi, lo è sempre.</em></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_yQhiCE": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_Pjyd9t",
+        "column_yQhiCE"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
       }
     },
     "collection_list_iWB7qW": {
@@ -447,7 +644,7 @@
         "heading_size": "h1",
         "image_ratio": "square",
         "columns_desktop": 6,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": true,
@@ -553,9 +750,15 @@
     "banner",
     "collection_shortcuts",
     "product-grid",
-    "tiles_idee",
+    "multicolumn_w3YReB",
+    "multicolumn_CzbkJY",
+    "multicolumn_6gAN6j",
+    "multicolumn_p4rTcB",
+    "multicolumn_jVdUi6",
+    "multicolumn_KqFwpn",
+    "multicolumn_xAgMMd",
     "dual_images_PgFJyJ",
-    "guide_idee",
+    "multicolumn_tim83c",
     "collection_list_iWB7qW",
     "multicolumn_ReMqxa"
   ]

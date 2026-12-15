@@ -565,15 +565,11 @@ sections for the bands. No metafields, no live-shop writes.
   chip uses one tag (San Valentino is `Regali S. Valentino`). Check a chip's count above 0 on the collection it sits on.
   Budget, occasion and vendor chips filter in place; a chip keeps its old destination in `link` when that destination has no
   filter equivalent on the page (Gift Card, the brand hubs, a brand's lines and categories on the Natale-by-brand pages, seasonal collections).
-- **Regalo and Campagna bands:** the layout rules are in [DESIGN.md "Collection pages"](../DESIGN.md#collection-pages). Section types: tile and guide bands are
-  `multicolumn`, the collection-list band is `collection-list`, the campaign band is one or more consecutive sections
-  (slideshow, image-banner, rich-text) in `scheme-1464a208-…`, the help band is `multirow` in `scheme-0b9374bb-…`. Bands alternate
-  `scheme-2` (linen) and `scheme-1` (paper). Merchant text is moved, never rewritten: a section's title becomes its column's title,
-  `button_label_2` and further buttons become links in the column text. A merged band's `custom_css` keeps a rule only if every
-  source section had it (Shopify scopes it per section, so a rule from one source would restyle the others' links). Exceptions:
-  rules for column links carried from one source apply to every column link in that band (`.link`, `.animate-arrow` on
-  idee-regalo-natale), and guide bands holding whole-card links get `a.multicolumn-card {color: inherit; text-decoration: none;}`
-  so those cards stay ink as on their black-link sources.
+- **Regalo and Campagna bands:** the layout rules are in [DESIGN.md "Collection pages"](../DESIGN.md#collection-pages). Below the grid each page keeps
+  its own sections in their main order (no merging, no block moves): text sections (`multicolumn` prose, `rich-text`, `image-with-text`, `multirow`) in
+  `scheme-1` (paper), tile rows (`multicolumn` whose columns all have images, `collection-list`) in `scheme-2` (linen), the second of two touching tile rows
+  in paper. The campaign band is one or more consecutive sections (slideshow, image-banner, rich-text) in `scheme-1464a208-…`, the help band is `multirow`
+  in `scheme-0b9374bb-…`. Merchant text is moved, never rewritten.
 - **CSS scope:** phone swipe rows and the grid row gap are under `main[data-template='collection']`, never in `base.css`.
 - `currency_code_enabled` is off sitewide (cards show "€22,00"; the gift-card balance page too).
 

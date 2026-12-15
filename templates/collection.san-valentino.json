@@ -92,7 +92,154 @@
         "padding_bottom": 36
       }
     },
-    "tiles_idee": {
+    "multicolumn_RW9UrF": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_VXgAwd": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_NhmYPh": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p><strong>Ogni storia d’amore è unica</strong>, e così anche il <strong>regalo ideale</strong>. La scelta cambia a seconda della persona che festeggia: c’è chi ama gesti <strong>romantici e simbolici</strong>, chi preferisce regali <strong>utili e concreti</strong>, e chi apprezza idee <strong>originali o ironiche</strong>. Questa sezione ti aiuta a trovare ispirazione per un dono che parli di voi, del vostro modo di amarvi e delle emozioni che condividete.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_VXgAwd",
+        "column_NhmYPh"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Regali di San Valentino per lui e per lei",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_bP7mcb": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_GALCFE": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-san-valentino-per-lei.webp",
+            "title": "",
+            "text": "<h3><strong>Idee regalo San Valentino per lei, tra eleganza e romanticismo</strong></h3><p><br/><strong>Per lei</strong>, il regalo perfetto è un dettaglio che sappia unire stile ed emozione: décor raffinato, accessori dal design curato, piccoli pensieri che fanno sentire speciale chi li riceve. <strong>Oggetti che sorprendono</strong> con delicatezza, perfetti per raccontare il vostro legame in modo autentico e sensibile.</p><p><br/><em>Scopri le Idee Regalo per Lei </em>→</p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-regali-per-lei"
+          }
+        },
+        "column_W7Qjtn": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-san-valentino-per-lui.webp",
+            "title": "",
+            "text": "<h3><strong>Regali di San Valentino per lui, pratici o dal carattere deciso</strong></h3><p><strong><br/>Per lui,</strong> la scelta può essere orientata alla praticità o a un tocco deciso di personalità. Idee utili per la vita quotidiana, oggetti ironici per regalare un sorriso o accessori che rispecchiano i suoi gusti. Proposte pensate per stupire chi ti è accanto, con<strong> equilibrio tra funzionalità e romanticismo</strong>.</p><p><br/>Scopri le Idee Regalo per Lui →</p>",
+            "link_label": "",
+            "link": "shopify://collections/idee-regalo-regali-per-lui"
+          }
+        },
+        "column_wyrrHh": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_GALCFE",
+        "column_W7Qjtn",
+        "column_wyrrHh"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 16
+      }
+    },
+    "multicolumn_nw6mnq": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_mYCQz7": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_QHA9Kk": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>Se cerchi un<strong> regalo che lasci davvero il segno</strong>, questa è la sezione giusta. Qui trovi idee simboliche, creative e non convenzionali, perfette per chi ama l’<strong>effetto “wow”</strong> o desidera rendere il 14 febbraio un momento unico. Oggetti che emozionano, che raccontano la vostra storia e che diventano ricordi destinati a durare.</p><h3><strong><br/>Doni romantici che diventano ricordi</strong></h3><p>Ci sono <strong>regali </strong>che non si limitano a celebrare<strong> San Valentino</strong>, ma racchiudono un significato profondo: simboli di un percorso condiviso, scelte personalizzate, oggetti che parlano della coppia. Perfetti per chi ama un <strong>romanticismo elegante</strong>, senza eccessi ma ricco di sentimento.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_mYCQz7",
+        "column_QHA9Kk"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Regali romantici e originali per sorprendere",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 16,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_LcVAky": {
       "type": "multicolumn",
       "blocks": {
         "column_zVwnq7": {
@@ -144,7 +291,82 @@
             "link_label": "",
             "link": "shopify://products/bitossi-home-il-frutto-della-passione-tovaglietta-con-ricami-rossa-amore-per-sempre"
           }
+        }
+      },
+      "block_order": [
+        "column_zVwnq7",
+        "column_eG89je",
+        "column_BYGjTA",
+        "column_9qtFdi",
+        "column_Q4P9UQ"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 5,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_AAexqG": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_jLdERd": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
         },
+        "column_etikeJ": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Sorprese originali e particolari per un San Valentino diverso</strong>",
+            "text": "<p>Doni che si adattano al momento, al rapporto con chi li riceve e al budget disponibile.</p><p>Ogni casa ha la sua storia, proprio come ogni persona che la vive.<br/>Le <strong>idee regalo per la casa di Unico & Multiplo</strong> nascono per accompagnare questi racconti quotidiani, con <strong>oggetti di design, accessori decorativi e articoli per la cucina</strong> che si adattano a ogni occasione, relazione e fascia di prezzo.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_jLdERd",
+        "column_etikeJ"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_C6dG97": {
+      "type": "multicolumn",
+      "blocks": {
         "column_jgfJMU": {
           "type": "column",
           "settings": {
@@ -194,7 +416,166 @@
             "link_label": "",
             "link": "shopify://products/seletti-marcantonio-my-tiny-moon-lampada"
           }
+        }
+      },
+      "block_order": [
+        "column_jgfJMU",
+        "column_T9kjtU",
+        "column_xihTzH",
+        "column_ntAkJK",
+        "column_ANWcif"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 5,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "multicolumn_ehmytA": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_FkekUw": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
         },
+        "column_za3Cc6": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>Un dono romantico può essere anche <strong>funzionale</strong>. A volte i regali più apprezzati sono quelli che<strong> entrano nella quotidianità</strong>: oggetti che si usano ogni giorno e che ricordano, con naturalezza, il legame che vi unisce. Proposte intelligenti, curate e pensate per <strong>migliorare i momenti condivisi.</strong></p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_FkekUw",
+        "column_za3Cc6"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Regali utili di San Valentino che parlano d’amore ogni giorno",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 16,
+        "padding_bottom": 0
+      }
+    },
+    "image_with_text_mM669i": {
+      "type": "image-with-text",
+      "blocks": {
+        "text_t8FWbp": {
+          "type": "text",
+          "settings": {
+            "text": "<h3><strong>Idee per la casa e la cucina da vivere in due</strong></h3><p>Che si tratti di preparare una cena speciale, decorare uno spazio comune o rendere più accogliente il vostro nido, i <strong>regali per la casa </strong>sono perfetti per condividere esperienze. Oggetti conviviali, design accoglienti, <strong>elementi che raccontano la vita insieme.</strong></p>",
+            "text_style": "body"
+          }
+        },
+        "button_XJigUh": {
+          "type": "button",
+          "settings": {
+            "button_label": " Idee Regalo Casa e Cucina",
+            "button_link": "shopify://collections/idee-regalo-per-casa-e-cucina",
+            "button_style_secondary": true
+          }
+        }
+      },
+      "block_order": [
+        "text_t8FWbp",
+        "button_XJigUh"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/San-Valentino-Cuore-Bacio-1.jpg",
+        "height": "small",
+        "desktop_image_width": "small",
+        "layout": "image_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "scheme-1",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_hDGaUz": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_3mxwqA": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_GJpgWb": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Accessori utili con un tocco romantico</strong></h3><p><br/>Piccoli oggetti che si usano ogni giorno: eleganti, ben fatti e capaci di trasmettere un messaggio affettuoso. Un modo semplice e discreto per portare il romanticismo nella routine.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_3mxwqA",
+        "column_GJpgWb"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_NEC9f4": {
+      "type": "multicolumn",
+      "blocks": {
         "column_YRCWeY": {
           "type": "column",
           "settings": {
@@ -247,16 +628,6 @@
         }
       },
       "block_order": [
-        "column_zVwnq7",
-        "column_eG89je",
-        "column_BYGjTA",
-        "column_9qtFdi",
-        "column_Q4P9UQ",
-        "column_jgfJMU",
-        "column_T9kjtU",
-        "column_xihTzH",
-        "column_ntAkJK",
-        "column_ANWcif",
         "column_YRCWeY",
         "column_9aFwWC",
         "column_cqaUMR",
@@ -266,132 +637,21 @@
       "custom_css": [
         "a {color: black; text-decoration: none;}"
       ],
-      "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
         "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
+        "columns_desktop": 5,
+        "column_alignment": "left",
+        "background_style": "primary",
         "button_label": "",
         "button_link": "shopify://pages/i-nostri-brand",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "none",
         "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "guide_idee": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_QHA9Kk": {
-          "type": "column",
-          "settings": {
-            "title": "Regali romantici e originali per sorprendere",
-            "text": "<p>Se cerchi un<strong> regalo che lasci davvero il segno</strong>, questa è la sezione giusta. Qui trovi idee simboliche, creative e non convenzionali, perfette per chi ama l’<strong>effetto “wow”</strong> o desidera rendere il 14 febbraio un momento unico. Oggetti che emozionano, che raccontano la vostra storia e che diventano ricordi destinati a durare.</p><h3><strong><br/>Doni romantici che diventano ricordi</strong></h3><p>Ci sono <strong>regali </strong>che non si limitano a celebrare<strong> San Valentino</strong>, ma racchiudono un significato profondo: simboli di un percorso condiviso, scelte personalizzate, oggetti che parlano della coppia. Perfetti per chi ama un <strong>romanticismo elegante</strong>, senza eccessi ma ricco di sentimento.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_etikeJ": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Sorprese originali e particolari per un San Valentino diverso</strong>",
-            "text": "<p>Doni che si adattano al momento, al rapporto con chi li riceve e al budget disponibile.</p><p>Ogni casa ha la sua storia, proprio come ogni persona che la vive.<br/>Le <strong>idee regalo per la casa di Unico & Multiplo</strong> nascono per accompagnare questi racconti quotidiani, con <strong>oggetti di design, accessori decorativi e articoli per la cucina</strong> che si adattano a ogni occasione, relazione e fascia di prezzo.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_za3Cc6": {
-          "type": "column",
-          "settings": {
-            "title": "Regali utili di San Valentino che parlano d’amore ogni giorno",
-            "text": "<p>Un dono romantico può essere anche <strong>funzionale</strong>. A volte i regali più apprezzati sono quelli che<strong> entrano nella quotidianità</strong>: oggetti che si usano ogni giorno e che ricordano, con naturalezza, il legame che vi unisce. Proposte intelligenti, curate e pensate per <strong>migliorare i momenti condivisi.</strong></p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_GJpgWb": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Accessori utili con un tocco romantico</strong></h3><p><br/>Piccoli oggetti che si usano ogni giorno: eleganti, ben fatti e capaci di trasmettere un messaggio affettuoso. Un modo semplice e discreto per portare il romanticismo nella routine.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "image_with_text_mM669i": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/San-Valentino-Cuore-Bacio-1.jpg",
-            "title": "",
-            "text": "<h3><strong>Idee per la casa e la cucina da vivere in due</strong></h3><p>Che si tratti di preparare una cena speciale, decorare uno spazio comune o rendere più accogliente il vostro nido, i <strong>regali per la casa </strong>sono perfetti per condividere esperienze. Oggetti conviviali, design accoglienti, <strong>elementi che raccontano la vita insieme.</strong></p>",
-            "link_label": " Idee Regalo Casa e Cucina",
-            "link": "shopify://collections/idee-regalo-per-casa-e-cucina"
-          }
-        },
-        "column_NhmYPh": {
-          "type": "column",
-          "settings": {
-            "title": "Regali di San Valentino per lui e per lei",
-            "text": "<p><strong>Ogni storia d’amore è unica</strong>, e così anche il <strong>regalo ideale</strong>. La scelta cambia a seconda della persona che festeggia: c’è chi ama gesti <strong>romantici e simbolici</strong>, chi preferisce regali <strong>utili e concreti</strong>, e chi apprezza idee <strong>originali o ironiche</strong>. Questa sezione ti aiuta a trovare ispirazione per un dono che parli di voi, del vostro modo di amarvi e delle emozioni che condividete.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_GALCFE": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-san-valentino-per-lei.webp",
-            "title": "",
-            "text": "<h3><strong>Idee regalo San Valentino per lei, tra eleganza e romanticismo</strong></h3><p><br/><strong>Per lei</strong>, il regalo perfetto è un dettaglio che sappia unire stile ed emozione: décor raffinato, accessori dal design curato, piccoli pensieri che fanno sentire speciale chi li riceve. <strong>Oggetti che sorprendono</strong> con delicatezza, perfetti per raccontare il vostro legame in modo autentico e sensibile.</p><p><br/><em>Scopri le Idee Regalo per Lei </em>→</p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-regali-per-lei"
-          }
-        },
-        "column_W7Qjtn": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-san-valentino-per-lui.webp",
-            "title": "",
-            "text": "<h3><strong>Regali di San Valentino per lui, pratici o dal carattere deciso</strong></h3><p><strong><br/>Per lui,</strong> la scelta può essere orientata alla praticità o a un tocco deciso di personalità. Idee utili per la vita quotidiana, oggetti ironici per regalare un sorriso o accessori che rispecchiano i suoi gusti. Proposte pensate per stupire chi ti è accanto, con<strong> equilibrio tra funzionalità e romanticismo</strong>.</p><p><br/>Scopri le Idee Regalo per Lui →</p>",
-            "link_label": "",
-            "link": "shopify://collections/idee-regalo-regali-per-lui"
-          }
-        }
-      },
-      "block_order": [
-        "column_QHA9Kk",
-        "column_etikeJ",
-        "column_za3Cc6",
-        "column_GJpgWb",
-        "image_with_text_mM669i",
-        "column_NhmYPh",
-        "column_GALCFE",
-        "column_W7Qjtn"
-      ],
-      "custom_css": [
-        "a.multicolumn-card {color: inherit; text-decoration: none;}"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 3,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 0,
+        "padding_bottom": 16
       }
     },
     "collection_description": {
@@ -459,8 +719,16 @@
     "banner",
     "collection_shortcuts",
     "product-grid",
-    "tiles_idee",
-    "guide_idee",
+    "multicolumn_RW9UrF",
+    "multicolumn_bP7mcb",
+    "multicolumn_nw6mnq",
+    "multicolumn_LcVAky",
+    "multicolumn_AAexqG",
+    "multicolumn_C6dG97",
+    "multicolumn_ehmytA",
+    "image_with_text_mM669i",
+    "multicolumn_hDGaUz",
+    "multicolumn_NEC9f4",
     "collection_description",
     "image_banner_Wf66Kg"
   ]

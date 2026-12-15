@@ -91,7 +91,140 @@
         "padding_bottom": 36
       }
     },
-    "tiles_idee": {
+    "multicolumn_qprHFB": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_t9Fzgc": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_j6zzYC": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Cosa regalare agli sposi?</strong>",
+            "text": "<p> Per scegliere un regalo di matrimonio adatto agli sposi parti da tre elementi:</p><ol><li><strong> il loro stile di vita</strong></li><li><strong>la casa che stanno costruendo insieme</strong></li><li><strong>il rapporto che hai con la coppia.</strong></li></ol><p> Se vuoi un dono <strong>utile</strong>, scegli accessori per cucina e tavola, calici, vassoi, pentole, tessili o complementi per la casa. <br/>Se cerchi un regalo più <strong>originale</strong>, punta su lampade, vasi, oggetti decorativi o pezzi di design capaci di restare nel tempo.<br/>Per chi preferisce lasciare <strong>libertà </strong>di scelta, una <a href=\"/collections/buoni-regalo-e-gift-card-unico-multiplo\" title=\"Buoni Regalo e Gift Card Unico & Multiplo\"><strong>gift card</strong></a> può essere un’alternativa elegante alla classica busta.<br/><br/></p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_t9Fzgc",
+        "column_j6zzYC"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_rFLwme": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_7XMNfm": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-matrimonio-sposi-originali.webp",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_tfnRnb": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>Ogni coppia ha esigenze e personalità diverse: c’è chi ama l’utile, chi preferisce un regalo fuori dal comune e chi cerca oggetti eleganti per la nuova casa.<strong> Ecco alcune ispirazioni per trovare il dono giusto.</strong></p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_7XMNfm",
+        "column_tfnRnb"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Idee regalo matrimonio per sorprendere gli sposi",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_tNwL4w": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_8bzYje": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_wqV3kq": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Regali originali e particolari<br/></strong></h3><p>Se vuoi qualcosa che si distingua dai regali tradizionali, punta su oggetti creativi, personalizzabili o dal design inaspettato. Sono idee perfette per lasciare un ricordo unico agli sposi.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_8bzYje",
+        "column_wqV3kq"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_NkmqAE": {
       "type": "multicolumn",
       "blocks": {
         "column_4aqcfn": {
@@ -143,7 +276,82 @@
             "link_label": "",
             "link": "shopify://products/seletti-nuvola-lamp"
           }
+        }
+      },
+      "block_order": [
+        "column_4aqcfn",
+        "column_3P9tX6",
+        "column_Lw7xMN",
+        "column_7qTfqm",
+        "column_h6qL4f"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 5,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 20
+      }
+    },
+    "multicolumn_iybDdk": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_kYf7AU": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
         },
+        "column_PrRA4K": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Regali utili per la vita a due di tutti i giorni<br/></strong></h3><p>Soluzioni pratiche e curate, pensate per accompagnare la coppia nella quotidianità: accessori per la casa, utensili di qualità, oggetti funzionali ma belli da vedere.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_kYf7AU",
+        "column_PrRA4K"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_LPTCMh": {
+      "type": "multicolumn",
+      "blocks": {
         "column_HFUX4k": {
           "type": "column",
           "settings": {
@@ -203,7 +411,83 @@
             "link_label": "",
             "link": "shopify://collections/lampade"
           }
+        }
+      },
+      "block_order": [
+        "column_HFUX4k",
+        "column_dJDEHi",
+        "column_aCBCHW",
+        "column_TYXyPL",
+        "column_8b8LKj",
+        "column_DL7dhm"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 6,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "shopify://blogs/regalare-per-stupire/cosa-regalare-ai-genitori-per-natale",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 16
+      }
+    },
+    "multicolumn_FK3mQN": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_xpxJnb": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
         },
+        "column_GpWGL8": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Oggetti di design per un matrimonio elegante<br/></strong></h3><p>Per chi ama l’estetica e i dettagli ricercati, il design è sempre una scelta sicura. Idee raffinate che uniscono stile e valore, perfette per la casa nuova.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_xpxJnb",
+        "column_GpWGL8"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_NBhDQA": {
+      "type": "multicolumn",
+      "blocks": {
         "column_3qth6P": {
           "type": "column",
           "settings": {
@@ -263,7 +547,128 @@
             "link_label": "",
             "link": "shopify://collections/knindustrie"
           }
+        }
+      },
+      "block_order": [
+        "column_3qth6P",
+        "column_79zfLw",
+        "column_HLMBiV",
+        "column_RRWRxh",
+        "column_DtRt7W",
+        "column_fYPem3"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 6,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "Scopri tutti i Nostri Brand →",
+        "button_link": "shopify://pages/i-nostri-brand",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 16
+      }
+    },
+    "multicolumn_xMxCQk": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_PbpGDq": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>Non serve spendere una fortuna: con la giusta attenzione si possono trovare regali eleganti e significativi in ogni fascia di prezzo.</p>",
+            "link_label": "",
+            "link": ""
+          }
         },
+        "column_FiX3rb": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_PbpGDq",
+        "column_FiX3rb"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Idee Regalo per gli Sposi, calibrate sul budget",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_Gkr4nf": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_P8bmtx": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_QzqpAk": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Regali economici ma sempre raffinati<br/></strong></h3><p>Piccoli pensieri che non rinunciano allo stile, ideali per un dono simbolico o per accompagnare una busta.</p>",
+            "link_label": "Idee Regalo Sotto i 50€",
+            "link": "shopify://collections/idee-regalo-economiche"
+          }
+        }
+      },
+      "block_order": [
+        "column_P8bmtx",
+        "column_QzqpAk"
+      ],
+      "custom_css": [],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_pUhwyU": {
+      "type": "multicolumn",
+      "blocks": {
         "column_bxTfzN": {
           "type": "column",
           "settings": {
@@ -311,9 +716,171 @@
             "title": "",
             "text": "<p><strong>Tovagliette Seletti</strong><br/>Design d'Amore <strong>→</strong></p>",
             "link_label": "",
-            "link": "/collections/cucina-e-tavola-tovaglie-e-tovagliette?filter.v.price.gte=&filter.v.price.lte=&filter.p.vendor=Bitossi+Home&filter.p.vendor=Seletti&sort_by=title-descending"
+            "link": "https://www.unicoemultiplo.com/collections/cucina-e-tavola-tovaglie-e-tovagliette?filter.v.price.gte=&filter.v.price.lte=&filter.p.vendor=Bitossi+Home&filter.p.vendor=Seletti&sort_by=title-descending"
+          }
+        }
+      },
+      "block_order": [
+        "column_bxTfzN",
+        "column_fqk7i3",
+        "column_Y3bdBM",
+        "column_miyPBj",
+        "column_jqKzxk"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 5,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "shopify://collections/idee-regalo-economiche",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 20
+      }
+    },
+    "rich_text_AAdtP9": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_d6haDa": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Regali entro 100€ o 150€</strong>",
+            "heading_size": "h2"
           }
         },
+        "text_JVwBTF": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>Quando la scelta diventa difficile, parti dal tuo budget.</em><br/>Proposte di fascia media per chi desidera un regalo più consistente senza esagerare.<br/></p>"
+          }
+        },
+        "button_YakFQ6": {
+          "type": "button",
+          "settings": {
+            "button_label": "Regali Matrimonio Sotto 100€",
+            "button_link": "shopify://collections/idee-regalo-regali-sotto-100-euro",
+            "button_style_secondary": false,
+            "button_label_2": "Regali Sposi Sotto 150€",
+            "button_link_2": "shopify://collections/idee-regalo-regali-sotto-150-euro",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_d6haDa",
+        "text_JVwBTF",
+        "button_YakFQ6"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "multicolumn_izHCVW": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_iLjQrE": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Quanto spendere per un regalo di matrimonio?</strong>",
+            "text": "<p><em>Dipende dal rapporto con gli sposi e dal tipo di dono. </em></p><p><br/>🎁 <a href=\"/collections/idee-regalo-economiche\" title=\"Idee Regalo Economiche sotto i 50€\"><strong>Sotto i 50€</strong> </a>puoi scegliere oggetti simbolici o accessori per la casa.<br/><em>🏪 </em><a href=\"/collections/idee-regalo-regali-sotto-150-euro\" title=\"Regali a Meno di 150€\"><strong>Tra 50€ e 150€</strong></a> trovi regali più completi per cucina, tavola e arredo. <br/>💝Sopra i 150€ puoi orientarti su <a href=\"/collections/complementi-arredo\" title=\"ARREDO & COMPLEMENTI\"><strong>complementi di design</strong></a>, <a href=\"/collections/cucina-e-tavola-piatti?filter.p.tag=Servizi+di+Piatti&sort_by=manual#product-grid\" title=\"https://www.unicoemultiplo.com/collections/cucina-e-tavola-piatti?filter.p.tag=Servizi+di+Piatti&sort_by=manual#product-grid\"><strong>set importanti</strong></a> o una <a href=\"/collections/buoni-regalo-e-gift-card-unico-multiplo\" title=\"Buoni Regalo e Gift Card Unico & Multiplo\"><strong>gift card.</strong></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_hzcAdj": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_iLjQrE",
+        "column_hzcAdj"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_ifUFPk": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_c9Rdtq": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p>Il matrimonio è un inizio, ma anche un momento che coinvolge amici e famiglia: ecco pensieri per altre figure importanti e per anniversari speciali.<br/><br/></p><h3><strong>Proposte romantiche per anniversari e San Valentino</strong></h3><p>Idee e oggetti dedicati all’amore, perfetti anche per celebrare un anniversario degli sposi o la festa dell'amore.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_dnmcaB": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_c9Rdtq",
+        "column_dnmcaB"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Regali Simbolici per Anniversari e Ricorrenze",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_8Bf6AX": {
+      "type": "multicolumn",
+      "blocks": {
         "column_RNYcdq": {
           "type": "column",
           "settings": {
@@ -366,28 +933,6 @@
         }
       },
       "block_order": [
-        "column_4aqcfn",
-        "column_3P9tX6",
-        "column_Lw7xMN",
-        "column_7qTfqm",
-        "column_h6qL4f",
-        "column_HFUX4k",
-        "column_dJDEHi",
-        "column_aCBCHW",
-        "column_TYXyPL",
-        "column_8b8LKj",
-        "column_DL7dhm",
-        "column_3qth6P",
-        "column_79zfLw",
-        "column_HLMBiV",
-        "column_RRWRxh",
-        "column_DtRt7W",
-        "column_fYPem3",
-        "column_bxTfzN",
-        "column_fqk7i3",
-        "column_Y3bdBM",
-        "column_miyPBj",
-        "column_jqKzxk",
         "column_RNYcdq",
         "column_766j3r",
         "column_QmNpN4",
@@ -397,157 +942,21 @@
       "custom_css": [
         "a {color: black; text-decoration: none;}"
       ],
-      "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
         "heading_size": "h2",
         "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "Scopri tutti i Nostri Brand →",
-        "button_link": "shopify://pages/i-nostri-brand",
-        "columns_desktop": 6,
+        "image_ratio": "portrait",
+        "columns_desktop": 5,
         "column_alignment": "center",
-        "background_style": "none",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
         "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "guide_idee": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_j6zzYC": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Cosa regalare agli sposi?</strong>",
-            "text": "<p> Per scegliere un regalo di matrimonio adatto agli sposi parti da tre elementi:</p><ol><li><strong> il loro stile di vita</strong></li><li><strong>la casa che stanno costruendo insieme</strong></li><li><strong>il rapporto che hai con la coppia.</strong></li></ol><p> Se vuoi un dono <strong>utile</strong>, scegli accessori per cucina e tavola, calici, vassoi, pentole, tessili o complementi per la casa. <br/>Se cerchi un regalo più <strong>originale</strong>, punta su lampade, vasi, oggetti decorativi o pezzi di design capaci di restare nel tempo.<br/>Per chi preferisce lasciare <strong>libertà </strong>di scelta, una <a href=\"/collections/buoni-regalo-e-gift-card-unico-multiplo\" title=\"Buoni Regalo e Gift Card Unico & Multiplo\"><strong>gift card</strong></a> può essere un’alternativa elegante alla classica busta.<br/><br/></p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_tfnRnb": {
-          "type": "column",
-          "settings": {
-            "title": "Idee regalo matrimonio per sorprendere gli sposi",
-            "text": "<p>Ogni coppia ha esigenze e personalità diverse: c’è chi ama l’utile, chi preferisce un regalo fuori dal comune e chi cerca oggetti eleganti per la nuova casa.<strong> Ecco alcune ispirazioni per trovare il dono giusto.</strong></p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_wqV3kq": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Regali originali e particolari<br/></strong></h3><p>Se vuoi qualcosa che si distingua dai regali tradizionali, punta su oggetti creativi, personalizzabili o dal design inaspettato. Sono idee perfette per lasciare un ricordo unico agli sposi.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_PrRA4K": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Regali utili per la vita a due di tutti i giorni<br/></strong></h3><p>Soluzioni pratiche e curate, pensate per accompagnare la coppia nella quotidianità: accessori per la casa, utensili di qualità, oggetti funzionali ma belli da vedere.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_GpWGL8": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Oggetti di design per un matrimonio elegante<br/></strong></h3><p>Per chi ama l’estetica e i dettagli ricercati, il design è sempre una scelta sicura. Idee raffinate che uniscono stile e valore, perfette per la casa nuova.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_PbpGDq": {
-          "type": "column",
-          "settings": {
-            "title": "Idee Regalo per gli Sposi, calibrate sul budget",
-            "text": "<p>Non serve spendere una fortuna: con la giusta attenzione si possono trovare regali eleganti e significativi in ogni fascia di prezzo.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_QzqpAk": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Regali economici ma sempre raffinati<br/></strong></h3><p>Piccoli pensieri che non rinunciano allo stile, ideali per un dono simbolico o per accompagnare una busta.</p>",
-            "link_label": "Idee Regalo Sotto i 50€",
-            "link": "shopify://collections/idee-regalo-economiche"
-          }
-        },
-        "rich_text_AAdtP9": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Regali entro 100€ o 150€</strong>",
-            "text": "<p><em>Quando la scelta diventa difficile, parti dal tuo budget.</em><br/>Proposte di fascia media per chi desidera un regalo più consistente senza esagerare.<br/></p><p><a href=\"shopify://collections/idee-regalo-regali-sotto-150-euro\">Regali Sposi Sotto 150€</a></p>",
-            "link_label": "Regali Matrimonio Sotto 100€",
-            "link": "shopify://collections/idee-regalo-regali-sotto-100-euro"
-          }
-        },
-        "column_iLjQrE": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Quanto spendere per un regalo di matrimonio?</strong>",
-            "text": "<p><em>Dipende dal rapporto con gli sposi e dal tipo di dono. </em></p><p><br/>🎁 <a href=\"/collections/idee-regalo-economiche\" title=\"Idee Regalo Economiche sotto i 50€\"><strong>Sotto i 50€</strong> </a>puoi scegliere oggetti simbolici o accessori per la casa.<br/><em>🏪 </em><a href=\"/collections/idee-regalo-regali-sotto-150-euro\" title=\"Regali a Meno di 150€\"><strong>Tra 50€ e 150€</strong></a> trovi regali più completi per cucina, tavola e arredo. <br/>💝Sopra i 150€ puoi orientarti su <a href=\"/collections/complementi-arredo\" title=\"ARREDO & COMPLEMENTI\"><strong>complementi di design</strong></a>, <a href=\"/collections/cucina-e-tavola-piatti?filter.p.tag=Servizi+di+Piatti&sort_by=manual#product-grid\" title=\"https://www.unicoemultiplo.com/collections/cucina-e-tavola-piatti?filter.p.tag=Servizi+di+Piatti&sort_by=manual#product-grid\"><strong>set importanti</strong></a> o una <a href=\"/collections/buoni-regalo-e-gift-card-unico-multiplo\" title=\"Buoni Regalo e Gift Card Unico & Multiplo\"><strong>gift card.</strong></a></p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_c9Rdtq": {
-          "type": "column",
-          "settings": {
-            "title": "Regali Simbolici per Anniversari e Ricorrenze",
-            "text": "<p>Il matrimonio è un inizio, ma anche un momento che coinvolge amici e famiglia: ecco pensieri per altre figure importanti e per anniversari speciali.<br/><br/></p><h3><strong>Proposte romantiche per anniversari e San Valentino</strong></h3><p>Idee e oggetti dedicati all’amore, perfetti anche per celebrare un anniversario degli sposi o la festa dell'amore.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_7XMNfm": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-matrimonio-sposi-originali.webp",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_j6zzYC",
-        "column_tfnRnb",
-        "column_wqV3kq",
-        "column_PrRA4K",
-        "column_GpWGL8",
-        "column_PbpGDq",
-        "column_QzqpAk",
-        "rich_text_AAdtP9",
-        "column_iLjQrE",
-        "column_c9Rdtq",
-        "column_7XMNfm"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 3,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 0,
+        "padding_bottom": 20
       }
     },
     "collection_description": {
@@ -682,8 +1091,21 @@
     "banner",
     "collection_shortcuts",
     "product-grid",
-    "tiles_idee",
-    "guide_idee",
+    "multicolumn_qprHFB",
+    "multicolumn_rFLwme",
+    "multicolumn_tNwL4w",
+    "multicolumn_NkmqAE",
+    "multicolumn_iybDdk",
+    "multicolumn_LPTCMh",
+    "multicolumn_FK3mQN",
+    "multicolumn_NBhDQA",
+    "multicolumn_xMxCQk",
+    "multicolumn_Gkr4nf",
+    "multicolumn_pUhwyU",
+    "rich_text_AAdtP9",
+    "multicolumn_izHCVW",
+    "multicolumn_ifUFPk",
+    "multicolumn_8Bf6AX",
     "collection_description",
     "collapsible_content_GJTAfN",
     "image_banner_fNqNdc"

@@ -100,7 +100,96 @@
         "padding_bottom": 36
       }
     },
-    "tiles_idee": {
+    "multicolumn_CUnnbc": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_jXeaig": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/idee-regalo-pasqua-originali-per-sorprendere.webp",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_YcjwxA": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p><strong>Pasqua </strong>diventa un’occasione perfetta per regalare qualcosa che unisca estetica e funzionalità. <strong>Oggetti pensati </strong>per essere apprezzati subito, ma anche utilizzati durante tutta la <strong>primavera </strong>e oltre.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_jXeaig",
+        "column_YcjwxA"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Oggetti di design e idee regalo originali per Pasqua",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_HNw9ha": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_zDMYf6": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_AHmzMN": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Cose da regalare a Pasqua che restano nel tempo<br/></strong></h3><p>Scegliere un regalo utile permette di fare un gesto che continua ad avere valore. Vassoi, ciotole, contenitori e accessori pratici, curati nei materiali e nello stile, diventano compagni ideali della vita quotidiana.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_zDMYf6",
+        "column_AHmzMN"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_LcVAky": {
       "type": "multicolumn",
       "blocks": {
         "column_zVwnq7": {
@@ -162,7 +251,83 @@
             "link_label": "",
             "link": "shopify://collections/cucina-e-tavola-vassoi-e-piatti-portata"
           }
+        }
+      },
+      "block_order": [
+        "column_zVwnq7",
+        "column_eG89je",
+        "column_BYGjTA",
+        "column_9qtFdi",
+        "column_Q4P9UQ",
+        "column_FbNqtG"
+      ],
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 6,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 16
+      }
+    },
+    "multicolumn_zRJaTR": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_xBNraz": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
         },
+        "column_tLFAXF": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<h3><strong>Regali originali e particolari per sorprendere a Pasqua</strong></h3><p>Per uscire dal solito uovo di cioccolato, puoi puntare su oggetti dal design insolito o dai colori vivaci. Soluzioni creative perfette per chi ama l’ironia, il carattere o i pezzi che sanno farsi notare.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_xBNraz",
+        "column_tLFAXF"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_NEC9f4": {
+      "type": "multicolumn",
+      "blocks": {
         "column_YRCWeY": {
           "type": "column",
           "settings": {
@@ -215,12 +380,6 @@
         }
       },
       "block_order": [
-        "column_zVwnq7",
-        "column_eG89je",
-        "column_BYGjTA",
-        "column_9qtFdi",
-        "column_Q4P9UQ",
-        "column_FbNqtG",
         "column_YRCWeY",
         "column_9aFwWC",
         "column_cqaUMR",
@@ -230,92 +389,118 @@
       "custom_css": [
         "a {color: black; text-decoration: none;}"
       ],
-      "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
         "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
+        "columns_desktop": 5,
+        "column_alignment": "left",
+        "background_style": "primary",
         "button_label": "Scopri tutti i Nostri Brand ->",
         "button_link": "shopify://pages/i-nostri-brand",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "none",
         "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
-    "guide_idee": {
+    "image_with_text_VFBTE7": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_nUTmeM": {
+          "type": "heading",
+          "settings": {
+            "heading": "",
+            "heading_size": "h1"
+          }
+        },
+        "text_nijnqb": {
+          "type": "text",
+          "settings": {
+            "text": "<h3><strong>Oggetti per la tavola e la cucina con un tocco primaverile</strong></h3><p>La tavola di Pasqua invita alla convivialità: accessori dai colori freschi, mise en place di stagione e utensili eleganti rendono ogni incontro più piacevole, non solo durante la festa.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_LczkpN": {
+          "type": "button",
+          "settings": {
+            "button_label": "Idee Regalo Casa e Cucina",
+            "button_link": "shopify://collections/idee-regalo-per-casa-e-cucina",
+            "button_style_secondary": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_nUTmeM",
+        "text_nijnqb",
+        "button_LczkpN"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/idee-regalo-pasqua-originali-5.webp",
+        "height": "small",
+        "desktop_image_width": "small",
+        "layout": "text_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "scheme-1",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 20
+      }
+    },
+    "multicolumn_AAexqG": {
       "type": "multicolumn",
       "blocks": {
-        "column_YcjwxA": {
+        "column_jLdERd": {
           "type": "column",
           "settings": {
-            "title": "Oggetti di design e idee regalo originali per Pasqua",
-            "text": "<p><strong>Pasqua </strong>diventa un’occasione perfetta per regalare qualcosa che unisca estetica e funzionalità. <strong>Oggetti pensati </strong>per essere apprezzati subito, ma anche utilizzati durante tutta la <strong>primavera </strong>e oltre.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_AHmzMN": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Cose da regalare a Pasqua che restano nel tempo<br/></strong></h3><p>Scegliere un regalo utile permette di fare un gesto che continua ad avere valore. Vassoi, ciotole, contenitori e accessori pratici, curati nei materiali e nello stile, diventano compagni ideali della vita quotidiana.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_tLFAXF": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "<h3><strong>Regali originali e particolari per sorprendere a Pasqua</strong></h3><p>Per uscire dal solito uovo di cioccolato, puoi puntare su oggetti dal design insolito o dai colori vivaci. Soluzioni creative perfette per chi ama l’ironia, il carattere o i pezzi che sanno farsi notare.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "rich_text_tJNqki": {
-          "type": "column",
-          "settings": {
-            "title": "Scegli il regalo di Pasqua in base al budget",
-            "text": "<p>Se hai una cifra in mente, la strada è più semplice!</p><h3><strong>Idee entro 50€, 100€ o 150€ per fare bella figura</strong></h3><p>Le <strong>idee regalo </strong>di <em>Unico & Multiplo</em> sono suddivise per fascia di prezzo, per aiutarti a <strong>scegliere con facilità e consapevolezza</strong>. Proposte curate in ogni dettaglio, adatte sia a un piccolo pensiero sia a un regalo più importante.</p><p><a href=\"shopify://collections/idee-regalo-regali-sotto-100-euro\">Idee Sotto 100€</a></p><p><a href=\"shopify://collections/idee-regalo-regali-sotto-150-euro\">Idee Regalo Sotto 150€</a></p>",
-            "link_label": "Idee Sotto 50€",
-            "link": "shopify://collections/idee-regalo-economiche"
-          }
-        },
-        "column_jXeaig": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-pasqua-originali-per-sorprendere.webp",
             "title": "",
             "text": "",
             "link_label": "",
             "link": ""
           }
         },
-        "image_with_text_VFBTE7": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/idee-regalo-pasqua-originali-5.webp",
-            "title": "",
-            "text": "<h3><strong>Oggetti per la tavola e la cucina con un tocco primaverile</strong></h3><p>La tavola di Pasqua invita alla convivialità: accessori dai colori freschi, mise en place di stagione e utensili eleganti rendono ogni incontro più piacevole, non solo durante la festa.</p>",
-            "link_label": "Idee Regalo Casa e Cucina",
-            "link": "shopify://collections/idee-regalo-per-casa-e-cucina"
-          }
-        },
         "column_etikeJ": {
           "type": "column",
           "settings": {
-            "title": "Idee di Pasqua per chi ami: per lei, per lui, per i genitori",
+            "title": "",
             "text": "<p>Quando un pensiero parla a chi lo riceve, il gesto acquista ancora più valore. Ecco alcune ispirazioni per scegliere con precisione.</p>",
             "link_label": "",
             "link": ""
           }
-        },
+        }
+      },
+      "block_order": [
+        "column_jLdERd",
+        "column_etikeJ"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Idee di Pasqua per chi ami: per lei, per lui, per i genitori",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 1,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_eg7VNb": {
+      "type": "multicolumn",
+      "blocks": {
         "column_cNemxr": {
           "type": "column",
           "settings": {
@@ -348,19 +533,12 @@
         }
       },
       "block_order": [
-        "column_YcjwxA",
-        "column_AHmzMN",
-        "column_tLFAXF",
-        "rich_text_tJNqki",
-        "column_jXeaig",
-        "image_with_text_VFBTE7",
-        "column_etikeJ",
         "column_cNemxr",
         "column_BXD7C9",
         "column_M7EhAD"
       ],
       "custom_css": [
-        "a.multicolumn-card {color: inherit; text-decoration: none;}"
+        "a {color: black; text-decoration: none;}"
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
@@ -368,16 +546,81 @@
         "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
         "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-1",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "swipe_on_mobile": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_tJNqki": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_U9rD9Y": {
+          "type": "heading",
+          "settings": {
+            "heading": "Scegli il regalo di Pasqua in base al budget",
+            "heading_size": "h1"
+          }
+        },
+        "caption_LnciNB": {
+          "type": "caption",
+          "settings": {
+            "caption": "Se hai una cifra in mente, la strada è più semplice!",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "large"
+          }
+        },
+        "text_wYjNk8": {
+          "type": "text",
+          "settings": {
+            "text": "<h3><strong>Idee entro 50€, 100€ o 150€ per fare bella figura</strong></h3><p>Le <strong>idee regalo </strong>di <em>Unico & Multiplo</em> sono suddivise per fascia di prezzo, per aiutarti a <strong>scegliere con facilità e consapevolezza</strong>. Proposte curate in ogni dettaglio, adatte sia a un piccolo pensiero sia a un regalo più importante.</p>"
+          }
+        },
+        "button_XXEay4": {
+          "type": "button",
+          "settings": {
+            "button_label": "Idee Sotto 50€",
+            "button_link": "shopify://collections/idee-regalo-economiche",
+            "button_style_secondary": true,
+            "button_label_2": "Idee Sotto 100€",
+            "button_link_2": "shopify://collections/idee-regalo-regali-sotto-100-euro",
+            "button_style_secondary_2": true
+          }
+        },
+        "button_WHipGa": {
+          "type": "button",
+          "settings": {
+            "button_label": "Idee Regalo Sotto 150€",
+            "button_link": "shopify://collections/idee-regalo-regali-sotto-150-euro",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_U9rD9Y",
+        "caption_LnciNB",
+        "text_wYjNk8",
+        "button_XXEay4",
+        "button_WHipGa"
+      ],
+      "custom_css": [],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "padding_top": 20,
+        "padding_bottom": 28
       }
     },
     "collection_description": {
@@ -445,8 +688,15 @@
     "banner",
     "collection_shortcuts",
     "product-grid",
-    "tiles_idee",
-    "guide_idee",
+    "multicolumn_CUnnbc",
+    "multicolumn_HNw9ha",
+    "multicolumn_LcVAky",
+    "multicolumn_zRJaTR",
+    "multicolumn_NEC9f4",
+    "image_with_text_VFBTE7",
+    "multicolumn_AAexqG",
+    "multicolumn_eg7VNb",
+    "rich_text_tJNqki",
     "collection_description",
     "image_banner_Wf66Kg"
   ]
