@@ -28,45 +28,37 @@
             "link": "/collections/knindustrie"
           }
         },
-        "chip_2": {
-          "type": "chip",
-          "settings": {
-            "label": "Idee regalo Design che sorprende",
-            "link": "/collections/natale-con-knindustrie?filter.v.price.gte=&filter.v.price.lte=&filter.p.tag=Natale+2025&sort_by=manual"
-          }
-        },
         "chip_3": {
           "type": "chip",
           "settings": {
-            "label": "Accessori tavola Dettagli che completano",
+            "label": "Accessori tavola",
             "link": "/collections/knindustrie-accessori-tavola"
           }
         },
         "chip_4": {
           "type": "chip",
           "settings": {
-            "label": "Bicchieri Eleganza cristallina",
+            "label": "Bicchieri",
             "link": "/collections/knindustrie-catalogo-prodotti-bicchieri"
           }
         },
         "chip_5": {
           "type": "chip",
           "settings": {
-            "label": "Piatti KnIndustrie Stile essenziale in tavola",
+            "label": "Piatti KnIndustrie",
             "link": "/collections/knindustrie-catalogo-prodotti-piatti"
           }
         },
         "chip_6": {
           "type": "chip",
           "settings": {
-            "label": "Posate KnIndustrie Minimalismo impeccabile",
+            "label": "Posate KnIndustrie",
             "link": "/collections/knindustrie-catalogo-prodotti-posate"
           }
         }
       },
       "block_order": [
         "chip_1",
-        "chip_2",
         "chip_3",
         "chip_4",
         "chip_5",
@@ -439,7 +431,7 @@
         "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -523,7 +515,7 @@
         "heading_size": "h1",
         "image_ratio": "portrait",
         "columns_desktop": 6,
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": true,
@@ -538,8 +530,8 @@
     "product-grid",
     "slideshow_HNxCmk",
     "tiles_idee",
-    "guide_idee",
     "dual_images_PgFJyJ",
+    "guide_idee",
     "collection_list_iWB7qW"
   ]
 }

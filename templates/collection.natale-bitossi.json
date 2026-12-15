@@ -28,45 +28,37 @@
             "link": "/collections/bitossi-home"
           }
         },
-        "chip_2": {
-          "type": "chip",
-          "settings": {
-            "label": "Idee Regalo",
-            "link": "/collections/bitossi-home-natale"
-          }
-        },
         "chip_3": {
           "type": "chip",
           "settings": {
-            "label": "Accessori Tavola Simboli da portata",
+            "label": "Accessori Tavola",
             "link": "/collections/posate-bitossi-home"
           }
         },
         "chip_4": {
           "type": "chip",
           "settings": {
-            "label": "La Tavola Scomposta Mix & match",
+            "label": "La Tavola Scomposta",
             "link": "/collections/bitossi-home?#shopify-section-template--24628389380361__collection_list_DFkntc"
           }
         },
         "chip_5": {
           "type": "chip",
           "settings": {
-            "label": "I Senza Tempo Eleganza in tavola",
+            "label": "I Senza Tempo",
             "link": "/collections/bitossi-home?#shopify-section-template--24628389380361__collection_list_kdtLc8"
           }
         },
         "chip_6": {
           "type": "chip",
           "settings": {
-            "label": "Dipinto Simboli da portata",
+            "label": "Dipinto",
             "link": "/collections/dipinto-bitossi-home"
           }
         }
       },
       "block_order": [
         "chip_1",
-        "chip_2",
         "chip_3",
         "chip_4",
         "chip_5",
@@ -366,7 +358,7 @@
         "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -452,7 +444,7 @@
         "heading_size": "h1",
         "image_ratio": "square",
         "columns_desktop": 6,
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": true,
@@ -559,8 +551,8 @@
     "collection_shortcuts",
     "product-grid",
     "tiles_idee",
-    "guide_idee",
     "dual_images_PgFJyJ",
+    "guide_idee",
     "collection_list_iWB7qW",
     "multicolumn_ReMqxa"
   ]

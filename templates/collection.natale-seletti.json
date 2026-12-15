@@ -31,35 +31,35 @@
         "chip_2": {
           "type": "chip",
           "settings": {
-            "label": "Love in Bloom Romanticismo Pop",
+            "label": "Love in Bloom",
             "link": "/collections/love-in-bloom-seletti"
           }
         },
         "chip_3": {
           "type": "chip",
           "settings": {
-            "label": "Classic on Acid La tavola distorta",
+            "label": "Classic on Acid",
             "link": "/collections/seletti-diesel-living-seletti-classics-on-acid"
           }
         },
         "chip_4": {
           "type": "chip",
           "settings": {
-            "label": "Toiletpaper L’irriverenza per definizione",
+            "label": "Toiletpaper",
             "link": "/collections/seletti-catalogo-prodotti-toiletpaper"
           }
         },
         "chip_5": {
           "type": "chip",
           "settings": {
-            "label": "Hybrid Carattere doppio",
+            "label": "Hybrid",
             "link": "/collections/seletti-catalogo-prodotti-hybrid"
           }
         },
         "chip_6": {
           "type": "chip",
           "settings": {
-            "label": "Oggetti luce Pensieri Luminoso",
+            "label": "Oggetti luce",
             "link": "/collections/oggetto-luce-seletti"
           }
         }
@@ -516,7 +516,7 @@
         "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -602,7 +602,7 @@
         "heading_size": "h1",
         "image_ratio": "portrait",
         "columns_desktop": 6,
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": true,
@@ -617,8 +617,8 @@
     "product-grid",
     "slideshow_HNxCmk",
     "tiles_idee",
-    "guide_idee",
     "dual_images_PgFJyJ",
+    "guide_idee",
     "collection_list_iWB7qW"
   ]
 }
