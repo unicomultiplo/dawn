@@ -6,10 +6,11 @@ let checkedBack = false;
 const storageKey = () => `load-more:${location.pathname}${location.search}`;
 
 window.addEventListener('pagehide', () => {
-  if (!loaded) return;
   try {
-    const grid = document.getElementById('product-grid');
-    sessionStorage.setItem(storageKey(), JSON.stringify({ html: grid.innerHTML, y: window.scrollY }));
+    if (!loaded) return sessionStorage.removeItem(storageKey());
+    const html = document.getElementById('product-grid').innerHTML;
+    const more = document.querySelector('load-more').outerHTML;
+    sessionStorage.setItem(storageKey(), JSON.stringify({ html, more, y: window.scrollY }));
   } catch {}
 });
 
@@ -33,6 +34,7 @@ class LoadMore extends HTMLElement {
     if (!saved) return;
     loaded = true;
     document.getElementById('product-grid').innerHTML = saved.html;
+    this.outerHTML = saved.more;
     window.scrollTo(0, saved.y);
   }
 
@@ -48,7 +50,7 @@ class LoadMore extends HTMLElement {
       const cards = [...html.querySelectorAll('#product-grid > li')];
       document.getElementById('product-grid').append(...cards);
       this.replaceWith(html.querySelector('load-more'));
-      cards[0]?.querySelector('.card__heading.h5 a')?.focus();
+      cards[0]?.querySelector('[id^="CardLink-"]')?.focus();
       loaded = true;
     } catch {
       window.location.href = url;
