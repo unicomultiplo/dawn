@@ -16,7 +16,7 @@
       ],
       "settings": {
         "show_collection_description": true,
-        "show_collection_image": true,
+        "show_collection_image": false,
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
       }
     },
@@ -613,6 +613,14 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
@@ -627,6 +635,7 @@
     "image_with_text_gYmdLm",
     "multicolumn_wDLcLp",
     "17841042979f23b035",
+    "collection_description",
     "collapsible_content_dP6Ppz",
     "image_banner_hf7WRX"
   ]

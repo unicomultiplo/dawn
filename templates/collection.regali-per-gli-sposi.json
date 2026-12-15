@@ -9,16 +9,6 @@
  */
 {
   "sections": {
-    "custom_liquid_xQXdbK": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<section class=\"page-width\">\n  <div class=\"animate--slide-in scroll-trigger isolate\">\n    <h2 class=\"h1\">{{ collection.title }}</h2>\n  </div>\n</section>",
-        "color_scheme": "",
-        "padding_top": 24,
-        "padding_bottom": 24
-      }
-    },
     "collection_list_9xnNba": {
       "type": "collection-list",
       "blocks": {
@@ -1088,13 +1078,20 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
-    "custom_liquid_xQXdbK",
+    "banner",
     "collection_list_9xnNba",
     "product-grid",
-    "banner",
     "multicolumn_qprHFB",
     "multicolumn_rFLwme",
     "multicolumn_tNwL4w",
@@ -1110,6 +1107,7 @@
     "multicolumn_izHCVW",
     "multicolumn_ifUFPk",
     "multicolumn_8Bf6AX",
+    "collection_description",
     "collapsible_content_GJTAfN",
     "image_banner_fNqNdc"
   ]

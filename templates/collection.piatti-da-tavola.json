@@ -831,14 +831,22 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
+    "banner",
     "custom_liquid_LepCX8",
     "custom_liquid_hkK4E3",
     "multicolumn_6xWCFn",
     "product-grid",
-    "banner",
     "multicolumn_KWHCjy",
     "multicolumn_KqNQMn",
     "multicolumn_izfzBV",
@@ -850,6 +858,7 @@
     "image_banner_hf7WRX",
     "multicolumn_wDLcLp",
     "multicolumn_fteU4T",
+    "collection_description",
     "collapsible_content_dP6Ppz"
   ]
 }

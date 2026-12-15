@@ -1,0 +1,93 @@
+{{ 'collection-page.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign desc = collection.description | replace: '<h1', '<h2' | replace: '</h1>', '</h2>'
+  assign chunks = desc | split: '</p>'
+  assign head = chunks.first | append: '</p>'
+  assign rest = desc | remove_first: head
+  assign rest_text = rest | strip_html | strip
+-%}
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: calc({{ section.settings.padding_top }}px * 0.75);
+    padding-bottom: calc({{ section.settings.padding_bottom }}px * 0.75);
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- if collection.description != blank -%}
+  <div id="collection-description" class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width section-{{ section.id }}-padding">
+      <div class="collection-description__column rte">
+        {%- if chunks.size > 1 -%}{{ head }}{%- else -%}{{ desc }}{%- endif -%}
+        {%- if chunks.size > 1 and rest_text != blank -%}
+          <details class="collection-description__more">
+            <summary class="collection-description__toggle">
+              <span class="collection-description__all">{{ 'sections.collection_description.read_more' | t }}</span>
+              <span class="collection-description__less">{{ 'sections.collection_description.show_less' | t }}</span>
+            </summary>
+            {{ rest }}
+          </details>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+  <script>
+    // Opens the collapsed part when arriving from the "Leggi di più" link.
+    (() => {
+      const open = () => {
+        if (location.hash !== '#collection-description') return;
+        const d = document.querySelector('.collection-description__more');
+        if (d) d.open = true;
+      };
+      open();
+      addEventListener('hashchange', open);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection description",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection description"
+    }
+  ]
+}
+{% endschema %}

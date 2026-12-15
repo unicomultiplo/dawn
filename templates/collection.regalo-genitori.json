@@ -1222,6 +1222,14 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
@@ -1245,6 +1253,7 @@
     "multicolumn_ifUFPk",
     "rich_text_AAdtP9",
     "multicolumn_pUhwyU",
-    "image_banner_fNqNdc"
+    "image_banner_fNqNdc",
+    "collection_description"
   ]
 }
