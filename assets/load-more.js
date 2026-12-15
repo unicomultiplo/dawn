@@ -1,6 +1,7 @@
 // The browser does not restore appended cards on Back (bfcache misses here), so the grid and
 // scroll position are kept in sessionStorage under the page URL and put back on back_forward.
 let loaded = false;
+let checkedBack = false;
 
 const storageKey = () => `load-more:${location.pathname}${location.search}`;
 
@@ -19,11 +20,16 @@ class LoadMore extends HTMLElement {
       event.preventDefault();
       this.load();
     });
-    if (!loaded && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') this.restore();
+    if (checkedBack) return;
+    checkedBack = true;
+    if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') this.restore();
   }
 
   restore() {
-    const saved = JSON.parse(sessionStorage.getItem(storageKey()) || 'null');
+    let saved;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(storageKey()) || 'null');
+    } catch {}
     if (!saved) return;
     loaded = true;
     document.getElementById('product-grid').innerHTML = saved.html;
@@ -31,15 +37,18 @@ class LoadMore extends HTMLElement {
   }
 
   async load() {
+    if (this.busy) return;
+    this.busy = true;
     const url = this.link.href;
     this.link.setAttribute('aria-disabled', 'true');
     try {
       const response = await fetch(`${url}${url.includes('?') ? '&' : '?'}section_id=${this.dataset.section}`);
       if (!response.ok) throw new Error(response.status);
       const html = new DOMParser().parseFromString(await response.text(), 'text/html');
-      document.getElementById('product-grid').append(...html.querySelectorAll('#product-grid > li'));
+      const cards = [...html.querySelectorAll('#product-grid > li')];
+      document.getElementById('product-grid').append(...cards);
       this.replaceWith(html.querySelector('load-more'));
-      history.replaceState(null, '', url);
+      cards[0]?.querySelector('.card__heading.h5 a')?.focus();
       loaded = true;
     } catch {
       window.location.href = url;
@@ -47,4 +56,4 @@ class LoadMore extends HTMLElement {
   }
 }
 
-customElements.define('load-more', LoadMore);
+if (!customElements.get('load-more')) customElements.define('load-more', LoadMore);

@@ -1,6 +1,8 @@
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'collection-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'load-more.js' | asset_url }}" defer="defer"></script>
 
 {% if section.settings.image_shape == 'blob' %}
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
@@ -166,19 +168,8 @@
                 -%}
                 {%- for pass in (1..passes) -%}
                 {%- for product in collection.products -%}
-                  {%- liquid
-                    assign show = true
-                    if passes == 2
-                      assign show = product.available
-                      if pass == 2
-                        assign show = true
-                        if product.available
-                          assign show = false
-                        endif
-                      endif
-                    endif
-                  -%}
-                  {%- unless show -%}{%- continue -%}{%- endunless -%}
+                  {%- if passes == 2 and pass == 1 and product.available == false -%}{%- continue -%}{%- endif -%}
+                  {%- if passes == 2 and pass == 2 and product.available -%}{%- continue -%}{%- endif -%}
                   {%- assign rendered = rendered | plus: 1 -%}
                   {% assign lazy_load = false %}
                   {%- if rendered > 2 -%}
@@ -213,7 +204,6 @@
               {%- if paginate.pages > 1 -%}
                 {%- assign loaded = paginate.current_offset | plus: collection.products.size -%}
                 {%- assign loaded_text = 'products.facets.loaded_count' | t: loaded: loaded, total: paginate.items -%}
-                <script src="{{ 'load-more.js' | asset_url }}" defer="defer"></script>
                 <load-more class="load-more" data-section="{{ section.id }}">
                   <p class="load-more__count">{{ loaded_text }}</p>
                   <div
@@ -227,12 +217,16 @@
                     <span class="pill-bar__fill" style="width: {{ loaded | times: 100.0 | divided_by: paginate.items }}%"></span>
                   </div>
                   {%- if paginate.next -%}
-                    <a href="{{ paginate.next.url }}" class="button button--secondary load-more__button">
+                    <a href="{{ paginate.next.url }}" class="button button--secondary button--full-width load-more__button">
                       {{- 'products.facets.load_more' | t -}}
                     </a>
                   {%- endif -%}
                 </load-more>
-                <noscript>{% render 'pagination', paginate: paginate, anchor: '' %}</noscript>
+                {%- if paginate.current_page > 1 -%}
+                  {% render 'pagination', paginate: paginate, anchor: '' %}
+                {%- else -%}
+                  <noscript>{% render 'pagination', paginate: paginate, anchor: '' %}</noscript>
+                {%- endif -%}
               {%- endif -%}
             </div>
           {%- endif -%}

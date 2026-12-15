@@ -70,11 +70,6 @@
   width: 20rem;
 }
 
-.load-more__button {
-  width: 100%;
-  min-height: 4.4rem;
-}
-
 @media screen and (min-width: 750px) {
   .load-more__button {
     width: 32rem;
@@ -131,12 +126,9 @@ main[data-template='collection'] .product-grid {
   /* Shortcut row (a slider section right before the grid): 44px image chips on one line. */
   main[data-template='collection'] .shopify-section:has(+ [id$='__product-grid']):has(.slider) {
     & :is(.collection-list, .multicolumn-list) {
-      flex-wrap: nowrap;
       gap: 0.8rem;
       margin: 0;
-      padding-block: 0.4rem;
-      overflow-x: auto;
-      scrollbar-width: none;
+      padding: 0.4rem 1.5rem;
     }
 
     & .slider .grid__item {
@@ -152,10 +144,6 @@ main[data-template='collection'] .product-grid {
       margin-bottom: 0.8rem;
     }
 
-    & .collection-list-wrapper {
-      padding-bottom: 0;
-    }
-
     & + .shopify-section {
       margin-top: 0;
     }
@@ -164,13 +152,10 @@ main[data-template='collection'] .product-grid {
       padding-top: 0;
     }
 
-    & .slider-buttons {
-      display: none;
-    }
-
     & .multicolumn-card,
     & .collection-card-wrapper .card {
       display: flex;
+      flex-direction: row;
       align-items: center;
       gap: 0.8rem;
       height: 4.4rem;
@@ -208,6 +193,7 @@ main[data-template='collection'] .product-grid {
 
     & :is(.media, .card__media) img {
       position: static;
+      transform: none;
       width: 100%;
       height: 100%;
       object-fit: cover;
