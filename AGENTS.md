@@ -86,6 +86,8 @@ the Italian storefront falls back to English and `npm run check` flags it.
 **Run `npm run check` before you finish.** It's Theme Check, and it's what CI
 runs on every push.
 
+**Join, don't duplicate.** Before writing a style, snippet or script, look for one that already does the job (the product page's `.text-toggle` text link, the `products.product.trust.*` strings). If it fits, reuse it; if it lives in a page-only file, move it to a shared one (`assets/base.css`, a snippet) rather than copying it. Keep two versions only when they behave differently, and say why in a comment.
+
 **Chrome UI uses `<span>`, not `<h2>`/`<h3>`.** Deliberate SEO convention — see
 [ARCHITECTURE.md D3](docs/ARCHITECTURE.md#d3--seo-heading-hierarchy-chrome-uses-span-not-h2h3).
 
