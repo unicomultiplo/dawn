@@ -139,7 +139,7 @@
       },
       "custom_css": [
         ".collection__view-all {text-align: left; max-width: var(--page-width); margin-inline: auto; padding-inline: 1.5rem;}",
-        "@media screen and (min-width: 750px) {.collection__view-all {padding-inline: 5rem;}}"
+        "@media screen and (min-width: 990px) {.collection__view-all {padding-inline: 5rem;}}"
       ]
     },
     "custom_liquid_Qk7Lnr": {
@@ -281,7 +281,7 @@
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 80,
-        "padding_bottom": 36
+        "padding_bottom": 0
       }
     },
     "rich_text_T6YApy": {
@@ -814,7 +814,8 @@
       "name": "Separator Line",
       "settings": {
         "line_thickness": 1
-      }
+      },
+      "disabled": true
     },
     "multicolumn_mrQQRJ": {
       "type": "multicolumn",
@@ -858,7 +859,8 @@
       "custom_css": [
         ".multicolumn {max-width: 60em; margin: 0 auto;}",
         ".multicolumn-card__info h3 {font-size: 0.9em;}",
-        ".multicolumn-card__info p {font-size: 0.85em;}"
+        ".multicolumn-card__info p {font-size: 0.85em;}",
+        "@media screen and (max-width: 989px) {.multicolumn-card__image-wrapper {max-width: 5.6rem; margin-inline: auto;} .multicolumn-list__item {margin-bottom: 0;}}"
       ],
       "settings": {
         "title": "",
@@ -871,9 +873,9 @@
         "column_alignment": "center",
         "background_style": "none",
         "color_scheme": "",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
         "padding_bottom": 60
       }
     },
