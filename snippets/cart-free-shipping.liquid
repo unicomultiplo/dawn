@@ -14,14 +14,14 @@
   <div class="cart-shipping{% if cart.total_price >= threshold %} cart-shipping--reached{% endif %}">
     <p class="cart-shipping__text">{{ shipping_text }}</p>
     <div
-      class="cart-shipping__track"
+      class="pill-bar"
       role="progressbar"
       aria-label="{{ shipping_text | escape }}"
       aria-valuemin="0"
       aria-valuemax="100"
       aria-valuenow="{{ progress }}"
     >
-      <span class="cart-shipping__fill" style="width: {{ progress }}%"></span>
+      <span class="pill-bar__fill" style="width: {{ progress }}%"></span>
     </div>
   </div>
 {%- endif -%}

@@ -20,16 +20,6 @@
         "padding_bottom": 0
       }
     },
-    "custom_liquid_hkK4E3": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<style>.comet-row{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-evenly;gap:clamp(2px,1vw,8px);box-sizing:border-box;background:#cc0033;overflow:hidden}.comet{position:relative;isolation:isolate;flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;color:#f4cf5f;font-size:clamp(19px,3vw,34px);line-height:1}.comet::after{content:\"\";position:absolute;z-index:-1;width:clamp(12px,2.3vw,28px);height:0.42em;right:52%;top:50%;transform:translateY(-50%) skewX(-28deg);background:linear-gradient(90deg,transparent,rgba(244,207,95,.2),rgba(244,207,95,.9));pointer-events:none}</style><div class=\"comet-row\">{% for i in (1..11) %}<span class=\"comet\" aria-label=\"Stella cometa\" role=\"img\">★</span>{% endfor %}</div>",
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "multicolumn_6xWCFn": {
       "type": "multicolumn",
       "blocks": {
@@ -103,7 +93,8 @@
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
-        "products_per_page": 36,
+        "products_per_page": 24,
+        "sold_out_last": true,
         "columns_desktop": 4,
         "columns_mobile": "2",
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
@@ -158,7 +149,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Piatti da Tavola: come scegliere e abbinare",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -524,16 +515,6 @@
         "padding_bottom": 0
       }
     },
-    "custom_liquid_AWdhed": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<div class=\"page-width\" aria-label=\"Link rapidi Piatti\">\n  <nav class=\"quick-links-piatti\">\n    <a href=\"https://www.unicoemultiplo.com/collections/cucina-e-tavola-piatti?filter.p.tag=Piatti+Piani&sort_by=manual#product-grid\" class=\"button button--secondary button--small\">Piatti Piani</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/cucina-e-tavola-piatti?filter.p.tag=Piatti+Fondi&sort_by=manual#product-grid\" class=\"button button--secondary button--small\">Piatti Fondi</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/cucina-e-tavola-piatti-frutta-e-dessert\" class=\"button button--secondary button--small\">Piatti Frutta</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/cucina-e-tavola-piatti?filter.p.tag=Servizi+di+Piatti&sort_by=manual#product-grid\" class=\"button button--secondary button--small\">Set da Tavola</a>\n  </nav>\n</div>\n\n<style>\n  .quick-links-piatti {\n    display: flex;\n    flex-wrap: wrap;\n    gap: .5rem;\n    margin: .5rem 0 1rem;\n    justify-content: flex-start;\n  }\n</style>",
-        "color_scheme": "scheme-1",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "multicolumn_ikALKg": {
       "type": "multicolumn",
       "blocks": {
@@ -844,17 +825,15 @@
   },
   "order": [
     "banner",
-    "custom_liquid_LepCX8",
-    "custom_liquid_hkK4E3",
     "multicolumn_6xWCFn",
     "product-grid",
     "multicolumn_KWHCjy",
-    "multicolumn_KqNQMn",
     "multicolumn_izfzBV",
     "multicolumn_J8w6Dd",
     "multicolumn_MtNpp6",
+    "custom_liquid_LepCX8",
+    "multicolumn_KqNQMn",
     "multicolumn_FnyeXB",
-    "custom_liquid_AWdhed",
     "multicolumn_ikALKg",
     "image_banner_hf7WRX",
     "multicolumn_wDLcLp",

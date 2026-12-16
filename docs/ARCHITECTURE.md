@@ -556,7 +556,7 @@ sections for the bands. No metafields, no live-shop writes.
 
 - **Lead:** `main-collection-banner` derives it from `collection.description`: the first sentence of the first `<p>` that has
   text, else of the whole stripped description; plain text, clamped to 2 lines on phones and 3 above. `show_collection_description`
-  turns it off. The banner also loads `collection-page.css`, so every collection template whose banner is enabled gets it.
+  turns it off. The banner and the product grid both load `collection-page.css` (offerte-e-promo has the banner off).
 - **Description:** rendered whole below the grid in a 68ch column. An inline script hides every element after the first text
   paragraph (class `hidden`, not a pixel limit: images have no size until they load) behind one "Leggi di più" button; no JS or
   nothing to hide shows it all. The banner link and `#collection-description` open it. The description's `<h1>` renders as `<h2>`.
@@ -571,6 +571,10 @@ sections for the bands. No metafields, no live-shop writes.
   in paper. The campaign band is one or more consecutive sections (slideshow, image-banner, rich-text) in `scheme-1464a208-…`, the help band is `multirow`
   in `scheme-0b9374bb-…`. Merchant text is moved, never rewritten.
 - **CSS scope:** phone swipe rows and the grid row gap are under `main[data-template='collection']`, never in `base.css`.
+- **Load more:** `<load-more>` under the grid fetches the next page with `section_id` and appends its cards; no URL rewrite. A numbered
+  pagination shows instead of `<noscript>` when the server renders page 2 or later. Back restores the grid and scrollY from `sessionStorage`, since bfcache misses.
+- **`sold_out_last`** (section setting, on for Guida, Regalo and Campagna templates): the page's products are rebuilt as available then sold out (`where`/`reject`); it orders within each loaded page only.
+- **Phone shortcut row:** `collection-page.css` turns the slider section right before the grid (`.shopify-section:has(+ [id$='__product-grid']):has(.slider)`) into 44px image chips; the rule hits any swipe tile row right before the grid (7 templates: posate, bicchieri-calici, piatti-da-tavola, piatti-frutta, cucina-e-tavola-promo, toilet-seletti, offerte-e-promo); Regalo's `collection-shortcuts` chips and brand hubs have no slider there and keep their look.
 - `currency_code_enabled` is off sitewide (cards show "€22,00"; the gift-card balance page too).
 
 ---

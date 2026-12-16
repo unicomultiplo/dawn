@@ -230,6 +230,8 @@
       "label": "Galleria contenuti multimediali"
     },
     "facets": {
+      "load_more": "Mostra altri prodotti",
+      "loaded_count": "{{ loaded }} di {{ total }} prodotti",
       "apply": "Applica",
       "clear": "Cancella",
       "clear_all": "Rimuovi tutto",

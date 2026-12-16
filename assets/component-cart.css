@@ -111,21 +111,7 @@ details > .cart__note {
   line-height: 1.4;
 }
 
-.cart-shipping__track {
-  height: 0.6rem;
-  border-radius: 100px;
-  background: rgba(var(--color-foreground), 0.1);
-  overflow: hidden;
-}
-
-.cart-shipping__fill {
-  display: block;
-  height: 100%;
-  border-radius: 100px;
-  background: rgb(var(--color-foreground));
-}
-
-.cart-shipping--reached .cart-shipping__fill {
+.cart-shipping--reached .pill-bar__fill {
   background: #f4cf5f;
 }
 

@@ -1,6 +1,8 @@
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'collection-page.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'load-more.js' | asset_url }}" defer="defer"></script>
 
 {% if section.settings.image_shape == 'blob' %}
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
@@ -157,7 +159,12 @@
                 "
               >
                 {% assign skip_card_product_styles = false %}
-                {%- for product in collection.products -%}
+                {%- assign grid_products = collection.products -%}
+                {%- if section.settings.sold_out_last -%}
+                  {%- assign sold_out = collection.products | reject: 'available' -%}
+                  {%- assign grid_products = collection.products | where: 'available' | concat: sold_out -%}
+                {%- endif -%}
+                {%- for product in grid_products -%}
                   {% assign lazy_load = false %}
                   {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}
@@ -188,7 +195,31 @@
               </ul>
 
               {%- if paginate.pages > 1 -%}
-                {% render 'pagination', paginate: paginate, anchor: '' %}
+                {%- assign loaded = paginate.current_offset | plus: collection.products.size -%}
+                {%- assign loaded_text = 'products.facets.loaded_count' | t: loaded: loaded, total: paginate.items -%}
+                <load-more class="load-more" data-section="{{ section.id }}">
+                  <p class="load-more__count">{{ loaded_text }}</p>
+                  <div
+                    class="pill-bar load-more__bar"
+                    role="progressbar"
+                    aria-label="{{ loaded_text | escape }}"
+                    aria-valuemin="0"
+                    aria-valuemax="{{ paginate.items }}"
+                    aria-valuenow="{{ loaded }}"
+                  >
+                    <span class="pill-bar__fill" style="width: {{ loaded | times: 100.0 | divided_by: paginate.items }}%"></span>
+                  </div>
+                  {%- if paginate.next -%}
+                    <a href="{{ paginate.next.url }}" class="button button--secondary button--full-width load-more__button">
+                      {{- 'products.facets.load_more' | t -}}
+                    </a>
+                  {%- endif -%}
+                </load-more>
+                {%- if paginate.current_page > 1 -%}
+                  {% render 'pagination', paginate: paginate, anchor: '' %}
+                {%- else -%}
+                  <noscript>{% render 'pagination', paginate: paginate, anchor: '' %}</noscript>
+                {%- endif -%}
               {%- endif -%}
             </div>
           {%- endif -%}
@@ -212,8 +243,14 @@
       "min": 8,
       "max": 36,
       "step": 4,
-      "default": 16,
+      "default": 24,
       "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "sold_out_last",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.sold_out_last.label"
     },
     {
       "type": "range",
