@@ -39,7 +39,7 @@ if (cmd === 'init') {
 } else if (cmd === 'rm') {
   const wt = worktrees().find((w) => basename(w.path) === arg);
   if (!wt) throw new Error(`no worktree named "${arg}"`);
-  spawnSync(`${mainRoot}/node_modules/.bin/agent-browser`, ['--session-name', `uem-${arg}`, 'close'], { stdio: 'ignore' });
+  spawnSync(`${mainRoot}/node_modules/.bin/agent-browser`, ['--session', `uem-${arg}`, 'close'], { stdio: 'ignore' });
   git('worktree', 'remove', wt.path);
   console.log(`removed ${wt.path} (branch ${wt.branch} kept)`);
 } else if (cmd === 'list') {

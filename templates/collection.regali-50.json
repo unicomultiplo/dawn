@@ -9,15 +9,74 @@
  */
 {
   "sections": {
-    "custom_liquid_YVhqVc": {
-      "type": "custom-liquid",
+    "banner": {
+      "type": "main-collection-banner",
       "custom_css": [],
-      "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "custom_liquid": "<section class=\"page-width\">\n<div class=\"animate--slide-in scroll-trigger isolate\">\n\n</div>\n{% if collection.handle == 'idee-regalo-economiche' %}\n    <p class=\"collection-intro-lei__lead\">\n      Scopri idee regalo originali sotto i 50€: <strong>oggetti utili, curati e di design</strong>, scelti per sorprendere senza superare il budget.\n    </p>\n\n    <h5 class=\"collection-intro-lei__trust\" aria-label=\"Servizi disponibili\">\n      <span>✔️ Confezione regalo disponibile. </span>\n      <span>✔️ Spedizione gratuita da 79€.</span>\n      <span>✔️ Ritiro gratuito in negozio.</span>✔️\n      <a href=\"https://wa.me/390733810100\">Assistenza WhatsApp</a>\n    </h5>\n  </div>\n<div class=\"page-width\" aria-label=\"Link rapidi Natale\">\n  <nav class=\"xmas-quick-links\">\n\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-regali-per-lei?filter.v.price.gte=&filter.v.price.lte=55&sort_by=manual\" class=\"button button--primary button--small\">Idee Regalo per Lei</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-regali-per-lui?filter.v.price.gte=&filter.v.price.lte=55&sort_by=created-descending\" class=\"button button--primary button--small\">Idee Regalo per Lui</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-per-casa-e-cucina?filter.v.price.gte=&filter.v.price.lte=55&sort_by=manual\" class=\"button button--primary button--small\">Idee Regalo per Casa e Cucina</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-compleanno?filter.v.price.gte=&filter.v.price.lte=55&sort_by=manual\" class=\"button button--primary button--small\">Idee regalo Compleanno</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-laurea-e-diploma?filter.v.price.gte=&filter.v.price.lte=55&sort_by=created-descending\" class=\"button button--primary button--small\">Idee regalo Laurea e Diploma</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-san-valentino?filter.v.price.gte=&filter.v.price.lte=55&sort_by=manual\" class=\"button button--primary button--small\">Idee regalo Romantiche</a>\n  </nav>\n</div>\n\n<style>\n  .xmas-quick-links {\n    display:flex;\n    flex-wrap:wrap;\n    gap:.5rem;\n    margin:.5rem 0 1rem;\n  }\n  /* Optional: bottoni a tutta larghezza su mobile */\n  @media (max-width: 749px) {\n    .xmas-quick-links a {\n      width: 100%;\n      justify-content: center;\n    }\n  }\n</style>\n{% endif %}\n</section>",
-        "color_scheme": "scheme-1",
-        "padding_top": 24,
-        "padding_bottom": 12
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
+      }
+    },
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo per Lei",
+            "query": "filter.p.tag=Idee+Regalo+per+Lei"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo per Lui",
+            "query": "filter.p.tag=Idee+Regalo+per+Lui"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo per Casa e Cucina",
+            "query": "filter.p.tag=Idee+Regalo+Casa+e+Cucina"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Compleanno",
+            "query": "filter.p.tag=Compleanno+Idee+Regalo"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Laurea e Diploma",
+            "query": "filter.p.tag=Idee+Regalo+Laurea+e+Diploma"
+          }
+        },
+        "chip_6": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Romantiche",
+            "query": "filter.p.tag=Regali+S.+Valentino"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
+      ],
+      "settings": {
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -39,15 +98,6 @@
         "enable_sorting": true,
         "padding_top": 36,
         "padding_bottom": 36
-      }
-    },
-    "banner": {
-      "type": "main-collection-banner",
-      "custom_css": [],
-      "settings": {
-        "show_collection_description": true,
-        "show_collection_image": false,
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
       }
     },
     "multicolumn_jEaAiD": {
@@ -79,7 +129,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Regali economici sotto i 50 euro per occasioni speciali",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -87,7 +137,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -105,7 +155,7 @@
             "heading": "",
             "text": "<h3><strong>Un pensierino per il compleanno, semplice ma azzeccato</strong></h3><p>A volte basta un piccolo gesto per trasformare un compleanno in un momento speciale.<br/>Evita le solite “idee jolly” e scegli qualcosa che rispecchi <strong>interessi o abitudini</strong> della persona:</p><ul><li>Per l’amico o collega d’ufficio → una <a href=\"/collections/illuminazione-candelabri-e-candele\" title=\"Candelabri e Candele\"><strong>candela profumata</strong></a> dal design minimal o una <a href=\"/collections/cucina-e-tavola-tazze-tazzine-mug\" title=\"Tazze, Tazzine e Mug\"><strong>tazza in ceramica</strong></a>: oggetti che restano sulla scrivania e scaldano l’ambiente.<br/></li><li>Per chi ama organizzare aperitivi → un <a href=\"/collections/cucina-e-tavola-bicchieri-e-calici\" title=\"Bicchieri e Calici\"><strong>set di bicchieri colorati</strong>, <strong>calici per vino</strong></a> o un mini shaker per cocktail casalinghi.<br/></li><li>Per chi ha già tutto → un <a href=\"/collections/superstuff\" title=\"Superstuff\"><strong>oggetto ironico o Superstuff</strong></a>: inutile, forse, ma irresistibile.<br/></li></ul><p><a href=\"/collections/disegnetti-depressetti\" title=\"Disegnetti Depressetti\"><strong>Aggiungi un biglietto scritto a mano:</strong> </a>con pochi euro, moltiplichi il valore emotivo.</p>",
             "button_label": "Scopri i regali economici per compleanno",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-compleanno?filter.v.price.gte=&filter.v.price.lte=60&sort_by=manual"
+            "button_link": "/collections/idee-regalo-compleanno?filter.v.price.gte=&filter.v.price.lte=60&sort_by=manual"
           }
         },
         "row_9NQAgr": {
@@ -116,7 +166,7 @@
             "heading": "",
             "text": "<h3><strong>Idee regalo economiche per laurea, diploma o piccole celebrazioni</strong></h3><p>Anche una laurea o un diploma meritano un pensiero simbolico, che resti nel tempo.<br/><strong>Non servono grandi budget: conta il messaggio.</strong><br/>Un piccolo gesto può racchiudere un grande traguardo: la fine di un percorso, l’inizio di una nuova avventura.<br/><br/>Anche con meno di 50€, puoi scegliere un regalo che <strong>commuove, resta e racconta</strong>.</p><ul><li><a href=\"/collections/disegnetti-depressetti\" title=\"Disegnetti Depressetti\"><strong>Un biglietto scritto a mano</strong> </a>è il punto di partenza perfetto: autentico, personale, sempre apprezzato. Puoi abbinarlo a un piccolo oggetto simbolico, come una candela o un portachiavi portafortuna.<br/></li><li><a href=\"/collections/printworks\" title=\"Printworks\"><strong>Un album o un quaderno dei ricordi</strong></a> è un’idea dal valore affettivo altissimo: lasciale spazio per raccogliere foto, pensieri e ricordi di questo momento importante. Un dono semplice, ma che nel tempo diventa un vero tesoro.</li></ul>",
             "button_label": "Scopri le idee regalo per laurea e diploma",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-laurea-e-diploma?filter.v.price.gte=&filter.v.price.lte=60&sort_by=created-descending"
+            "button_link": "/collections/idee-regalo-laurea-e-diploma?filter.v.price.gte=&filter.v.price.lte=60&sort_by=created-descending"
           }
         },
         "row_Xn6UJn": {
@@ -127,7 +177,7 @@
             "heading": "",
             "text": "<h3><strong>Soluzioni low cost per una cena, un invito o un gesto improvviso</strong></h3><p>Per un invito a cena o un incontro last minute, la regola è semplice: <strong>non arrivare mai a mani vuote,</strong> ma nemmeno con qualcosa di impegnativo.</p><ul><li>Porta una bottiglia di olio d’oliva pregiato accompagnata da una <a href=\"/collections/cucina-e-tavola-set-olio-aceto-sale-pepe\" title=\"Set Olio Aceto Sale Pepe\"><strong>oliera elegante</strong></a>: utile e scenografica.<br/></li><li>Un <a href=\"/collections/cucina-e-tavola-tazze-tazzine-mug\" title=\"Tazze, Tazzine e Mug\"><strong>set da tè o caffè</strong></a> in porcellana bianca è un’idea raffinata, perfetta per chi ama le coccole quotidiane.<br/></li><li>Una <a href=\"/collections/illuminazione-candelabri-e-candele\" title=\"Candelabri e Candele\"><strong>candela profumata</strong></a><strong> </strong>da tavolo crea sempre un bel momento e scalda l'atmosfera.</li></ul>",
             "button_label": "Scopri i pensieri per casa e cucina",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-per-casa-e-cucina?filter.v.price.gte=&filter.v.price.lte=60&sort_by=manual"
+            "button_link": "/collections/idee-regalo-per-casa-e-cucina?filter.v.price.gte=&filter.v.price.lte=60&sort_by=manual"
           }
         }
       },
@@ -141,13 +191,13 @@
         "image_height": "small",
         "desktop_image_width": "small",
         "image_layout": "alternate-left",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "text_style": "body",
         "button_style": "secondary",
         "desktop_content_position": "middle",
         "desktop_content_alignment": "left",
         "mobile_content_alignment": "left",
-        "section_color_scheme": "",
+        "section_color_scheme": "scheme-1",
         "row_color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 36
@@ -238,7 +288,7 @@
         "columns_desktop": 6,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 16,
@@ -274,7 +324,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee regalo economiche ma pensate per la persona giusta: per lei, per lui e per la casa",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -282,7 +332,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -299,7 +349,7 @@
             "title": "",
             "text": "<h3><strong>Regali economici per lui, pratici e senza fronzoli</strong></h3><p><br/>Accessori pratici, oggetti da viaggio, idee per la scrivania e dettagli di design per amici, fratelli, colleghi o partner.</p><p><br/><strong>IDEE PER LUI →</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/idee-regalo-regali-per-lui?filter.v.price.gte=&filter.v.price.lte=55&sort_by=created-descending"
+            "link": "/collections/idee-regalo-regali-per-lui?filter.v.price.gte=&filter.v.price.lte=55&sort_by=created-descending"
           }
         },
         "column_fLrJCK": {
@@ -309,7 +359,7 @@
             "title": "",
             "text": "<h3><strong>Regali low cost per lei, curati nei dettagli</strong></h3><p><br/>Candele, tazze, album, piccoli vasi e accessori curati che parlano di gusto e personalità per amiche, sorelle, colleghe o persone speciali.<br/><br/><strong>IDEE PER LEI →</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/idee-regalo-regali-per-lei?filter.v.price.gte=&filter.v.price.lte=55&sort_by=manual"
+            "link": "/collections/idee-regalo-regali-per-lei?filter.v.price.gte=&filter.v.price.lte=55&sort_by=manual"
           }
         },
         "column_L8VdTy": {
@@ -319,7 +369,7 @@
             "title": "",
             "text": "<h3><strong>Idee regalo per chi ama la casa, anche con un piccolo budget</strong></h3><p><br/>Bicchieri, accessori per la tavola, tessili e piccoli complementi capaci di rendere più piacevoli i gesti quotidiani.<br/><br/><strong>IDEE PER  LA CASA →</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/idee-regalo-per-casa-e-cucina?filter.v.price.gte=&filter.v.price.lte=55&sort_by=manual"
+            "link": "/collections/idee-regalo-per-casa-e-cucina?filter.v.price.gte=&filter.v.price.lte=55&sort_by=manual"
           }
         }
       },
@@ -334,7 +384,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -342,7 +392,7 @@
         "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -378,7 +428,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Regali economici che sorprendono per originalità e buon gusto",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -386,7 +436,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -403,7 +453,7 @@
             "title": "",
             "text": "<p><strong>MIHO</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/miho?filter.v.price.gte=&filter.v.price.lte=55&sort_by=manual"
+            "link": "/collections/miho?filter.v.price.gte=&filter.v.price.lte=55&sort_by=manual"
           }
         },
         "column_cQLFkJ": {
@@ -433,7 +483,7 @@
             "title": "",
             "text": "<p><strong>SELETTI</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/tappeti-e-tappetini-seletti?filter.v.price.gte=&filter.v.price.lte=60&sort_by=created-descending"
+            "link": "/collections/tappeti-e-tappetini-seletti?filter.v.price.gte=&filter.v.price.lte=60&sort_by=created-descending"
           }
         },
         "column_mPJdWC": {
@@ -478,12 +528,23 @@
         "columns_desktop": 6,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 16,
         "padding_bottom": 16
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "custom_css": [
+        "a {color: #598db2;}"
+      ]
     },
     "collapsible_content_UdMdzk": {
       "type": "collapsible-content",
@@ -623,22 +684,11 @@
         "mobile_content_alignment": "center",
         "show_text_below": true
       }
-    },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      },
-      "custom_css": [
-        "a {color: #598db2;}"
-      ]
     }
   },
   "order": [
     "banner",
-    "custom_liquid_YVhqVc",
+    "collection_shortcuts",
     "product-grid",
     "multicolumn_jEaAiD",
     "multirow_c3DGJh",

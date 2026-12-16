@@ -18,56 +18,65 @@
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
       }
     },
-    "custom_liquid_TGPL4x": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<div class=\"page-width\" aria-label=\"Link rapidi Natale\">\n  <nav class=\"xmas-quick-links\">   \n    <a href=\"https://www.unicoemultiplo.com/collections/buoni-regalo-e-gift-card-unico-multiplo\" class=\"button button--primary button--small\">Gift Card e Buoni Regali</a>\n <a href=\"https://www.unicoemultiplo.com/collections/seletti-natale\" class=\"button button--primary button--small\">Idee Regalo Seletti</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/natale-con-knindustrie\" class=\"button button--primary button--small\">Idee Regalo KnIndustrie</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/bitossi-home-natale\" class=\"button button--primary button--small\">Idee Regalo Bitossi Home</a> \n<a href=\"https://www.unicoemultiplo.com/collections/brabantia\" class=\"button button--primary button--small\">Idee regalo Brabantia</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-sposi\" class=\"button button--primary button--small\">Idee regalo Sposi</a>\n  </nav>\n</div>\n\n<style>\n  .xmas-quick-links {\n    display:flex;\n    flex-wrap:wrap;\n    gap:.5rem;\n    margin:.5rem 0 1rem;\n  }\n  /* Optional: bottoni a tutta larghezza su mobile */\n  @media (max-width: 749px) {\n    .xmas-quick-links a {\n      width: 100%;\n      justify-content: center;\n    }\n  }\n</style>",
-        "color_scheme": "scheme-1",
-        "padding_top": 0,
-        "padding_bottom": 16
-      }
-    },
-    "image_banner_Q6rBiY": {
-      "type": "image-banner",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "heading_n4AJPP": {
-          "type": "heading",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "heading": "",
-            "heading_size": "h1"
+            "label": "Gift Card e Buoni Regali",
+            "link": "/collections/buoni-regalo-e-gift-card-unico-multiplo"
           }
         },
-        "buttons_CmixbY": {
-          "type": "buttons",
+        "chip_2": {
+          "type": "chip",
           "settings": {
-            "button_label_1": "Scopri la Nostra Selezione Idee Regalo Natale 2025",
-            "button_link_1": "shopify://collections/idee-regalo-natale",
-            "button_style_secondary_1": false,
-            "button_label_2": "",
-            "button_link_2": "https://www.unicoemultiplo.com/collections/idee-regalo?#shopify-section-template--25730824438025__multicolumn_MEiyUc",
-            "button_style_secondary_2": false
+            "label": "Idee Regalo Seletti",
+            "link": "/collections/seletti-natale"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo KnIndustrie",
+            "link": "/collections/natale-con-knindustrie"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo Bitossi Home",
+            "link": "/collections/bitossi-home-natale"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Brabantia",
+            "link": "/collections/brabantia"
+          }
+        },
+        "chip_6": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Sposi",
+            "query": "filter.p.tag=Idee+Regalo+per+gli+Sposi"
           }
         }
       },
       "block_order": [
-        "heading_n4AJPP",
-        "buttons_CmixbY"
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
       ],
-      "disabled": true,
-      "name": "t:sections.image-banner.presets.name",
       "settings": {
-        "image": "shopify://shop_images/idee-regalo-natale-particolari-originali-2025-2.jpg",
-        "image_overlay_opacity": 0,
-        "image_height": "small",
-        "image_behavior": "none",
-        "desktop_content_position": "middle-center",
-        "desktop_content_alignment": "center",
-        "show_text_box": true,
-        "color_scheme": "scheme-1",
-        "stack_images_on_mobile": false,
-        "mobile_content_alignment": "center",
-        "show_text_below": false
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -121,7 +130,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Accessori e complementi per una casa da vivere ogni giorno",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -129,7 +138,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -221,7 +230,7 @@
         "columns_desktop": 6,
         "column_alignment": "left",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": true,
         "padding_top": 16,
@@ -361,7 +370,7 @@
         "columns_desktop": 4,
         "column_alignment": "left",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": true,
         "padding_top": 16,
@@ -456,7 +465,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "I migliori brand di design da regalare per casa e cucina",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -464,7 +473,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -545,7 +554,7 @@
         "columns_desktop": 5,
         "column_alignment": "left",
         "background_style": "primary",
-        "color_scheme": "scheme-934f4db6-65d6-4f16-a648-b72cb007f849",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -581,7 +590,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee Regalo per la casa perfette per persone e momenti diversi",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -589,7 +598,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -626,7 +635,7 @@
             "title": "",
             "text": "<p><strong>IDEE PER LA COPPIA →</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/tempo-libero?filter.v.price.gte=40&filter.v.price.lte=110&sort_by=manual"
+            "link": "/collections/tempo-libero?filter.v.price.gte=40&filter.v.price.lte=110&sort_by=manual"
           }
         }
       },
@@ -649,7 +658,7 @@
         "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -712,6 +721,17 @@
         "padding_bottom": 40
       }
     },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "custom_css": [
+        "a {color: #598db2;}"
+      ]
+    },
     "image_banner_Wf66Kg": {
       "type": "image-banner",
       "blocks": {
@@ -762,22 +782,52 @@
         "show_text_below": true
       }
     },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+    "image_banner_Q6rBiY": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_n4AJPP": {
+          "type": "heading",
+          "settings": {
+            "heading": "",
+            "heading_size": "h1"
+          }
+        },
+        "buttons_CmixbY": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Scopri la Nostra Selezione Idee Regalo Natale 2025",
+            "button_link_1": "shopify://collections/idee-regalo-natale",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "/collections/idee-regalo?#shopify-section-template--25730824438025__multicolumn_MEiyUc",
+            "button_style_secondary_2": false
+          }
+        }
       },
-      "custom_css": [
-        "a {color: #598db2;}"
-      ]
+      "block_order": [
+        "heading_n4AJPP",
+        "buttons_CmixbY"
+      ],
+      "disabled": true,
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/idee-regalo-natale-particolari-originali-2025-2.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "small",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": true,
+        "color_scheme": "scheme-1",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
     }
   },
   "order": [
     "banner",
-    "custom_liquid_TGPL4x",
-    "image_banner_Q6rBiY",
+    "collection_shortcuts",
     "product-grid",
     "multicolumn_RW9UrF",
     "multicolumn_LcVAky",
@@ -789,7 +839,8 @@
     "multicolumn_AAexqG",
     "multicolumn_eg7VNb",
     "rich_text_tJNqki",
+    "collection_description",
     "image_banner_Wf66Kg",
-    "collection_description"
+    "image_banner_Q6rBiY"
   ]
 }

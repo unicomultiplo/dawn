@@ -18,189 +18,57 @@
         "color_scheme": "scheme-1"
       }
     },
-    "multicolumn_L8zYcG": {
-      "type": "multicolumn",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "column_nGVJnM": {
-          "type": "column",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/Bitossi_-logo-250.jpg",
-            "title": "",
-            "text": "<p><strong>Esplora<br/></strong>Tutte le collezioni →</p>",
-            "link_label": "",
-            "link": "shopify://collections/bitossi-home"
+            "label": "Esplora Tutte le collezioni",
+            "link": "/collections/bitossi-home"
           }
         },
-        "column_P8Ymwf": {
-          "type": "column",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/variante-natalizia-bitossi-home-con-blocchi-verde-abete-rosa-cipria-e-bordeaux.png",
-            "title": "",
-            "text": "<p><strong>Idee Regalo</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/bitossi-home-natale"
+            "label": "Accessori Tavola",
+            "link": "/collections/posate-bitossi-home"
           }
         },
-        "column_M4PNxw": {
-          "type": "column",
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/Bitossi-Home-peperoncino.webp",
-            "title": "",
-            "text": "<p><strong>Accessori Tavola&nbsp;<br/></strong>Simboli da portata<strong> </strong>→</p>",
-            "link_label": "",
-            "link": "shopify://collections/posate-bitossi-home"
+            "label": "La Tavola Scomposta",
+            "link": "/collections/bitossi-home?#shopify-section-template--24628389380361__collection_list_DFkntc"
           }
         },
-        "column_Nei6dD": {
-          "type": "column",
+        "chip_5": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/bitossi-home-la-tavola-ciao-mondo_bde3f73b-7853-4014-8809-840da1e97f61.webp",
-            "title": "",
-            "text": "<p><strong>La Tavola Scomposta<br/></strong>Mix & match <strong>→</strong></p>",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/bitossi-home?#shopify-section-template--24628389380361__collection_list_DFkntc"
+            "label": "I Senza Tempo",
+            "link": "/collections/bitossi-home?#shopify-section-template--24628389380361__collection_list_kdtLc8"
           }
         },
-        "column_TG9PCM": {
-          "type": "column",
+        "chip_6": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/piatti-bitossi-bianchi-e-oro-dall-alto-su-fondo-avorio.png",
-            "title": "",
-            "text": "<p><strong>I Senza Tempo<br/></strong>Eleganza in tavola→</p>",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/bitossi-home?#shopify-section-template--24628389380361__collection_list_kdtLc8"
-          }
-        },
-        "column_pVJm3Q": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/tavola-dipinto-con-il-posto-in-alto-a-destra-interamente-porpora.png",
-            "title": "",
-            "text": "<p><strong>Dipinto</strong><br/>Simboli da portata<strong> </strong>→</p>",
-            "link_label": "",
-            "link": "shopify://collections/dipinto-bitossi-home"
+            "label": "Dipinto",
+            "link": "/collections/dipinto-bitossi-home"
           }
         }
       },
       "block_order": [
-        "column_nGVJnM",
-        "column_P8Ymwf",
-        "column_M4PNxw",
-        "column_Nei6dD",
-        "column_TG9PCM",
-        "column_pVJm3Q"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
+        "chip_1",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
       ],
       "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "none",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 20,
-        "padding_bottom": 20
-      }
-    },
-    "multicolumn_ReMqxa": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_tPBKRt": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Bitossi_-logo-250.jpg",
-            "title": "",
-            "text": "<p><strong>Esplora&nbsp;<br/></strong>Tutte le collezioni <strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/bitossi-home"
-          }
-        },
-        "column_k8bKVg": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/bitossi-home-la-tavola-scomposta-accessori.webp",
-            "title": "",
-            "text": "<p><strong>Le Decorazioni<br/></strong>Dettagli wow! →</p>",
-            "link_label": "",
-            "link": "shopify://collections/bitossi-home-le-decorazioni-bitossi-home"
-          }
-        },
-        "column_XJqBn9": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/bitossi-home-la-tavola-scomposta-piattini.webp",
-            "title": "",
-            "text": "<p><strong>La Tavola Scomposta<br/></strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/bitossi-home-funky-table-tavola-scomposta"
-          }
-        },
-        "column_NTb3HH": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/bitossi-home-dipinto_2.webp",
-            "title": "",
-            "text": "<p><strong>Dipinto</strong><br/>Simboli da portata<strong> </strong>→</p>",
-            "link_label": "",
-            "link": "shopify://collections/dipinto-bitossi-home"
-          }
-        },
-        "column_GXKYMF": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/bitossi-home-la-tavola-abracadabra.webp",
-            "title": "",
-            "text": "<p><strong>Abracadabra</strong><br/>Incantesimo di forme <strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/bitossi-home-abracadabra"
-          }
-        },
-        "column_zBx8yP": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/botanica-bitossi-home-natale.webp",
-            "title": "",
-            "text": "<p><strong>Botanica<br/></strong>La tavola fiorisce →</p>",
-            "link_label": "",
-            "link": "shopify://collections/bitossi-home-botanica"
-          }
-        }
-      },
-      "block_order": [
-        "column_tPBKRt",
-        "column_k8bKVg",
-        "column_XJqBn9",
-        "column_NTb3HH",
-        "column_GXKYMF",
-        "column_zBx8yP"
-      ],
-      "disabled": true,
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "portrait",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -253,7 +121,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee e collezioni Bitossi Home per un Natale creativo",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -261,7 +129,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -334,7 +202,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -342,7 +210,7 @@
         "columns_desktop": 5,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -378,7 +246,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -386,7 +254,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -459,7 +327,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -467,7 +335,7 @@
         "columns_desktop": 5,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -503,7 +371,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -511,7 +379,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -595,7 +463,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -603,7 +471,7 @@
         "columns_desktop": 6,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -639,7 +507,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Tavola e offerte Bitossi Home per il Natale",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -647,7 +515,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 24,
@@ -703,7 +571,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -711,7 +579,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -774,22 +642,114 @@
       "name": "t:sections.collection-list.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_ratio": "square",
         "columns_desktop": 6,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "multicolumn_ReMqxa": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_tPBKRt": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bitossi_-logo-250.jpg",
+            "title": "",
+            "text": "<p><strong>Esplora&nbsp;<br/></strong>Tutte le collezioni <strong>→</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/bitossi-home"
+          }
+        },
+        "column_k8bKVg": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/bitossi-home-la-tavola-scomposta-accessori.webp",
+            "title": "",
+            "text": "<p><strong>Le Decorazioni<br/></strong>Dettagli wow! →</p>",
+            "link_label": "",
+            "link": "shopify://collections/bitossi-home-le-decorazioni-bitossi-home"
+          }
+        },
+        "column_XJqBn9": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/bitossi-home-la-tavola-scomposta-piattini.webp",
+            "title": "",
+            "text": "<p><strong>La Tavola Scomposta<br/></strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/bitossi-home-funky-table-tavola-scomposta"
+          }
+        },
+        "column_NTb3HH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/bitossi-home-dipinto_2.webp",
+            "title": "",
+            "text": "<p><strong>Dipinto</strong><br/>Simboli da portata<strong> </strong>→</p>",
+            "link_label": "",
+            "link": "shopify://collections/dipinto-bitossi-home"
+          }
+        },
+        "column_GXKYMF": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/bitossi-home-la-tavola-abracadabra.webp",
+            "title": "",
+            "text": "<p><strong>Abracadabra</strong><br/>Incantesimo di forme <strong>→</strong></p>",
+            "link_label": "",
+            "link": "shopify://collections/bitossi-home-abracadabra"
+          }
+        },
+        "column_zBx8yP": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/botanica-bitossi-home-natale.webp",
+            "title": "",
+            "text": "<p><strong>Botanica<br/></strong>La tavola fiorisce →</p>",
+            "link_label": "",
+            "link": "shopify://collections/bitossi-home-botanica"
+          }
+        }
+      },
+      "block_order": [
+        "column_tPBKRt",
+        "column_k8bKVg",
+        "column_XJqBn9",
+        "column_NTb3HH",
+        "column_GXKYMF",
+        "column_zBx8yP"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "a {color: black; text-decoration: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 6,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
     }
   },
   "order": [
     "banner",
-    "multicolumn_L8zYcG",
-    "multicolumn_ReMqxa",
+    "collection_shortcuts",
     "product-grid",
     "multicolumn_w3YReB",
     "multicolumn_CzbkJY",
@@ -800,6 +760,7 @@
     "multicolumn_xAgMMd",
     "dual_images_PgFJyJ",
     "multicolumn_tim83c",
-    "collection_list_iWB7qW"
+    "collection_list_iWB7qW",
+    "multicolumn_ReMqxa"
   ]
 }

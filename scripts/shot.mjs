@@ -61,7 +61,8 @@ mkdirSync(dirname(out), { recursive: true });
 
 /** Run agent-browser; returns {status, stdout, stderr}. Never throws. */
 function ab(args, { quiet = true } = {}) {
-  const res = spawnSync(BIN, ['--session-name', SESSION, ...args], {
+  // --session gives each checkout its own browser; --session-name alone only keeps cookies apart.
+  const res = spawnSync(BIN, ['--session', SESSION, '--session-name', SESSION, ...args], {
     encoding: 'utf8',
     stdio: quiet ? 'pipe' : 'inherit',
   });

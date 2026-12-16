@@ -21,115 +21,73 @@
         "color_scheme": "scheme-1"
       }
     },
-    "multicolumn_xKWDGN": {
-      "type": "multicolumn",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "column_kGrUQx": {
-          "type": "column",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/Untitled_1000_x_300_px_1.webp",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/offerte-e-promo?filter.v.price.gte=&filter.v.price.lte=&filter.p.vendor=Seletti&sort_by=title-ascending#shopify-section-template--23127397794057__product-grid"
+            "label": "Seletti",
+            "query": "filter.p.vendor=Seletti"
           }
         },
-        "column_AB83rg": {
-          "type": "column",
+        "chip_2": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/vluv-promo-sedute-ergonomiche_1.webp",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/offerte-e-promo?filter.v.price.gte=&filter.v.price.lte=&filter.p.vendor=VLUV&sort_by=manual"
+            "label": "VLUV",
+            "query": "filter.p.vendor=VLUV"
           }
         },
-        "column_gH4afb": {
-          "type": "column",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/knindustrie_2c7875dc-4a2a-4ef1-8174-97c1afa096b4.png",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/offerte-e-promo?filter.v.price.gte=&filter.v.price.lte=&filter.p.vendor=KnIndustrie&sort_by=title-ascending#shopify-section-template--23127397794057__product-grid"
+            "label": "KnIndustrie",
+            "query": "filter.p.vendor=KnIndustrie"
           }
         },
-        "column_6neVed": {
-          "type": "column",
-          "disabled": true,
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/natale-conveniente_43435971-607c-4eb9-a8b2-0cb359261244.png",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "shopify://collections/illuminazione-luci-addobbi-alberi-natale"
+            "label": "Luci e addobbi di Natale",
+            "link": "/collections/illuminazione-luci-addobbi-alberi-natale"
           }
         },
-        "column_EgwtKK": {
-          "type": "column",
+        "chip_5": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/brandani_c1f3f71a-6a85-4be5-a8f9-f1e6db59c61e.png",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/offerte-e-promo?filter.v.price.gte=&filter.v.price.lte=&filter.p.vendor=Brandani&sort_by=title-ascending#shopify-section-template--23127397794057__product-grid"
+            "label": "Brandani",
+            "query": "filter.p.vendor=Brandani"
           }
         },
-        "column_JfatKn": {
-          "type": "column",
+        "chip_6": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/brabantia_ba07c427-5bf4-4751-844b-f2d7f1395775.png",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/offerte-e-promo?filter.v.price.gte=&filter.v.price.lte=&filter.p.vendor=Brabantia&sort_by=title-ascending#shopify-section-template--23127397794057__product-grid"
+            "label": "Brabantia",
+            "query": "filter.p.vendor=Brabantia"
           }
         },
-        "column_GKwhLk": {
-          "type": "column",
+        "chip_7": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/bitossi-home_897879b6-c4e6-46b8-9539-f4b0c362f370.png",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/offerte-e-promo?filter.v.price.gte=&filter.v.price.lte=&filter.p.vendor=Bitossi+Home&sort_by=title-ascending#shopify-section-template--23127397794057__product-grid"
+            "label": "Bitossi Home",
+            "query": "filter.p.vendor=Bitossi+Home"
           }
         }
       },
       "block_order": [
-        "column_kGrUQx",
-        "column_AB83rg",
-        "column_gH4afb",
-        "column_6neVed",
-        "column_EgwtKK",
-        "column_JfatKn",
-        "column_GKwhLk"
-      ],
-      "custom_css": [
-        ".multicolumn-list {--grid-desktop-horizontal-spacing: 2rem;}",
-        ".multicolumn-card__image-wrapper {margin-left: 0px; margin-right: 0px;}"
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6",
+        "chip_7"
       ],
       "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 2,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "padding_top": 24,
-        "padding_bottom": 0
-      }
-    },
-    "separator_GmcVx9": {
-      "type": "separator",
-      "settings": {
-        "line_thickness": 1
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -153,6 +111,14 @@
         "enable_sorting": true,
         "columns_mobile": "2",
         "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
         "padding_bottom": 36
       }
     },
@@ -188,22 +154,13 @@
         "stack_images_on_mobile": false,
         "show_text_below": false
       }
-    },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
     }
   },
   "order": [
     "banner",
-    "multicolumn_xKWDGN",
-    "separator_GmcVx9",
+    "collection_shortcuts",
     "product-grid",
-    "image_banner_ibfFpa",
-    "collection_description"
+    "collection_description",
+    "image_banner_ibfFpa"
   ]
 }

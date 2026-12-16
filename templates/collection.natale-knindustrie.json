@@ -18,96 +18,57 @@
         "color_scheme": "scheme-1"
       }
     },
-    "multicolumn_ReMqxa": {
-      "type": "multicolumn",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "column_tPBKRt": {
-          "type": "column",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/Knidustrie_1.webp",
-            "title": "",
-            "text": "<p><strong>Esplora <br/></strong>Tutte le collezioni <strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/knindustrie"
+            "label": "Esplora Tutte le collezioni",
+            "link": "/collections/knindustrie"
           }
         },
-        "column_k8bKVg": {
-          "type": "column",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/knindustrie-bollitori-matteo-thun-collection-buy-now-1_a3cf6773-f677-487c-8794-6d1e4c71511f.webp",
-            "title": "",
-            "text": "<p><strong>Idee regalo</strong><br/>Design che sorprende <strong>→</strong></p>",
-            "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/natale-con-knindustrie?filter.v.price.gte=&filter.v.price.lte=&filter.p.tag=Natale+2025&sort_by=manual"
+            "label": "Accessori tavola",
+            "link": "/collections/knindustrie-accessori-tavola"
           }
         },
-        "column_fRigWa": {
-          "type": "column",
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/variante-natalizia-di-idee-regalo-knindustrie.png",
-            "title": "",
-            "text": "<p><strong>Accessori tavola</strong><br/>Dettagli che completano <strong>→</strong><br/></p>",
-            "link_label": "",
-            "link": "shopify://collections/knindustrie-accessori-tavola"
+            "label": "Bicchieri",
+            "link": "/collections/knindustrie-catalogo-prodotti-bicchieri"
           }
         },
-        "column_XJqBn9": {
-          "type": "column",
+        "chip_5": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/knindustrie-totem.webp",
-            "title": "",
-            "text": "<p><strong>Bicchieri&nbsp;</strong><br/>Eleganza cristallina<strong> →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/knindustrie-catalogo-prodotti-bicchieri"
+            "label": "Piatti KnIndustrie",
+            "link": "/collections/knindustrie-catalogo-prodotti-piatti"
           }
         },
-        "column_NTb3HH": {
-          "type": "column",
+        "chip_6": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/knindustrie-kn-white-chistmas-dinner-16_2d94e3e4-cddd-49bf-bc85-9a11ffcef3de.webp",
-            "title": "",
-            "text": "<p><strong>Piatti KnIndustrie</strong><br/>Stile essenziale in tavola<strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/knindustrie-catalogo-prodotti-piatti"
-          }
-        },
-        "column_zBx8yP": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/knindustrie-brick-lane-set-24-pz-gold-2.jpg",
-            "title": "",
-            "text": "<p><strong>Posate KnIndustrie</strong><br/>Minimalismo impeccabile <strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/knindustrie-catalogo-prodotti-posate"
+            "label": "Posate KnIndustrie",
+            "link": "/collections/knindustrie-catalogo-prodotti-posate"
           }
         }
       },
       "block_order": [
-        "column_tPBKRt",
-        "column_k8bKVg",
-        "column_fRigWa",
-        "column_XJqBn9",
-        "column_NTb3HH",
-        "column_zBx8yP"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
+        "chip_1",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
       ],
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -129,6 +90,80 @@
         "enable_sorting": true,
         "padding_top": 36,
         "padding_bottom": 36
+      }
+    },
+    "slideshow_HNxCmk": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_MmcpKy": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/knIndustrie-Christmas_News_2025-natale.webp",
+            "image_overlay_opacity": 0,
+            "heading": "<strong>Collezione Groove</strong>",
+            "heading_size": "h2",
+            "subheading": "Ritmo inciso",
+            "button_label": "Scoprila ora!",
+            "link": "shopify://collections/groove-knindustrie",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
+          }
+        },
+        "slide_gw7i8P": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/knIndustrie-Christmas-News-natale2025.webp",
+            "image_overlay_opacity": 0,
+            "heading": "<strong>Lime Line</strong>",
+            "heading_size": "h2",
+            "subheading": "Geometrie in equilibrio",
+            "button_label": "Scopri tutta la Collezione",
+            "link": "shopify://collections/lime-line-knindustrie",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
+          }
+        },
+        "slide_HFBXrU": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/natale-knindustrie-2025.webp",
+            "image_overlay_opacity": 0,
+            "heading": "<strong>Bicchieri KnIndustrie</strong>",
+            "heading_size": "h2",
+            "subheading": "Luce in un sorso",
+            "button_label": "Scopri tutta la collezione!",
+            "link": "shopify://products/knindustrie-bicchiere-sparky-lara-caffi",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
+          }
+        }
+      },
+      "block_order": [
+        "slide_MmcpKy",
+        "slide_gw7i8P",
+        "slide_HFBXrU"
+      ],
+      "settings": {
+        "layout": "grid",
+        "slide_height": "small",
+        "slider_visual": "numbers",
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "show_text_below": false,
+        "accessibility_info": ""
       }
     },
     "multicolumn_w3YReB": {
@@ -170,7 +205,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee regalo di Natale KnIndustrie: design per la cucina e la tavola",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -178,7 +213,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -251,7 +286,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -259,7 +294,7 @@
         "columns_desktop": 5,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -295,7 +330,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -303,7 +338,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -376,7 +411,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -384,7 +419,7 @@
         "columns_desktop": 5,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -420,7 +455,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -428,7 +463,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -501,7 +536,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -509,7 +544,7 @@
         "columns_desktop": 5,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -545,7 +580,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Tavola di Natale KnIndustrie: idee per una mise en place contemporanea",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -553,7 +588,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 24,
@@ -607,7 +642,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -615,7 +650,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -678,96 +713,23 @@
       "name": "t:sections.collection-list.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_ratio": "portrait",
         "columns_desktop": 6,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
         "padding_bottom": 0
       }
-    },
-    "slideshow_HNxCmk": {
-      "type": "slideshow",
-      "blocks": {
-        "slide_MmcpKy": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/knIndustrie-Christmas_News_2025-natale.webp",
-            "image_overlay_opacity": 0,
-            "heading": "<strong>Collezione Groove</strong>",
-            "heading_size": "h2",
-            "subheading": "Ritmo inciso",
-            "button_label": "Scoprila ora!",
-            "link": "shopify://collections/groove-knindustrie",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        },
-        "slide_gw7i8P": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/knIndustrie-Christmas-News-natale2025.webp",
-            "image_overlay_opacity": 0,
-            "heading": "<strong>Lime Line</strong>",
-            "heading_size": "h2",
-            "subheading": "Geometrie in equilibrio",
-            "button_label": "Scopri tutta la Collezione",
-            "link": "shopify://collections/lime-line-knindustrie",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        },
-        "slide_HFBXrU": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/natale-knindustrie-2025.webp",
-            "image_overlay_opacity": 0,
-            "heading": "<strong>Bicchieri KnIndustrie</strong>",
-            "heading_size": "h2",
-            "subheading": "Luce in un sorso",
-            "button_label": "Scopri tutta la collezione!",
-            "link": "shopify://products/knindustrie-bicchiere-sparky-lara-caffi",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        }
-      },
-      "block_order": [
-        "slide_MmcpKy",
-        "slide_gw7i8P",
-        "slide_HFBXrU"
-      ],
-      "settings": {
-        "layout": "grid",
-        "slide_height": "small",
-        "slider_visual": "numbers",
-        "auto_rotate": true,
-        "change_slides_speed": 5,
-        "image_behavior": "none",
-        "show_text_below": true,
-        "accessibility_info": ""
-      }
     }
   },
   "order": [
     "banner",
-    "multicolumn_ReMqxa",
+    "collection_shortcuts",
     "product-grid",
+    "slideshow_HNxCmk",
     "multicolumn_w3YReB",
     "multicolumn_CzbkJY",
     "multicolumn_6gAN6j",
@@ -777,7 +739,6 @@
     "multicolumn_xAgMMd",
     "dual_images_PgFJyJ",
     "multicolumn_tim83c",
-    "collection_list_iWB7qW",
-    "slideshow_HNxCmk"
+    "collection_list_iWB7qW"
   ]
 }
