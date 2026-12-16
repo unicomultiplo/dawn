@@ -18,96 +18,65 @@
         "color_scheme": "scheme-1"
       }
     },
-    "multicolumn_ReMqxa": {
-      "type": "multicolumn",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "column_tPBKRt": {
-          "type": "column",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/Seletti-logo.jpg",
-            "title": "",
-            "text": "<p><strong>Esplora <br/></strong>Tutte le collezioni <strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/seletti"
+            "label": "Esplora Tutte le collezioni",
+            "link": "/collections/seletti"
           }
         },
-        "column_VkXjaD": {
-          "type": "column",
+        "chip_2": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/designer-marcantonio-loveinbloom-natale-corretta.gif",
-            "title": "",
-            "text": "<p><strong>Love in Bloom</strong></p><p>Romanticismo Pop <strong>→</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/love-in-bloom-seletti"
+            "label": "Love in Bloom",
+            "link": "/collections/love-in-bloom-seletti"
           }
         },
-        "column_NTb3HH": {
-          "type": "column",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/La-tavola-di-Natale-Seletti.webp",
-            "title": "",
-            "text": "<p><strong>Classic on Acid</strong></p><p>La tavola distorta<strong> →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/seletti-diesel-living-seletti-classics-on-acid"
+            "label": "Classic on Acid",
+            "link": "/collections/seletti-diesel-living-seletti-classics-on-acid"
           }
         },
-        "column_XJqBn9": {
-          "type": "column",
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/seletti-toiletpaper-snakes-2.jpg",
-            "title": "",
-            "text": "<p><strong>Toiletpaper&nbsp;</strong><br/>L’irriverenza per definizione<strong> →</strong></p>",
-            "link_label": "",
-            "link": "shopify://collections/seletti-catalogo-prodotti-toiletpaper"
+            "label": "Toiletpaper",
+            "link": "/collections/seletti-catalogo-prodotti-toiletpaper"
           }
         },
-        "column_k8bKVg": {
-          "type": "column",
+        "chip_5": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/seletti-colazione-tazza-decorata-piatti.webp",
-            "title": "",
-            "text": "<p><strong>Hybrid&nbsp;</strong></p><p>Carattere doppio <strong>→</strong><br/></p>",
-            "link_label": "",
-            "link": "shopify://collections/seletti-catalogo-prodotti-hybrid"
+            "label": "Hybrid",
+            "link": "/collections/seletti-catalogo-prodotti-hybrid"
           }
         },
-        "column_ipi3J4": {
-          "type": "column",
+        "chip_6": {
+          "type": "chip",
           "settings": {
-            "image": "shopify://shop_images/seletti-lampada-topolino-bianco.webp",
-            "title": "",
-            "text": "<p><strong>Oggetti luce</strong></p><p>&nbsp;Pensieri Luminoso <strong>→</strong><br/></p>",
-            "link_label": "",
-            "link": "shopify://collections/oggetto-luce-seletti"
+            "label": "Oggetti luce",
+            "link": "/collections/oggetto-luce-seletti"
           }
         }
       },
       "block_order": [
-        "column_tPBKRt",
-        "column_VkXjaD",
-        "column_NTb3HH",
-        "column_XJqBn9",
-        "column_k8bKVg",
-        "column_ipi3J4"
-      ],
-      "custom_css": [
-        "a {color: black; text-decoration: none;}"
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
       ],
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "portrait",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 6,
-        "column_alignment": "center",
-        "background_style": "primary",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -128,6 +97,80 @@
         "enable_sorting": true,
         "padding_top": 36,
         "padding_bottom": 36
+      }
+    },
+    "slideshow_HNxCmk": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_MmcpKy": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Seletti-classics-on-acid.webp",
+            "image_overlay_opacity": 0,
+            "heading": "Seletti Diesel Classic on Acid",
+            "heading_size": "h2",
+            "subheading": "La Tavola di Natale Distorta",
+            "button_label": "Scoprila ora!",
+            "link": "shopify://products/seletti-diesel-living-classic-on-acid-piatti-frutta",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
+          }
+        },
+        "slide_gw7i8P": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/La_Filosofia_Kintsugi-11.webp",
+            "image_overlay_opacity": 0,
+            "heading": "Seletti Piatti Kintsugi",
+            "heading_size": "h2",
+            "subheading": "La bellezza dell’imperfezione",
+            "button_label": "Scopri tutta la Collezione",
+            "link": "shopify://collections/seletti-catalogo-prodotti-kintsugi",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
+          }
+        },
+        "slide_HFBXrU": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Cat-Hybrid-collection.webp",
+            "image_overlay_opacity": 0,
+            "heading": "Seletti Hybrid",
+            "heading_size": "h2",
+            "subheading": "Due mondi lontani in un solo piatto",
+            "button_label": "Scopri tutta la collezione!",
+            "link": "shopify://collections/seletti-diesel-living-seletti-classics-on-acid",
+            "button_style_secondary": true,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
+          }
+        }
+      },
+      "block_order": [
+        "slide_MmcpKy",
+        "slide_gw7i8P",
+        "slide_HFBXrU"
+      ],
+      "settings": {
+        "layout": "grid",
+        "slide_height": "small",
+        "slider_visual": "numbers",
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "show_text_below": false,
+        "accessibility_info": ""
       }
     },
     "multicolumn_w3YReB": {
@@ -159,7 +202,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee regalo e collezioni Seletti per il Natale",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -167,7 +210,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -251,7 +294,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -259,7 +302,7 @@
         "columns_desktop": 6,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -295,7 +338,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -303,7 +346,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -376,7 +419,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -384,7 +427,7 @@
         "columns_desktop": 5,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -420,7 +463,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -428,7 +471,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -512,7 +555,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -520,7 +563,7 @@
         "columns_desktop": 6,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -556,7 +599,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Tavola e decorazioni di Natale con lo stile Seletti",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -564,7 +607,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 24,
@@ -620,7 +663,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -628,85 +671,11 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
         "padding_bottom": 0
-      }
-    },
-    "slideshow_HNxCmk": {
-      "type": "slideshow",
-      "blocks": {
-        "slide_MmcpKy": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/Seletti-classics-on-acid.webp",
-            "image_overlay_opacity": 0,
-            "heading": "Seletti Diesel Classic on Acid",
-            "heading_size": "h2",
-            "subheading": "La Tavola di Natale Distorta",
-            "button_label": "Scoprila ora!",
-            "link": "shopify://products/seletti-diesel-living-classic-on-acid-piatti-frutta",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        },
-        "slide_gw7i8P": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/La_Filosofia_Kintsugi-11.webp",
-            "image_overlay_opacity": 0,
-            "heading": "Seletti Piatti Kintsugi",
-            "heading_size": "h2",
-            "subheading": "La bellezza dell’imperfezione",
-            "button_label": "Scopri tutta la Collezione",
-            "link": "shopify://collections/seletti-catalogo-prodotti-kintsugi",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        },
-        "slide_HFBXrU": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/Cat-Hybrid-collection.webp",
-            "image_overlay_opacity": 0,
-            "heading": "Seletti Hybrid",
-            "heading_size": "h2",
-            "subheading": "Due mondi lontani in un solo piatto",
-            "button_label": "Scopri tutta la collezione!",
-            "link": "shopify://collections/seletti-diesel-living-seletti-classics-on-acid",
-            "button_style_secondary": true,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
-        }
-      },
-      "block_order": [
-        "slide_MmcpKy",
-        "slide_gw7i8P",
-        "slide_HFBXrU"
-      ],
-      "settings": {
-        "layout": "grid",
-        "slide_height": "small",
-        "slider_visual": "numbers",
-        "auto_rotate": true,
-        "change_slides_speed": 5,
-        "image_behavior": "none",
-        "show_text_below": true,
-        "accessibility_info": ""
       }
     },
     "collection_list_iWB7qW": {
@@ -765,10 +734,10 @@
       "name": "t:sections.collection-list.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_ratio": "portrait",
         "columns_desktop": 6,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": true,
@@ -796,7 +765,7 @@
             "title": "",
             "text": "<p><strong>OBJECTS - Idee Regalo</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/seletti?#shopify-section-template--24714007544073__collection_list_qftGfx"
+            "link": "/collections/seletti?#shopify-section-template--24714007544073__collection_list_qftGfx"
           }
         },
         "column_Y3ngfa": {
@@ -806,7 +775,7 @@
             "title": "",
             "text": "<p><strong>TABLEWARE - Arte della Tavola</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/seletti?#shopify-section-template--24714007544073__collection_list_pekHrY"
+            "link": "/collections/seletti?#shopify-section-template--24714007544073__collection_list_pekHrY"
           }
         },
         "column_nJ9RBW": {
@@ -816,7 +785,7 @@
             "title": "",
             "text": "<p><strong>LIGHTING - Oggetti Luce</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/seletti?#shopify-section-template--24714007544073__collection_list_ky7KpY"
+            "link": "/collections/seletti?#shopify-section-template--24714007544073__collection_list_ky7KpY"
           }
         },
         "column_VgWL4f": {
@@ -842,7 +811,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -850,7 +819,7 @@
         "columns_desktop": 5,
         "column_alignment": "center",
         "background_style": "none",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 20,
@@ -860,8 +829,9 @@
   },
   "order": [
     "banner",
-    "multicolumn_ReMqxa",
+    "collection_shortcuts",
     "product-grid",
+    "slideshow_HNxCmk",
     "multicolumn_w3YReB",
     "multicolumn_CzbkJY",
     "multicolumn_6gAN6j",
@@ -871,7 +841,6 @@
     "multicolumn_xAgMMd",
     "dual_images_PgFJyJ",
     "multicolumn_tim83c",
-    "slideshow_HNxCmk",
     "collection_list_iWB7qW",
     "multicolumn_4KcTrQ"
   ]

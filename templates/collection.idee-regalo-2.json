@@ -9,66 +9,98 @@
  */
 {
   "sections": {
-    "collection_list_NNiNDw": {
-      "type": "collection-list",
+    "banner": {
+      "type": "main-collection-banner",
+      "custom_css": [],
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
+      }
+    },
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "featured_collection_H6ekeA": {
-          "type": "featured_collection",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-economiche"
+            "label": "Sotto 50€",
+            "query": "filter.v.price.lte=50"
           }
         },
-        "featured_collection_QqNmTJ": {
-          "type": "featured_collection",
+        "chip_2": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-sotto-100-euro"
+            "label": "Sotto 100€",
+            "query": "filter.v.price.lte=100"
           }
         },
-        "featured_collection_PVixJe": {
-          "type": "featured_collection",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-sotto-150-euro"
+            "label": "Sotto 150€",
+            "query": "filter.v.price.lte=150"
           }
         },
-        "featured_collection_b8iKYJ": {
-          "type": "featured_collection",
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-per-casa-e-cucina"
+            "label": "Casa e cucina",
+            "query": "filter.p.tag=Idee+Regalo+Casa+e+Cucina"
           }
         },
-        "featured_collection_bm7xXy": {
-          "type": "featured_collection",
+        "chip_5": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-compleanno"
+            "label": "Compleanno",
+            "query": "filter.p.tag=Compleanno+Idee+Regalo"
           }
         },
-        "featured_collection_AqiXJc": {
-          "type": "featured_collection",
+        "chip_6": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-san-valentino"
+            "label": "San Valentino",
+            "query": "filter.p.tag=Regali+S.+Valentino"
+          }
+        },
+        "chip_7": {
+          "type": "chip",
+          "settings": {
+            "label": "Seletti",
+            "link": "/collections/seletti"
+          }
+        },
+        "chip_8": {
+          "type": "chip",
+          "settings": {
+            "label": "KnIndustrie",
+            "link": "/collections/knindustrie"
+          }
+        },
+        "chip_9": {
+          "type": "chip",
+          "settings": {
+            "label": "Bitossi Home",
+            "link": "/collections/bitossi-home"
           }
         }
       },
       "block_order": [
-        "featured_collection_H6ekeA",
-        "featured_collection_QqNmTJ",
-        "featured_collection_PVixJe",
-        "featured_collection_b8iKYJ",
-        "featured_collection_bm7xXy",
-        "featured_collection_AqiXJc"
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6",
+        "chip_7",
+        "chip_8",
+        "chip_9"
       ],
-      "name": "t:sections.collection-list.presets.name",
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_ratio": "square",
-        "columns_desktop": 6,
-        "color_scheme": "",
-        "show_view_all": false,
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -90,59 +122,6 @@
         "enable_sorting": true,
         "padding_top": 36,
         "padding_bottom": 36
-      }
-    },
-    "multicolumn_MEiyUc": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_AdAkhU": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Acquistare un regalo online senza pensieri</strong>",
-            "text": "<p>Su <strong>Unico & Multiplo</strong> trovi idee regalo originali e di design per ogni occasione, con un'esperienza d'acquisto semplice e sicura.<br/><br/>🎁<em> Confezione regalo disponibile<br/>🚚 Spedizione gratuita sopra 79€<br/>🏪 Ritiro gratuito in negozio<br/>💬 Consulenza via WhatsApp per aiutarti a trovare il regalo ideale</em></p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_iwTyqr": {
-          "type": "column",
-          "settings": {
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_AdAkhU",
-        "column_iwTyqr"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 1,
-        "column_alignment": "center",
-        "background_style": "none",
-        "color_scheme": "scheme-0b9374bb-6756-47c5-916e-c23251cf8828",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 20,
-        "padding_bottom": 0
-      }
-    },
-    "banner": {
-      "type": "main-collection-banner",
-      "custom_css": [],
-      "settings": {
-        "show_collection_description": true,
-        "show_collection_image": false,
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
       }
     },
     "multicolumn_gQFfTd": {
@@ -174,7 +153,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee regalo originali e divertenti",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -182,7 +161,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -266,7 +245,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "portrait",
         "button_label": "",
@@ -274,7 +253,7 @@
         "columns_desktop": 6,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -318,7 +297,7 @@
         "columns_desktop": 1,
         "column_alignment": "center",
         "background_style": "none",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 20,
@@ -354,7 +333,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee regalo con un tocco di design",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -362,7 +341,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -426,7 +405,7 @@
         "heading_size": "h2",
         "image_ratio": "square",
         "columns_desktop": 6,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": true,
@@ -463,7 +442,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -471,7 +450,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -555,7 +534,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -563,7 +542,7 @@
         "columns_desktop": 6,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -577,7 +556,7 @@
           "type": "heading",
           "settings": {
             "heading": "Idee regalo per ogni occasione",
-            "heading_size": "h1"
+            "heading_size": "h2"
           }
         },
         "text_DU4CtL": {
@@ -613,7 +592,7 @@
         "desktop_content_alignment": "left",
         "mobile_content_alignment": "left",
         "section_color_scheme": "",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -712,7 +691,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee regalo uniche per ogni passione e ogni budget",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -720,7 +699,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -769,7 +748,7 @@
         "columns_desktop": 2,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -845,7 +824,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -853,7 +832,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -905,7 +884,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -913,7 +892,7 @@
         "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -927,7 +906,7 @@
           "type": "heading",
           "settings": {
             "heading": "Idee regalo online, rapide e senza stress",
-            "heading_size": "h1"
+            "heading_size": "h2"
           }
         },
         "text_PcLTtG": {
@@ -957,57 +936,10 @@
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "full_width": true,
         "padding_top": 20,
         "padding_bottom": 20
-      }
-    },
-    "multirow_i9bgYb": {
-      "type": "multirow",
-      "blocks": {
-        "row_BKimXB": {
-          "type": "row",
-          "settings": {
-            "image": "shopify://shop_images/IMG_6489.jpg",
-            "caption": "",
-            "heading": "Regali last-minute e confezione regalo",
-            "text": "<p>Hai poco tempo ma non vuoi rinunciare a stupire? Con noi non è un problema: puoi contare su spedizioni rapide e sulla possibilità di <a href=\"/policies/contact-information\" title=\"Contact Information\"><strong>ritiro in negozio sempre attiva</strong></a>, così il tuo regalo è subito nelle tue mani.<br/><br/>E se desideri un tocco in più, la <strong>confezione regalo è sempre disponibile</strong>: curata nei dettagli, elegante e pronta per essere donata.<br/><br/>Per qualsiasi esigenza speciale, basta <a href=\"/policies/contact-information\" title=\"Contact Information\"><strong>scriverci</strong></a>: amiamo il rapporto<strong> con i nostri clienti</strong>, perché ogni regalo merita attenzione personale e la certezza di essere perfetto.</p>",
-            "button_label": "Scrivici su WhatsApp!",
-            "button_link": "https://api.whatsapp.com/send?phone=390733810100&text=&source=&data=&app_absent="
-          }
-        },
-        "row_eUAMi3": {
-          "type": "row",
-          "settings": {
-            "image": "shopify://shop_images/logo-unico-e-multiplo_698f486d-399f-47b4-9525-c0f0a67a6fd8.webp",
-            "caption": "",
-            "heading": "Regali sicuri, con reso e cambi semplici",
-            "text": "<p>Fare un regalo è ancora più piacevole se lo fai in totale tranquillità. Con Unico & Multiplo hai la certezza di acquistare senza pensieri: le nostre <a href=\"/policies/shipping-policy\" title=\"Shipping Policy\"><strong>politiche di reso e cambio</strong></a> sono semplici, trasparenti e veloci.<br/><br/>Se il regalo non è perfetto o c’è bisogno di un cambio, ti seguiamo passo dopo passo fino alla soluzione, perché la tua esperienza deve essere serena tanto quanto il sorriso di chi riceve il dono.<br/><br/>In più, hai sempre la <strong>spedizione gratuita sopra i 79€</strong>, così sorprendere chi ami diventa ancora più conveniente.</p>",
-            "button_label": "Scopri tutti i dettagli nella nostra policy di spedizione, reso e cambi",
-            "button_link": "shopify://policies/shipping-policy"
-          }
-        }
-      },
-      "block_order": [
-        "row_BKimXB",
-        "row_eUAMi3"
-      ],
-      "name": "t:sections.multirow.presets.name",
-      "settings": {
-        "image_height": "small",
-        "desktop_image_width": "small",
-        "image_layout": "alternate-left",
-        "heading_size": "h1",
-        "text_style": "body",
-        "button_style": "secondary",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "mobile_content_alignment": "left",
-        "section_color_scheme": "",
-        "row_color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 36
       }
     },
     "custom_liquid_ahjVBf": {
@@ -1023,6 +955,17 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "custom_css": [
+        "a {color: #598db2;}"
+      ]
     },
     "collapsible_content_Hpi7c6": {
       "type": "collapsible-content",
@@ -1062,9 +1005,9 @@
           "settings": {
             "heading": "Idee regalo per chi ama casa e cucina",
             "icon": "star",
-            "row_content": "<p>Per l'<strong>Home & Cooking</strong> l'utile si sposa perfettamente con il design e la creatività. Qui l'obiettivo è regalare un oggetto che inviti a sperimentare o a vivere lo spazio in modo più confortevole e bello.</p><ul><li><strong>Gli strumenti intelligenti:</strong> un set <strong>di posate per la colazione</strong> di design, un set di <a href=\"https://www.unicoemultiplo.com/products/1558-knindustrie-not-ice-cubetti-pietra-ollare\" title=\"https://www.unicoemultiplo.com/products/1558-knindustrie-not-ice-cubetti-pietra-ollare\"><strong>cubetti refrigeranti</strong></a> in metallo o pietra (per non annacquare i drink) o un dosatore per l'olio celebra l’eleganza della semplicità.</li><li><strong>Per l'organizzazione con stile:</strong> un <a href=\"https://www.unicoemultiplo.com/products/brabantia-appendiabiti-linn\" title=\"https://www.unicoemultiplo.com/products/brabantia-appendiabiti-linn\"><strong>appendiabiti compatto</strong></a><strong> </strong>che promette di sfruttare i piccoli spazi, accessori per lo smart working che riducono il disordine o la comodissima seduta ergonomica <a href=\"/products/vluv-kapsul-vlip-sgabello-ergonomico-balance-velluto-a-coste\" title=\"VLUV KAPSUL VLIP Sgabello Ergonomico Balance in Velluto a Coste\"><strong>VLUV KAPSUL VLIP. </strong></a></li><li><a href=\"/collections/lampade\" title=\"Lampade\"><strong>L'Angolo Relax (Zen)</strong></a><strong>:</strong> Una lampada da scrivania o un oggetto luminoso che crea atmosfera e scalda un angolo della casa,  candele profumate in confezioni che sembrano opere d'arte. </li><li><a href=\"/collections/cucina-e-tavola-tazze-tazzine-mug\" title=\"Tazze, Tazzine e Mug\"><strong>Per gli Amanti del Caffè/Tè</strong></a><strong>:</strong> Un bollitore elettrico, o un elegante set di tazze con forme particolari e capaci di farti sognare. Dai libero sfogo alla creatività! Un regalo non è solo un oggetto, ma un messaggio.<strong><br/></strong></li><li>Decorazioni per la casa: tessili ricercati, candelabri artigianali, <a href=\"/collections/tappeti-e-tappetini-seletti\" title=\"Tappeti e Tappetini Seletti\"><strong>tappeti con scritte</strong></a><strong> </strong>irriverenti, sedute insolite. </li></ul><p><strong>👉</strong> Dai un’occhiata alle nostre collezioni di accessori per la casa e ai brand di cucina più amati per trovare l’idea giusta.<br/></p>",
+            "row_content": "<p>Per l'<strong>Home & Cooking</strong> l'utile si sposa perfettamente con il design e la creatività. Qui l'obiettivo è regalare un oggetto che inviti a sperimentare o a vivere lo spazio in modo più confortevole e bello.</p><ul><li><strong>Gli strumenti intelligenti:</strong> un set <strong>di posate per la colazione</strong> di design, un set di <a href=\"/products/1558-knindustrie-not-ice-cubetti-pietra-ollare\" title=\"https://www.unicoemultiplo.com/products/1558-knindustrie-not-ice-cubetti-pietra-ollare\"><strong>cubetti refrigeranti</strong></a> in metallo o pietra (per non annacquare i drink) o un dosatore per l'olio celebra l’eleganza della semplicità.</li><li><strong>Per l'organizzazione con stile:</strong> un <a href=\"/products/brabantia-appendiabiti-linn\" title=\"https://www.unicoemultiplo.com/products/brabantia-appendiabiti-linn\"><strong>appendiabiti compatto</strong></a><strong> </strong>che promette di sfruttare i piccoli spazi, accessori per lo smart working che riducono il disordine o la comodissima seduta ergonomica <a href=\"/products/vluv-kapsul-vlip-sgabello-ergonomico-balance-velluto-a-coste\" title=\"VLUV KAPSUL VLIP Sgabello Ergonomico Balance in Velluto a Coste\"><strong>VLUV KAPSUL VLIP. </strong></a></li><li><a href=\"/collections/lampade\" title=\"Lampade\"><strong>L'Angolo Relax (Zen)</strong></a><strong>:</strong> Una lampada da scrivania o un oggetto luminoso che crea atmosfera e scalda un angolo della casa,  candele profumate in confezioni che sembrano opere d'arte. </li><li><a href=\"/collections/cucina-e-tavola-tazze-tazzine-mug\" title=\"Tazze, Tazzine e Mug\"><strong>Per gli Amanti del Caffè/Tè</strong></a><strong>:</strong> Un bollitore elettrico, o un elegante set di tazze con forme particolari e capaci di farti sognare. Dai libero sfogo alla creatività! Un regalo non è solo un oggetto, ma un messaggio.<strong><br/></strong></li><li>Decorazioni per la casa: tessili ricercati, candelabri artigianali, <a href=\"/collections/tappeti-e-tappetini-seletti\" title=\"Tappeti e Tappetini Seletti\"><strong>tappeti con scritte</strong></a><strong> </strong>irriverenti, sedute insolite. </li></ul><p><strong>👉</strong> Dai un’occhiata alle nostre collezioni di accessori per la casa e ai brand di cucina più amati per trovare l’idea giusta.<br/></p>",
             "page": "",
-            "liquid_content": "<div style=\"margin: 1.5rem 0; text-align: left;\">\n  <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-per-casa-e-cucina\"\n     style=\"display:inline-block; padding: 0.9rem 1.2rem; border: 1px solid #000; border-radius: 4px; font-size: 1.5rem; font-weight: 400; text-decoration: none; color:#000;\">\n     Scopri le Idee Regalo Casa & Cucina\n  </a>\n</div>"
+            "liquid_content": "<div style=\"margin: 1.5rem 0; text-align: left;\">\n  <a href=\"/collections/idee-regalo-per-casa-e-cucina\"\n     style=\"display:inline-block; padding: 0.9rem 1.2rem; border: 1px solid #000; border-radius: 4px; font-size: 1.5rem; font-weight: 400; text-decoration: none; color:#000;\">\n     Scopri le Idee Regalo Casa & Cucina\n  </a>\n</div>"
           }
         }
       },
@@ -1092,65 +1035,49 @@
         "padding_bottom": 36
       }
     },
-    "collection_list_Mf3YzU": {
-      "type": "collection-list",
+    "multirow_i9bgYb": {
+      "type": "multirow",
       "blocks": {
-        "featured_collection_jPhpDT": {
-          "type": "featured_collection",
+        "row_BKimXB": {
+          "type": "row",
           "settings": {
-            "collection": "bitossi-home"
+            "image": "shopify://shop_images/IMG_6489.jpg",
+            "caption": "",
+            "heading": "Regali last-minute e confezione regalo",
+            "text": "<p>Hai poco tempo ma non vuoi rinunciare a stupire? Con noi non è un problema: puoi contare su spedizioni rapide e sulla possibilità di <a href=\"/policies/contact-information\" title=\"Contact Information\"><strong>ritiro in negozio sempre attiva</strong></a>, così il tuo regalo è subito nelle tue mani.<br/><br/>E se desideri un tocco in più, la <strong>confezione regalo è sempre disponibile</strong>: curata nei dettagli, elegante e pronta per essere donata.<br/><br/>Per qualsiasi esigenza speciale, basta <a href=\"/policies/contact-information\" title=\"Contact Information\"><strong>scriverci</strong></a>: amiamo il rapporto<strong> con i nostri clienti</strong>, perché ogni regalo merita attenzione personale e la certezza di essere perfetto.</p>",
+            "button_label": "Scrivici su WhatsApp!",
+            "button_link": "https://api.whatsapp.com/send?phone=390733810100&text=&source=&data=&app_absent="
           }
         },
-        "featured_collection_tWLVxx": {
-          "type": "featured_collection",
+        "row_eUAMi3": {
+          "type": "row",
           "settings": {
-            "collection": "seletti"
-          }
-        },
-        "featured_collection_RaNffq": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "knindustrie"
-          }
-        },
-        "featured_collection_TpYfxM": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "disegnetti-depressetti"
-          }
-        },
-        "featured_collection_KczQLm": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "doiy"
-          }
-        },
-        "featured_collection_iURccB": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "kikkerland"
+            "image": "shopify://shop_images/logo-unico-e-multiplo_698f486d-399f-47b4-9525-c0f0a67a6fd8.webp",
+            "caption": "",
+            "heading": "Regali sicuri, con reso e cambi semplici",
+            "text": "<p>Fare un regalo è ancora più piacevole se lo fai in totale tranquillità. Con Unico & Multiplo hai la certezza di acquistare senza pensieri: le nostre <a href=\"/policies/shipping-policy\" title=\"Shipping Policy\"><strong>politiche di reso e cambio</strong></a> sono semplici, trasparenti e veloci.<br/><br/>Se il regalo non è perfetto o c’è bisogno di un cambio, ti seguiamo passo dopo passo fino alla soluzione, perché la tua esperienza deve essere serena tanto quanto il sorriso di chi riceve il dono.<br/><br/>In più, hai sempre la <strong>spedizione gratuita sopra i 79€</strong>, così sorprendere chi ami diventa ancora più conveniente.</p>",
+            "button_label": "Scopri tutti i dettagli nella nostra policy di spedizione, reso e cambi",
+            "button_link": "shopify://policies/shipping-policy"
           }
         }
       },
       "block_order": [
-        "featured_collection_jPhpDT",
-        "featured_collection_tWLVxx",
-        "featured_collection_RaNffq",
-        "featured_collection_TpYfxM",
-        "featured_collection_KczQLm",
-        "featured_collection_iURccB"
+        "row_BKimXB",
+        "row_eUAMi3"
       ],
-      "custom_css": [],
-      "name": "t:sections.collection-list.presets.name",
+      "name": "t:sections.multirow.presets.name",
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_ratio": "square",
-        "columns_desktop": 6,
-        "color_scheme": "",
-        "show_view_all": true,
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
+        "image_height": "small",
+        "desktop_image_width": "small",
+        "image_layout": "alternate-left",
+        "heading_size": "h2",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-0b9374bb-6756-47c5-916e-c23251cf8828",
+        "row_color_scheme": "",
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -1204,24 +1131,12 @@
         "mobile_content_alignment": "center",
         "show_text_below": true
       }
-    },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      },
-      "custom_css": [
-        "a {color: #598db2;}"
-      ]
     }
   },
   "order": [
     "banner",
-    "collection_list_NNiNDw",
+    "collection_shortcuts",
     "product-grid",
-    "multicolumn_MEiyUc",
     "multicolumn_gQFfTd",
     "multicolumn_nDWC38",
     "multicolumn_mJL4ce",
@@ -1237,11 +1152,10 @@
     "multicolumn_MgXVPK",
     "multicolumn_MRrcLx",
     "rich_text_qyWyUE",
-    "multirow_i9bgYb",
     "custom_liquid_ahjVBf",
     "collection_description",
     "collapsible_content_Hpi7c6",
-    "collection_list_Mf3YzU",
+    "multirow_i9bgYb",
     "image_banner_xBTzGC"
   ]
 }

@@ -9,115 +9,74 @@
  */
 {
   "sections": {
-    "custom_liquid_BQHgjD": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom-liquid.presets.name",
+    "banner": {
+      "type": "main-collection-banner",
+      "custom_css": [],
       "settings": {
-        "custom_liquid": "<section class=\"page-width\">\n<div class=\"animate--slide-in scroll-trigger isolate\">\n\n</div>\n    <p class=\"collection-intro_natale__lead\">\n     <strong>Le idee regalo di Natale </strong>di Unico & Multiplo raccolgono oggetti per casa, cucina, tavola e lifestyle scelti per chi cerca <strong>regali originali, utili e di design.</strong>\n    </p>\n\n    <h5 class=\"collection-intro-lei__trust\" aria-label=\"Servizi disponibili\">\n      <span>✔️ Confezione regalo disponibile. </span>\n      <span>✔️ Spedizione gratuita da 79€.</span>\n      ✔️<a href=\"https://g.page/r/CYBkzXkdeUbGEBA\"> Ritiro gratuito in negozio.</a></span>✔️\n      <a href=\"https://wa.me/390733810100\">Assistenza WhatsApp</a>\n    </h5> \n   </div>\n  </div>\n</section>",
-        "color_scheme": "scheme-2e5c87f5-32a3-471b-8a2f-9099229130c1",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
       }
     },
-    "custom_liquid_YVhqVc": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<div class=\"page-width\" aria-label=\"Link rapidi Natale\">\n  <nav class=\"xmas-quick-links\">\n    <a href=\"https://www.unicoemultiplo.com/collections/seletti-natale\" class=\"button button--primary button--small\">Natale con Seletti</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/bitossi-home-natale\" class=\"button button--primary button--small\">Natale con Bitossi</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/natale-con-knindustrie\" class=\"button button--primary button--small\">Natale con KnIndustrie</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-economiche\" class=\"button button--primary button--small\">Idee regalo sotto 50€</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-regali-sotto-100-euro\" class=\"button button--primary button--small\">Idee regalo sotto 100€</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-regali-sotto-150-euro\" class=\"button button--primary button--small\">Idee regalo sotto 150€</a>\n  </nav>\n</div>\n\n<style>\n  .xmas-quick-links {\n    display:flex;\n    flex-wrap:wrap;\n    gap:.5rem;\n    margin:.5rem 0 1rem;\n  }\n  /* Optional: bottoni a tutta larghezza su mobile */\n  @media (max-width: 749px) {\n    .xmas-quick-links a {\n      width: 100%;\n      justify-content: center;\n    }\n  }\n</style>",
-        "color_scheme": "scheme-1",
-        "padding_top": 40,
-        "padding_bottom": 52
-      }
-    },
-    "collection_list_EKQ7V8": {
-      "type": "collection-list",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "featured_collection_dPT46U": {
-          "type": "featured_collection",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-economiche"
+            "label": "Natale con Seletti",
+            "query": "filter.p.tag=Natale+Con+Seletti"
           }
         },
-        "featured_collection_qNrjnW": {
-          "type": "featured_collection",
+        "chip_2": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-sotto-100-euro"
+            "label": "Natale con Bitossi",
+            "query": "filter.p.tag=Natale+Con+Bitossi+Home"
           }
         },
-        "featured_collection_PcL9Me": {
-          "type": "featured_collection",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-sotto-150-euro"
+            "label": "Natale con KnIndustrie",
+            "query": "filter.p.tag=Natale+con+KnIndustrie"
           }
         },
-        "featured_collection_gDb8Cm": {
-          "type": "featured_collection",
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-per-lei"
+            "label": "Idee regalo sotto 50€",
+            "query": "filter.v.price.lte=50"
           }
         },
-        "featured_collection_6XLYL6": {
-          "type": "featured_collection",
+        "chip_5": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-per-lui"
+            "label": "Idee regalo sotto 100€",
+            "query": "filter.v.price.lte=100"
           }
         },
-        "featured_collection_ga9idW": {
-          "type": "featured_collection",
+        "chip_6": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-per-genitori"
-          }
-        },
-        "featured_collection_GkhtVQ": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-per-casa-e-cucina"
-          }
-        },
-        "featured_collection_gTXxYx": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "seletti-natale"
-          }
-        },
-        "featured_collection_xzQkRj": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "natale-con-knindustrie"
-          }
-        },
-        "featured_collection_HaHLHm": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "bitossi-home-natale"
+            "label": "Idee regalo sotto 150€",
+            "query": "filter.v.price.lte=150"
           }
         }
       },
       "block_order": [
-        "featured_collection_dPT46U",
-        "featured_collection_qNrjnW",
-        "featured_collection_PcL9Me",
-        "featured_collection_gDb8Cm",
-        "featured_collection_6XLYL6",
-        "featured_collection_ga9idW",
-        "featured_collection_GkhtVQ",
-        "featured_collection_gTXxYx",
-        "featured_collection_xzQkRj",
-        "featured_collection_HaHLHm"
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
       ],
-      "disabled": true,
-      "name": "t:sections.collection-list.presets.name",
       "settings": {
-        "title": "Scegli il regalo per budget, destinatario o brand.",
-        "heading_size": "h2",
-        "image_ratio": "square",
-        "columns_desktop": 5,
-        "color_scheme": "",
-        "show_view_all": false,
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 16,
-        "padding_bottom": 0
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -138,15 +97,6 @@
         "enable_sorting": true,
         "padding_top": 36,
         "padding_bottom": 36
-      }
-    },
-    "banner": {
-      "type": "main-collection-banner",
-      "custom_css": [],
-      "settings": {
-        "show_collection_description": true,
-        "show_collection_image": false,
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
       }
     },
     "multicolumn_jEaAiD": {
@@ -178,7 +128,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Come scegliere un regalo di Natale originale",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -186,7 +136,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -240,7 +190,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -248,7 +198,7 @@
         "columns_desktop": 2,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -285,7 +235,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Natale con i brand più iconici",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -293,7 +243,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -305,7 +255,7 @@
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
         "custom_liquid": "<div class=\"collection-list-wrapper page-width\"> <div class=\"title-wrapper-with-link\"> <h3 class=\"title h3\"><strong>Oggettistica di Design per Stupire e Ispirare</strong></h3> </div> <div class=\"rte\"> <p> Un regalo di Natale di design è un pensiero che parla di gusto, personalità e ricerca estetica. <strong>Le collezioni di Seletti, Bitossi, knIndustrie e Brandani</strong> reinterpretano l’atmosfera natalizia con ironia e raffinatezza, offrendo oggetti decorativi e funzionali che non passano inosservati.\n<strong>Dalle sculture pop e colorate ai complementi d’arredo più sofisticati,</strong>  ogni proposta diventa un’idea regalo originale per sorprendere chi ama lo stile e la creatività. Perfetti per donare un tocco artistico alla casa o per stupire con un regalo che unisce estetica e design, questi oggetti rappresentano l’<strong>essenza del Natale contemporaneo</strong>. </p> </div> </div>",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "padding_top": 0,
         "padding_bottom": 0
       }
@@ -320,7 +270,7 @@
             "title": "",
             "text": "<p><strong>Idee Regalo Bitossi Home</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/bitossi-home/?#shopify-section-template--24628389380361__multicolumn_Webjiz"
+            "link": "/collections/bitossi-home/?#shopify-section-template--24628389380361__multicolumn_Webjiz"
           }
         },
         "column_eWhFdX": {
@@ -330,7 +280,7 @@
             "title": "",
             "text": "<p><strong>Idee Regalo Seletti</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/seletti?#shopify-section-template--24714007544073__collection_list_qftGfx"
+            "link": "/collections/seletti?#shopify-section-template--24714007544073__collection_list_qftGfx"
           }
         },
         "column_7376Y9": {
@@ -340,7 +290,7 @@
             "title": "",
             "text": "<p><strong>Idee Regalo KnIndustrie</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/knindustrie/?#shopify-section-template--25423978430729__multicolumn_gaht3W"
+            "link": "/collections/knindustrie/?#shopify-section-template--25423978430729__multicolumn_gaht3W"
           }
         }
       },
@@ -355,7 +305,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -375,7 +325,7 @@
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
         "custom_liquid": "<div class=\"collection-list-wrapper page-width\"><h2 class=\"title h1\"> Scegli tra utile, decorativo o ironico </h2> <div class=\"title-wrapper-with-link\"> <h3 class=\"title h3\"><strong>Idee Regalo Utili e Creative per  la Tavola e la Cucina</strong></h3> </div> <div class=\"rte\"> <p> La tavola delle feste è il cuore del Natale: un momento di condivisione e calore da celebrare con oggetti belli e funzionali. <strong>Le collezioni di Joseph Joseph, Brandani, Brabantia e Doiy offrono idee regalo originali che uniscono design e praticità.</strong> Dagli utensili intelligenti e salvaspazio ai complementi per la tavola dal gusto italiano, fino agli accessori ironici e contemporanei, ogni proposta porta stile e creatività in cucina. \n</br>\n<strong>Regali utili, di qualità e perfetti per sorprendere chi ama la casa</strong> e la convivialità con un tocco di design.</p> </div> </div>",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "padding_top": 0,
         "padding_bottom": 0
       }
@@ -436,7 +386,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -488,7 +438,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -505,7 +455,7 @@
             "title": "",
             "text": "<h3><strong>SECRET SANTA</strong></h3><p>Sorprendi il tuo collega, anche quello che non conosci!</p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/idee-regalo-natale?filter.v.price.gte=0&filter.v.price.lte=35&sort_by=manual"
+            "link": "/collections/idee-regalo-natale?filter.v.price.gte=0&filter.v.price.lte=35&sort_by=manual"
           }
         },
         "column_WBYfbH": {
@@ -605,7 +555,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Consigli per rendere speciale il Natale, il tuo e quello di chi ami",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -613,7 +563,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -667,17 +617,28 @@
         "image_height": "small",
         "desktop_image_width": "small",
         "image_layout": "alternate-left",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "text_style": "body",
         "button_style": "secondary",
         "desktop_content_position": "middle",
         "desktop_content_alignment": "left",
         "mobile_content_alignment": "left",
-        "section_color_scheme": "",
+        "section_color_scheme": "scheme-1",
         "row_color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 36
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "custom_css": [
+        "a {color: #598db2;}"
+      ]
     },
     "collapsible_content_zNHMDW": {
       "type": "collapsible-content",
@@ -779,23 +740,101 @@
         "padding_bottom": 36
       }
     },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+    "collection_list_EKQ7V8": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_dPT46U": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "idee-regalo-economiche"
+          }
+        },
+        "featured_collection_qNrjnW": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "idee-regalo-regali-sotto-100-euro"
+          }
+        },
+        "featured_collection_PcL9Me": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "idee-regalo-regali-sotto-150-euro"
+          }
+        },
+        "featured_collection_gDb8Cm": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "idee-regalo-regali-per-lei"
+          }
+        },
+        "featured_collection_6XLYL6": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "idee-regalo-regali-per-lui"
+          }
+        },
+        "featured_collection_ga9idW": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "idee-regalo-per-genitori"
+          }
+        },
+        "featured_collection_GkhtVQ": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "idee-regalo-per-casa-e-cucina"
+          }
+        },
+        "featured_collection_gTXxYx": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "seletti-natale"
+          }
+        },
+        "featured_collection_xzQkRj": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "natale-con-knindustrie"
+          }
+        },
+        "featured_collection_HaHLHm": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "bitossi-home-natale"
+          }
+        }
       },
-      "custom_css": [
-        "a {color: #598db2;}"
-      ]
+      "block_order": [
+        "featured_collection_dPT46U",
+        "featured_collection_qNrjnW",
+        "featured_collection_PcL9Me",
+        "featured_collection_gDb8Cm",
+        "featured_collection_6XLYL6",
+        "featured_collection_ga9idW",
+        "featured_collection_GkhtVQ",
+        "featured_collection_gTXxYx",
+        "featured_collection_xzQkRj",
+        "featured_collection_HaHLHm"
+      ],
+      "disabled": true,
+      "name": "t:sections.collection-list.presets.name",
+      "settings": {
+        "title": "Scegli il regalo per budget, destinatario o brand.",
+        "heading_size": "h2",
+        "image_ratio": "square",
+        "columns_desktop": 5,
+        "color_scheme": "",
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 16,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
     "banner",
-    "custom_liquid_BQHgjD",
-    "custom_liquid_YVhqVc",
-    "collection_list_EKQ7V8",
+    "collection_shortcuts",
     "product-grid",
     "multicolumn_jEaAiD",
     "multicolumn_ijxfDd",
@@ -809,6 +848,7 @@
     "multicolumn_KpgrDw",
     "multirow_c3DGJh",
     "collection_description",
-    "collapsible_content_zNHMDW"
+    "collapsible_content_zNHMDW",
+    "collection_list_EKQ7V8"
   ]
 }

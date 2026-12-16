@@ -9,6 +9,76 @@
  */
 {
   "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "custom_css": [],
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
+      }
+    },
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 50€",
+            "query": "filter.v.price.lte=50"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 100€",
+            "query": "filter.v.price.lte=100"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 150€",
+            "query": "filter.v.price.lte=150"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Compleanno",
+            "query": "filter.p.tag=Compleanno+Idee+Regalo"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "San Valentino",
+            "query": "filter.p.tag=Regali+S.+Valentino"
+          }
+        },
+        "chip_6": {
+          "type": "chip",
+          "settings": {
+            "label": "Casa e cucina",
+            "query": "filter.p.tag=Idee+Regalo+Casa+e+Cucina"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
+      ],
+      "settings": {
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
+      }
+    },
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
@@ -29,13 +99,38 @@
         "padding_bottom": 36
       }
     },
-    "banner": {
-      "type": "main-collection-banner",
-      "custom_css": [],
+    "multicolumn_RwLTfX": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_9HVjUW": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Regali per lei scelti senza stress</strong>",
+            "text": "<p>Su Unico & Multiplo trovi <strong>idee regalo per donna originali</strong>, utili e di design. Non ti resta che scegliere il pensiero più adatto.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_9HVjUW"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
       "settings": {
-        "show_collection_description": true,
-        "show_collection_image": false,
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 1,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 20,
+        "padding_bottom": 0
       }
     },
     "multicolumn_nEp8EE": {
@@ -67,7 +162,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee regalo pensate su misura per Lei",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -75,7 +170,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -117,7 +212,7 @@
         "desktop_content_alignment": "left",
         "mobile_content_alignment": "left",
         "section_color_scheme": "",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "padding_top": 0,
         "padding_bottom": 36
       }
@@ -157,7 +252,7 @@
         "desktop_content_alignment": "left",
         "mobile_content_alignment": "left",
         "section_color_scheme": "",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "padding_top": 0,
         "padding_bottom": 36
       }
@@ -247,7 +342,7 @@
         "columns_desktop": 6,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 16,
@@ -283,7 +378,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee regalo per lei perfette per ogni occasione importante",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -291,7 +386,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -372,7 +467,7 @@
         "columns_desktop": 5,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 16,
@@ -408,7 +503,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee regalo per Lei, per fascia di prezzo",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -416,7 +511,7 @@
         "columns_desktop": 1,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -508,7 +603,7 @@
         "columns_desktop": 6,
         "column_alignment": "center",
         "background_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 16,
@@ -544,7 +639,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "",
@@ -604,7 +699,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "button_label": "",
@@ -612,10 +707,18 @@
         "columns_desktop": 3,
         "column_alignment": "left",
         "background_style": "none",
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": true,
         "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
         "padding_bottom": 36
       }
     },
@@ -766,109 +869,6 @@
         "stack_images_on_mobile": true,
         "mobile_content_alignment": "center",
         "show_text_below": true
-      }
-    },
-    "collection_shortcuts": {
-      "type": "collection-shortcuts",
-      "blocks": {
-        "chip_1": {
-          "type": "chip",
-          "settings": {
-            "label": "Sotto 50€",
-            "query": "filter.v.price.lte=50"
-          }
-        },
-        "chip_2": {
-          "type": "chip",
-          "settings": {
-            "label": "Sotto 100€",
-            "query": "filter.v.price.lte=100"
-          }
-        },
-        "chip_3": {
-          "type": "chip",
-          "settings": {
-            "label": "Sotto 150€",
-            "query": "filter.v.price.lte=150"
-          }
-        },
-        "chip_4": {
-          "type": "chip",
-          "settings": {
-            "label": "Compleanno",
-            "query": "filter.p.tag=Compleanno+Idee+Regalo"
-          }
-        },
-        "chip_5": {
-          "type": "chip",
-          "settings": {
-            "label": "San Valentino",
-            "query": "filter.p.tag=Regali+S.+Valentino"
-          }
-        },
-        "chip_6": {
-          "type": "chip",
-          "settings": {
-            "label": "Casa e cucina",
-            "query": "filter.p.tag=Idee+Regalo+Casa+e+Cucina"
-          }
-        }
-      },
-      "block_order": [
-        "chip_1",
-        "chip_2",
-        "chip_3",
-        "chip_4",
-        "chip_5",
-        "chip_6"
-      ],
-      "settings": {
-        "show_trust": true,
-        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
-        "padding_top": 0,
-        "padding_bottom": 8
-      }
-    },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "multicolumn_RwLTfX": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_9HVjUW": {
-          "type": "column",
-          "settings": {
-            "title": "<strong>Regali per lei scelti senza stress</strong>",
-            "text": "<p>Su Unico & Multiplo trovi <strong>idee regalo per donna originali</strong>, utili e di design. Non ti resta che scegliere il pensiero più adatto.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_9HVjUW"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 1,
-        "column_alignment": "center",
-        "background_style": "none",
-        "color_scheme": "scheme-0b9374bb-6756-47c5-916e-c23251cf8828",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 20,
-        "padding_bottom": 0
       }
     }
   },

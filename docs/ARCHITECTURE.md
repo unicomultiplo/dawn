@@ -168,8 +168,8 @@ the merchant edits them in the theme editor, and metafield definitions can't be 
 - **Category PLPs** — `bicchieri-calici`, `piatti-da-tavola`, `piatti-frutta`, `piatti-brandani`, `posate`, `tumbler`, `tovaglie-tovagliette`, `turbo-moka`, `toilet-seletti`
 - **Seasonal / gifting** — `black-friday`, `san-valentino`, `regali-pasqua`, `idee-regalo-*`, `natale-*`, `regali-{50,100,150}`, `regali-per-{lei,lui,gli-sposi}`, `regalo-{compleanno,genitori}`, `offerte-e-promo`, …
 
-Every one starts with `main-collection-banner`; `collection-description` ([D27](#d27--the-collection-kit)) comes before the FAQ,
-or last where there is none. Six templates keep the description off (no lead, no section): `natale-bitossi`, `natale-knindustrie`,
+Every one starts with `main-collection-banner` (except the unused `offerte-e-promo`, §3 #21, which has neither banner nor description); `collection-description` ([D27](#d27--the-collection-kit)) is the last content band;
+on gift and campaign pages only the FAQ, the closing banner and the help band follow it. Six templates keep the description off (no lead, no section): `natale-bitossi`, `natale-knindustrie`,
 `natale-seletti`, `cucina-e-tavola-promo`, `seletti-brand`, `turbo-moka`. The middle is merchandising. A new page is made by cloning a reference template (tumbler for Guida, regali-per-lei for Regalo).
 Plus 15 `page.*`, 8 `article.*`, 5 `blog.*`, 3 `product.*` suffixed templates.
 
@@ -271,7 +271,7 @@ A card in `sections/multicolumn.liquid` has exactly one link, never one inside a
 - **Link and label:** the card is a `<div>` and the label's link covers it with `::after`.
 - **No link:** a plain `<div>`.
 
-Multicolumn is the most-used section on the site (over 370 instances), so check a few pages
+Multicolumn is the most-used section on the site (371 instances in `templates/` and `sections/`), so check a few pages
 after touching it.
 
 ### D11 — Don't reformat vendored Dawn files
@@ -563,6 +563,13 @@ sections for the bands. No metafields, no live-shop writes.
 - **Chips are plain links** to `collection.url` + a filter query (`filter.v.price.lte=50`, `filter.p.tag=…`): they filter the
   same collection in place and replace any active filter. Repeated `filter.p.tag` values are **AND, not OR** on this shop, so a
   chip uses one tag (San Valentino is `Regali S. Valentino`). Check a chip's count above 0 on the collection it sits on.
+  Budget, occasion and vendor chips filter in place; a chip keeps its old destination in `link` when that destination has no
+  filter equivalent on the page (Gift Card, the brand hubs, a brand's lines and categories on the Natale-by-brand pages, seasonal collections).
+- **Regalo and Campagna bands:** the layout rules are in [DESIGN.md "Collection pages"](../DESIGN.md#collection-pages). Below the grid each page keeps
+  its own sections in their main order (no merging, no block moves): text sections (`multicolumn` prose, `rich-text`, `image-with-text`, `multirow`) in
+  `scheme-1` (paper), tile rows (`multicolumn` whose every non-empty column has an image, `collection-list`) in `scheme-2` (linen), the second of two touching tile rows
+  in paper. The campaign band is one or more consecutive sections (slideshow, image-banner, rich-text) in `scheme-1464a208-…`, the help band is `multirow`
+  in `scheme-0b9374bb-…`. Merchant text is moved, never rewritten.
 - **CSS scope:** phone swipe rows and the grid row gap are under `main[data-template='collection']`, never in `base.css`.
 - `currency_code_enabled` is off sitewide (cards show "€22,00"; the gift-card balance page too).
 
@@ -609,7 +616,7 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 17. 34 format-only divergences ([D11](#d11-dont-reformat-vendored-dawn-files)).
 18. All 30 Dawn buyer locales + 21 schema locales retained for a single-language store.
 20. Dead after D25, left for Dawn syncs: the `--pill` and `--swatch` rules and `.label-unavailable` in `component-product-variant-picker.css`, and the locale key `variant_sold_out_or_unavailable`.
-21. Collection data drift: `idee-regalo-per-comunione-e-cresima` points at template suffix `regalo-comunione-cresima`, which has no file (it renders the default); `collection.offerte-e-promo.json` has no collection; 30 collection templates hard-code `https://www.unicoemultiplo.com/collections/...` in custom-liquid.
+21. Collection data drift: `idee-regalo-per-comunione-e-cresima` points at template suffix `regalo-comunione-cresima`, which has no file (it renders the default); `collection.offerte-e-promo.json` has no collection; 35 templates (19 of them collection templates) hard-code `https://www.unicoemultiplo.com`, 3 of them in custom-liquid.
 
 **Historical curiosity:** `templates/robots.txt.liquid` blocks `/catalogsearch/` — a **Magento** URL pattern, left over from a pre-Shopify migration.
 

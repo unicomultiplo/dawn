@@ -18,66 +18,57 @@
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
       }
     },
-    "collection_list_9xnNba": {
-      "type": "collection-list",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
       "blocks": {
-        "featured_collection_dCLJTD": {
-          "type": "featured_collection",
+        "chip_1": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-per-casa-e-cucina"
+            "label": "Casa e cucina",
+            "query": "filter.p.tag=Idee+Regalo+Casa+e+Cucina"
           }
         },
-        "featured_collection_4nAkVX": {
-          "type": "featured_collection",
+        "chip_2": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-sotto-100-euro"
+            "label": "Sotto 100€",
+            "query": "filter.v.price.lte=100"
           }
         },
-        "featured_collection_PqQKW8": {
-          "type": "featured_collection",
+        "chip_3": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-per-lei"
+            "label": "Per lei",
+            "query": "filter.p.tag=Idee+Regalo+per+Lei"
           }
         },
-        "featured_collection_XNtLxB": {
-          "type": "featured_collection",
+        "chip_4": {
+          "type": "chip",
           "settings": {
-            "collection": "idee-regalo-regali-per-lui"
+            "label": "Per lui",
+            "query": "filter.p.tag=Idee+Regalo+per+Lui"
           }
         },
-        "featured_collection_N3nwBf": {
-          "type": "featured_collection",
+        "chip_5": {
+          "type": "chip",
           "settings": {
-            "collection": "buoni-regalo-e-gift-card-unico-multiplo"
-          }
-        },
-        "featured_collection_8TcULz": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "vluv"
+            "label": "Gift Card",
+            "link": "/collections/buoni-regalo-e-gift-card-unico-multiplo"
           }
         }
       },
       "block_order": [
-        "featured_collection_dCLJTD",
-        "featured_collection_4nAkVX",
-        "featured_collection_PqQKW8",
-        "featured_collection_XNtLxB",
-        "featured_collection_N3nwBf",
-        "featured_collection_8TcULz"
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5"
       ],
-      "name": "t:sections.collection-list.presets.name",
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_ratio": "square",
-        "columns_desktop": 6,
-        "color_scheme": "",
-        "show_view_all": false,
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -140,7 +131,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Regali per mamma e papà: idee da condividere ogni giorno",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -148,7 +139,7 @@
         "background_style": "none",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -184,7 +175,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -259,7 +250,7 @@
             "title": "",
             "text": "<p><strong>Tappeti<br/></strong>Il Regalo che veste la casa <strong>→</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/complementi-arredo-tessili-casa?filter.v.price.gte=&filter.v.price.lte=&filter.p.tag=Tappeti&sort_by=created-descending"
+            "link": "/collections/complementi-arredo-tessili-casa?filter.v.price.gte=&filter.v.price.lte=&filter.p.tag=Tappeti&sort_by=created-descending"
           }
         }
       },
@@ -284,7 +275,7 @@
         "background_style": "primary",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -320,7 +311,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -420,7 +411,7 @@
         "background_style": "primary",
         "button_label": "",
         "button_link": "shopify://blogs/regalare-per-stupire/cosa-regalare-ai-genitori-per-natale",
-        "color_scheme": "scheme-934f4db6-65d6-4f16-a648-b72cb007f849",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -456,7 +447,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -556,7 +547,7 @@
         "background_style": "primary",
         "button_label": "",
         "button_link": "shopify://pages/i-nostri-brand",
-        "color_scheme": "scheme-934f4db6-65d6-4f16-a648-b72cb007f849",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -592,7 +583,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Regali per ringraziare i genitori con un gesto significativo",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -600,7 +591,7 @@
         "background_style": "none",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -636,7 +627,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -736,7 +727,7 @@
         "background_style": "primary",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 16,
@@ -772,7 +763,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -861,7 +852,7 @@
         "background_style": "primary",
         "button_label": "Scopri tutti i Nostri Brand ->",
         "button_link": "shopify://pages/i-nostri-brand",
-        "color_scheme": "scheme-934f4db6-65d6-4f16-a648-b72cb007f849",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -897,7 +888,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -986,7 +977,7 @@
         "background_style": "primary",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -1022,7 +1013,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee regalo per genitori per ogni gusto e budget",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -1074,7 +1065,7 @@
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "full_width": false,
         "padding_top": 40,
         "padding_bottom": 40
@@ -1157,7 +1148,7 @@
       ],
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "portrait",
         "columns_desktop": 6,
@@ -1165,12 +1156,23 @@
         "background_style": "primary",
         "button_label": "",
         "button_link": "shopify://collections/idee-regalo-economiche",
-        "color_scheme": "scheme-934f4db6-65d6-4f16-a648-b72cb007f849",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
         "padding_bottom": 20
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "custom_css": [
+        "a {color: #598db2;}"
+      ]
     },
     "image_banner_fNqNdc": {
       "type": "image-banner",
@@ -1193,7 +1195,7 @@
           "type": "buttons",
           "settings": {
             "button_label_1": "Regali Importanti",
-            "button_link_1": "https://www.unicoemultiplo.com/collections/idee-regalo?filter.v.price.gte=150&filter.v.price.lte=1620&sort_by=manual",
+            "button_link_1": "/collections/idee-regalo?filter.v.price.gte=150&filter.v.price.lte=1620&sort_by=manual",
             "button_style_secondary_1": false,
             "button_label_2": "",
             "button_link_2": "",
@@ -1220,22 +1222,11 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
-    },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      },
-      "custom_css": [
-        "a {color: #598db2;}"
-      ]
     }
   },
   "order": [
     "banner",
-    "collection_list_9xnNba",
+    "collection_shortcuts",
     "product-grid",
     "multicolumn_rFLwme",
     "multicolumn_tNwL4w",
@@ -1254,7 +1245,7 @@
     "multicolumn_ifUFPk",
     "rich_text_AAdtP9",
     "multicolumn_pUhwyU",
-    "image_banner_fNqNdc",
-    "collection_description"
+    "collection_description",
+    "image_banner_fNqNdc"
   ]
 }

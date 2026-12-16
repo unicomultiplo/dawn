@@ -18,15 +18,65 @@
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
       }
     },
-    "custom_liquid_YVhqVc": {
-      "type": "custom-liquid",
-      "custom_css": [],
-      "name": "t:sections.custom-liquid.presets.name",
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo Seletti",
+            "link": "/collections/seletti"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo KnIndustrie",
+            "link": "/collections/knindustrie"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee Regalo Bitossi Home",
+            "link": "/collections/bitossi-home"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Sposi",
+            "query": "filter.p.tag=Idee+Regalo+per+gli+Sposi"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Laurea e Diploma",
+            "query": "filter.p.tag=Idee+Regalo+Laurea+e+Diploma"
+          }
+        },
+        "chip_6": {
+          "type": "chip",
+          "settings": {
+            "label": "Idee regalo Romantiche",
+            "query": "filter.p.tag=Regali+S.+Valentino"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
+      ],
       "settings": {
-        "custom_liquid": "<div class=\"page-width\" aria-label=\"Link rapidi Natale\">\n  <nav class=\"xmas-quick-links\">\n    <a href=\"https://www.unicoemultiplo.com/collections/seletti\" class=\"button button--primary button--small\">Idee Regalo Seletti</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/knindustrie\" class=\"button button--primary button--small\">Idee Regalo KnIndustrie</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/bitossi-home\" class=\"button button--primary button--small\">Idee Regalo Bitossi Home</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-sposi?filter.v.price.gte=&filter.v.price.lte=165&sort_by=manual\" class=\"button button--primary button--small\">Idee regalo Sposi</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-laurea-e-diploma?filter.v.price.gte=&filter.v.price.lte=165&sort_by=created-descending\" class=\"button button--primary button--small\">Idee regalo Laurea e Diploma</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-san-valentino?filter.v.price.gte=&filter.v.price.lte=165&sort_by=manual\" class=\"button button--primary button--small\">Idee regalo Romantiche</a>\n  </nav>\n</div>\n\n<style>\n  .xmas-quick-links {\n    display:flex;\n    flex-wrap:wrap;\n    gap:.5rem;\n    margin:.5rem 0 1rem;\n  }\n  /* Optional: bottoni a tutta larghezza su mobile */\n  @media (max-width: 749px) {\n    .xmas-quick-links a {\n      width: 100%;\n      justify-content: center;\n    }\n  }\n</style>",
-        "color_scheme": "scheme-1",
-        "padding_top": 40,
-        "padding_bottom": 52
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -78,7 +128,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Momenti e ricorrenze da celebrare con un regalo che conta",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -86,7 +136,7 @@
         "background_style": "none",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 32,
@@ -104,7 +154,7 @@
             "heading": "",
             "text": "<h3><strong>Idee regalo per matrimoni e anniversari di nozze importanti</strong></h3><p>Un matrimonio, un anniversario o una ricorrenza speciale non sono solo eventi da ricordare: sono <strong>storie da celebrare con oggetti che restano nel tempo</strong>.<br/>Con un budget fino a 150 €, puoi scegliere <strong>idee regalo di design per coppie e sposi</strong> che uniscono estetica e valore affettivo.</p><ul><li><strong>Accessori per la tavola e la cucina</strong> firmati <em>KnIndustrie</em>, eleganti e funzionali.<br/></li><li><strong>Vasi decorativi, sculture e oggetti ironici di design</strong> <em>Seletti</em>, perfetti per chi ama sorprendere con un tocco contemporaneo.<br/></li><li><strong>Articoli per la casa Bitossi Home</strong> dal gusto artistico e raffinato, ideali per ambienti moderni.<br/></li></ul><p>Sono <strong>regali simbolici e raffinati</strong>, perfetti per le <strong>nozze d’argento o d’oro</strong>, ma anche per coppie giovani che apprezzano la qualità e la creatività del design italiano.<br/></p>",
             "button_label": "Idee Regalo Sposi",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-sposi?filter.v.price.gte=&filter.v.price.lte=162&sort_by=price-descending"
+            "button_link": "/collections/idee-regalo-sposi?filter.v.price.gte=&filter.v.price.lte=162&sort_by=price-descending"
           }
         },
         "row_9NQAgr": {
@@ -115,7 +165,7 @@
             "heading": "",
             "text": "<h3><strong>Regali di compleanno importanti, dal diciottesimo alle tappe speciali</strong></h3><p>Ci sono compleanni che segnano una svolta: i 18 anni, i 30, i 50… o semplicemente un nuovo capitolo della vita.<br/><br/>Le <strong>idee regalo sotto i 150 €</strong> ti permettono di scegliere qualcosa di <strong>memorabile, utile e curato</strong>, adatto sia a lui che a lei. Dalle <strong>lampade di design</strong> che illuminano gli ambienti con stile, ai <strong>complementi d’arredo originali e fino a accessori lifestyle di tendenza</strong>, ogni oggetto diventa un simbolo di rinnovamento.<br/><br/>Che sia un <strong>regalo di compleanno per un amico, un collega o un partner</strong>, l’importante è che parli di chi lo dona e di chi lo riceve, con la stessa eleganza che contraddistingue ogni scelta di <em>Unico & Multiplo</em>.</p>",
             "button_label": "Idee Regalo Compleanno",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-compleanno?filter.v.price.gte=&filter.v.price.lte=162&sort_by=manual"
+            "button_link": "/collections/idee-regalo-compleanno?filter.v.price.gte=&filter.v.price.lte=162&sort_by=manual"
           }
         },
         "row_UPAhRk": {
@@ -126,7 +176,7 @@
             "heading": "",
             "text": "<h3><strong>Sorprese romantiche per San Valentino e anniversari</strong></h3><p>Con <strong>un budget sotto i 150 euro</strong>, puoi trovare <strong>idee regalo per anniversario o San Valentino</strong> che uniscono eleganza, intimità e design.</p><p>Dalle <strong>candele profumate di alta gamma</strong> agli <strong>oggetti simbolici per la casa condivisa</strong>, ogni proposta è pensata per rappresentare il legame unico che vi unisce. Puoi scegliere tra <strong>profumi per l’ambiente dal design contemporaneo</strong>, <strong>lampade dal tocco artistico</strong>, o un <strong>oggetto personalizzato</strong> che diventa un ricordo concreto.</p><p>Sono regali perfetti per <strong>lui, per lei o per la coppia</strong> capaci di comunicare sentimenti sinceri attraverso <strong>forme, colori e materiali che evocano emozioni</strong>.<br/></p>",
             "button_label": "Idee Regalo San Valentino",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-san-valentino?filter.v.price.gte=&filter.v.price.lte=160&sort_by=manual"
+            "button_link": "/collections/idee-regalo-san-valentino?filter.v.price.gte=&filter.v.price.lte=160&sort_by=manual"
           }
         },
         "row_LTJhEF": {
@@ -137,7 +187,7 @@
             "heading": "",
             "text": "<h3><strong>Regali per laurea, diploma e nuove conquiste</strong></h3><p>Ogni traguardo rappresenta un nuovo inizio, e un <strong>regalo di design sotto i 150 euro</strong> è perfetto per accompagnarlo. Dalle <strong>penne o accessori da scrivania</strong> dal design essenziale, ai <strong>set decorativi per la casa o l’ufficio</strong>, fino agli <strong>oggetti simbolici che ispirano successo e fiducia</strong>, ogni proposta è pensata per celebrare la crescita personale e professionale.</p><p>Un regalo per una laurea o un diploma è anche un augurio: quello di <strong>iniziare un nuovo percorso con entusiasmo, passione e determinazione</strong>.<br/>Con 150 €, puoi scegliere <strong>un oggetto utile, duraturo e distintivo</strong>, che parli di chi riceve e di chi dona, senza mai sembrare formale o impersonale.</p>",
             "button_label": "Idee Regalo Laurea",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-laurea-e-diploma?filter.v.price.gte=&filter.v.price.lte=160&sort_by=created-descending"
+            "button_link": "/collections/idee-regalo-laurea-e-diploma?filter.v.price.gte=&filter.v.price.lte=160&sort_by=created-descending"
           }
         }
       },
@@ -151,13 +201,13 @@
       "settings": {
         "image_height": "medium",
         "desktop_image_width": "small",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "text_style": "body",
         "button_style": "secondary",
         "desktop_content_position": "middle",
         "desktop_content_alignment": "left",
         "image_layout": "alternate-left",
-        "section_color_scheme": "",
+        "section_color_scheme": "scheme-1",
         "row_color_scheme": "",
         "mobile_content_alignment": "left",
         "padding_top": 0,
@@ -193,7 +243,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Regali fino a 150€ per le persone più importanti",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -201,7 +251,7 @@
         "background_style": "none",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 32,
@@ -218,7 +268,7 @@
             "title": "",
             "text": "<h3><strong>Idee Regalo per il tuo Lui</strong></h3><p><br/>Perfetti per partner, fratelli, colleghi o amici che apprezzano regali <strong>curati, di qualità e con personalità</strong>.<br/><strong>Idee regalo sotto i 150€</strong> che uniscono funzionalità ed estetica.<br/><br/><strong>IDEE PER LUI →</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/idee-regalo-regali-per-lui?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=created-descending"
+            "link": "/collections/idee-regalo-regali-per-lui?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=created-descending"
           }
         },
         "column_fLrJCK": {
@@ -228,7 +278,7 @@
             "title": "",
             "text": "<h3><strong>Idee Regalo per la tua Lei</strong></h3><p><br/>Perfette per compagne, sorelle, amiche o colleghe che amano la bellezza autentica e i gesti pensati con cura.<br/>Idee sotto i 150€ ideali per chi ama il design e le piccole attenzioni quotidiane.<br/><br/><strong>IDEE PER LEI →</strong></p>",
             "link_label": "",
-            "link": "https://www.unicoemultiplo.com/collections/idee-regalo-regali-per-lei?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=manual"
+            "link": "/collections/idee-regalo-regali-per-lei?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=manual"
           }
         }
       },
@@ -250,7 +300,7 @@
         "background_style": "none",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -286,7 +336,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Regali di design e oggetti particolari sotto i 150€",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -294,7 +344,7 @@
         "background_style": "none",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 32,
@@ -322,7 +372,7 @@
           "type": "buttons",
           "settings": {
             "button_label_1": "Oggetti di design",
-            "button_link_1": "https://www.unicoemultiplo.com/collections/complementi-arredo?filter.v.price.gte=80&filter.v.price.lte=160&filter.p.tag=Natale+2025&sort_by=manual",
+            "button_link_1": "/collections/complementi-arredo?filter.v.price.gte=80&filter.v.price.lte=160&filter.p.tag=Natale+2025&sort_by=manual",
             "button_style_secondary_1": false,
             "button_label_2": "",
             "button_link_2": "",
@@ -357,7 +407,7 @@
           "type": "heading",
           "settings": {
             "heading": "",
-            "heading_size": "h1"
+            "heading_size": "h2"
           }
         },
         "text_7zBPJX": {
@@ -371,7 +421,7 @@
           "type": "button",
           "settings": {
             "button_label": "Idee Regalo Casa & Cucina",
-            "button_link": "https://www.unicoemultiplo.com/collections/idee-regalo-per-casa-e-cucina?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=manual",
+            "button_link": "/collections/idee-regalo-per-casa-e-cucina?filter.v.price.gte=80&filter.v.price.lte=160&sort_by=manual",
             "button_style_secondary": true
           }
         }
@@ -391,7 +441,7 @@
         "desktop_content_alignment": "left",
         "content_layout": "no-overlap",
         "section_color_scheme": "",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "image_behavior": "none",
         "mobile_content_alignment": "left",
         "padding_top": 36,
@@ -483,12 +533,23 @@
         "background_style": "primary",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 16,
         "padding_bottom": 16
       }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "custom_css": [
+        "a {color: #598db2;}"
+      ]
     },
     "image_banner_iRzdG6": {
       "type": "image-banner",
@@ -538,22 +599,11 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
-    },
-    "collection_description": {
-      "type": "collection-description",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      },
-      "custom_css": [
-        "a {color: #598db2;}"
-      ]
     }
   },
   "order": [
     "banner",
-    "custom_liquid_YVhqVc",
+    "collection_shortcuts",
     "product-grid",
     "multicolumn_jEaAiD",
     "multirow_c3DGJh",
@@ -563,7 +613,7 @@
     "image_banner_46BVie",
     "image_with_text_QpGaP9",
     "multicolumn_wDET3k",
-    "image_banner_iRzdG6",
-    "collection_description"
+    "collection_description",
+    "image_banner_iRzdG6"
   ]
 }

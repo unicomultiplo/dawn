@@ -9,79 +9,6 @@
  */
 {
   "sections": {
-    "custom_liquid_V4d3KX": {
-      "type": "custom-liquid",
-      "disabled": true,
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<div class=\"page-width\" aria-label=\"Link rapidi Natale\">\n  <nav class=\"xmas-quick-links\">\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-compleanno\" class=\"button button--primary button--small\">Idee Regalo Compleanno</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-sposi\" class=\"button button--primary button--small\">Idee Regalo Anniversario</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-san-valentino\" class=\"button button--primary button--small\">Idee Regalo San Valentino</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-economiche\" class=\"button button--primary button--small\">Idee Regalo Sotto 50€</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-regali-sotto-100-euro\" class=\"button button--primary button--small\">Idee Regalo Sotto 100€</a>\n    <a href=\"https://www.unicoemultiplo.com/collections/idee-regalo-regali-sotto-150-euro\" class=\"button button--primary button--small\">Idee Regalo Sotto 150€</a>\n  </nav>\n</div>\n\n<style>\n  .xmas-quick-links {\n    display:flex;\n    flex-wrap:wrap;\n    gap:.5rem;\n    margin:.5rem 0 1rem;\n  }\n  /* Optional: bottoni a tutta larghezza su mobile */\n  @media (max-width: 749px) {\n    .xmas-quick-links a {\n      width: 100%;\n      justify-content: center;\n    }\n  }\n</style>",
-        "color_scheme": "scheme-1",
-        "padding_top": 40,
-        "padding_bottom": 52
-      }
-    },
-    "collection_list_jLGpVy": {
-      "type": "collection-list",
-      "blocks": {
-        "featured_collection_BdA688": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-regali-per-lei"
-          }
-        },
-        "featured_collection_MngBwR": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-regali-per-lui"
-          }
-        },
-        "featured_collection_3gx3x6": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-per-casa-e-cucina"
-          }
-        },
-        "featured_collection_NCXTyL": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-economiche"
-          }
-        },
-        "featured_collection_T8YPkC": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-regali-sotto-100-euro"
-          }
-        },
-        "featured_collection_D3PPPy": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "idee-regalo-regali-sotto-150-euro"
-          }
-        }
-      },
-      "block_order": [
-        "featured_collection_BdA688",
-        "featured_collection_MngBwR",
-        "featured_collection_3gx3x6",
-        "featured_collection_NCXTyL",
-        "featured_collection_T8YPkC",
-        "featured_collection_D3PPPy"
-      ],
-      "name": "t:sections.collection-list.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_ratio": "square",
-        "columns_desktop": 6,
-        "color_scheme": "scheme-1",
-        "show_view_all": false,
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "banner": {
       "type": "main-collection-banner",
       "custom_css": [],
@@ -89,6 +16,67 @@
         "show_collection_description": true,
         "show_collection_image": false,
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
+      }
+    },
+    "collection_shortcuts": {
+      "type": "collection-shortcuts",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Per lei",
+            "query": "filter.p.tag=Idee+Regalo+per+Lei"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Per lui",
+            "query": "filter.p.tag=Idee+Regalo+per+Lui"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Casa e cucina",
+            "query": "filter.p.tag=Idee+Regalo+Casa+e+Cucina"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 50€",
+            "query": "filter.v.price.lte=50"
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 100€",
+            "query": "filter.v.price.lte=100"
+          }
+        },
+        "chip_6": {
+          "type": "chip",
+          "settings": {
+            "label": "Sotto 150€",
+            "query": "filter.v.price.lte=150"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
+      ],
+      "settings": {
+        "show_trust": true,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "padding_top": 0,
+        "padding_bottom": 8
       }
     },
     "product-grid": {
@@ -140,7 +128,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Idee di compleanno pensate per la persona giusta",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -148,7 +136,7 @@
         "background_style": "none",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -199,7 +187,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 2,
@@ -207,7 +195,7 @@
         "background_style": "none",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 0,
@@ -343,7 +331,7 @@
         "background_style": "primary",
         "button_label": "Scopri cosa regalare ai genitori per Natale →",
         "button_link": "shopify://blogs/regalare-per-stupire/cosa-regalare-ai-genitori-per-natale",
-        "color_scheme": "scheme-934f4db6-65d6-4f16-a648-b72cb007f849",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -379,7 +367,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "Regali di compleanno che riflettono gusti e passioni",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -387,7 +375,7 @@
         "background_style": "none",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 20,
@@ -468,7 +456,7 @@
         "background_style": "primary",
         "button_label": "",
         "button_link": "shopify://pages/i-nostri-brand",
-        "color_scheme": "scheme-934f4db6-65d6-4f16-a648-b72cb007f849",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
@@ -604,7 +592,7 @@
         "background_style": "primary",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 16,
@@ -740,7 +728,7 @@
         "background_style": "primary",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 16,
@@ -776,7 +764,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "<strong>Idee regalo compleanno per ogni budget</strong>",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "columns_desktop": 1,
@@ -784,7 +772,7 @@
         "background_style": "none",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
         "padding_top": 20,
@@ -836,7 +824,7 @@
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
-        "heading_size": "h1",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
         "columns_desktop": 3,
@@ -844,10 +832,18 @@
         "background_style": "none",
         "button_label": "",
         "button_link": "",
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
         "padding_bottom": 36
       }
     },
@@ -900,19 +896,21 @@
         "show_text_below": true
       }
     },
-    "collection_description": {
-      "type": "collection-description",
+    "custom_liquid_V4d3KX": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
       "settings": {
+        "custom_liquid": "<div class=\"page-width\" aria-label=\"Link rapidi Natale\">\n  <nav class=\"xmas-quick-links\">\n    <a href=\"/collections/idee-regalo-compleanno\" class=\"button button--primary button--small\">Idee Regalo Compleanno</a>\n    <a href=\"/collections/idee-regalo-sposi\" class=\"button button--primary button--small\">Idee Regalo Anniversario</a>\n    <a href=\"/collections/idee-regalo-san-valentino\" class=\"button button--primary button--small\">Idee Regalo San Valentino</a>\n    <a href=\"/collections/idee-regalo-economiche\" class=\"button button--primary button--small\">Idee Regalo Sotto 50€</a>\n    <a href=\"/collections/idee-regalo-regali-sotto-100-euro\" class=\"button button--primary button--small\">Idee Regalo Sotto 100€</a>\n    <a href=\"/collections/idee-regalo-regali-sotto-150-euro\" class=\"button button--primary button--small\">Idee Regalo Sotto 150€</a>\n  </nav>\n</div>\n\n<style>\n  .xmas-quick-links {\n    display:flex;\n    flex-wrap:wrap;\n    gap:.5rem;\n    margin:.5rem 0 1rem;\n  }\n  /* Optional: bottoni a tutta larghezza su mobile */\n  @media (max-width: 749px) {\n    .xmas-quick-links a {\n      width: 100%;\n      justify-content: center;\n    }\n  }\n</style>",
         "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 40,
+        "padding_bottom": 52
       }
     }
   },
   "order": [
     "banner",
-    "custom_liquid_V4d3KX",
-    "collection_list_jLGpVy",
+    "collection_shortcuts",
     "product-grid",
     "multicolumn_nEp8EE",
     "multicolumn_iPQ3jL",
@@ -926,7 +924,8 @@
     "multicolumn_AYtpXd",
     "multicolumn_LjNpMM",
     "multicolumn_DYHtJg",
+    "collection_description",
     "image_banner_Y4zkTQ",
-    "collection_description"
+    "custom_liquid_V4d3KX"
   ]
 }
