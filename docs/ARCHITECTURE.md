@@ -579,6 +579,26 @@ sections for the bands. No metafields, no live-shop writes.
 
 ---
 
+### D28 — PostHog loads from the theme through t.unicoemultiplo.com
+
+`snippets/posthog.liquid` (rendered before `</head>`) loads PostHog's EU project through `t.unicoemultiplo.com`, a
+managed-proxy CNAME in Google Cloud DNS, so ad blockers don't drop it. Every event carries `template`, `template_suffix`
+(tells campaign collection templates apart), `product`, `collection` and `theme_role` (filter out `development`).
+
+- **Consent.** Cookieless (`cookieless_mode: 'on_reject'`) until the visitor accepts iubenda's purpose 4 (measurement),
+  then cookie, person and session replay. The owner chose this knowing what goes out before consent: pageviews,
+  autocapture with element text, errors, heatmaps, full URLs with `?q=`, and PostHog's server-side hash of IP and user
+  agent. It holds only while the PostHog project discards client IPs and iubenda's cookie policy names PostHog.
+- **The bridge reads iubenda's `_iub_cs-56419939` cookie**, because iubenda (from GTM, D24) doesn't feed Shopify's
+  customerPrivacy. The id is hard-coded and must equal `cookiePolicyId` in GTM's iubenda tag; a mismatch silently keeps
+  everyone cookieless. PostHog also stores its own consent in localStorage, so the bridge aligns it in `loaded`, before
+  the first pageview, and polls every 2s for changes made on the page.
+- **Not on `customers/*` templates** or in the theme editor: replay would record addresses and orders, and the
+  reset/activate URLs carry secret tokens.
+- A second tab open when the visitor accepts runs without a session or replay until its next page load: PostHog
+  shares consent across tabs but doesn't rebuild an instance that already sees it granted.
+- Checkout isn't covered: theme JS doesn't run there. It needs a Customer Events pixel, not built yet.
+
 ## 3. Known drift & cleanup backlog
 
 0. Shogun, GemPages and PageFly are unused (D2) but their snippets, layouts and metafield reads still ship. Removing them needs a check that no live template or page still selects a `theme.gem*` / `theme.shogun.landing` layout.
