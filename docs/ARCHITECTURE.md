@@ -595,6 +595,11 @@ managed-proxy CNAME in Google Cloud DNS, so ad blockers don't drop it. Every eve
   the first pageview, and polls every 2s for changes made on the page.
 - **Not on `customers/*` templates** or in the theme editor: replay would record addresses and orders, and the
   reset/activate URLs carry secret tokens.
+- **Identified by email, only after consent.** A logged-in customer is identified on any page (so login and signup are
+  caught on the next page). So is whoever submits a form posting to `/contact` (newsletter, contact page), unless already
+  identified. The email is the distinct_id, matching PostHog's Shopify checkout pixel. Logging out triggers
+  `reset()` and then `opt_in_capturing()`, because reset also clears the opt-in. Never identify from other email fields:
+  the gift-card form's email is the recipient's.
 - A second tab open when the visitor accepts runs without a session or replay until its next page load: PostHog
   shares consent across tabs but doesn't rebuild an instance that already sees it granted.
 - Checkout isn't covered: theme JS doesn't run there. It needs a Customer Events pixel, not built yet.

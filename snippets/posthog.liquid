@@ -11,6 +11,7 @@
         collection: {{ collection.handle | json }},
         theme_role: window.Shopify && Shopify.theme && Shopify.theme.role,
       };
+      var customerEmail = {{ customer.email | downcase | json }};
 
       // iubenda loads from GTM and doesn't feed Shopify's customerPrivacy (D28). The id must match its cookiePolicyId.
       function consented() {
@@ -34,7 +35,31 @@
           ph.opt_in_capturing();
           if (!onLoad) ph.capture('$pageview');
         }
+        if (granted) syncCustomer(ph);
       }
+
+      // Identify only after consent (D28): the email is the id, as in PostHog's Shopify checkout pixel.
+      function syncCustomer(ph) {
+        if (customerEmail) {
+          if (ph.get_distinct_id() !== customerEmail) ph.identify(customerEmail, { email: customerEmail });
+          ph.register({ logged_in: true });
+        } else if (ph.get_property('logged_in')) {
+          // Logged out: the next person on this device mustn't inherit the identity. reset() also clears the opt-in.
+          ph.reset();
+          ph.opt_in_capturing();
+        }
+      }
+
+      // Only forms posting to /contact (newsletter, contact): the gift-card form's email field is the recipient's.
+      document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (!/\/contact$/.test((form.getAttribute('action') || '').split(/[?#]/)[0])) return;
+        if (typeof posthog.get_explicit_consent_status !== 'function' || posthog.get_explicit_consent_status() !== 'granted') return;
+        if (posthog.get_property('$user_state') === 'identified') return;
+        var input = form.querySelector('input[type="email"]');
+        var email = input && input.value.trim().toLowerCase();
+        if (email) posthog.identify(email, { email: email });
+      }, true);
 
       posthog.init('phc_ojFENTkTQSNcL85T5pMmwm8JzvW6ubCB6PNmWpharcTF', {
         api_host: 'https://t.unicoemultiplo.com',
