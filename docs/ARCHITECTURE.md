@@ -603,6 +603,10 @@ managed-proxy CNAME in Google Cloud DNS, so ad blockers don't drop it. Every eve
 - A second tab open when the visitor accepts runs without a session or replay until its next page load: PostHog
   shares consent across tabs but doesn't rebuild an instance that already sees it granted.
 - Checkout isn't covered: theme JS doesn't run there. It needs a Customer Events pixel, not built yet.
+- **PostHog is the one tool for recordings, heatmaps and errors.** Microsoft Clarity (GTM custom HTML tag, project
+  `mnr5uenf5b`) does the same job and is to be removed from GTM; don't add another recorder. Agents can query PostHog
+  through its MCP plugin, while Clarity's API only gives 3-day aggregates. GA4 (`G-FKP641ZX3S`) and Google Ads
+  (`AW-866646396`) stay in GTM for advertising.
 
 ## 3. Known drift & cleanup backlog
 
