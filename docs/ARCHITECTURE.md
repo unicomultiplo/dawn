@@ -252,7 +252,7 @@ is the only locale with real store overrides, and two of them are load-bearing:
 | --- | --- | --- |
 | `sections/separator.liquid` | horizontal rule, configurable thickness + responsive padding | 21 |
 | `sections/dual-images.liquid` | 1 large left image + 2 stacked right, each linkable | 8 |
-| `blocks/ai_gen_block_27678b4.liquid` | designer band, reads `collection.metafields.custom.designer` | `guida.json` and 4 old templates |
+| `blocks/ai_gen_block_27678b4.liquid` | designer band, reads `collection.metafields.custom.designer` | `guida.json` + 8 templates |
 | `blocks/ai_gen_block_f52c25c.liquid` | "Icone prodotti cliccabili" (AI-generated; Italian `@prompt` docstring) | 3 collection templates |
 | `sections/collection-content.liquid` | one slot of a Guida/Regalo page's content ([D29](#d29--guida-and-regalo-pages-are-forms-in-the-admin)) | 2 templates |
 | `sections/payment-methods.liquid` | payment-icon strip | **0 — dead** |
@@ -573,7 +573,7 @@ sections for the bands. Guida and Regalo take their content from metafields ([D2
   Budget, occasion and vendor chips filter in place; a chip keeps its old destination in `link` when that destination has no
   filter equivalent on the page (Gift Card, the brand hubs, a brand's lines and categories on the Natale-by-brand pages, seasonal collections).
 - **Regalo and Campagna bands:** the layout rules are in [DESIGN.md "Collection pages"](../DESIGN.md#collection-pages). The old per-page templates keep
-  their own sections in their main order (no merging, no block moves); the shared `guida`/`regalo` templates draw one band per entry fascia, merging a text band into the tile row that follows it ([D29](#d29--guida-and-regalo-pages-are-forms-in-the-admin)). The old rules: text sections (`multicolumn` prose, `rich-text`, `image-with-text`, `multirow`) in
+  their own sections in their main order (no merging, no block moves); the shared `guida`/`regalo` templates draw one band per entry fascia, a fascia carries its intro text above its tiles ([D29](#d29--guida-and-regalo-pages-are-forms-in-the-admin)). The old rules: text sections (`multicolumn` prose, `rich-text`, `image-with-text`, `multirow`) in
   `scheme-1` (paper), tile rows (`multicolumn` whose every non-empty column has an image, `collection-list`) in `scheme-2` (linen), the second of two touching tile rows
   in paper. The campaign band is one or more consecutive sections (slideshow, image-banner, rich-text) in `scheme-1464a208-…`, the help band is `multirow`
   in `scheme-0b9374bb-…` (old templates only; the shared templates have no help-band slot). Merchant text is moved, never rewritten.
@@ -623,9 +623,9 @@ Storefronts on, publishable off, no web pages. `pagina_collezione` fields are `s
 (unused until a compare band is built).
 
 - **Rendering:** `sections/collection-content.liquid` has one `slot` setting (`fascia_in_alto`, `fasce`, `campagna`, `domande`, `chiusura`) and reads
-  `collection.metafields.custom.pagina.value[slot].value`; `snippets/collection-band.liquid` draws one band (tiles, image with text, closing banner or prose;
+  `collection.metafields.custom.pagina.value[slot].value`; `snippets/collection-band.liquid` draws one band (tiles, image with text, closing banner, FAQ or prose;
   buttons under any). Rich text goes through `metafield_tag` on the field (not `.value`). The FAQ strips its `<div class="metafield-rich_text_field">`
-  wrapper and splits on `<h`: every heading is a question. The section has no `"class": "section"`, so an empty slot takes no height; the bands space themselves.
+  wrapper and splits on `<h`: every heading is a question; text before the first heading is the caption above the FAQ heading. The section has no `"class": "section"`, so an empty slot takes no height; the bands space themselves.
 - **Old templates:** `main-collection-banner` and `collection-description` also read `nascondi_descrizione`, so any template hides the lead and description for an entry that sets it.
 - **Chips:** `collection-shortcuts` prints `scorciatoie` only when the section has no chip blocks (old Regalo and Campagna templates keep theirs until switched).
 - **Scopes:** reads need Storefronts on the definitions; the content is edited in Content > Metaobjects > Pagina collezione.

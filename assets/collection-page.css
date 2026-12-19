@@ -42,8 +42,12 @@
   text-decoration: none;
 }
 
-.collection-band.multicolumn > .page-width {
+.collection-band.multicolumn.background-primary > .page-width {
   padding-block: 1.6rem;
+}
+
+.collection-band .rte :is(h3, h4, h5, h6) {
+  font-weight: bold;
 }
 
 .collection-band__intro {
@@ -52,7 +56,7 @@
 
 .collection-band + .collection-band,
 main[data-template='collection'] .shopify-section:has(> .collection-band),
-main[data-template='collection'] .shopify-section:not(.section) + .shopify-section.section {
+main[data-template='collection'] .shopify-section[id*='__content_'] + .shopify-section.section {
   margin-top: var(--spacing-sections-mobile);
 }
 

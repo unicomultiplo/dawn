@@ -36,13 +36,9 @@
       if band.immagine.value != blank and band.riquadri.value == blank
         assign images = images | plus: 1
       endif
-      assign reverse = false
       assign rem = images | modulo: 2
-      if images > 1 and rem == 0
-        assign reverse = true
-      endif
     -%}
-    {% render 'collection-band', band: band, scheme: scheme, rows_scheme: section.settings.color_scheme_tiles, slot: slot, section_id: section.id, reverse: reverse %}
+    {% render 'collection-band', band: band, scheme: scheme, rows_scheme: section.settings.color_scheme_tiles, slot: slot, section_id: section.id, rem: rem %}
   {%- endfor -%}
 {%- endif -%}
 
