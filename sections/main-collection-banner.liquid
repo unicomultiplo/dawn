@@ -1,7 +1,9 @@
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
 {{ 'collection-page.css' | asset_url | stylesheet_tag }}
-{%- if section.settings.show_collection_description -%}
+{%- assign show_lead = section.settings.show_collection_description -%}
+{%- if collection.metafields.custom.pagina.value.nascondi_descrizione.value -%}{%- assign show_lead = false -%}{%- endif -%}
+{%- if show_lead -%}
   {%- liquid
     assign lead = ''
     assign parts = collection.description | split: '<p'
@@ -38,7 +40,7 @@
         {{- collection.title | escape -}}
       </h1>
 
-      {%- if section.settings.show_collection_description and lead != blank -%}
+      {%- if show_lead and lead != blank -%}
         <p class="collection-hero__lead">{{ lead }}</p>
         {%- if more > 2 -%}
           <a class="collection-hero__more text-toggle" href="#collection-description">

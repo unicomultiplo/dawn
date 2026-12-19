@@ -19,7 +19,8 @@
 }
 
 .collection-shortcuts__chips,
-.collection-shortcuts__trust {
+.collection-shortcuts__trust,
+.collection-band__buttons {
   display: flex;
   flex-wrap: wrap;
   margin: 0;
@@ -29,6 +30,54 @@
 
 .collection-shortcuts__chips {
   gap: 0.8rem;
+}
+
+.collection-band__buttons {
+  gap: 0.8rem;
+  margin-top: 3rem;
+}
+
+.collection-band .multicolumn-card {
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.collection-band.multicolumn.background-primary > .page-width {
+  padding-block: 1.6rem;
+}
+
+.collection-band .rte :is(h3, h4, h5, h6) {
+  font-weight: bold;
+}
+
+.collection-band.multicolumn :is(.multicolumn__title, .collection-band__intro, .collection-band__buttons) {
+  padding-inline: 1.5rem;
+}
+
+.collection-band.multicolumn .collection-band__buttons {
+  justify-content: center;
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .collection-band.multicolumn :is(.multicolumn__title, .collection-band__intro, .collection-band__buttons) {
+    padding-inline: 5rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .collection-band.multicolumn :is(.multicolumn__title, .collection-band__intro, .collection-band__buttons) {
+    padding-inline: 0;
+  }
+}
+
+.collection-band__intro {
+  margin-bottom: 2.4rem;
+}
+
+.collection-band + .collection-band,
+main[data-template='collection'] .shopify-section:has(> .collection-band),
+main[data-template='collection'] .shopify-section[id*='__content_'] + .shopify-section.section {
+  margin-top: var(--spacing-sections-mobile);
 }
 
 .collection-shortcuts__trust {
@@ -76,7 +125,8 @@
   }
 }
 
-.collection-description__column {
+.collection-description__column,
+.collection-band__column {
   max-width: 68ch;
 }
 

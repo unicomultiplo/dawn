@@ -1,0 +1,109 @@
+{%- assign pagina = collection.metafields.custom.pagina.value -%}
+{%- assign slot = section.settings.slot -%}
+{%- assign bands = pagina[slot].value -%}
+{%- if bands != blank -%}
+  {{ 'section-multicolumn.css' | asset_url | stylesheet_tag }}
+  {{ 'component-slider.css' | asset_url | stylesheet_tag }}
+  {{ 'component-image-with-text.css' | asset_url | stylesheet_tag }}
+  {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
+  {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
+  {{ 'collapsible-content.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: calc({{ section.settings.padding_top }}px * 0.75);
+      padding-bottom: calc({{ section.settings.padding_bottom }}px * 0.75);
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+  {%- if bands.system -%}
+    {% render 'collection-band', band: bands, scheme: section.settings.color_scheme, rows_scheme: section.settings.color_scheme_tiles, slot: slot, section_id: section.id %}
+  {%- endif -%}
+  {%- for band in bands -%}
+    {%- liquid
+      assign scheme = section.settings.color_scheme
+      if band.riquadri.value != blank and prev != 'tiles'
+        assign scheme = section.settings.color_scheme_tiles
+        assign prev = 'tiles'
+      else
+        assign prev = ''
+      endif
+      if band.immagine.value != blank and band.riquadri.value == blank
+        assign images = images | plus: 1
+      endif
+      assign rem = images | modulo: 2
+    -%}
+    {% render 'collection-band', band: band, scheme: scheme, rows_scheme: section.settings.color_scheme_tiles, slot: slot, section_id: section.id, rem: rem %}
+  {%- endfor -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection content",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "slot",
+      "label": "Content",
+      "options": [
+        { "value": "fascia_in_alto", "label": "Row above the products" },
+        { "value": "fasce", "label": "Bands" },
+        { "value": "campagna", "label": "Season band" },
+        { "value": "domande", "label": "FAQ" },
+        { "value": "chiusura", "label": "Closing banner" }
+      ],
+      "default": "fasce"
+    },
+    {
+      "type": "paragraph",
+      "content": "Edit the content under Content > Metaobjects > Pagina collezione. Changes to this template apply to every page that uses it."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme_tiles",
+      "label": "Tiles and FAQ rows",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection content"
+    }
+  ]
+}
+{% endschema %}

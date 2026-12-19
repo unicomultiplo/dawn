@@ -1,0 +1,141 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "custom_css": [],
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2"
+      }
+    },
+    "content_top": {
+      "type": "collection-content",
+      "settings": {
+        "slot": "fascia_in_alto",
+        "color_scheme": "scheme-1",
+        "color_scheme_tiles": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "sold_out_last": true,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "drawer",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "content_fasce": {
+      "type": "collection-content",
+      "settings": {
+        "slot": "fasce",
+        "color_scheme": "scheme-1",
+        "color_scheme_tiles": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "designer": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_27678b4_6ckXBx": {
+          "type": "ai_gen_block_27678b4",
+          "settings": {
+            "image_width": 25,
+            "gap": 50,
+            "vertical_alignment": "center",
+            "section_padding_top": 24,
+            "section_padding_bottom": 24,
+            "section_padding_horizontal": 20,
+            "heading_size": 40,
+            "text_size": 14,
+            "text_spacing": 24,
+            "text_color": "#121212",
+            "image_border_color": "#121212",
+            "button_primary_label": "Scopri il designer",
+            "button_primary_bg": "#121212",
+            "button_primary_color": "#ffffff",
+            "show_secondary_button": false,
+            "button_secondary_label": "Scopri di più",
+            "button_secondary_link": "",
+            "button_secondary_bg": "#ffffff",
+            "button_secondary_color": "#121212",
+            "button_secondary_border": "#121212",
+            "button_text_size": 14,
+            "button_padding_vertical": 14,
+            "button_padding_horizontal": 24,
+            "button_spacing": 12
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_27678b4_6ckXBx"
+      ],
+      "name": "Designer info collection",
+      "settings": {}
+    },
+    "collection_description": {
+      "type": "collection-description",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "content_domande": {
+      "type": "collection-content",
+      "settings": {
+        "slot": "domande",
+        "color_scheme": "scheme-1",
+        "color_scheme_tiles": "scheme-2",
+        "padding_top": 28,
+        "padding_bottom": 36
+      }
+    },
+    "content_chiusura": {
+      "type": "collection-content",
+      "settings": {
+        "slot": "chiusura",
+        "color_scheme": "scheme-1",
+        "color_scheme_tiles": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "content_top",
+    "product-grid",
+    "content_fasce",
+    "designer",
+    "collection_description",
+    "content_domande",
+    "content_chiusura"
+  ]
+}
