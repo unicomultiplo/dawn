@@ -3,7 +3,7 @@
   assign image = band.immagine.value
   assign tiles = band.riquadri.value
   assign buttons = band.pulsanti.value
-  assign n = tiles.size
+  assign n = tiles.size | default: 0
 -%}
 {% capture h2 %}
   {% if title != blank %}<h2 class="h2">{{ title | escape }}</h2>{% endif %}
@@ -86,8 +86,8 @@
     <div class="collection-band color-{{ scheme }} gradient{% if n > 0 %} multicolumn background-{% if slot == 'fascia_in_alto' %}none{% else %}primary{% endif %}{% endif %}">
       <div class="page-width section-{{ section_id }}-padding">
         {% if n > 0 %}
-          {% if h2 != blank %}<div class="multicolumn__title title-wrapper--self-padded-mobile">{{ h2 }}</div>{% endif %}
-          {% if text != blank %}<div class="collection-band__column collection-band__intro title-wrapper--self-padded-mobile">{{ text }}</div>{% endif %}
+          {% if h2 != blank %}<div class="multicolumn__title">{{ h2 }}</div>{% endif %}
+          {% if text != blank %}<div class="collection-band__column collection-band__intro">{{ text }}</div>{% endif %}
           <slider-component class="slider-mobile-gutter">
             <ul class="multicolumn-list contains-content-container grid grid--2-col-tablet-down grid--{{ n | at_least: 3 | at_most: 6 }}-col-desktop{% if n > 2 %} slider slider--tablet grid--peek{% endif %}" role="list">
               {% for tile in tiles %}
