@@ -21,7 +21,52 @@
   {% endif %}
 {% endcapture %}
 
-{% if h2 != blank or text != blank or buttons_html != blank or image != blank or n > 0 %}
+{% if slot == 'domande' and band.testo != blank %}
+  {%- assign html = band.testo | metafield_tag | remove_first: '<div class="metafield-rich_text_field">' | remove: '</div>' -%}
+  {%- assign parts = html | split: '<h' -%}
+  <div class="collection-band color-{{ scheme }} gradient">
+    <div class="page-width section-{{ section_id }}-padding">
+      <div class="collapsible-content collapsible-row-layout isolate">
+        <div class="{% if image != blank %}page-width{% else %}collapsible-content-wrapper-narrow{% endif %}">
+          <div class="collapsible-content__header" style="text-align: center;">
+            {% if title != blank %}<h2 class="collapsible-content__heading h2">{{ title | escape }}</h2>{% endif %}
+            {% if parts.first != blank %}<div class="rte">{{ parts.first }}</div>{% endif %}
+          </div>
+          <div class="grid grid--1-col grid--2-col-tablet collapsible-content__grid{% if image != blank %} collapsible-content__grid--reverse{% endif %}">
+            {% if image != blank %}
+              <div class="grid__item collapsible-content__grid-item">
+                <div class="collapsible-content__media collapsible-content__media--adapt media global-media-settings gradient" style="padding-bottom: {{ 1 | divided_by: image.aspect_ratio | times: 100 }}%;">
+                  {{- image | image_url: width: 1100 | image_tag: widths: '375, 750, 1100', sizes: '(min-width: 750px) 45vw, 100vw' -}}
+                </div>
+              </div>
+            {% endif %}
+            <div class="grid__item">
+              {% for part in parts offset: 1 %}
+                {%- liquid
+                  assign q = part | split: '</h' | first
+                  assign q_open = q | split: '>' | first | append: '>'
+                  assign a = part | split: '</h' | last
+                  assign a_open = a | split: '>' | first | append: '>'
+                -%}
+                <div class="accordion content-container color-{{ rows_scheme }} gradient">
+                  <details id="Details-{{ section_id }}-{{ forloop.index }}"{% if forloop.first %} open{% endif %}>
+                    <summary id="Summary-{{ section_id }}-{{ forloop.index }}">
+                      {% render 'icon-accordion', icon: 'check_mark' %}
+                      <h3 class="accordion__title inline-richtext h4">{{ q | remove_first: q_open }}</h3>
+                      {{- 'icon-caret.svg' | inline_asset_content -}}
+                    </summary>
+                    <div class="accordion__content rte" role="region" aria-labelledby="Summary-{{ section_id }}-{{ forloop.index }}">{{ a | remove_first: a_open }}</div>
+                  </details>
+                </div>
+              {% endfor %}
+              {{ buttons_html }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% elsif h2 != blank or text != blank or buttons_html != blank or image != blank or n > 0 %}
   {% if slot == 'chiusura' and image != blank and n == 0 %}
     <div class="collection-band color-{{ scheme }} gradient">
       <div class="banner banner--content-align-center banner--content-align-mobile-center banner--small banner--mobile-bottom">
@@ -38,7 +83,7 @@
       </div>
     </div>
   {% else %}
-    <div class="collection-band color-{{ scheme }} gradient{% if n > 0 %} multicolumn background-none{% endif %}">
+    <div class="collection-band color-{{ scheme }} gradient{% if n > 0 %} multicolumn background-primary{% endif %}">
       <div class="page-width section-{{ section_id }}-padding">
         {% if n > 0 %}
           {% if h2 != blank %}<div class="multicolumn__title">{{ h2 }}</div>{% endif %}
@@ -48,7 +93,7 @@
               {% for tile in tiles %}
                 {% assign tile_image = tile.immagine.value %}
                 {% assign href = tile.link.value | remove_first: shop.url %}
-                <li class="multicolumn-list__item grid__item slider__slide">
+                <li class="multicolumn-list__item grid__item slider__slide center">
                   <a class="multicolumn-card content-container" href="{{ href }}">
                     {% if tile_image != blank %}
                       <div class="multicolumn-card__image-wrapper multicolumn-card__image-wrapper--full-width">
@@ -58,8 +103,7 @@
                       </div>
                     {% endif %}
                     <div class="multicolumn-card__info">
-                      <h3 class="inline-richtext">{{ tile.titolo.value | escape }}</h3>
-                      {% if tile.testo != blank %}<div class="rte">{{ tile.testo | metafield_tag }}</div>{% endif %}
+                      <div class="rte"><p><strong>{{ tile.titolo.value | escape }}</strong></p>{% if tile.testo != blank %}{{ tile.testo | metafield_tag }}{% endif %}</div>
                     </div>
                   </a>
                 </li>
@@ -68,15 +112,15 @@
           </slider-component>
           {{ buttons_html }}
         {% elsif image != blank %}
-          <div class="image-with-text image-with-text--no-overlap">
-            <div class="image-with-text__grid grid grid--gapless grid--1-col grid--2-col-tablet">
-              <div class="image-with-text__media-item grid__item">
-                <div class="image-with-text__media image-with-text__media--adapt media" style="padding-bottom: {{ 1 | divided_by: image.aspect_ratio | times: 100 }}%;">
+          <div class="image-with-text image-with-text--no-overlap isolate">
+            <div class="image-with-text__grid grid grid--gapless grid--1-col grid--2-col-tablet{% if reverse %} image-with-text__grid--reverse{% endif %}">
+              <div class="image-with-text__media-item image-with-text__media-item--medium image-with-text__media-item--top grid__item">
+                <div class="image-with-text__media image-with-text__media--small global-media-settings background-transparent media">
                   {{- image | image_url: width: 1500 | image_tag: widths: '375, 750, 1100, 1500', sizes: '(min-width: 750px) 50vw, 100vw' -}}
                 </div>
               </div>
               <div class="image-with-text__text-item grid__item">
-                <div class="image-with-text__content">{{ h2 }}{{ text }}{{ buttons_html }}</div>
+                <div class="image-with-text__content image-with-text__content--top image-with-text__content--desktop-left image-with-text__content--mobile-left image-with-text__content--small content-container background-transparent">{{ h2 | replace: 'class="h2"', 'class="image-with-text__heading inline-richtext h2"' }}{{ text | replace: 'class="rte"', 'class="image-with-text__text rte body"' }}{{ buttons_html }}</div>
               </div>
             </div>
           </div>

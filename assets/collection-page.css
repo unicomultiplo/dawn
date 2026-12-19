@@ -34,14 +34,25 @@
 
 .collection-band__buttons {
   gap: 0.8rem;
-  margin-top: 2.4rem;
+  margin-top: 3rem;
+}
+
+.collection-band .multicolumn-card {
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.collection-band.multicolumn > .page-width {
+  padding-block: 1.6rem;
 }
 
 .collection-band__intro {
   margin-bottom: 2.4rem;
 }
 
-.collection-band + .collection-band {
+.collection-band + .collection-band,
+main[data-template='collection'] .shopify-section:has(> .collection-band),
+main[data-template='collection'] .shopify-section:not(.section) + .shopify-section.section {
   margin-top: var(--spacing-sections-mobile);
 }
 
@@ -85,10 +96,6 @@
 }
 
 @media screen and (min-width: 750px) {
-  .collection-band + .collection-band {
-    margin-top: var(--spacing-sections-desktop);
-  }
-
   .load-more__button {
     width: 32rem;
   }

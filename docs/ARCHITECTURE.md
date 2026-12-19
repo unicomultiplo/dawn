@@ -246,12 +246,13 @@ is the only locale with real store overrides, and two of them are load-bearing:
 **When adding UI copy**, add the key to **both** `locales/en.default.json` and
 `locales/it.json`, or Italian falls back to English and `npm run check` flags it.
 
-### D9 — Five custom sections, one custom block
+### D9 — Five custom sections, custom blocks
 
 | File | Purpose | Uses |
 | --- | --- | --- |
 | `sections/separator.liquid` | horizontal rule, configurable thickness + responsive padding | 21 |
 | `sections/dual-images.liquid` | 1 large left image + 2 stacked right, each linkable | 8 |
+| `blocks/ai_gen_block_27678b4.liquid` | designer band, reads `collection.metafields.custom.designer` | `guida.json` and 4 old templates |
 | `blocks/ai_gen_block_f52c25c.liquid` | "Icone prodotti cliccabili" (AI-generated; Italian `@prompt` docstring) | 3 collection templates |
 | `sections/collection-content.liquid` | one slot of a Guida/Regalo page's content ([D29](#d29--guida-and-regalo-pages-are-forms-in-the-admin)) | 2 templates |
 | `sections/payment-methods.liquid` | payment-icon strip | **0 — dead** |
@@ -571,11 +572,11 @@ sections for the bands. Guida and Regalo take their content from metafields ([D2
   chip uses one tag (San Valentino is `Regali S. Valentino`). Check a chip's count above 0 on the collection it sits on.
   Budget, occasion and vendor chips filter in place; a chip keeps its old destination in `link` when that destination has no
   filter equivalent on the page (Gift Card, the brand hubs, a brand's lines and categories on the Natale-by-brand pages, seasonal collections).
-- **Regalo and Campagna bands:** the layout rules are in [DESIGN.md "Collection pages"](../DESIGN.md#collection-pages). Below the grid each page keeps
-  its own sections in their main order (no merging, no block moves): text sections (`multicolumn` prose, `rich-text`, `image-with-text`, `multirow`) in
+- **Regalo and Campagna bands:** the layout rules are in [DESIGN.md "Collection pages"](../DESIGN.md#collection-pages). The old per-page templates keep
+  their own sections in their main order (no merging, no block moves); the shared `guida`/`regalo` templates draw one band per entry fascia, merging a text band into the tile row that follows it ([D29](#d29--guida-and-regalo-pages-are-forms-in-the-admin)). The old rules: text sections (`multicolumn` prose, `rich-text`, `image-with-text`, `multirow`) in
   `scheme-1` (paper), tile rows (`multicolumn` whose every non-empty column has an image, `collection-list`) in `scheme-2` (linen), the second of two touching tile rows
   in paper. The campaign band is one or more consecutive sections (slideshow, image-banner, rich-text) in `scheme-1464a208-…`, the help band is `multirow`
-  in `scheme-0b9374bb-…`. Merchant text is moved, never rewritten.
+  in `scheme-0b9374bb-…` (old templates only; the shared templates have no help-band slot). Merchant text is moved, never rewritten.
 - **CSS scope:** phone swipe rows and the grid row gap are under `main[data-template='collection']`, never in `base.css`.
 - **Load more:** `<load-more>` under the grid fetches the next page with `section_id` and appends its cards; no URL rewrite. A numbered
   pagination shows instead of `<noscript>` when the server renders page 2 or later. Back restores the grid and scrollY from `sessionStorage`, since bfcache misses.
@@ -625,11 +626,12 @@ Storefronts on, publishable off, no web pages. `pagina_collezione` fields are `s
   `collection.metafields.custom.pagina.value[slot].value`; `snippets/collection-band.liquid` draws one band (tiles, image with text, closing banner or prose;
   buttons under any). Rich text goes through `metafield_tag` on the field (not `.value`). The FAQ strips its `<div class="metafield-rich_text_field">`
   wrapper and splits on `<h`: every heading is a question. The section has no `"class": "section"`, so an empty slot takes no height; the bands space themselves.
+- **Old templates:** `main-collection-banner` and `collection-description` also read `nascondi_descrizione`, so any template hides the lead and description for an entry that sets it.
 - **Chips:** `collection-shortcuts` prints `scorciatoie` only when the section has no chip blocks (old Regalo and Campagna templates keep theirs until switched).
 - **Scopes:** reads need Storefronts on the definitions; the content is edited in Content > Metaobjects > Pagina collezione.
-- **No git history for content:** entries live only in the shop; the backup goes to `store-backups/pages/entries-*.json` (private backup repo) via `pages.mjs backup`, which needs a read-only Admin key that is not set up yet.
+- **No git history for content:** entries live only in the shop. One manual `pages.mjs backup` exists (2026-12-19) in `store-backups/pages/entries-*.json` (private backup repo); the daily backup needs a read-only Admin key and is not set up.
 - **Catalogo** pages keep their own templates; nothing here applies to them.
-- **Redo path:** the old templates stay in git history; a page is redone by editing its entry.
+- **Redo path:** `pages.mjs` (plan, apply, backup, check) lives in the private agent-notes repo, not here; the old templates stay in git history until deleted.
 
 ## 3. Known drift & cleanup backlog
 
@@ -672,8 +674,8 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 17. 34 format-only divergences ([D11](#d11-dont-reformat-vendored-dawn-files)).
 18. All 30 Dawn buyer locales + 21 schema locales retained for a single-language store.
 20. Dead after D25, left for Dawn syncs: the `--pill` and `--swatch` rules and `.label-unavailable` in `component-product-variant-picker.css`, and the locale key `variant_sold_out_or_unavailable`.
-22. 26 collection templates are pending deletion once the owner switches their collections to `guida` or `regalo` (the 19 Regalo/Campagna-style ones also carry chip blocks until then).
 21. Collection data drift: `idee-regalo-per-comunione-e-cresima` points at template suffix `regalo-comunione-cresima`, which has no file (it renders the default); `collection.offerte-e-promo.json` has no collection; 35 templates (19 of them collection templates) hard-code `https://www.unicoemultiplo.com`, 3 of them in custom-liquid.
+22. 26 collection templates are pending deletion once the owner switches their collections to `guida` or `regalo`; 18 Regalo/Campagna-style ones carry chip blocks until then, and `black-friday` has a shortcuts section with no blocks, so it prints `scorciatoie` if its entry gets chips.
 
 **Historical curiosity:** `templates/robots.txt.liquid` blocks `/catalogsearch/` — a **Magento** URL pattern, left over from a pre-Shopify migration.
 
