@@ -19,7 +19,8 @@
 }
 
 .collection-shortcuts__chips,
-.collection-shortcuts__trust {
+.collection-shortcuts__trust,
+.collection-band__buttons {
   display: flex;
   flex-wrap: wrap;
   margin: 0;
@@ -29,6 +30,19 @@
 
 .collection-shortcuts__chips {
   gap: 0.8rem;
+}
+
+.collection-band__buttons {
+  gap: 0.8rem;
+  margin-top: 2.4rem;
+}
+
+.collection-band__intro {
+  margin-bottom: 2.4rem;
+}
+
+.collection-band + .collection-band {
+  margin-top: var(--spacing-sections-mobile);
 }
 
 .collection-shortcuts__trust {
@@ -71,12 +85,17 @@
 }
 
 @media screen and (min-width: 750px) {
+  .collection-band + .collection-band {
+    margin-top: var(--spacing-sections-desktop);
+  }
+
   .load-more__button {
     width: 32rem;
   }
 }
 
-.collection-description__column {
+.collection-description__column,
+.collection-band__column {
   max-width: 68ch;
 }
 

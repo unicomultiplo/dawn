@@ -263,6 +263,7 @@ Which URL to open, and which file to edit.
 | Product page | `/products/seletti-hybrid-tazze-da-te` | `sections/main-product.liquid`, `assets/section-main-product.css` |
 | Product cards / grid tiles | any collection URL | `snippets/card-product.liquid`, `assets/component-card.css` |
 | Collection / PLP | `/collections/cucina-e-tavola-piatti` | `sections/main-collection-product-grid.liquid`, `sections/main-collection-banner.liquid`, `assets/template-collection.css`, `assets/collection-page.css` |
+| Guida / Regalo page content | `/collections/cucina-e-tavola-bicchieri-e-calici?view=guida`, `/collections/idee-regalo-regali-per-lei?view=regalo` | `sections/collection-content.liquid`, `snippets/collection-band.liquid`, `templates/collection.guida.json`, `templates/collection.regalo.json` |
 | Filters / facets | `/collections/seletti` | `snippets/facets.liquid`, `assets/component-facets.css`, `assets/facets.js` |
 | Cart page | `/cart` | `sections/main-cart-items.liquid`, `assets/component-cart-items.css` |
 | Cart drawer | with items in the cart, any page then `eval "document.querySelector('#cart-icon-bubble').click()"` (add to cart does not always open it at 390px) | `snippets/cart-drawer.liquid`, `assets/component-cart-drawer.css` |

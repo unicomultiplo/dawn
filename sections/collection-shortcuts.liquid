@@ -16,7 +16,14 @@
 
 <div class="collection-shortcuts color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width section-{{ section.id }}-padding">
-    {%- if section.blocks.size > 0 -%}
+    {%- assign chips = collection.metafields.custom.pagina.value.scorciatoie.value -%}
+    {%- if section.blocks.size == 0 and chips != blank -%}
+      <ul class="collection-shortcuts__chips" role="list">
+        {% for link in chips %}
+          <li><a class="button button--secondary button--small" href="{{ link.url | remove_first: shop.url }}">{{ link.text | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- elsif section.blocks.size > 0 -%}
       <ul class="collection-shortcuts__chips" role="list">
         {%- for block in section.blocks -%}
           <li {{ block.shopify_attributes }}>

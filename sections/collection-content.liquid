@@ -1,0 +1,164 @@
+{%- liquid
+  assign pagina = collection.metafields.custom.pagina.value
+  assign slot = section.settings.slot
+  if slot == 'fasce'
+    assign bands = pagina.fasce.value
+  else
+    assign bands = pagina[slot].value
+  endif
+-%}
+{% if bands != blank %}
+  {{ 'section-multicolumn.css' | asset_url | stylesheet_tag }}
+  {{ 'component-slider.css' | asset_url | stylesheet_tag }}
+  {{ 'component-image-with-text.css' | asset_url | stylesheet_tag }}
+  {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
+  {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
+  {{ 'collapsible-content.css' | asset_url | stylesheet_tag }}
+  {{ 'collection-page.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: calc({{ section.settings.padding_top }}px * 0.75);
+      padding-bottom: calc({{ section.settings.padding_bottom }}px * 0.75);
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+{% endif %}
+
+{% if slot == 'fasce' %}
+  {%- assign prev = '' -%}
+  {% for band in bands %}
+    {%- liquid
+      assign scheme = section.settings.color_scheme
+      if band.riquadri.value != blank and prev != 'tiles'
+        assign scheme = section.settings.color_scheme_tiles
+        assign prev = 'tiles'
+      else
+        assign prev = ''
+      endif
+    -%}
+    {% render 'collection-band', band: band, scheme: scheme, slot: slot, section_id: section.id %}
+  {% endfor %}
+{% elsif slot == 'domande' and bands != blank %}
+  {% assign html = bands.testo | metafield_tag | remove_first: '<div class="metafield-rich_text_field">' | remove: '</div>' %}
+  {% assign parts = html | split: '<h' %}
+  {% assign image = bands.immagine.value %}
+  <div class="collection-band color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width section-{{ section.id }}-padding">
+      {% if bands.titolo.value != blank %}
+        <h2 class="collapsible-content__heading h2">{{ bands.titolo.value | escape }}</h2>
+      {% endif %}
+      {% if parts.first != blank %}<div class="rte collection-band__column collection-band__intro">{{ parts.first }}</div>{% endif %}
+      <div class="grid grid--1-col grid--2-col-tablet collapsible-content__grid">
+        <div class="grid__item">
+          {% for part in parts offset: 1 %}
+            {%- liquid
+              assign q = part | split: '</h' | first
+              assign q_open = q | split: '>' | first | append: '>'
+              assign a = part | split: '</h' | last
+              assign a_open = a | split: '>' | first | append: '>'
+            -%}
+            <div class="accordion content-container color-{{ section.settings.color_scheme_tiles }} gradient">
+              <details id="Details-{{ section.id }}-{{ forloop.index }}">
+                <summary id="Summary-{{ section.id }}-{{ forloop.index }}">
+                  <h3 class="accordion__title inline-richtext h4">{{ q | remove_first: q_open }}</h3>
+                  {{- 'icon-caret.svg' | inline_asset_content -}}
+                </summary>
+                <div class="accordion__content rte" role="region" aria-labelledby="Summary-{{ section.id }}-{{ forloop.index }}">
+                  {{- a | remove_first: a_open -}}
+                </div>
+              </details>
+            </div>
+          {% endfor %}
+          {% if bands.pulsanti.value != blank %}
+            <ul class="collection-band__buttons" role="list">
+              {% for link in bands.pulsanti.value %}
+                <li><a class="button button--secondary" href="{{ link.url | remove_first: shop.url }}">{{ link.text | escape }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+        {% if image != blank %}
+          <div class="grid__item collapsible-content__grid-item">
+            <div class="collapsible-content__media media" style="padding-bottom: {{ 1 | divided_by: image.aspect_ratio | times: 100 }}%;">
+              {{- image | image_url: width: 1100 | image_tag: widths: '375, 750, 1100', sizes: '(min-width: 750px) 45vw, 100vw' -}}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% elsif bands != blank %}
+  {% render 'collection-band', band: bands, scheme: section.settings.color_scheme, slot: slot, section_id: section.id %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Collection content",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "slot",
+      "label": "Content",
+      "options": [
+        { "value": "fascia_in_alto", "label": "Row above the products" },
+        { "value": "fasce", "label": "Bands" },
+        { "value": "campagna", "label": "Season band" },
+        { "value": "domande", "label": "FAQ" },
+        { "value": "chiusura", "label": "Closing banner" }
+      ],
+      "default": "fasce"
+    },
+    {
+      "type": "paragraph",
+      "content": "Edit the content under Content > Metaobjects > Pagina collezione. Changes to this template apply to every page that uses it."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme_tiles",
+      "label": "Tiles and FAQ rows",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection content"
+    }
+  ]
+}
+{% endschema %}

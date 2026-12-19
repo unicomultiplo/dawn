@@ -12,7 +12,7 @@
   }
 {%- endstyle -%}
 
-{%- if collection.description != blank -%}
+{%- if collection.description != blank and collection.metafields.custom.pagina.value.nascondi_descrizione.value != true -%}
   <div id="collection-description" class="color-{{ section.settings.color_scheme }} gradient">
     <div class="page-width section-{{ section.id }}-padding">
       <div class="collection-description__column">
