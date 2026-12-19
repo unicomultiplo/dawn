@@ -159,12 +159,14 @@ Dawn only re-renders a fixed set of section IDs on variant change, so
 `sku-${section}` and `qty-disclaimer-${section}`. **A third dynamic block needs
 another explicit call here** — this is not generic.
 
-### D6 — Collection pages: two shared templates for Guida and Regalo, hand-built ones for the rest
+### D6 — Collection pages: shared templates for Guida, Regalo and Vetrina, hand-built ones for the rest
 
 `templates/collection.guida.json` and `collection.regalo.json` are shared by every Guida and Regalo page: never cloned. The page's content
 (chips, row above the grid, bands, FAQ, closing banner, campaign band) is a `pagina_collezione` metaobject entry pointed to by the
-collection's `custom.pagina` metafield ([D29](#d29--guida-and-regalo-pages-are-forms-in-the-admin)). A new page is a new entry plus the template
+collection's `custom.pagina` metafield ([D29](#d29--guida-regalo-and-vetrina-pages-are-forms-in-the-admin)). A new page is a new entry plus the template
 dropdown on the collection, never a new template. A template edit applies to every page that uses it.
+`collection.vetrina.json` is `guida` without the product grid, for the brand hubs (`seletti-brand`, `plp-brand-bitossi`, `brandani-brand`,
+`knindustrie-brand`): a hub is a directory of the brand's lines, not a product list (owner's call, 2026-12-19). Keep it otherwise identical to `guida`.
 
 The remaining hand-built `templates/collection.<suffix>.json` files stay merchandising data: brand PLPs (`SELETTI`, `seletti-brand`, `brandani`,
 `brandani-brand`, `knindustrie`, `knindustrie-brand`, `bitossi-home-sc`, `plp-brand-bitossi`, `brabantia`), Catalogo-style category pages, and the
@@ -254,7 +256,7 @@ is the only locale with real store overrides, and two of them are load-bearing:
 | `sections/dual-images.liquid` | 1 large left image + 2 stacked right, each linkable | 8 |
 | `blocks/ai_gen_block_27678b4.liquid` | designer band, reads `collection.metafields.custom.designer` | `guida.json` + 8 templates |
 | `blocks/ai_gen_block_f52c25c.liquid` | "Icone prodotti cliccabili" (AI-generated; Italian `@prompt` docstring) | 3 collection templates |
-| `sections/collection-content.liquid` | one slot of a Guida/Regalo page's content ([D29](#d29--guida-and-regalo-pages-are-forms-in-the-admin)) | 2 templates |
+| `sections/collection-content.liquid` | one slot of a Guida/Regalo page's content ([D29](#d29--guida-regalo-and-vetrina-pages-are-forms-in-the-admin)) | 2 templates |
 | `sections/payment-methods.liquid` | payment-icon strip | **0 — dead** |
 | `sections/disclosures.liquid` | product/cart disclosure feature | see below |
 
@@ -559,7 +561,7 @@ Three tools connect products, each for one job. Don't use one for another's, and
 ### D27 — The collection kit
 
 `sections/collection-shortcuts.liquid`, `sections/collection-description.liquid` and `assets/collection-page.css`, plus Dawn's
-sections for the bands. Guida and Regalo take their content from metafields ([D29](#d29--guida-and-regalo-pages-are-forms-in-the-admin)); no live-shop writes from the theme.
+sections for the bands. Guida and Regalo take their content from metafields ([D29](#d29--guida-regalo-and-vetrina-pages-are-forms-in-the-admin)); no live-shop writes from the theme.
 
 - **Lead:** `main-collection-banner` derives it from `collection.description`: the first sentence of the first `<p>` that has
   text, else of the whole stripped description; plain text, clamped to 2 lines on phones and 3 above. `show_collection_description`
@@ -573,7 +575,7 @@ sections for the bands. Guida and Regalo take their content from metafields ([D2
   Budget, occasion and vendor chips filter in place; a chip keeps its old destination in `link` when that destination has no
   filter equivalent on the page (Gift Card, the brand hubs, a brand's lines and categories on the Natale-by-brand pages, seasonal collections).
 - **Regalo and Campagna bands:** the layout rules are in [DESIGN.md "Collection pages"](../DESIGN.md#collection-pages). The old per-page templates keep
-  their own sections in their main order (no merging, no block moves); the shared `guida`/`regalo` templates draw one band per entry fascia, a fascia carries its intro text above its tiles ([D29](#d29--guida-and-regalo-pages-are-forms-in-the-admin)). The old rules: text sections (`multicolumn` prose, `rich-text`, `image-with-text`, `multirow`) in
+  their own sections in their main order (no merging, no block moves); the shared `guida`/`regalo` templates draw one band per entry fascia, a fascia carries its intro text above its tiles ([D29](#d29--guida-regalo-and-vetrina-pages-are-forms-in-the-admin)). The old rules: text sections (`multicolumn` prose, `rich-text`, `image-with-text`, `multirow`) in
   `scheme-1` (paper), tile rows (`multicolumn` whose every non-empty column has an image, `collection-list`) in `scheme-2` (linen), the second of two touching tile rows
   in paper. The campaign band is one or more consecutive sections (slideshow, image-banner, rich-text) in `scheme-1464a208-…`, the help band is `multirow`
   in `scheme-0b9374bb-…` (old templates only; the shared templates have no help-band slot). Merchant text is moved, never rewritten.
@@ -615,7 +617,7 @@ managed-proxy CNAME in Google Cloud DNS, so ad blockers don't drop it. Every eve
   through its MCP plugin, while Clarity's API only gives 3-day aggregates. GA4 (`G-FKP641ZX3S`) and Google Ads
   (`AW-866646396`) stay in GTM for advertising.
 
-### D29 — Guida and Regalo pages are forms in the admin
+### D29 — Guida, Regalo and Vetrina pages are forms in the admin
 
 Three metaobject types (`riquadro`: tile; `fascia`: band; `pagina_collezione`: the page) and the collection metafield `custom.pagina`, all with
 Storefronts on, publishable off, no web pages. `pagina_collezione` fields are `scorciatoie` (chips), `fascia_in_alto`, `campagna`,
