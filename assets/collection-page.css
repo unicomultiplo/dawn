@@ -184,10 +184,6 @@ main[data-template='collection'] .product-grid .card-information .caption-with-l
     font-size: 1.4rem;
   }
 
-  .collection-band .image-with-text__content {
-    padding-inline: 0;
-  }
-
   /* Swipe rows: 2.3 tiles with the third peeking, no counter or arrows. */
   main[data-template='collection'] .slider.grid--peek .grid__item {
     width: calc((100% - 1.5rem) / 2.3 - var(--grid-mobile-horizontal-spacing));

@@ -10,31 +10,22 @@
     "storia_oggi": {
       "type": "image-with-text",
       "blocks": {
-        "c": {
-          "type": "caption",
-          "settings": {
-            "caption": "DAL 1984",
-            "text_style": "caption-with-letter-spacing",
-            "text_size": "small"
-          }
-        },
         "h": {
           "type": "heading",
           "settings": {
-            "heading": "Dal 1984 a Civitanova Marche",
+            "heading": "Siamo nati come galleria d'arte",
             "heading_size": "h2"
           }
         },
         "t0": {
           "type": "text",
           "settings": {
-            "text": "<p>Unico & Multiplo è un negozio di design per la tavola, la cucina, la casa e le idee regalo. Lo trovi online e in Via Trento 31, a Civitanova Marche.</p>",
+            "text": "<p>Nel 1984 Tiziana apre a Civitanova Marche una galleria d'arte per esporre pezzi unici di artisti di talento, accanto a grafiche e multipli d'autore di artisti contemporanei di fama internazionale.</p>",
             "text_style": "body"
           }
         }
       },
       "block_order": [
-        "c",
         "h",
         "t0"
       ],
@@ -59,14 +50,14 @@
         "h": {
           "type": "heading",
           "settings": {
-            "heading": "Una galleria d'arte, nel 1984",
+            "heading": "Unico come il pezzo d'artista, multiplo come la grafica d'autore",
             "heading_size": "h2"
           }
         },
         "t0": {
           "type": "text",
           "settings": {
-            "text": "<p>Unico & Multiplo nasce nel 1984 a Civitanova Marche: Tiziana apre una galleria per esporre pezzi unici di artisti di talento, accanto a grafiche e multipli d'autore di artisti contemporanei e ai primi complementi d'arredo.</p><p>Da lì viene il nostro nome: unico come il pezzo d'artista, multiplo come la grafica d'autore.</p>",
+            "text": "<p>Da lì viene il nostro nome. Fin dall'inizio, accanto alle opere, c'erano oggetti d'arte e complementi d'arredo.</p>",
             "text_style": "body"
           }
         }
@@ -103,20 +94,13 @@
         "t0": {
           "type": "text",
           "settings": {
-            "text": "<p>Oggi il negozio occupa 200 metri quadri nel centro storico di Civitanova Marche.</p>"
-          }
-        },
-        "t1": {
-          "type": "text",
-          "settings": {
             "text": "<p>Negli anni siamo cresciuti insieme a chi entrava in negozio, dando voce a stili e necessità diverse. Oggi scegliamo oggetti per la tavola, la cucina e la casa, e aiutiamo chi cerca un regalo: per Natale, un compleanno, le nozze, le bomboniere.</p>"
           }
         }
       },
       "block_order": [
         "h",
-        "t0",
-        "t1"
+        "t0"
       ],
       "settings": {
         "desktop_content_position": "left",
@@ -140,7 +124,7 @@
         "t0": {
           "type": "text",
           "settings": {
-            "text": "<p>Selezioniamo brand che uniscono design, qualità e ricerca: Seletti, Bitossi Home, Brandani, knIndustrie, Brabantia e altri. Oggetti pensati per durare e distinguersi, ogni giorno.</p>"
+            "text": "<p>Cerchiamo idee nuove di artisti e designer italiani e stranieri, affermati ed emergenti. Non guardiamo solo alla novità: contano la qualità dell'oggetto e del servizio. Così sono arrivati Seletti, Bitossi Home, Brandani, knIndustrie, Brabantia e molti altri.</p>"
           }
         },
         "b0": {
@@ -150,11 +134,18 @@
             "button_link": "/pages/i-nostri-brand",
             "button_style_secondary": false
           }
+        },
+        "t1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Per noi il cliente viene prima di tutto: non è un modo di dire, è quello che succede ogni giorno in negozio.</p>"
+          }
         }
       },
       "block_order": [
         "h",
         "t0",
+        "t1",
         "b0"
       ],
       "settings": {
@@ -169,14 +160,6 @@
     "negozio": {
       "type": "image-with-text",
       "blocks": {
-        "c": {
-          "type": "caption",
-          "settings": {
-            "caption": "VIA TRENTO 31",
-            "text_style": "caption-with-letter-spacing",
-            "text_size": "small"
-          }
-        },
         "h": {
           "type": "heading",
           "settings": {
@@ -187,7 +170,7 @@
         "t0": {
           "type": "text",
           "settings": {
-            "text": "<p>Via Trento 31, 62012 Civitanova Marche (MC)<br>Telefono e WhatsApp <a href=\"https://wa.me/390733810100\">+39 0733 810 100</a><br><a href=\"mailto:info@unicoemultiplo.com\">info@unicoemultiplo.com</a></p><p>Hai ordinato online? Ritira in negozio dal giorno lavorativo successivo. La Gift Card vale online e in negozio.</p>",
+            "text": "<p>Il negozio occupa 200 metri quadri nel centro storico di Civitanova Marche.</p><p>Via Trento 31, 62012 Civitanova Marche (MC)<br>Telefono <a href=\"tel:+390733810100\">+39 0733 810 100</a> · <a href=\"https://wa.me/390733810100\">WhatsApp</a><br><a href=\"mailto:info@unicoemultiplo.com\">info@unicoemultiplo.com</a></p><p>Hai ordinato online? Puoi ritirare l'ordine in negozio dal giorno lavorativo successivo. La Gift Card vale online e in negozio.</p>",
             "text_style": "body"
           }
         },
@@ -195,13 +178,12 @@
           "type": "button",
           "settings": {
             "button_label": "Orari e indicazioni",
-            "button_link": "https://www.google.com/maps/place/Unico+%26+Multiplo/@43.308747,13.729179,17z/data=!3m1!4b1!4m6!3m5!1s0x13326d80a9120e8b:0xc646791d79cd6480!8m2!3d43.308747!4d13.729179!16s%2Fg%2F11c1wvgp8g?entry=ttu&g_ep=EgoyMDI0MDkxNS4wIKXMDSoASAFQAw%3D%3D",
+            "button_link": "https://www.google.com/maps/place/Unico+%26+Multiplo/@43.308747,13.729179,17z",
             "button_style_secondary": false
           }
         }
       },
       "block_order": [
-        "c",
         "h",
         "t0",
         "b"
@@ -231,27 +213,21 @@
             "heading_size": "h2"
           }
         },
-        "b0": {
+        "b": {
           "type": "button",
           "settings": {
             "button_label": "Idee regalo",
             "button_link": "/collections/idee-regalo",
-            "button_style_secondary": false
-          }
-        },
-        "b1": {
-          "type": "button",
-          "settings": {
-            "button_label": "Tavola e cucina",
-            "button_link": "/collections/cucina-e-tavola",
-            "button_style_secondary": true
+            "button_style_secondary": false,
+            "button_label_2": "Tavola e cucina",
+            "button_link_2": "/collections/cucina-e-tavola",
+            "button_style_secondary_2": true
           }
         }
       },
       "block_order": [
         "h",
-        "b0",
-        "b1"
+        "b"
       ],
       "settings": {
         "desktop_content_position": "left",
