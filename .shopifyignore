@@ -20,3 +20,4 @@ scripts/*
 # Editors that save atomically (Claude Code's Edit/Write) leave a short-lived `<file>.tmp.<pid>.<hex>`
 # beside the file; `theme dev` tries to upload it and stays on "Failed to Upload Theme Files".
 **/*.tmp.*
+pixels/*

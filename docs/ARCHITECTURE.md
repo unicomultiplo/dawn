@@ -609,7 +609,14 @@ managed-proxy CNAME in Google Cloud DNS, so ad blockers don't drop it. Every eve
   the gift-card form's email is the recipient's.
 - A second tab open when the visitor accepts runs without a session or replay until its next page load: PostHog
   shares consent across tabs but doesn't rebuild an instance that already sees it granted.
-- Checkout isn't covered: theme JS doesn't run there. It needs a Customer Events pixel, not built yet.
+- **Checkout is covered by a custom pixel**, `pixels/posthog.js` (theme JS doesn't run there; tests: `node --test
+  pixels/posthog.test.mjs`). It is pasted in Settings > Customer events, so paste it again after every merge that changes
+  it; `.shopifyignore` keeps `pixels/*` off the store. It POSTs to `/batch/` with no Content-Type (a simple request, so
+  `keepalive` needs no preflight). Consent is the same iubenda rule; PostHog's cookie only supplies identity, and its
+  `$sesid` is used only while fresh. With consent it identifies the buyer by email on `checkout_completed`; without, the
+  events are cookieless and carry no order id, checkout token, uuid or email. It never sends `alert.value`, and checkout
+  tokens in URLs become `:token`. Pixel events have no `theme_role`: filter with `coalesce(properties.theme_role, '') !=
+  'development'`. It is the only `product_added_to_cart` source; the theme adds none.
 - **PostHog is the one tool for recordings, heatmaps and errors.** Microsoft Clarity (GTM custom HTML tag, project
   `mnr5uenf5b`) does the same job and is to be removed from GTM; don't add another recorder. Agents can query PostHog
   through its MCP plugin, while Clarity's API only gives 3-day aggregates. GA4 (`G-FKP641ZX3S`) and Google Ads
