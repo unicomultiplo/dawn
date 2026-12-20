@@ -4084,14 +4084,15 @@ h3,
   }
 }
 
-/* Adapt-height photo bands: at tablet width the taller text column would crop the photo to a portrait strip, so they stack. */
+/* Landscape adapt-height photo bands: at tablet width the taller text column would crop the photo to a portrait strip, so they stack.
+   Portrait photos are taller than the text and stay side by side (stacked they fill a whole tablet screen). */
 @media screen and (min-width: 750px) and (max-width: 989px) {
-  .image-with-text--no-overlap .image-with-text__grid:has(.image-with-text__media--adapt) > .grid__item {
+  .image-with-text--no-overlap .image-with-text__grid:has(.image-with-text__media--adapt.image-with-text__media--landscape) > .grid__item {
     width: 100%;
     max-width: 100%;
   }
 
-  .image-with-text--no-overlap .image-with-text__grid:has(.image-with-text__media--adapt) .image-with-text__content:not([class*='color-']) {
+  .image-with-text--no-overlap .image-with-text__grid:has(.image-with-text__media--adapt.image-with-text__media--landscape) .image-with-text__content:not([class*='color-']) {
     padding-inline: 0;
   }
 }

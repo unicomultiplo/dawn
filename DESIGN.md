@@ -307,7 +307,7 @@ Every collection page follows one of five recipes. The header and the end of the
 
 ## Decisions
 
-- **Photo bands on image-with-text: padding 48px; adapt-height ones stack below 990px (full-width 4:3 photo, text under it, both on the page edge); text-first bands start on the page edge too.** Side by side at tablet width, the taller text column cropped the photo to a strip.
+- **Photo bands on image-with-text: padding 48px; adapt-height ones with a landscape photo stack below 990px (full-width photo, text under it, both on the page edge); text-first bands start on the page edge too.** Side by side at tablet width, the taller text column cropped a landscape photo to a strip; portrait photos stay side by side, since stacked they fill a whole tablet screen.
 
 - **Shop history wording: "dal 1984" plus the place, in chrome (trust row, captions); never "negozio italiano", never a computed "42 anni".** "Da più di quarant'anni" only in body copy. "Negozio italiano" proves nothing on an Italian site and reads as "Italian products".
 - **Homepage story band:** `image-with-text` on linen right after the category tiles (so no two linen bands touch): caption "DAL 1984 · CIVITANOVA MARCHE", 24px heading, one paragraph, a primary "La nostra storia" and a text link to Google Maps (the section allows one button). It replaces the generic blurb and the bottom service-promise row; the category tiles carry their own heading. Photos are added in the admin.
