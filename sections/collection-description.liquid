@@ -54,7 +54,13 @@
         toggle(false);
         button.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') !== 'true'));
       }
-      document.addEventListener('click', (e) => e.target.closest('a[href="#collection-description"]') && toggle(true));
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('a[href="#collection-description"]')) return;
+        e.preventDefault();
+        toggle(true);
+        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        body.closest('#collection-description').scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+      });
       if (location.hash === '#collection-description') toggle(true);
     })();
   </script>

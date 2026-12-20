@@ -152,6 +152,8 @@ This is `agent-browser` pinned to this checkout's own browser (`--session`) and 
 both `uem` in main, so parallel checkouts never share a tab, and cookies and the accepted cookie consent persist across calls — and across separate shell
 invocations. The browser stays alive between commands via a daemon. The iubenda banner does run on the dev theme: to test
 consent, `cookies clear` plus `eval "localStorage.clear()"`, reload, and use `check`/`uncheck` on its toggles. Read the saved choice from the `_iub_cs-56419939` cookie, not the UI.
+In a fresh session the banner covers most of a mobile viewport, and `click` on an element under it reports success
+but hits the banner: dismiss it first with `find role button click --name "Rifiuta"`.
 
 ```sh
 npm run browser -- open http://127.0.0.1:<port>/products/<handle>   # your checkout's port
