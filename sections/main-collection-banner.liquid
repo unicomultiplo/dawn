@@ -5,8 +5,10 @@
 {%- if collection.metafields.custom.pagina.value.nascondi_descrizione.value -%}{%- assign show_lead = false -%}{%- endif -%}
 {%- if show_lead -%}
   {%- liquid
+    # strip_html drops <br> without a space, gluing the two sentences together.
+    assign description = collection.description | replace: '<br', ' <br'
     assign lead = ''
-    assign parts = collection.description | split: '<p'
+    assign parts = description | split: '<p'
     for part in parts offset: 1
       assign text = part | split: '</p>' | first | prepend: '<p' | strip_html | replace: '&nbsp;', ' ' | replace: ' ', ' ' | strip
       if text != blank
@@ -15,12 +17,12 @@
       endif
     endfor
     if lead == blank
-      assign lead = collection.description | strip_html | replace: '&nbsp;', ' ' | replace: ' ', ' ' | strip
+      assign lead = description | strip_html | replace: '&nbsp;', ' ' | replace: ' ', ' ' | strip
     endif
     if lead contains '. '
       assign lead = lead | split: '. ' | first | append: '.'
     endif
-    assign more = collection.description | strip_html | strip | size | minus: lead.size
+    assign more = description | strip_html | strip | size | minus: lead.size
   -%}
 {%- endif -%}
 
