@@ -107,14 +107,10 @@
     </div>
     {%- if show_badges -%}
       <span class="badge price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
-        {% assign current_compare_at_price = product.selected_variant.compare_at_price | default: product.compare_at_price %}
-        {% assign current_price = product.selected_variant.price | default: product.price %}
-        {% assign price_difference = current_compare_at_price | minus: current_price %}
-        {% assign discount_percentage = price_difference | times: 100 %}
-        {% assign discount_percentage = discount_percentage | divided_by: current_compare_at_price %}
-        {% assign discount_percentage = discount_percentage | round %}
-        
-        -{{ discount_percentage }}%
+        {%- comment -%} Without a compare-at price the maths yields "--890000%" in the HTML (hidden, but crawled). {%- endcomment -%}
+        {%- if compare_at_price > price -%}
+          -{{ compare_at_price | minus: price | times: 100 | divided_by: compare_at_price }}%
+        {%- endif -%}
       </span>
 
       <span class="badge price__badge-sold-out color-{{ settings.sold_out_badge_color_scheme }}">
