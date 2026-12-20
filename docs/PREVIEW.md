@@ -284,7 +284,7 @@ Which URL to open, and which file to edit.
 Suffixed templates render on **any** resource of that type via `?view=`:
 
 ```
-/collections/<any-collection>?view=brandani-brand   → templates/collection.brandani-brand.json
+/collections/<any-collection>?view=vetrina          → templates/collection.vetrina.json
 /products/<any-product>?view=bone-china             → templates/product.bone-china.json
 /pages/<any-page>?view=contact                      → templates/page.contact.json
 ```
