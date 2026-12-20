@@ -629,7 +629,7 @@ Storefronts on, publishable off, no web pages. `pagina_collezione` fields are `s
 - **Old templates:** `main-collection-banner` and `collection-description` also read `nascondi_descrizione`, so any template hides the lead and description for an entry that sets it.
 - **Chips:** `collection-shortcuts` prints `scorciatoie` only when the section has no chip blocks.
 - **Scopes:** reads need Storefronts on the definitions; the content is edited in Content > Metaobjects > Pagina collezione.
-- **No git history for content:** entries live only in the shop. One manual `pages.mjs backup` exists (2026-12-19) in `store-backups/pages/entries-*.json` (private backup repo); the daily backup needs a read-only Admin key and is not set up.
+- **Backup: Rewind** (the shop's backup app) saves every entry and definition nightly at 01:00 CET, with version history: Rewind > All Items, filter Metaobject. Restoring an older version keeps every link (IDs don't change). A deleted entry comes back with a new ID; references to it are stored as IDs, so after such a restore check the bands, pages and collections that used it. Manual copies: `pages.mjs backup` into `store-backups/pages/entries-*.json` (private repo), last 2026-12-20.
 - **Catalogo** pages are `guida` pages too: one entry per brand line (`catalogo-<suffix lowercased>`), linked from every collection of that line.
 - **Redo path:** `pages.mjs` (plan, apply, backup, check) lives in the private agent-notes repo, not here; the old templates stay in git history until deleted.
 
