@@ -45,17 +45,20 @@ async function who() {
   return { granted, ph: ph?.distinct_id && ph.distinct_id !== '$posthog_cookieless' ? ph : null };
 }
 
+// Checkout token sits in the path; query strings and hashes can carry recovery keys.
+const mask = (u) => {
+  try { const x = new URL(u); return x.origin + x.pathname.replace(/(\/checkouts\/(?:cn?\/)?)[^/]+/, '$1:token'); } catch (e) { return ''; }
+};
+
 async function send(name, ev, props, ids) {
   const { granted, ph } = await who();
   const doc = ev.context.document, loc = doc.location, now = Date.now();
-  // Checkout token sits in the path; query strings can carry recovery keys.
-  const path = loc.pathname.replace(/(\/checkouts\/(?:cn?\/)?)[^/]+/, '$1:token');
+  const url = mask(loc.origin + loc.pathname);
   const ua = ev.context.navigator.userAgent || '';
   const p = {
-    ...props, $current_url: loc.origin + path, $pathname: path, $host: loc.host, $referrer: doc.referrer,
+    ...props, $current_url: url, $pathname: url.slice(loc.origin.length), $host: loc.host, $referrer: mask(doc.referrer),
     $timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     $raw_user_agent: ua.length > 1000 ? ua.slice(0, 997) + '...' : ua,
-    $viewport_width: ev.context.window?.innerWidth,
     $lib: 'shopify_custom_pixel', source: 'shopify_pixel', shopify_event_id: ev.id,
   };
   let id = null, uuid;
@@ -68,17 +71,18 @@ async function send(name, ev, props, ids) {
   } else if (granted) Object.assign(p, ids);
   const email = granted && name === 'checkout_completed' && ev.data.checkout?.email?.trim().toLowerCase();
   if (email && ph?.$user_state !== 'identified') {
+    p.$process_person_profile = true;
     if (ph) {
       batch.push({
         event: '$identify', distinct_id: email, timestamp: ev.timestamp,
         properties: { ...p, $anon_distinct_id: ph.distinct_id, $set: { email }, $set_once: initialProps(ph.$initial_person_info) },
       });
     } else p.$set = { email };
-    id = email; p.$process_person_profile = true;
+    id = email;
   }
   if (!id) {
     id = '$posthog_cookieless'; p.$cookieless_mode = true; p.$process_person_profile = false;
-    delete p.order_id; delete p.checkout_token; delete p.$device_id; delete p.$session_id;
+    delete p.order_id; delete p.checkout_token;
   }
   if (p.order_id) uuid = uuidFromDigits(p.order_id);
   batch.push({ event: name, distinct_id: id, timestamp: ev.timestamp, properties: p, uuid });
@@ -89,8 +93,8 @@ async function send(name, ev, props, ids) {
 const on = (shopifyName, name, build) => analytics.subscribe(shopifyName, async (ev) => {
   try {
     const c = ev.data?.checkout;
-    const [props, ids] = build(ev.data, c) || [];
-    await send(name, ev, props || {}, ids || {});
+    const [props, ids] = build(ev.data, c);
+    await send(name, ev, props, ids || {});
   } catch (e) {}
 });
 const withToken = (c) => ({ checkout_token: c?.token });
@@ -124,9 +128,6 @@ on('checkout_completed', 'checkout_completed', (d, c) => {
     vendors: [...new Set((c.lineItems || []).map((l) => l.variant?.product?.vendor).filter(Boolean))],
   }, { order_id: c.order?.id, ...withToken(c) }];
 });
-analytics.subscribe('alert_displayed', async (ev) => {
-  try {
-    const a = ev.data?.alert; // never a.value: it is what the buyer typed
-    await send('checkout_alert_displayed', ev, { alert_type: a?.type, alert_target: a?.target, alert_message: a?.message }, {});
-  } catch (e) {}
-});
+// Never a.value: it is what the buyer typed.
+on('alert_displayed', 'checkout_alert_displayed', (d) => [
+  { alert_type: d.alert?.type, alert_target: d.alert?.target, alert_message: d.alert?.message }]);

@@ -590,7 +590,8 @@ sections for the bands. Guida and Regalo take their content from metafields ([D2
 
 `snippets/posthog.liquid` (rendered before `</head>`) loads PostHog's EU project through `t.unicoemultiplo.com`, a
 managed-proxy CNAME in Google Cloud DNS, so ad blockers don't drop it. Every event carries `template`, `template_suffix`
-(tells campaign collection templates apart), `product`, `collection` and `theme_role` (filter out `development`).
+(tells campaign collection templates apart), `product`, `collection` and, on the storefront, `theme_role`. Filter out `development` with the null-safe
+`coalesce(properties.theme_role, '') != 'development'`: pixel events have none.
 
 - **Consent.** Cookieless (`cookieless_mode: 'on_reject'`) until the visitor accepts iubenda's purpose 4 (measurement),
   then cookie, person and session replay. The owner chose this knowing what goes out before consent: pageviews,
@@ -598,7 +599,7 @@ managed-proxy CNAME in Google Cloud DNS, so ad blockers don't drop it. Every eve
   agent. It holds only while the PostHog project discards client IPs and iubenda's cookie policy names PostHog.
 - **The bridge reads iubenda's `_iub_cs-56419939` cookie**, because iubenda (from GTM, D24) doesn't feed Shopify's
   customerPrivacy. The id is hard-coded and must equal `cookiePolicyId` in GTM's iubenda tag; a mismatch silently keeps
-  everyone cookieless. PostHog also stores its own consent in localStorage, so the bridge aligns it in `loaded`, before
+  everyone cookieless. `pixels/posthog.js` holds a second copy of the id, the consent rule and the token. PostHog also stores its own consent in localStorage, so the bridge aligns it in `loaded`, before
   the first pageview, and polls every 2s for changes made on the page.
 - **Not on `customers/*` templates** or in the theme editor: replay would record addresses and orders, and the
   reset/activate URLs carry secret tokens.
@@ -615,8 +616,8 @@ managed-proxy CNAME in Google Cloud DNS, so ad blockers don't drop it. Every eve
   `keepalive` needs no preflight). Consent is the same iubenda rule; PostHog's cookie only supplies identity, and its
   `$sesid` is used only while fresh. With consent it identifies the buyer by email on `checkout_completed`; without, the
   events are cookieless and carry no order id, checkout token, uuid or email. It never sends `alert.value`, and checkout
-  tokens in URLs become `:token`. Pixel events have no `theme_role`: filter with `coalesce(properties.theme_role, '') !=
-  'development'`. It is the only `product_added_to_cart` source; the theme adds none.
+  tokens in URLs become `:token`. Its Shopify Permission must be "Not required": consent is enforced inside the pixel
+  via iubenda and Shopify's customerPrivacy is never granted, so any other setting silences it. It is the only `product_added_to_cart` source; the theme adds none.
 - **PostHog is the one tool for recordings, heatmaps and errors.** Microsoft Clarity (GTM custom HTML tag, project
   `mnr5uenf5b`) does the same job and is to be removed from GTM; don't add another recorder. Agents can query PostHog
   through its MCP plugin, while Clarity's API only gives 3-day aggregates. GA4 (`G-FKP641ZX3S`) and Google Ads

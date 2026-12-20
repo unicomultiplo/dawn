@@ -60,6 +60,7 @@ test('consented + anonymous cookie: identify batch, anon id, set_once UTMs', asy
   const [idn, pur] = calls[0].body.batch;
   assert.equal(idn.event, '$identify');
   assert.equal(idn.distinct_id, 'foo@bar.it');
+  assert.equal(idn.properties.$process_person_profile, true);
   assert.equal(idn.properties.$anon_distinct_id, 'anon1');
   assert.deepEqual(idn.properties.$set, { email: 'foo@bar.it' });
   assert.equal(idn.properties.$set_once.$initial_utm_source, 'nl');
@@ -125,6 +126,15 @@ test('checkout token is masked in the URL and the query is dropped', async () =>
   const p = calls[0].body.batch[0].properties;
   assert.equal(p.$pathname, '/checkouts/cn/:token/en-it');
   assert.equal(p.$current_url, 'https://www.unicoemultiplo.com/checkouts/cn/:token/en-it');
+});
+
+test('referrer is masked like the current URL, for cookieless too', async () => {
+  const e = ev(completed);
+  e.context.document.referrer = 'https://www.unicoemultiplo.com/checkouts/cn/abc123/en-it?key=secret#x';
+  const p = (await run({}, 'checkout_started', e))[0].body.batch[0].properties;
+  assert.equal(p.$referrer, 'https://www.unicoemultiplo.com/checkouts/cn/:token/en-it');
+  e.context.document.referrer = 'not a url';
+  assert.equal((await run({}, 'checkout_started', e))[0].body.batch[0].properties.$referrer, '');
 });
 
 test('request: POST, keepalive, no Content-Type, api key', async () => {
