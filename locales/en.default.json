@@ -131,7 +131,8 @@
         "show_less": "Show less"
       },
       "trust": {
-        "shipping_over": "Free shipping over {{ amount }}",
+        "shipping_over": "Free shipping from {{ amount }}",
+        "store": "Shop in Civitanova Marche since 1984",
         "shipping_free": "Free shipping",
         "gift": "Gift wrapping available",
         "klarna": "Pay in 3 instalments with Klarna",
@@ -404,7 +405,7 @@
       "show_less": "Show less"
     },
     "collection_shortcuts": {
-      "gift_short": "Gift wrap",
+      "store_short": "Since 1984",
       "shipping_short": "Free shipping over {{ amount }}",
       "whatsapp": "WhatsApp support"
     },

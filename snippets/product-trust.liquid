@@ -8,6 +8,10 @@
 {%- assign threshold_money = threshold | money_without_trailing_zeros -%}
 <div class="product-trust">
   <ul class="product-trust__list" role="list">
+    <li>
+      {{- 'um-icon-store.svg' | inline_asset_content -}}
+      <a href="/pages/chi-siamo" class="product-trust__link">{{ 'products.product.trust.store' | t }}</a>
+    </li>
     {%- if threshold > 0 -%}
       <li id="TrustShipping-{{ section.id }}">
         {{- 'um-icon-truck.svg' | inline_asset_content -}}

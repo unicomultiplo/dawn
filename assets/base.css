@@ -4022,3 +4022,43 @@ h3,
   border-radius: 100px;
   background: rgb(var(--color-foreground));
 }
+
+/* Trust row (snippets/trust-row.liquid) */
+.trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2.4rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.4rem;
+}
+
+.trust-row li,
+.trust-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.trust-row svg {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+@media screen and (max-width: 749px) {
+  /* One scrolling line, so the content below starts higher. */
+  .trust-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    gap: 1.6rem;
+    margin-top: 1.2rem;
+    /* overflow clips the focus ring otherwise. */
+    padding-block: 0.4rem;
+  }
+}
