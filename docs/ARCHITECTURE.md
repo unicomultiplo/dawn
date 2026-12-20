@@ -170,13 +170,12 @@ dropdown on the collection, never a new template. A template edit applies to eve
 
 Catalogo pages (brand lines `SELETTI`, `brandani`, `knindustrie`, `bitossi-home-sc`, `brabantia`, `kintsugi-seletti`) and `cucina-e-tavola-promo`
 use `guida` too, each line sharing one entry (`catalogo-<suffix lowercased>`); switched 2026-12-20. Two hand-built `templates/collection.<suffix>.json`
-files remain in use, as merchandising data: `turbo-moka` and `gift-card`. Collection templates in use: 6 (`collection.json`, `guida`, `regalo`,
-`vetrina`, `turbo-moka`, `gift-card`); the other 41 have no collection and stay for rollback until deleted ([§3](#3-known-drift--cleanup-backlog) #22).
+files remain, as merchandising data: `turbo-moka` and `gift-card`. Collection templates: 6 (`collection.json`, `guida`, `regalo`, `vetrina`,
+`turbo-moka`, `gift-card`). The 41 old ones were deleted once no collection used them; to restore one, check it out from git history.
 
-Every one starts with `main-collection-banner` (except the unused `offerte-e-promo`, §3 #21, which has neither banner nor description);
+Every one starts with `main-collection-banner`;
 `collection-description` ([D27](#d27--the-collection-kit)) is the last content band; on gift and campaign pages only the FAQ, the closing banner and the help band
-follow it. Six templates keep the description off (no lead, no section): `natale-bitossi`, `natale-knindustrie`, `natale-seletti`,
-`cucina-e-tavola-promo`, `seletti-brand`, `turbo-moka`; on the shared templates the entry's `nascondi_descrizione` does it.
+follow it. `turbo-moka` keeps the description off (no lead, no section); on the shared templates the entry's `nascondi_descrizione` does it.
 Plus 15 `page.*`, 8 `article.*`, 5 `blog.*`, 3 `product.*` suffixed templates.
 
 **Why it matters to you:** editing `sections/main-collection-product-grid.liquid` changes all of them.
@@ -255,7 +254,7 @@ is the only locale with real store overrides, and two of them are load-bearing:
 | `sections/separator.liquid` | horizontal rule, configurable thickness + responsive padding | 21 |
 | `sections/dual-images.liquid` | 1 large left image + 2 stacked right, each linkable | 8 |
 | `blocks/ai_gen_block_27678b4.liquid` | designer band, reads `collection.metafields.custom.designer` | `guida.json` + 8 templates |
-| `blocks/ai_gen_block_f52c25c.liquid` | "Icone prodotti cliccabili" (AI-generated; Italian `@prompt` docstring) | 3 collection templates |
+| `blocks/ai_gen_block_f52c25c.liquid` | "Icone prodotti cliccabili" (AI-generated; Italian `@prompt` docstring) | none since the old collection templates were deleted (§3 #22) |
 | `sections/collection-content.liquid` | one slot of a Guida/Regalo page's content ([D29](#d29--guida-regalo-and-vetrina-pages-are-forms-in-the-admin)) | 2 templates |
 | `sections/payment-methods.liquid` | payment-icon strip | **0 — dead** |
 | `sections/disclosures.liquid` | product/cart disclosure feature | see below |
@@ -629,7 +628,7 @@ Storefronts on, publishable off, no web pages. `pagina_collezione` fields are `s
   buttons under any). Rich text goes through `metafield_tag` on the field (not `.value`). The FAQ strips its `<div class="metafield-rich_text_field">`
   wrapper and splits on `<h`: every heading is a question; text before the first heading is the caption above the FAQ heading. The section has no `"class": "section"`, so an empty slot takes no height; the bands space themselves.
 - **Old templates:** `main-collection-banner` and `collection-description` also read `nascondi_descrizione`, so any template hides the lead and description for an entry that sets it.
-- **Chips:** `collection-shortcuts` prints `scorciatoie` only when the section has no chip blocks (old Regalo and Campagna templates keep theirs until switched).
+- **Chips:** `collection-shortcuts` prints `scorciatoie` only when the section has no chip blocks.
 - **Scopes:** reads need Storefronts on the definitions; the content is edited in Content > Metaobjects > Pagina collezione.
 - **No git history for content:** entries live only in the shop. One manual `pages.mjs backup` exists (2026-12-19) in `store-backups/pages/entries-*.json` (private backup repo); the daily backup needs a read-only Admin key and is not set up.
 - **Catalogo** pages are `guida` pages too: one entry per brand line (`catalogo-<suffix lowercased>`), linked from every collection of that line.
@@ -676,8 +675,8 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 17. 34 format-only divergences ([D11](#d11-dont-reformat-vendored-dawn-files)).
 18. All 30 Dawn buyer locales + 21 schema locales retained for a single-language store.
 20. Dead after D25, left for Dawn syncs: the `--pill` and `--swatch` rules and `.label-unavailable` in `component-product-variant-picker.css`, and the locale key `variant_sold_out_or_unavailable`.
-21. Collection data drift: `idee-regalo-per-comunione-e-cresima` points at template suffix `regalo-comunione-cresima`, which has no file (it renders the default); `collection.offerte-e-promo.json` has no collection; 35 templates (19 of them collection templates) hard-code `https://www.unicoemultiplo.com`, 3 of them in custom-liquid.
-22. 41 collection templates have no collection since the 2026-12-20 switch and are pending deletion (kept for rollback); 18 Regalo/Campagna-style ones carry chip blocks, and `black-friday` has a shortcuts section with no blocks, so it prints `scorciatoie` if its entry gets chips.
+21. Collection data drift: `idee-regalo-per-comunione-e-cresima` points at template suffix `regalo-comunione-cresima`, which has no file (it renders the default); 18 templates (1 of them a collection template) hard-code `https://www.unicoemultiplo.com`, 1 of them in custom-liquid.
+22. `blocks/ai_gen_block_f52c25c.liquid` has no user since the old collection templates were deleted.
 
 **Historical curiosity:** `templates/robots.txt.liquid` blocks `/catalogsearch/` — a **Magento** URL pattern, left over from a pre-Shopify migration.
 
