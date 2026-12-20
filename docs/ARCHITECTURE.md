@@ -683,6 +683,8 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 18. All 30 Dawn buyer locales + 21 schema locales retained for a single-language store.
 20. Dead after D25, left for Dawn syncs: the `--pill` and `--swatch` rules and `.label-unavailable` in `component-product-variant-picker.css`, and the locale key `variant_sold_out_or_unavailable`.
 21. Collection data drift: `idee-regalo-per-comunione-e-cresima` points at template suffix `regalo-comunione-cresima`, which has no file (it renders the default); 18 templates (1 of them a collection template) hard-code `https://www.unicoemultiplo.com`, 1 of them in custom-liquid.
+22. A budget chip ("Sotto 50€") comes back as the active-filter pill "€0,00 - €50,00" (Dawn's price-range label), so the chip and the applied filter read differently.
+23. On phones the floating WhatsApp button (48px, bottom right) covers part of the right-hand product card column on collection pages.
 
 **Historical curiosity:** `templates/robots.txt.liquid` blocks `/catalogsearch/` — a **Magento** URL pattern, left over from a pre-Shopify migration.
 

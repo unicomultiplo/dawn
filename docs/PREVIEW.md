@@ -179,9 +179,12 @@ version as your playwright> node <script>`. Put a small proxy in front of `npm r
 starts an empty cart. A cross-origin redirect error for Shopify's `origin_trials` script then shows in the console; it is the proxy,
 not the theme. It still cannot prove iPhone keyboard behaviour: try that on a phone.
 
-`impeccable detect <url>` times out against `npm run dev` (the page never goes network-idle). Scan a running
-Chrome instead: launch it with `--remote-debugging-port=<p>`, open the page, then
-`.claude/skills/impeccable/scripts/impeccable detect --json --cdp <p> --target <url part>`.
+`impeccable detect <url>` fails against `npm run dev` (finds no Chrome; with `IMPECCABLE_BROWSER` set, times out because
+the page never goes idle). Scan this checkout's open browser instead: `npm run browser -- open <url>`, take `<p>` from
+`npm run browser -- get cdp-url` (`ws://127.0.0.1:<p>/…`), then
+`.claude/skills/impeccable/scripts/impeccable detect --cdp <p> --target "<dev port>/collections/<handle>" --json` (`--target`
+is required with more than one tab; exit 2 means findings). `set viewport 390 844` gave the same results as desktop, so it
+may not reach the scan. `overused-font` on Roboto is a false positive (DESIGN.md, Typography).
 
 `snapshot` before `click` — refs (`@e1`, `@e2`) come from the most recent
 snapshot. `--annotate` on a screenshot overlays those same numbers on the image,
