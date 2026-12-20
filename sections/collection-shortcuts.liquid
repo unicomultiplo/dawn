@@ -11,6 +11,7 @@
     }
   }
 {%- endstyle -%}
+<script src="{{ 'collection-shortcuts.js' | asset_url }}" defer="defer"></script>
 {%- assign threshold = settings.free_shipping_threshold | times: 100 -%}
 {%- assign threshold_money = threshold | money_without_trailing_zeros -%}
 
@@ -35,11 +36,21 @@
     {%- endif -%}
     {%- if section.settings.show_trust -%}
       <ul class="collection-shortcuts__trust" role="list">
-        <li>{{- 'um-icon-gift.svg' | inline_asset_content -}}{{ 'products.product.trust.gift' | t }}</li>
+        <li>
+          {{- 'um-icon-gift.svg' | inline_asset_content -}}
+          <span class="small-hide">{{ 'products.product.trust.gift' | t }}</span>
+          <span class="medium-hide large-up-hide">{{ 'sections.collection_shortcuts.gift_short' | t }}</span>
+        </li>
         {%- if threshold > 0 -%}
-          <li>{{- 'um-icon-truck.svg' | inline_asset_content -}}{{ 'products.product.trust.shipping_over' | t: amount: threshold_money }}</li>
+          <li>
+            {{- 'um-icon-truck.svg' | inline_asset_content -}}
+            <span class="small-hide">{{ 'products.product.trust.shipping_over' | t: amount: threshold_money }}</span>
+            <span class="medium-hide large-up-hide">
+              {{- 'sections.collection_shortcuts.shipping_short' | t: amount: threshold_money -}}
+            </span>
+          </li>
         {%- endif -%}
-        <li><a href="https://wa.me/390733810100">{{- 'um-icon-whatsapp.svg' | inline_asset_content -}}{{ 'sections.collection_shortcuts.whatsapp' | t }}</a></li>
+        <li class="small-hide"><a href="https://wa.me/390733810100">{{- 'um-icon-whatsapp.svg' | inline_asset_content -}}{{ 'sections.collection_shortcuts.whatsapp' | t }}</a></li>
       </ul>
     {%- endif -%}
   </div>

@@ -28,7 +28,7 @@
     <div class="collapsible-content collapsible-row-layout isolate">
       <div class="collapsible-content__wrapper section-{{ section_id }}-padding">
         <div class="{% if image != blank %}page-width{% else %}collapsible-content-wrapper-narrow{% endif %}">
-          <div class="collapsible-content__header" style="text-align: center;">
+          <div class="collapsible-content__header">
             {% if parts.first != blank %}{{ parts.first | replace: '<p>', '<p class="caption-with-letter-spacing">' }}{% endif %}
             {% if title != blank %}<h2 class="collapsible-content__heading h2">{{ title | escape }}</h2>{% endif %}
           </div>
@@ -51,7 +51,6 @@
                 <div class="accordion content-container color-{{ rows_scheme }} gradient">
                   <details id="Details-{{ section_id }}-{{ forloop.index }}"{% if forloop.first %} open{% endif %}>
                     <summary id="Summary-{{ section_id }}-{{ forloop.index }}">
-                      {% render 'icon-accordion', icon: 'check_mark' %}
                       <h3 class="accordion__title inline-richtext h4">{{ q | remove_first: q_open }}</h3>
                       {{- 'icon-caret.svg' | inline_asset_content -}}
                     </summary>
@@ -93,7 +92,7 @@
               {% for tile in tiles %}
                 {% assign tile_image = tile.immagine.value %}
                 {% assign href = tile.link.value | remove_first: shop.url %}
-                <li class="multicolumn-list__item grid__item slider__slide center">
+                <li class="multicolumn-list__item grid__item slider__slide">
                   <a class="multicolumn-card content-container" href="{{ href }}">
                     {% if tile_image != blank %}
                       <div class="multicolumn-card__image-wrapper multicolumn-card__image-wrapper--full-width">
