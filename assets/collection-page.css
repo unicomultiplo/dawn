@@ -55,6 +55,11 @@
   font-weight: inherit;
 }
 
+/* The header is always sticky: without this, "Leggi di più" lands with the description's start under it. */
+#collection-description {
+  scroll-margin-top: var(--header-height, 0px);
+}
+
 .collection-band .rte,
 .collection-description__column {
   text-wrap: pretty;
