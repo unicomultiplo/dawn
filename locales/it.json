@@ -132,7 +132,8 @@
         "show_less": "Mostra meno"
       },
       "trust": {
-        "shipping_over": "Spedizione gratuita sopra {{ amount }}",
+        "shipping_over": "Spedizione gratuita da {{ amount }}",
+        "store": "Negozio a Civitanova Marche dal 1984",
         "shipping_free": "Spedizione gratuita",
         "gift": "Confezione regalo disponibile",
         "klarna": "Paga in 3 rate con Klarna",
@@ -408,7 +409,7 @@
       "show_less": "Mostra meno"
     },
     "collection_shortcuts": {
-      "gift_short": "Pacco regalo",
+      "store_short": "Dal 1984",
       "shipping_short": "Spedizione gratis da {{ amount }}",
       "whatsapp": "Assistenza WhatsApp"
     },

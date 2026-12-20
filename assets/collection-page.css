@@ -19,7 +19,6 @@
 }
 
 .collection-shortcuts__chips,
-.collection-shortcuts__trust,
 .collection-band__buttons {
   display: flex;
   flex-wrap: wrap;
@@ -95,27 +94,6 @@ main[data-template='collection'] .shopify-section[id*='__content_'] + .shopify-s
   margin-top: var(--spacing-sections-mobile);
 }
 
-.collection-shortcuts__trust {
-  gap: 0.8rem 2.4rem;
-  margin-top: 1.6rem;
-  font-size: 1.4rem;
-}
-
-.collection-shortcuts__trust li,
-.collection-shortcuts__trust a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  color: rgb(var(--color-foreground));
-  text-decoration: none;
-}
-
-.collection-shortcuts__trust svg {
-  width: 2rem;
-  height: 2rem;
-  flex: none;
-}
-
 .load-more {
   display: flex;
   flex-direction: column;
@@ -189,8 +167,7 @@ main[data-template='collection'] .product-grid .card-information .caption-with-l
   }
 
   /* One scrolling line each, so the grid starts above 500px. */
-  .collection-shortcuts__chips,
-  .collection-shortcuts__trust {
+  .collection-shortcuts__chips {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
@@ -199,21 +176,12 @@ main[data-template='collection'] .product-grid .card-information .caption-with-l
     padding-block: 0.4rem;
   }
 
-  .collection-shortcuts__trust {
-    gap: 1.6rem;
-    margin-top: 1.2rem;
-  }
-
   main[data-template='collection'] .product-grid {
     row-gap: 1rem;
   }
 
   main[data-template='collection'] .product-grid .card__heading {
     font-size: 1.4rem;
-  }
-
-  .collection-band .image-with-text__content {
-    padding-inline: 0;
   }
 
   /* Swipe rows: 2.3 tiles with the third peeking, no counter or arrows. */

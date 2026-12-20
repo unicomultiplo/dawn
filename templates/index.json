@@ -146,7 +146,7 @@
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "custom_liquid": "<div class=\"page-width\">\n  <nav class=\"home-quick-links\" aria-labelledby=\"home-quick-links-title\">\n    <h2 id=\"home-quick-links-title\" class=\"h2\">Cerchi un regalo?</h2>\n    <div>\n      <a href=\"/collections/idee-regalo-natale\" class=\"button button--primary button--small\">Natale</a>\n      <a href=\"/collections/idee-regalo-economiche\" class=\"button button--primary button--small\">Sotto €50</a>\n      <a href=\"/collections/idee-regalo-regali-sotto-100-euro\" class=\"button button--primary button--small\">Sotto €100</a>\n      <a href=\"/collections/idee-regalo-regali-sotto-150-euro\" class=\"button button--primary button--small\">Sotto €150</a>\n      <a href=\"/collections/idee-regalo-regali-per-lei\" class=\"button button--primary button--small\">Per lei</a>\n      <a href=\"/collections/idee-regalo-regali-per-lui\" class=\"button button--primary button--small\">Per lui</a>\n      <a href=\"/collections/idee-regalo-per-genitori\" class=\"button button--primary button--small\">Per i genitori</a>\n    </div>\n  </nav>\n</div>\n<style>\n  .home-quick-links { display: flex; flex-direction: column; gap: 1.6rem; margin: 2.4rem 0 1rem; }\n  .home-quick-links h2 { margin: 0; }\n  .home-quick-links div { display: flex; flex-wrap: wrap; gap: .8rem; }\n  @media screen and (min-width: 990px) {\n    .home-quick-links { flex-direction: row; align-items: center; gap: 2.4rem; }\n  }\n</style>",
+        "custom_liquid": "<div class=\"page-width\">\n  <nav class=\"home-quick-links\" aria-labelledby=\"home-quick-links-title\">\n    <h2 id=\"home-quick-links-title\" class=\"h2\">Cerchi un regalo?</h2>\n    <div>\n      <a href=\"/collections/idee-regalo-natale\" class=\"button button--primary button--small\">Natale</a>\n      <a href=\"/collections/idee-regalo-economiche\" class=\"button button--primary button--small\">Sotto €50</a>\n      <a href=\"/collections/idee-regalo-regali-sotto-100-euro\" class=\"button button--primary button--small\">Sotto €100</a>\n      <a href=\"/collections/idee-regalo-regali-sotto-150-euro\" class=\"button button--primary button--small\">Sotto €150</a>\n      <a href=\"/collections/idee-regalo-regali-per-lei\" class=\"button button--primary button--small\">Per lei</a>\n      <a href=\"/collections/idee-regalo-regali-per-lui\" class=\"button button--primary button--small\">Per lui</a>\n      <a href=\"/collections/idee-regalo-per-genitori\" class=\"button button--primary button--small\">Per i genitori</a>\n    </div>\n  </nav>\n  {% render 'trust-row' %}\n</div>\n<style>\n  .home-quick-links { display: flex; flex-direction: column; gap: 1.6rem; margin: 2.4rem 0 1rem; }\n  .home-quick-links h2 { margin: 0; }\n  .home-quick-links div { display: flex; flex-wrap: wrap; gap: .8rem; }\n  @media screen and (min-width: 990px) {\n    .home-quick-links { flex-direction: row; align-items: center; gap: 2.4rem; }\n  }\n</style>",
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 0
@@ -376,35 +376,61 @@
       },
       "disabled": true
     },
-    "rich_text_7Vggwn": {
-      "type": "rich-text",
+    "image_with_text_storia": {
+      "type": "image-with-text",
       "blocks": {
-        "heading_jQfG7n": {
+        "caption_storia": {
+          "type": "caption",
+          "settings": {
+            "caption": "DAL 1984 · CIVITANOVA MARCHE",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "heading_storia": {
           "type": "heading",
           "settings": {
-            "heading": "Lo stile che dà forma alle tue idee",
+            "heading": "Siamo nati come galleria d'arte",
             "heading_size": "h2"
           }
         },
-        "text_pKQTaL": {
+        "text_storia": {
           "type": "text",
           "settings": {
-            "text": "<p>Unico & Multiplo è idee regalo, oggetti, articoli per esprimere il tuo stile. Dagli accessori per la tavola e la cucina alle proposte per il tempo libero, dalle lampade all'arredo giardino, idee regalo: rendi concrete le tue idee!<br/><br/></p>"
+            "text": "<p>Nel 1984 Tiziana apre a Civitanova Marche una galleria d'arte: pezzi unici di artisti di talento e multipli d'autore. Da lì viene il nostro nome. Oggi scegliamo con la stessa passione per l'arte e il design gli oggetti per la tavola, la casa e i regali: li trovi online e nel nostro negozio di Via&nbsp;Trento&nbsp;31. <a href=\"https://www.google.com/maps/place/Unico+%26+Multiplo/@43.308747,13.729179,17z/data=!3m1!4b1!4m6!3m5!1s0x13326d80a9120e8b:0xc646791d79cd6480!8m2!3d43.308747!4d13.729179!16s%2Fg%2F11c1wvgp8g?entry=ttu&g_ep=EgoyMDI0MDkxNS4wIKXMDSoASAFQAw%3D%3D\">Vieni a trovarci</a>.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_storia": {
+          "type": "button",
+          "settings": {
+            "button_label": "La nostra storia",
+            "button_link": "/pages/chi-siamo",
+            "button_style_secondary": false
           }
         }
       },
       "block_order": [
-        "heading_jQfG7n",
-        "text_pKQTaL"
+        "caption_storia",
+        "heading_storia",
+        "text_storia",
+        "button_storia"
       ],
-      "name": "t:sections.rich-text.presets.name",
+      "name": "t:sections.image-with-text.presets.name",
       "settings": {
-        "desktop_content_position": "left",
-        "content_alignment": "left",
-        "color_scheme": "",
-        "full_width": true,
-        "padding_top": 80,
-        "padding_bottom": 16
+        "image": "shopify://shop_images/unicoemultiplo-galleria-2000x1500.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-2",
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "multicolumn_pyNBEg": {
@@ -480,7 +506,7 @@
         "column_VbCxwQ"
       ],
       "settings": {
-        "title": "",
+        "title": "Lo stile che dà forma alle tue idee",
         "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "square",
@@ -492,8 +518,8 @@
         "color_scheme": "scheme-4046f9b6-371a-43a3-b466-a7fa9d2d47d2",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 0,
-        "padding_bottom": 0
+        "padding_top": 80,
+        "padding_bottom": 36
       }
     },
     "multicolumn_9TN369": {
@@ -817,68 +843,6 @@
       },
       "disabled": true
     },
-    "multicolumn_mrQQRJ": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_8HAwtH": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/iconmonstr-delivery-7-240.png",
-            "title": "SPEDIZIONE GRATUITA",
-            "text": "<p>Per tutti gli ordini da 79,00€</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_xaMbin": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/iconmonstr-lock-30-240.png",
-            "title": "PAGAMENTI 100% SICURI",
-            "text": "<p>Carte, PayPal, bonifico, contrassegno, KLARNA</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_8HGPgi": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/iconmonstr-delivery-8-240.png",
-            "title": "ASSISTENZA E SUPPORTO",
-            "text": "<p>Chat, telefono, email, Whatsapp</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_8HAwtH",
-        "column_xaMbin",
-        "column_8HGPgi"
-      ],
-      "custom_css": [
-        ".multicolumn {max-width: 60em; margin: 0 auto;}",
-        ".multicolumn-card__info h3 {font-size: 0.9em;}",
-        ".multicolumn-card__info p {font-size: 0.85em;}",
-        "@media screen and (max-width: 989px) {.multicolumn-card__image-wrapper {max-width: 5.6rem; margin-inline: auto;} .multicolumn-list__item {margin-bottom: 0;}}"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "third",
-        "image_ratio": "square",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 3,
-        "column_alignment": "center",
-        "background_style": "none",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 80,
-        "padding_bottom": 60
-      }
-    },
     "newsletter_6i9tEi": {
       "type": "newsletter",
       "blocks": {
@@ -920,8 +884,8 @@
     "featured_collection_6FgbJX",
     "separator_UazLhC",
     "multicolumn_wWHAJb",
-    "rich_text_7Vggwn",
     "multicolumn_pyNBEg",
+    "image_with_text_storia",
     "multicolumn_9TN369",
     "rich_text_T6YApy",
     "collage_dNW4nf",
@@ -932,7 +896,6 @@
     "rich_text_f8tWty",
     "multicolumn_ftmdQK",
     "separator_RxMG4P",
-    "multicolumn_mrQQRJ",
     "newsletter_6i9tEi"
   ]
 }

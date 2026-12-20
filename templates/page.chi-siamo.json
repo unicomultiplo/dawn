@@ -1,0 +1,257 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 0
+      },
+      "custom_css": [
+        "@media screen and (min-width: 750px) and (max-width: 989px) { .page-width--narrow { padding: 0 5rem; } }"
+      ]
+    },
+    "storia_oggi": {
+      "type": "image-with-text",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Siamo nati come galleria d'arte",
+            "heading_size": "h2"
+          }
+        },
+        "t0": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Nel 1984 Tiziana apre a Civitanova Marche una galleria d'arte per esporre pezzi unici di artisti di talento, accanto a grafiche e multipli d'autore di artisti contemporanei di fama internazionale.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t0"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/unicoemultiplo-galleria-2000x1500.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 48
+      }
+    },
+    "galleria": {
+      "type": "image-with-text",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Unico come il pezzo d'artista, multiplo come la grafica d'autore",
+            "heading_size": "h2"
+          }
+        },
+        "t0": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Da lì viene il nostro nome. Fin dall'inizio, accanto alle opere, c'erano oggetti d'arte e complementi d'arredo.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t0"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/unicoemultiplo-luna-seletti-2000x1500.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-2",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "oggi": {
+      "type": "rich-text",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Poi la tavola, la casa, i regali",
+            "heading_size": "h2"
+          }
+        },
+        "t0": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Negli anni siamo cresciuti insieme a chi entrava in negozio, dando voce a stili e necessità diverse. Oggi scegliamo oggetti per la tavola, la cucina e la casa, e aiutiamo chi cerca un regalo: per Natale, un compleanno, le nozze, le bomboniere.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t0"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "scelta": {
+      "type": "rich-text",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Come scegliamo",
+            "heading_size": "h2"
+          }
+        },
+        "t0": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Cerchiamo idee nuove di artisti e designer italiani e stranieri, affermati ed emergenti. Non guardiamo solo alla novità: contano la qualità dell'oggetto e del servizio. Così sono arrivati Seletti, Bitossi Home, Brandani, knIndustrie, Brabantia e molti altri.</p>"
+          }
+        },
+        "b0": {
+          "type": "button",
+          "settings": {
+            "button_label": "Scopri i brand",
+            "button_link": "/pages/i-nostri-brand",
+            "button_style_secondary": false
+          }
+        },
+        "t1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Per noi il cliente viene prima di tutto: non è un modo di dire, è quello che succede ogni giorno in negozio.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t0",
+        "t1",
+        "b0"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "negozio": {
+      "type": "image-with-text",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Vieni a trovarci",
+            "heading_size": "h2"
+          }
+        },
+        "t0": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Il negozio occupa 200 metri quadri nel centro storico di Civitanova&nbsp;Marche.</p><p>Via Trento 31, 62012 Civitanova Marche (MC)<br>Telefono <a href=\"tel:+390733810100\">+39&nbsp;0733&nbsp;810&nbsp;100</a><br><a href=\"https://wa.me/390733810100\">WhatsApp</a><br><a href=\"mailto:info@unicoemultiplo.com\">info@unicoemultiplo.com</a></p><p>Hai ordinato online? Puoi ritirare l'ordine in negozio dal giorno lavorativo successivo. La Gift Card vale online e in negozio.</p>",
+            "text_style": "body"
+          }
+        },
+        "b": {
+          "type": "button",
+          "settings": {
+            "button_label": "Orari e indicazioni",
+            "button_link": "https://www.google.com/maps/place/Unico+%26+Multiplo/@43.308747,13.729179,17z/data=!3m1!4b1!4m6!3m5!1s0x13326d80a9120e8b:0xc646791d79cd6480!8m2!3d43.308747!4d13.729179!16s%2Fg%2F11c1wvgp8g?entry=ttu&g_ep=EgoyMDI0MDkxNS4wIKXMDSoASAFQAw%3D%3D",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t0",
+        "b"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/unicoemultiplo-negozio-civitanova-2000x1500.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "chiusura": {
+      "type": "rich-text",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Cosa cerchi oggi?",
+            "heading_size": "h2"
+          }
+        },
+        "b": {
+          "type": "button",
+          "settings": {
+            "button_label": "Idee regalo",
+            "button_link": "/collections/idee-regalo",
+            "button_style_secondary": false,
+            "button_label_2": "Tavola e cucina",
+            "button_link_2": "/collections/cucina-e-tavola",
+            "button_style_secondary_2": true
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "b"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "storia_oggi",
+    "galleria",
+    "oggi",
+    "scelta",
+    "negozio",
+    "chiusura"
+  ]
+}
