@@ -384,7 +384,7 @@
           "settings": {
             "caption": "DAL 1984 · CIVITANOVA MARCHE",
             "text_style": "caption-with-letter-spacing",
-            "text_size": "small"
+            "text_size": "medium"
           }
         },
         "heading_storia": {
@@ -397,7 +397,7 @@
         "text_storia": {
           "type": "text",
           "settings": {
-            "text": "<p>Nel 1984 Tiziana apre a Civitanova Marche una galleria d'arte: pezzi unici di artisti di talento e multipli d'autore. Da lì viene il nostro nome. Oggi scegliamo con la stessa passione per l'arte e il design gli oggetti per la tavola, la casa e i regali: li trovi online e nel nostro negozio di Via Trento 31. <a href=\"https://www.google.com/maps/place/Unico+%26+Multiplo/@43.308747,13.729179,17z\">Vieni a trovarci</a>.</p>",
+            "text": "<p>Nel 1984 Tiziana apre a Civitanova Marche una galleria d'arte: pezzi unici di artisti di talento e multipli d'autore. Da lì viene il nostro nome. Oggi scegliamo con la stessa passione per l'arte e il design gli oggetti per la tavola, la casa e i regali: li trovi online e nel nostro negozio di Via&nbsp;Trento&nbsp;31. <a href=\"https://www.google.com/maps/place/Unico+%26+Multiplo/@43.308747,13.729179,17z\">Vieni a trovarci</a>.</p>",
             "text_style": "body"
           }
         },
@@ -429,8 +429,8 @@
         "mobile_content_alignment": "left",
         "section_color_scheme": "scheme-2",
         "color_scheme": "scheme-2",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "multicolumn_pyNBEg": {
@@ -519,7 +519,7 @@
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 80,
-        "padding_bottom": 16
+        "padding_bottom": 36
       }
     },
     "multicolumn_9TN369": {

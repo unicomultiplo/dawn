@@ -4038,7 +4038,7 @@ h3,
 .trust-row a {
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1.2rem;
   color: rgba(var(--color-foreground), 0.75);
   text-decoration: none;
 }
@@ -4082,4 +4082,32 @@ h3,
   .image-with-text--no-overlap .image-with-text__content:not([class*='color-']) {
     padding-inline: 0;
   }
+}
+
+/* Adapt-height photo bands: at tablet width the taller text column would crop the photo to a portrait strip, so they stack. */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .image-with-text--no-overlap .image-with-text__grid:has(.image-with-text__media--adapt) > .grid__item {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .image-with-text--no-overlap .image-with-text__grid:has(.image-with-text__media--adapt) .image-with-text__content:not([class*='color-']) {
+    padding-inline: 0;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  /* Text-first bands: the text starts on the page edge like the rest. */
+  .image-with-text--no-overlap .image-with-text__grid--reverse .image-with-text__content:not([class*='color-']) {
+    padding-left: 0;
+  }
+}
+
+.image-with-text__text--caption + .image-with-text__heading {
+  margin-top: 0.8rem;
+}
+
+.image-with-text__text,
+.rich-text__text {
+  text-wrap: pretty;
 }

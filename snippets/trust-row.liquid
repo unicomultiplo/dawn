@@ -8,8 +8,8 @@
   <li>
     <a href="/pages/chi-siamo">
       {{- 'um-icon-store.svg' | inline_asset_content -}}
-      <span class="small-hide">{{ 'products.product.trust.store' | t }}</span>
-      <span class="medium-hide large-up-hide">{{ 'sections.collection_shortcuts.store_short' | t }}</span>
+      <span class="small-hide medium-hide">{{ 'products.product.trust.store' | t }}</span>
+      <span class="large-up-hide">{{ 'sections.collection_shortcuts.store_short' | t }}</span>
     </a>
   </li>
   <li class="small-hide">{{- 'um-icon-gift.svg' | inline_asset_content -}}{{ 'products.product.trust.gift' | t }}</li>
@@ -20,5 +20,5 @@
       <span class="medium-hide large-up-hide">{{ 'sections.collection_shortcuts.shipping_short' | t: amount: threshold_money }}</span>
     </li>
   {%- endif -%}
-  <li class="small-hide"><a href="https://wa.me/390733810100">{{- 'um-icon-whatsapp.svg' | inline_asset_content -}}{{ 'sections.collection_shortcuts.whatsapp' | t }}</a></li>
+  <li class="small-hide medium-hide"><a href="https://wa.me/390733810100">{{- 'um-icon-whatsapp.svg' | inline_asset_content -}}{{ 'sections.collection_shortcuts.whatsapp' | t }}</a></li>
 </ul>
