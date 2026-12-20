@@ -253,9 +253,8 @@ is the only locale with real store overrides, and two of them are load-bearing:
 | --- | --- | --- |
 | `sections/separator.liquid` | horizontal rule, configurable thickness + responsive padding | 21 |
 | `sections/dual-images.liquid` | 1 large left image + 2 stacked right, each linkable | 8 |
-| `blocks/ai_gen_block_27678b4.liquid` | designer band, reads `collection.metafields.custom.designer` | `guida.json` + 8 templates |
-| `blocks/ai_gen_block_f52c25c.liquid` | "Icone prodotti cliccabili" (AI-generated; Italian `@prompt` docstring) | none since the old collection templates were deleted (§3 #22) |
-| `sections/collection-content.liquid` | one slot of a Guida/Regalo page's content ([D29](#d29--guida-regalo-and-vetrina-pages-are-forms-in-the-admin)) | 2 templates |
+| `blocks/ai_gen_block_27678b4.liquid` | designer band, reads `collection.metafields.custom.designer` | `collection.json`, `guida`, `vetrina` |
+| `sections/collection-content.liquid` | one slot of a Guida/Regalo page's content ([D29](#d29--guida-regalo-and-vetrina-pages-are-forms-in-the-admin)) | `guida`, `regalo`, `vetrina` |
 | `sections/payment-methods.liquid` | payment-icon strip | **0 — dead** |
 | `sections/disclosures.liquid` | product/cart disclosure feature | see below |
 
@@ -582,7 +581,7 @@ sections for the bands. Guida and Regalo take their content from metafields ([D2
 - **Load more:** `<load-more>` under the grid fetches the next page with `section_id` and appends its cards; no URL rewrite. A numbered
   pagination shows instead of `<noscript>` when the server renders page 2 or later. Back restores the grid and scrollY from `sessionStorage`, since bfcache misses.
 - **`sold_out_last`** (section setting, on for Guida, Regalo and Campagna templates): the page's products are rebuilt as available then sold out (`where`/`reject`); it orders within each loaded page only.
-- **Phone shortcut row:** `collection-page.css` turns the slider section right before the grid (`.shopify-section:has(+ [id$='__product-grid']):has(.slider)`) into 44px image chips; the rule hits any swipe tile row right before the grid (7 templates: posate, bicchieri-calici, piatti-da-tavola, piatti-frutta, cucina-e-tavola-promo, toilet-seletti, offerte-e-promo); Regalo's `collection-shortcuts` chips and brand hubs have no slider there and keep their look.
+- **Phone shortcut row:** `collection-page.css` turns the slider section right before the grid (`.shopify-section:has(+ [id$='__product-grid']):has(.slider)`) into 44px image chips; on `guida` that is the entry's `fascia_in_alto` when it has 3+ tiles (bicchieri-calici, posate, piatti-da-tavola, piatti-frutta, toilet-seletti, cucina-e-tavola-promo); Regalo's `collection-shortcuts` chips and brand hubs have no slider there and keep their look.
 - `currency_code_enabled` is off sitewide (cards show "€22,00"; the gift-card balance page too).
 
 ---
@@ -676,7 +675,6 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 18. All 30 Dawn buyer locales + 21 schema locales retained for a single-language store.
 20. Dead after D25, left for Dawn syncs: the `--pill` and `--swatch` rules and `.label-unavailable` in `component-product-variant-picker.css`, and the locale key `variant_sold_out_or_unavailable`.
 21. Collection data drift: `idee-regalo-per-comunione-e-cresima` points at template suffix `regalo-comunione-cresima`, which has no file (it renders the default); 18 templates (1 of them a collection template) hard-code `https://www.unicoemultiplo.com`, 1 of them in custom-liquid.
-22. `blocks/ai_gen_block_f52c25c.liquid` has no user since the old collection templates were deleted.
 
 **Historical curiosity:** `templates/robots.txt.liquid` blocks `/catalogsearch/` — a **Magento** URL pattern, left over from a pre-Shopify migration.
 
@@ -692,7 +690,7 @@ sections/    58 files. main-*.liquid = a page's real content.
              *-group.json = header/footer, theme-editor owned
 snippets/    44 files. card-product.liquid is the product card design (~929 lines changed)
              shogun-*.liquid = auto-generated, do not edit
-blocks/      ai_gen_block_f52c25c.liquid
+blocks/      ai_gen_block_*.liquid (AI-generated theme blocks, D9)
 assets/      flat, no build step. base.css (global + brand tokens),
              component-*.css, section-*.css, template-*.css, ~90 Dawn icon-*.svg,
              um-icon-*.svg = our own icon set (D19)
