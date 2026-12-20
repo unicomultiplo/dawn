@@ -641,6 +641,14 @@ Storefronts on, publishable off, no web pages. `pagina_collezione` fields are `s
 - **Catalogo** pages are `guida` pages too: one entry per brand line (`catalogo-<suffix lowercased>`), linked from every collection of that line.
 - **Redo path:** `pages.mjs` (plan, apply, backup, check) lives in the private agent-notes repo, not here; the old templates stay in git history until deleted.
 
+### D30 — The trust row is one snippet, rendered in three places
+
+`snippets/trust-row.liquid` (styles in `assets/base.css`) is rendered by `main-collection-banner` (every collection
+template) and by the homepage's "Cerchi un regalo?" custom-liquid section; its first item ("Negozio a Civitanova Marche
+dal 1984", linking to `/pages/chi-siamo`) also leads `snippets/product-trust.liquid`. Change the row there, not per
+template; `collection-shortcuts` no longer has a `show_trust` setting. Strings: `products.product.trust.*` and
+`sections.collection_shortcuts.*`.
+
 ## 3. Known drift & cleanup backlog
 
 0. Shogun, GemPages and PageFly are unused (D2) but their snippets, layouts and metafield reads still ship. Removing them needs a check that no live template or page still selects a `theme.gem*` / `theme.shogun.landing` layout.
