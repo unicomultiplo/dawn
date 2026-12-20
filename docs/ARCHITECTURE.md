@@ -168,10 +168,10 @@ dropdown on the collection, never a new template. A template edit applies to eve
 `collection.vetrina.json` is `guida` without the product grid, for the brand hubs (`seletti-brand`, `plp-brand-bitossi`, `brandani-brand`,
 `knindustrie-brand`): a hub is a directory of the brand's lines, not a product list (owner's call, 2026-12-19). Keep it otherwise identical to `guida`.
 
-The remaining hand-built `templates/collection.<suffix>.json` files stay merchandising data: brand PLPs (`SELETTI`, `seletti-brand`, `brandani`,
-`brandani-brand`, `knindustrie`, `knindustrie-brand`, `bitossi-home-sc`, `plp-brand-bitossi`, `brabantia`), Catalogo-style category pages, and the
-seasonal and campaign pages (`black-friday`, `natale-*`, `offerte-e-promo`, ...). Expected count once the old Guida and Regalo templates are
-deleted ([§3](#3-known-drift--cleanup-backlog) #22): 20.
+Catalogo pages (brand lines `SELETTI`, `brandani`, `knindustrie`, `bitossi-home-sc`, `brabantia`, `kintsugi-seletti`) and `cucina-e-tavola-promo`
+use `guida` too, each line sharing one entry (`catalogo-<suffix lowercased>`); switched 2026-12-20. Two hand-built `templates/collection.<suffix>.json`
+files remain in use, as merchandising data: `turbo-moka` and `gift-card`. Collection templates in use: 6 (`collection.json`, `guida`, `regalo`,
+`vetrina`, `turbo-moka`, `gift-card`); the other 41 have no collection and stay for rollback until deleted ([§3](#3-known-drift--cleanup-backlog) #22).
 
 Every one starts with `main-collection-banner` (except the unused `offerte-e-promo`, §3 #21, which has neither banner nor description);
 `collection-description` ([D27](#d27--the-collection-kit)) is the last content band; on gift and campaign pages only the FAQ, the closing banner and the help band
@@ -632,7 +632,7 @@ Storefronts on, publishable off, no web pages. `pagina_collezione` fields are `s
 - **Chips:** `collection-shortcuts` prints `scorciatoie` only when the section has no chip blocks (old Regalo and Campagna templates keep theirs until switched).
 - **Scopes:** reads need Storefronts on the definitions; the content is edited in Content > Metaobjects > Pagina collezione.
 - **No git history for content:** entries live only in the shop. One manual `pages.mjs backup` exists (2026-12-19) in `store-backups/pages/entries-*.json` (private backup repo); the daily backup needs a read-only Admin key and is not set up.
-- **Catalogo** pages keep their own templates; nothing here applies to them.
+- **Catalogo** pages are `guida` pages too: one entry per brand line (`catalogo-<suffix lowercased>`), linked from every collection of that line.
 - **Redo path:** `pages.mjs` (plan, apply, backup, check) lives in the private agent-notes repo, not here; the old templates stay in git history until deleted.
 
 ## 3. Known drift & cleanup backlog
@@ -677,7 +677,7 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 18. All 30 Dawn buyer locales + 21 schema locales retained for a single-language store.
 20. Dead after D25, left for Dawn syncs: the `--pill` and `--swatch` rules and `.label-unavailable` in `component-product-variant-picker.css`, and the locale key `variant_sold_out_or_unavailable`.
 21. Collection data drift: `idee-regalo-per-comunione-e-cresima` points at template suffix `regalo-comunione-cresima`, which has no file (it renders the default); `collection.offerte-e-promo.json` has no collection; 35 templates (19 of them collection templates) hard-code `https://www.unicoemultiplo.com`, 3 of them in custom-liquid.
-22. 26 collection templates are pending deletion once the owner switches their collections to `guida` or `regalo`; 18 Regalo/Campagna-style ones carry chip blocks until then, and `black-friday` has a shortcuts section with no blocks, so it prints `scorciatoie` if its entry gets chips.
+22. 41 collection templates have no collection since the 2026-12-20 switch and are pending deletion (kept for rollback); 18 Regalo/Campagna-style ones carry chip blocks, and `black-friday` has a shortcuts section with no blocks, so it prints `scorciatoie` if its entry gets chips.
 
 **Historical curiosity:** `templates/robots.txt.liquid` blocks `/catalogsearch/` — a **Magento** URL pattern, left over from a pre-Shopify migration.
 
