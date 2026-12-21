@@ -649,6 +649,24 @@ dal 1984", linking to `/pages/chi-siamo`) also leads `snippets/product-trust.liq
 template; `collection-shortcuts` no longer has a `show_trust` setting. Strings: `products.product.trust.*` and
 `sections.collection_shortcuts.*`.
 
+### D31 — Articles hold content, `article-body` holds the design
+
+`snippets/article-body.liquid` + `assets/article-body.css` draw every article on `templates/article.json`. Articles carry
+no `<style>`, classes or prices; what the editor can write decides the block:
+
+| In the editor | On the page |
+| --- | --- |
+| bulleted list with photos | photo grid; a list with one photo is a full-width banner |
+| photo linked to a product | the same, with its live price or "Esaurito" under it |
+| quote | tip box |
+| `<details><summary>` (HTML view) | FAQ row |
+
+- A body that still has its own `<style>` is printed untouched, so old articles convert one at a time. They get only the
+  template's narrower column, not the 68ch text width: beside their floated photos it squeezes the text to a strip.
+- Test a looked-up product with `== blank`: `all_products[handle]` on a deleted product is an empty object that counts as
+  true. `all_products` stops at 20 different products per page.
+- `article.handle` is `<blog>/<article>`: compare with `contains`.
+
 ## 3. Known drift & cleanup backlog
 
 0. Shogun, GemPages and PageFly are unused (D2) but their snippets, layouts and metafield reads still ship. Removing them needs a check that no live template or page still selects a `theme.gem*` / `theme.shogun.landing` layout.
@@ -673,7 +691,7 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 **Design system**
 
 10. **`scheme-white-text` is white-on-white** and unreadable. The dated hotfix at the bottom of `assets/base.css` (`/* # Fix for the 2026-02-05 issue */`, `!important` on `.cart-remove-button` and hover states) patches the symptom, not the scheme.
-11. **`.page-width--narrow` neutered globally** in `base.css` — `max-width: 72.6rem; padding: 0` → `max-width: var(--page-width); padding: 0 5rem`. Dawn's narrow-content variant (article/page templates) is effectively gone, site-wide, rather than per-template.
+11. **`.page-width--narrow` neutered globally** in `base.css` — `max-width: 72.6rem; padding: 0` → `max-width: var(--page-width); padding: 0 5rem`. Dawn's narrow-content variant (article/page templates) is effectively gone, site-wide, rather than per-template. `article-body.css` sets its own 110rem column on articles (D31).
 12. **All article/blog cards forced brand yellow** — `.article-card-wrapper .card, .contains-card--article { background-color: var(--highlight-color) !important }` overrides the `blog_card_color_scheme` setting.
 
 **Drifted layouts**
