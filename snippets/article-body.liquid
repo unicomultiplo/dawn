@@ -1,0 +1,49 @@
+{% comment %}
+  Draws an article body with the shared blocks (D31). In the editor:
+  - bulleted list with photos: photo grid; a list with one photo is a banner
+  - quote: tip box
+  - <details><summary>: FAQ
+  Linked photos of a product get its live price.
+  A body with its own <style> is printed as is.
+
+  Accepts:
+  - content: {String} article.content
+
+  Usage:
+  {% render 'article-body', content: article.content %}
+{% endcomment %}
+{%- if content contains '<style' -%}
+  {{ content }}
+{%- else -%}
+  {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
+  {%- liquid
+    assign caret = 'icon-caret.svg' | inline_asset_content | append: '</summary>'
+    assign html = content | replace: '<details', '<div class="accordion"><details' | replace: '</details>', '</details></div>' | replace: '</summary>', caret
+    assign parts = html | split: '<a '
+  -%}
+  <div class="article-body">
+    {%- for part in parts -%}
+      {%- liquid
+        assign link = part | split: '</a>' | first
+        assign tag = link | split: '>' | first
+        assign product = null
+        if tag contains '/products/' and link contains '<img'
+          assign handle = tag | split: '/products/' | last | split: '"' | first | split: '?' | first | split: '#' | first
+          assign product = all_products[handle]
+        endif
+      -%}
+      {%- capture price -%}
+        {%- comment -%} blank, not nil: a deleted product is an empty object that counts as true. {%- endcomment -%}
+        {%- if product == blank -%}
+        {%- elsif product.available -%}
+          {% render 'price', product: product, show_compare_at_price: true, hide_currency: true %}
+        {%- else -%}
+          <div class="price">{{ 'products.product.sold_out' | t }}</div>
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- assign price = '</a>' | append: price -%}
+      {%- unless forloop.first -%}{{ '<a ' }}{%- endunless -%}
+      {{- part | replace_first: '</a>', price -}}
+    {%- endfor -%}
+  </div>
+{%- endif -%}

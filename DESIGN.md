@@ -276,6 +276,12 @@ Every collection page follows one of five recipes. The header and the end of the
 - **The grid:** 24 products per load. Under it, "24 di 362 prodotti" at 14px, the cart's 6px bar and a secondary "Mostra altri prodotti" button (full width on a phone, 320px centred on desktop) append the next 24 in place and leave the URL as it is; Back returns to the same cards and scroll position. No infinite scroll. Sold-out cards go last on gift, campaign and guide pages. A card carries one badge: sold-out replaces the discount.
 - **Bands below the grid:** a section heading at the 24px headline size (never larger than the H1), left-aligned, neighbouring bands alternating paper and linen (on gift pages: text on paper, tiles on linen). A tile row uses one kind of photo, lifestyle or cut-out, never both, and every tile has one.
 
+### Articles
+- **Column:** title, main photo, text, photos and comments share one left edge in a 100rem column; text stops at 68ch, photos use the full column. Order: title, photo, text, share.
+- **Photos:** two across on phones, up to four from 750px, square, 8px corners; a single photo keeps its own shape. Name (bold) and live price sit under it, left-aligned; a sold-out product shows "Esaurito", a collection shows no price.
+- **Tip box:** linen-grey, no side stripe. **FAQ:** the shared accordion.
+- Articles never carry their own styles (ARCHITECTURE D31).
+
 ### Navigation
 - **Desktop:** dropdown menu in capitalised labels, ink at reduced opacity, with an underline on the active item. One campaign item ("NATALE 2026") is a 6px-corner pill painted only behind its label, at the same height as its siblings. The merchant picks it with the header's `campaign_menu_handle` and paints it with `campaign_menu_color_scheme`. The mobile drawer gets the same pill.
 - **Campaign line:** a 6px line in a campaign colour sits right under the header. It is not sticky and scrolls away; the header's grey separator stays. It is a `custom-liquid` section in the header group, so the merchant recolours or hides it in the editor.
