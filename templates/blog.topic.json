@@ -1,0 +1,138 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_cgyUWg": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_eAr7dK": {
+          "type": "heading",
+          "settings": {
+            "heading": "{{ blog.title }}",
+            "heading_size": "h1"
+          }
+        },
+        "text_jDNphd": {
+          "type": "text",
+          "settings": {
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_eAr7dK",
+        "text_jDNphd"
+      ],
+      "custom_css": [
+        ".rich-text__blocks.left {width: 100% !important; max-width: 85% !important;}"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "main": {
+      "type": "main-blog",
+      "custom_css": [
+        ".article-card-wrapper .card,.contains-card--article {background: none !important;}",
+        "h3.card__heading {font-size: 16px;}",
+        "p.article-card__excerpt {font-size: 12px;}",
+        "h1.title--primary {display: none !important;}"
+      ],
+      "settings": {
+        "layout": "grid",
+        "show_image": true,
+        "image_height": "small",
+        "show_date": false,
+        "show_author": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_7MErdz": {
+      "type": "rich-text",
+      "blocks": {
+        "text_7DzxHp": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Unico & Multiplo è <strong>molto, molto più di un e-shop</strong>.<br/>In questo blog trovi approfondimenti, storie e curiosità sui prodotti e sui designer più affermati.</p>"
+          }
+        },
+        "button_wBn6Uk": {
+          "type": "button",
+          "settings": {
+            "button_label": "Il Blog U&M",
+            "button_link": "shopify://blogs/blog",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "text_7DzxHp",
+        "button_wBn6Uk"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "newsletter_G9a3Mi": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_gpXrHG": {
+          "type": "heading",
+          "settings": {
+            "heading": "ISCRIVITI ALLA COMMUNITY U&M E ACCEDI A UN MONDO DI VANTAGGI!",
+            "heading_size": "h2"
+          }
+        },
+        "paragraph_XANcxm": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Consigli, idee e promozioni sempre a portata di click. <br/>Iscriviti Subito!</p><p></p>"
+          }
+        },
+        "email_form_9W6Unk": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_gpXrHG",
+        "paragraph_XANcxm",
+        "email_form_9W6Unk"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "rich_text_cgyUWg",
+    "main",
+    "rich_text_7MErdz",
+    "newsletter_G9a3Mi"
+  ]
+}

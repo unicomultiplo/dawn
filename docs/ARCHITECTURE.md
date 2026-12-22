@@ -680,6 +680,18 @@ no `<style>`, classes or prices; what the editor can write decides the block:
   Shopify never adds the block: whoever converts or writes an article pastes it in the HTML view; without it only the
   editor looks plain. Never put `<style>` text in a comment inside the block: the editor drops the whole block.
 
+### D32 — Topic blogs share `blog.topic.json`
+
+The five topic blogs (Regalare per Stupire, Cucina che Passione, Designer d'Eccezione, Apparecchiare con Stile, Godersi
+l'Aria Aperta) use one template, `templates/blog.topic.json`; the hub `blog` keeps `blog.json`. The H1 is the blog's title
+(dynamic source `{{ blog.title }}`); the intro is the blog metafield `custom.intro` ("Introduzione", rich text), edited
+under Content > Blog posts > Manage blogs. A new topic blog needs only that metafield and the `topic` template.
+
+- The intro is not a dynamic source: a rich-text setting rejects one (its value must start with `<p>`). `rich-text.liquid`
+  falls back to `blog.metafields.custom.intro | metafield_tag` when a text block is empty, so leave the template's intro
+  text empty. `metafield_tag` wraps it in `<div class="metafield-rich_text_field">`; `.value` would print the raw node tree.
+- The old `blog.<topic>.json` clones go once every blog is switched to `topic`.
+
 ## 3. Known drift & cleanup backlog
 
 0. Shogun, GemPages and PageFly are unused (D2) but their snippets, layouts and metafield reads still ship. Removing them needs a check that no live template or page still selects a `theme.gem*` / `theme.shogun.landing` layout.

@@ -51,7 +51,7 @@
                   style="--animation-order: {{ forloop.index }};"
                 {% endif %}
               >
-                {{ block.settings.text }}
+                {% if block.settings.text == blank %}{{ blog.metafields.custom.intro | metafield_tag }}{% else %}{{ block.settings.text }}{% endif %}
               </div>
             {%- when 'button' -%}
               <div
