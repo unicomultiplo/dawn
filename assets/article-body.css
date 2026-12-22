@@ -28,13 +28,13 @@
 }
 
 /* .rte a (colour: link) would otherwise win over .button and hide the label. */
-:is(.article-body, .mce-content-body) a.button {
+.article-body a.button {
   color: rgb(var(--color-button-text));
 }
 
 /* The snippet's price div follows a linked photo's <p>: float it under the photo. Left-floated photos only. */
 @media screen and (min-width: 750px) {
-  :is(.article-body, .mce-content-body) p:has(> a > img[style*="float: left"]) + .price {
+  .article-body p:has(> a > img[style*="float: left"]) + .price {
     float: left;
     clear: left;
     margin-right: 2rem;
