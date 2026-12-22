@@ -302,6 +302,7 @@ Every collection page follows one of five recipes. The header and the end of the
 
 ### Don't:
 - **Don't** add shadows. The system is flat.
+- **Don't** crop photos in an article's photo grid: they are shown whole in a square cell, since product photos often carry the product name at the edge.
 - **Don't** introduce a second typeface, bold display weights, or medium weight outside button labels. Hierarchy comes from size.
 - **Don't** use campaign red, steel blue or other one-off scheme colours outside a campaign section.
 - **Don't** round cards and photos beyond 8px or panels beyond 12px, and don't round full-width bands. Small thumbnails take 6px (`--radius-thumb`).

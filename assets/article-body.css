@@ -32,13 +32,24 @@
   color: rgb(var(--color-button-text));
 }
 
-/* The snippet's price div follows a linked photo's <p>: float it under the photo. Left-floated photos only. */
+/* The snippet's price div follows a linked photo's <p>: float it under the photo. Same for right-floated ones, whose photo sits at the 68ch text column's edge: the price floats to the same edge. */
 @media screen and (min-width: 750px) {
   .article-body p:has(> a > img[style*="float: left"]) + .price {
     float: left;
     clear: left;
     margin-right: 2rem;
   }
+
+  .article-body p:has(> a > img[style*="float: right"]) + .price {
+    float: right;
+    clear: right;
+    margin: 0 max(0px, calc(100% - 68ch)) 0 2rem;
+  }
+}
+
+/* flow-root keeps a list beside a float instead of under it with its bullets cut off. */
+:is(.article-body, .mce-content-body) :is(ul, ol):not(:has(> li img)) {
+  display: flow-root;
 }
 
 @media screen and (max-width: 749px) {
@@ -81,7 +92,7 @@
 
 :is(.article-body, .mce-content-body) li:not(:only-child) img {
   aspect-ratio: 1;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 :is(.article-body, .mce-content-body) blockquote {
