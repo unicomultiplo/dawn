@@ -660,16 +660,20 @@ no `<style>`, classes or prices; what the editor can write decides the block:
 | photo linked to a product | the same, with its live price or "Esaurito" under it |
 | quote | tip box |
 | `<details><summary>` (HTML view) | FAQ row |
+| photo with an inline `float: left/right` (the align button) | photo beside text, at most 35% wide, its price under it (left floats only); stacked at its own size under 750px |
+| link with `class="button"` (HTML view) | Dawn's button; `article-body.css` only sets its text colour, since `.rte a` beats `.button` |
 
 - A body that still has its own `<style>` is printed untouched, so old articles convert one at a time. They get only the
   template's narrower column, not the 68ch text width: beside their floated photos it squeezes the text to a strip.
+- A bare date line ("Ultimo aggiornamento: …") is a plain paragraph. An `h2` clears floats, so a photo never hangs into
+  the next section.
 - Test a looked-up product with `== blank`: `all_products[handle]` on a deleted product is an empty object that counts as
   true. `all_products` stops at 20 different products per page.
 - `article.handle` is `<blog>/<article>`: compare with `contains`.
-- The admin editor shows the photo grid and tip box (not prices or the FAQ accordion, which the snippet adds): a converted
+- The admin editor shows the photo grid, tip box and floated photos (not prices or the FAQ accordion, which the snippet adds, nor the button colour, which needs the theme's variables): a converted
   body starts with `<style data-editor>` holding a copy of `article-body.css` as the CDN serves it minified
   (`/cdn/shop/t/9/assets/article-body.css?v=<any>`, without the `sourceMappingURL` comment), and `article-body.css` scopes
-  its rules to `:is(.article-body, .mce-content-body)` (the editor's body class). The snippet drops that block before its
+  its rules to `:is(.article-body, .mce-content-body)` (the editor's body class), except the button colour and the price, which are storefront-only (`.article-body`). The snippet drops that block before its
   `<style>` check. A copy, not `@import` or `<link>`: the editor never loads a `<link>`, and Firefox-based browsers (Zen)
   don't load the `@import` there. A CSS change leaves older copies behind; that only affects the editor, so no rewrite.
   Shopify never adds the block: whoever converts or writes an article pastes it in the HTML view; without it only the
