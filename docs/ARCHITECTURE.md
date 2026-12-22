@@ -666,6 +666,15 @@ no `<style>`, classes or prices; what the editor can write decides the block:
 - Test a looked-up product with `== blank`: `all_products[handle]` on a deleted product is an empty object that counts as
   true. `all_products` stops at 20 different products per page.
 - `article.handle` is `<blog>/<article>`: compare with `contains`.
+- The admin editor shows the photo grid and tip box (not prices or the FAQ accordion, which the snippet adds): a converted
+  body starts with
+  `<style data-editor>@import url("https://www.unicoemultiplo.com/cdn/shop/t/9/assets/article-body.css");</style>`, and
+  `article-body.css` scopes its rules to `:is(.article-body, .mce-content-body)` (the editor's body class). The snippet drops
+  that line before its `<style>` check. `@import`, not `<link>`: the editor keeps a `<link>` but never loads it. Shopify
+  never adds the line: whoever converts or writes an article pastes it in the HTML view; without it only the editor looks
+  plain. No `?v=`: a pinned version freezes at its first CDN fetch and every CSS change would mean rewriting every body.
+  The unversioned URL can lag days behind a change (the CDN serves a cached copy), which only affects the editor. `t/9`
+  is the live theme Main; if another theme is published, rewrite the line in every converted body.
 
 ## 3. Known drift & cleanup backlog
 
