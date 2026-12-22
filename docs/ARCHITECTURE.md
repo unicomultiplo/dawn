@@ -670,7 +670,7 @@ no `<style>`, classes or prices; what the editor can write decides the block:
 - Test a looked-up product with `== blank`: `all_products[handle]` on a deleted product is an empty object that counts as
   true. `all_products` stops at 20 different products per page.
 - `article.handle` is `<blog>/<article>`: compare with `contains`.
-- The admin editor shows the photo grid, tip box and floated photos (not prices, the button colour or the FAQ accordion, which the snippet adds): a converted
+- The admin editor shows the photo grid, tip box and floated photos (not prices or the FAQ accordion, which the snippet adds, nor the button colour, which needs the theme's variables): a converted
   body starts with `<style data-editor>` holding a copy of `article-body.css` as the CDN serves it minified
   (`/cdn/shop/t/9/assets/article-body.css?v=<any>`, without the `sourceMappingURL` comment), and `article-body.css` scopes
   its rules to `:is(.article-body, .mce-content-body)` (the editor's body class), except the button colour and the price, which are storefront-only (`.article-body`). The snippet drops that block before its
