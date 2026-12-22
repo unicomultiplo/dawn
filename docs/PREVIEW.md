@@ -226,11 +226,12 @@ npm run shot -- "https://www.unicoemultiplo.com/account?preview_theme_id=<dev th
 Edits still hot-sync to the dev theme. Check `npm run browser -- eval "Shopify.theme.id"` if a
 shot looks stale. Never log out or submit account forms: it's a real customer.
 
-**Previewing an article body you have not written to the shop:** put the HTML in an uncommitted
-`snippets/zz-preview-body.liquid`, and at the top of `snippets/article-body.liquid` add
-`{%- if article.handle contains '<handle>' -%}{%- capture content -%}{% render 'zz-preview-body' %}{%- endcapture -%}{%- endif -%}`.
-The dev theme then renders it through the real snippet; drop the `<style data-editor>` line from the copy, and delete both
-changes before `npm run check` or committing.
+**Previewing article bodies you have not written to the shop:** copy each HTML file as is (its `<style data-editor>`
+block can stay: the snippet drops it) to an uncommitted `snippets/zz-preview-<n>.liquid`, and at the top of
+`snippets/article-body.liquid` add one `case` on `article.handle`, which is `<blog>/<article>`:
+`{%- case article.handle -%}{%- when '<blog>/<article>' -%}{%- capture content -%}{% render 'zz-preview-1' %}{%- endcapture -%}…{%- endcase -%}`.
+The dev theme then renders them through the real snippet. If the hook synced before the snippets did, edit the hook line
+again (`touch` does not re-sync). Delete all of it before `npm run check` or committing.
 
 **Checkout runs on Shopify's real checkout**, outside the proxy. You cannot
 preview checkout changes locally, and you should not place test orders.
