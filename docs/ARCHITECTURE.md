@@ -660,9 +660,13 @@ no `<style>`, classes or prices; what the editor can write decides the block:
 | photo linked to a product | the same, with its live price or "Esaurito" under it |
 | quote | tip box |
 | `<details><summary>` (HTML view) | FAQ row |
+| photo with an inline `float: left/right` (the align button) | photo beside text, at most 35% wide; stacked, full width, under 750px |
+| link with `class="button"` (HTML view) | Dawn's button, not a new style |
 
 - A body that still has its own `<style>` is printed untouched, so old articles convert one at a time. They get only the
   template's narrower column, not the 68ch text width: beside their floated photos it squeezes the text to a strip.
+- A bare date line ("Ultimo aggiornamento: …") is a plain paragraph. An `h2` clears floats, so a photo never hangs into
+  the next section.
 - Test a looked-up product with `== blank`: `all_products[handle]` on a deleted product is an empty object that counts as
   true. `all_products` stops at 20 different products per page.
 - `article.handle` is `<blog>/<article>`: compare with `contains`.

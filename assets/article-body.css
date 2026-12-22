@@ -18,7 +18,21 @@
 }
 
 :is(.article-body, .mce-content-body) h2 {
+  clear: both;
   margin: 4rem 0 1.5rem;
+}
+
+/* A photo beside text keeps the editor's inline float; capped so a 480px one leaves the text a column, stacked on phones. */
+:is(.article-body, .mce-content-body) img[style*="float"] {
+  max-width: 35%;
+}
+
+@media screen and (max-width: 749px) {
+  :is(.article-body, .mce-content-body) img[style*="float"] {
+    float: none !important;
+    max-width: 100%;
+    margin: 0 0 1.5rem !important;
+  }
 }
 
 :is(.article-body, .mce-content-body) > ul:has(> li img) {

@@ -226,6 +226,12 @@ npm run shot -- "https://www.unicoemultiplo.com/account?preview_theme_id=<dev th
 Edits still hot-sync to the dev theme. Check `npm run browser -- eval "Shopify.theme.id"` if a
 shot looks stale. Never log out or submit account forms: it's a real customer.
 
+**Previewing an article body you have not written to the shop:** put the HTML in an uncommitted
+`snippets/zz-preview-body.liquid`, and at the top of `snippets/article-body.liquid` add
+`{%- if article.handle contains '<handle>' -%}{%- capture content -%}{% render 'zz-preview-body' %}{%- endcapture -%}{%- endif -%}`.
+The dev theme then renders it through the real snippet; drop the `<style data-editor>` line from the copy, and delete both
+changes before `npm run check` or committing.
+
 **Checkout runs on Shopify's real checkout**, outside the proxy. You cannot
 preview checkout changes locally, and you should not place test orders.
 

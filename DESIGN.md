@@ -279,6 +279,7 @@ Every collection page follows one of five recipes. The header and the end of the
 ### Articles
 - **Column:** title, main photo, text, photos and comments share one left edge in a 100rem column; text stops at 68ch, photos use the full column. Order: title, photo, text, share.
 - **Photos:** two across on phones, up to four from 750px, square, 8px corners; a single photo keeps its own shape. Name (bold) and live price sit under it, left-aligned; a sold-out product shows "Esaurito", a collection shows no price.
+- **Photo beside text:** a floated photo is at most 35% of the text column, with the text on its other side; on phones it stacks above the text at full width. A call-to-action link is the theme's button.
 - **Tip box:** linen-grey, no side stripe. **FAQ:** the shared accordion.
 - Articles never carry their own styles (ARCHITECTURE D31).
 
