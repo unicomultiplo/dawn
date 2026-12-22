@@ -660,8 +660,8 @@ no `<style>`, classes or prices; what the editor can write decides the block:
 | photo linked to a product | the same, with its live price or "Esaurito" under it |
 | quote | tip box |
 | `<details><summary>` (HTML view) | FAQ row |
-| photo with an inline `float: left/right` (the align button) | photo beside text, at most 35% wide; stacked, full width, under 750px |
-| link with `class="button"` (HTML view) | Dawn's button, not a new style |
+| photo with an inline `float: left/right` (the align button) | photo beside text, at most 35% wide, its price under it (left floats only); stacked at its own size under 750px |
+| link with `class="button"` (HTML view) | Dawn's button; `article-body.css` only sets its text colour, since `.rte a` beats `.button` |
 
 - A body that still has its own `<style>` is printed untouched, so old articles convert one at a time. They get only the
   template's narrower column, not the 68ch text width: beside their floated photos it squeezes the text to a strip.
