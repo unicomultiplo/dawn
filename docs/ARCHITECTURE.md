@@ -659,7 +659,7 @@ no `<style>`, classes or prices; what the editor can write decides the block:
 | bulleted list with photos | photo grid; a list with one photo is a full-width banner |
 | photo linked to a product | the same, with its live price or "Esaurito" under it |
 | quote | tip box |
-| `<details><summary>` (HTML view) | FAQ row |
+| `<details><summary>` (HTML view) | FAQ row; the question may hold links |
 | photo with an inline `float: left/right` (the align button) | photo beside text, at most 35% wide, its price under it (left floats only); stacked at its own size under 750px |
 | link with `class="button"` (HTML view) | Dawn's button; `article-body.css` only sets its text colour, since `.rte a` beats `.button` |
 
@@ -723,6 +723,9 @@ Not decisions — accumulated debt. Verified present as of 2026-07-26.
 21. Collection data drift: `idee-regalo-per-comunione-e-cresima` points at template suffix `regalo-comunione-cresima`, which has no file (it renders the default); 18 templates (1 of them a collection template) hard-code `https://www.unicoemultiplo.com`, 1 of them in custom-liquid.
 22. A budget chip ("Sotto 50€") comes back as the active-filter pill "€0,00 - €50,00" (Dawn's price-range label), so the chip and the applied filter read differently.
 23. On phones the floating WhatsApp button (48px, bottom right) covers part of the right-hand product card column on collection pages.
+24. `article-body.css` keys floated photos on `img[style*="float"]`, which also matches the `float: none` the editor writes
+    on some photos (7 of the 14 standard articles had it): such a photo is capped at 35% wide. Converted bodies drop that
+    style; an article written later in the editor would show it.
 
 **Historical curiosity:** `templates/robots.txt.liquid` blocks `/catalogsearch/` — a **Magento** URL pattern, left over from a pre-Shopify migration.
 

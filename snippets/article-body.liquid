@@ -23,8 +23,8 @@
 {%- else -%}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
   {%- liquid
-    assign caret = 'icon-caret.svg' | inline_asset_content | append: '</summary>'
-    assign html = content | replace: '<details', '<div class="accordion"><details' | replace: '</details>', '</details></div>' | replace: '</summary>', caret
+    assign caret = 'icon-caret.svg' | inline_asset_content | prepend: '</span>' | append: '</summary>'
+    assign html = content | replace: '<details', '<div class="accordion"><details' | replace: '</details>', '</details></div>' | replace: '<summary>', '<summary><span>' | replace: '</summary>', caret
     assign parts = html | split: '<a '
   -%}
   <div class="article-body">
