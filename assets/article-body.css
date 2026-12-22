@@ -1,3 +1,4 @@
+/* Also imported by converted article bodies, so the admin editor (body .mce-content-body) shows the same grid and tip box (D31). */
 /* Title, photo, text and grids share one left edge. */
 @media screen and (min-width: 750px) {
   .article-template > :is(header, .article-template__hero-container, .article-template__content, .article-template__social-sharing),
@@ -8,19 +9,19 @@
 }
 
 /* Not on articles with their own <style>: their floated photos would squeeze the text. :where lets the photo grid go wider. */
-.article-body > :where(p, h2, h3, h4, ul, ol, blockquote, .accordion) {
+:is(.article-body, .mce-content-body) > :where(p, h2, h3, h4, ul, ol, blockquote, .accordion) {
   max-width: 68ch;
 }
 
-.article-body {
+:is(.article-body, .mce-content-body) {
   line-height: 1.8;
 }
 
-.article-body h2 {
+:is(.article-body, .mce-content-body) h2 {
   margin: 4rem 0 1.5rem;
 }
 
-.article-body > ul:has(> li img) {
+:is(.article-body, .mce-content-body) > ul:has(> li img) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem 1.5rem;
@@ -31,31 +32,31 @@
 }
 
 @media screen and (min-width: 750px) {
-  .article-body > ul:has(> li img) {
+  :is(.article-body, .mce-content-body) > ul:has(> li img) {
     grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
   }
 }
 
-.article-body li > a:has(img) {
+:is(.article-body, .mce-content-body) li > a:has(img) {
   text-decoration: none;
 }
 
-.article-body li img {
+:is(.article-body, .mce-content-body) li img {
   display: block;
   width: 100%;
   border-radius: 0.8rem;
 }
 
-.article-body li:only-child {
+:is(.article-body, .mce-content-body) li:only-child {
   grid-column: 1 / -1;
 }
 
-.article-body li:not(:only-child) img {
+:is(.article-body, .mce-content-body) li:not(:only-child) img {
   aspect-ratio: 1;
   object-fit: cover;
 }
 
-.article-body blockquote {
+:is(.article-body, .mce-content-body) blockquote {
   display: block;
   margin: 3rem 0;
   padding: 2rem;
@@ -66,15 +67,15 @@
   font-style: normal;
 }
 
-.article-body blockquote > * {
+:is(.article-body, .mce-content-body) blockquote > * {
   margin: 0;
 }
 
-.article-body .accordion summary {
+:is(.article-body, .mce-content-body) .accordion summary {
   padding-right: 4rem;
   line-height: 1.4;
 }
 
-.article-body .accordion .icon-caret {
+:is(.article-body, .mce-content-body) .accordion .icon-caret {
   top: calc(50% - 0.3rem);
 }

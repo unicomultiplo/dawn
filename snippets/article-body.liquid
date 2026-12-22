@@ -4,7 +4,8 @@
   - quote: tip box
   - <details><summary>: FAQ
   Linked photos of a product get its live price.
-  A body with its own <style> is printed as is.
+  A body with its own <style> is printed as is; the <style data-editor> import line
+  only styles the admin editor, so it is dropped first.
 
   Accepts:
   - content: {String} article.content
@@ -12,6 +13,10 @@
   Usage:
   {% render 'article-body', content: article.content %}
 {% endcomment %}
+{%- if content contains '<style data-editor' -%}
+  {%- assign editor_style = content | split: '<style data-editor' | last | split: '</style>' | first | prepend: '<style data-editor' | append: '</style>' -%}
+  {%- assign content = content | remove: editor_style -%}
+{%- endif -%}
 {%- if content contains '<style' -%}
   {{ content }}
 {%- else -%}
