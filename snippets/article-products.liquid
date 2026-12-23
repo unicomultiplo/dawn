@@ -5,7 +5,7 @@
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
-<slider-component class="slider-mobile-gutter slider-component-desktop">
+<slider-component>
   <ul id="Slider-article-{{ id }}" class="grid product-grid contains-card contains-card--product grid--4-col-desktop grid--2-col-tablet-down slider slider--desktop slider--tablet grid--peek" role="list" aria-label="{{ 'general.slider.name' | t }}">
     {%- for product in collection.products limit: 25 -%}
       <li id="Slide-article-{{ id }}-{{ forloop.index }}" class="grid__item slider__slide">
@@ -19,4 +19,4 @@
     <button type="button" class="slider-button slider-button--next" name="next" aria-label="{{ 'general.slider.next_slide' | t }}" aria-controls="Slider-article-{{ id }}"><span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span></button>
   </div>
 </slider-component>
-<div class="center collection__view-all">{{ button }}</div>
+<div class="center">{{ button }}</div>

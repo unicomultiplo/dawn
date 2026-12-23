@@ -119,28 +119,19 @@
   top: calc(50% - 0.3rem);
 }
 
-/* The editor's open <p> is closed before a product slider, which leaves an empty one. */
-.article-body p:empty {
-  display: none;
-}
-
 /* .rte (the article text) must not style the slider's cards. */
-.article-body slider-component ul {
+.article-body slider-component :is(ul, img) {
   padding: 0;
+  border: 0;
 }
 
 .article-body slider-component .card a {
   color: inherit;
 }
 
-.article-body slider-component img {
-  border: 0;
-}
-
 /* Dawn indents the first card (1.5rem on tablets and phones): start it at the text's edge. */
 .article-body .slider.slider--tablet .slider__slide:first-child {
   margin-left: 0;
-  scroll-margin-left: 0;
 }
 
 /* Dawn sizes 4 desktop cards for a page-wide slider (170px here): size them to the text column instead. */

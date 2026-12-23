@@ -34,9 +34,8 @@
         assign link = part | split: '</a>' | first
         assign tag = link | split: '>' | first
         assign product = null
-        assign marker = false
+        assign shelf = null
         if tag contains 'class="products"' and tag contains '/collections/'
-          assign marker = true
           assign slug = tag | split: '/collections/' | last | split: '"' | first | split: '?' | first | split: '#' | first
           assign shelf = collections[slug]
         endif
@@ -55,10 +54,9 @@
         {%- endif -%}
       {%- endcapture -%}
       {%- assign price = '</a>' | append: price -%}
-      {%- if marker and shelf.products_count > 0 -%}
-        {%- comment -%} Closes the editor's open <p> before the slider; its leftovers are empty paragraphs, hidden in article-body.css. {%- endcomment -%}
-        {%- assign label = link | remove_first: tag | remove_first: '>' -%}
-        {%- assign button = '<a ' | append: tag | append: '>' | replace: 'class="products"', 'class="button button--secondary"' | append: label | append: '</a>' -%}
+      {%- if shelf.products_count > 0 -%}
+        {%- comment -%} Closes the editor's open <p> before the slider (no block inside a <p>); the empty <p></p> pairs left over have no height. {%- endcomment -%}
+        {%- assign button = '<a ' | append: link | append: '</a>' | replace_first: 'class="products"', 'class="button button--secondary"' -%}
         {{ '</p>' }}{% render 'article-products', collection: shelf, id: forloop.index, button: button %}{{ '<p>' }}
         {{- part | remove_first: link | remove_first: '</a>' -}}
         {%- continue -%}
