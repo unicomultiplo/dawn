@@ -662,6 +662,7 @@ no `<style>`, classes or prices; what the editor can write decides the block:
 | `<details><summary>` (HTML view) | FAQ row; the question may hold links |
 | photo with an inline `float: left/right` (the align button) | photo beside text, at most 35% wide, its price under it, on the photo's side; stacked at its own size under 750px |
 | link with `class="button"` (HTML view) | Dawn's button; `article-body.css` only sets its text colour, since `.rte a` beats `.button` |
+| link with `class="products"` to `/collections/x` (HTML view, any attribute order, relative or absolute) | that collection's first 25 products as Dawn cards in a slider (4 per view from 990px, 2 on phones; photos shown whole like the grid), the merchant's own link as its button below; an unknown or empty collection leaves the link |
 
 - A body that still has its own `<style>` is printed untouched, so old articles convert one at a time. They get only the
   template's narrower column, not the 68ch text width: beside their floated photos it squeezes the text to a strip.

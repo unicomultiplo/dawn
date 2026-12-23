@@ -118,3 +118,29 @@
 :is(.article-body, .mce-content-body) .accordion .icon-caret {
   top: calc(50% - 0.3rem);
 }
+
+/* .rte (the article text) must not style the slider's cards. */
+.article-body slider-component :is(ul, img) {
+  padding: 0;
+  border: 0;
+}
+
+.article-body slider-component .card a {
+  color: inherit;
+}
+
+/* Dawn indents the first card (1.5rem on tablets and phones): start it at the text's edge. */
+.article-body .slider.slider--tablet .slider__slide:first-child {
+  margin-left: 0;
+}
+
+/* Dawn sizes 4 desktop cards for a page-wide slider (170px here): size them to the text column instead. */
+@media screen and (min-width: 990px) {
+  .article-body .slider--desktop {
+    --desktop-margin-left-first-item: 0px;
+  }
+
+  .article-body .slider--desktop.grid--4-col-desktop .grid__item {
+    width: calc((100% - 3 * var(--grid-desktop-horizontal-spacing)) / 4);
+  }
+}

@@ -5,6 +5,7 @@
   - <details><summary>: FAQ
   - photo with an inline float: photo beside text; a.button: Dawn's button
   Linked photos of a product get its live price.
+  <p><a class="products" href="/collections/x">: that collection's first 25 products as a slider, the link as its button
   A body with its own <style> is printed as is; the <style data-editor> copy of article-body.css
   only styles the admin editor, so it is dropped first.
 
@@ -33,6 +34,11 @@
         assign link = part | split: '</a>' | first
         assign tag = link | split: '>' | first
         assign product = null
+        assign shelf = null
+        if tag contains 'class="products"' and tag contains '/collections/'
+          assign slug = tag | split: '/collections/' | last | split: '"' | first | split: '?' | first | split: '#' | first
+          assign shelf = collections[slug]
+        endif
         if tag contains '/products/' and link contains '<img'
           assign handle = tag | split: '/products/' | last | split: '"' | first | split: '?' | first | split: '#' | first
           assign product = all_products[handle]
@@ -48,6 +54,13 @@
         {%- endif -%}
       {%- endcapture -%}
       {%- assign price = '</a>' | append: price -%}
+      {%- if shelf.products_count > 0 -%}
+        {%- comment -%} Closes the editor's open <p> before the slider (no block inside a <p>); the empty <p></p> pairs left over have no height. {%- endcomment -%}
+        {%- assign button = '<a ' | append: link | append: '</a>' | replace_first: 'class="products"', 'class="button button--secondary"' -%}
+        {{ '</p>' }}{% render 'article-products', collection: shelf, id: forloop.index, button: button %}{{ '<p>' }}
+        {{- part | remove_first: link | remove_first: '</a>' -}}
+        {%- continue -%}
+      {%- endif -%}
       {%- unless forloop.first -%}{{ '<a ' }}{%- endunless -%}
       {{- part | replace_first: '</a>', price -}}
     {%- endfor -%}
