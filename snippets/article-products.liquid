@@ -1,0 +1,22 @@
+{% comment %}
+  A collection's first 25 products in Dawn's slider, then a "view all" button (D31).
+  Accepts: collection, id (unique per body), label (button text), href
+{% endcomment %}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+<slider-component class="slider-mobile-gutter slider-component-desktop">
+  <ul id="Slider-article-{{ id }}" class="grid product-grid contains-card contains-card--product grid--4-col-desktop grid--2-col-tablet-down slider slider--desktop slider--tablet grid--peek" role="list" aria-label="{{ 'general.slider.name' | t }}">
+    {%- for product in collection.products limit: 25 -%}
+      <li id="Slide-article-{{ id }}-{{ forloop.index }}" class="grid__item slider__slide">
+        {% render 'card-product', card_product: product, media_aspect_ratio: 'square', show_secondary_image: true, lazy_load: true, skip_styles: true, section_id: id, product_view_context: 'collection' %}
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="slider-buttons">
+    <button type="button" class="slider-button slider-button--prev" name="previous" aria-label="{{ 'general.slider.previous_slide' | t }}" aria-controls="Slider-article-{{ id }}"><span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span></button>
+    <div class="slider-counter caption"><span class="slider-counter--current">1</span><span aria-hidden="true"> / </span><span class="visually-hidden">{{ 'general.slider.of' | t }}</span><span class="slider-counter--total">{{ collection.products.size | at_most: 25 }}</span></div>
+    <button type="button" class="slider-button slider-button--next" name="next" aria-label="{{ 'general.slider.next_slide' | t }}" aria-controls="Slider-article-{{ id }}"><span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span></button>
+  </div>
+</slider-component>
+<div class="center collection__view-all"><a href="{{ href }}" class="button button--secondary">{{ label }}</a></div>

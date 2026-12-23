@@ -118,3 +118,14 @@
 :is(.article-body, .mce-content-body) .accordion .icon-caret {
   top: calc(50% - 0.3rem);
 }
+
+/* Dawn sizes 4 desktop cards for a page-wide slider (170px here): size them to the text column instead. */
+@media screen and (min-width: 750px) {
+  .article-body .slider--desktop {
+    --desktop-margin-left-first-item: 0px;
+  }
+
+  .article-body .slider--desktop.grid--4-col-desktop .grid__item {
+    width: calc((100% - 3 * var(--grid-desktop-horizontal-spacing)) / 4);
+  }
+}
