@@ -1,6 +1,6 @@
 {% comment %}
   A collection's first 25 products in Dawn's slider, then a "view all" button (D31).
-  Accepts: collection, id (unique per body), label (button text), href
+  Accepts: collection, id (unique per body), button (the merchant's <a>, already styled)
 {% endcomment %}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
@@ -19,4 +19,4 @@
     <button type="button" class="slider-button slider-button--next" name="next" aria-label="{{ 'general.slider.next_slide' | t }}" aria-controls="Slider-article-{{ id }}"><span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span></button>
   </div>
 </slider-component>
-<div class="center collection__view-all"><a href="{{ href }}" class="button button--secondary">{{ label }}</a></div>
+<div class="center collection__view-all">{{ button }}</div>
