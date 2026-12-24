@@ -622,6 +622,15 @@ managed-proxy CNAME in Google Cloud DNS, so ad blockers don't drop it. Every eve
   `mnr5uenf5b`) does the same job and is to be removed from GTM; don't add another recorder. Agents can query PostHog
   through its MCP plugin, while Clarity's API only gives 3-day aggregates. GA4 (`G-FKP641ZX3S`) and Google Ads
   (`AW-866646396`) stay in GTM for advertising.
+- **Staff visits from the shop are dropped in PostHog**, by the transformation "Drop internal traffic (shop Wi-Fi)"
+  (Data pipeline > Transformations), which drops events whose `$ip` is the shop's static IPv4 (kept there, not in this public repo). It only sees
+  consented visits: cookieless events lose the IP before transformations run, so staff must accept the cookie banner.
+  Visits from mobile data or home still count. GA4 excludes the same IP through the Google tag's "Define internal
+  traffic" rule (reach it from Tag Manager; the button in GA4 opens nothing) and the active "Internal Traffic" data filter.
+  If the shop's IP ever changes, update it in both places.
+  Staff accounts (by email) are hidden instead, by the project's "Internal / Test users" cohort, which the test-account
+  filter excludes; raw SQL must add that filter itself. Agents using the PostHog MCP get this and the other data caveats from the project skill `unicoemultiplo-data-caveats`;
+  keep it in step with this section.
 
 ### D29 — Guida, Regalo and Vetrina pages are forms in the admin
 
