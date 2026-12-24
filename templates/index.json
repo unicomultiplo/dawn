@@ -65,6 +65,16 @@
         "accessibility_info": "Le nostre offerte"
       }
     },
+    "custom_liquid_Qk7Lnr": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div class=\"page-width\">\n  <nav class=\"home-quick-links\" aria-labelledby=\"home-quick-links-title\">\n    <h2 id=\"home-quick-links-title\" class=\"h2\">Cerchi un regalo?</h2>\n    <div>\n      <a href=\"/collections/idee-regalo-natale\" class=\"button button--primary button--small\">Natale</a>\n      <a href=\"/collections/idee-regalo-economiche\" class=\"button button--primary button--small\">Sotto €50</a>\n      <a href=\"/collections/idee-regalo-regali-sotto-100-euro\" class=\"button button--primary button--small\">Sotto €100</a>\n      <a href=\"/collections/idee-regalo-regali-sotto-150-euro\" class=\"button button--primary button--small\">Sotto €150</a>\n      <a href=\"/collections/idee-regalo-regali-per-lei\" class=\"button button--primary button--small\">Per lei</a>\n      <a href=\"/collections/idee-regalo-regali-per-lui\" class=\"button button--primary button--small\">Per lui</a>\n      <a href=\"/collections/idee-regalo-per-genitori\" class=\"button button--primary button--small\">Per i genitori</a>\n    </div>\n  </nav>\n  {% render 'trust-row' %}\n</div>\n<style>\n  .home-quick-links { display: flex; flex-direction: column; gap: 1.6rem; margin: 2.4rem 0 1rem; }\n  .home-quick-links h2 { margin: 0; }\n  .home-quick-links div { display: flex; flex-wrap: wrap; gap: .8rem; }\n  @media screen and (min-width: 990px) {\n    .home-quick-links { flex-direction: row; align-items: center; gap: 2.4rem; }\n  }\n</style>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
     "rich_text_6hi9nr": {
       "type": "rich-text",
       "blocks": {
@@ -111,11 +121,15 @@
     },
     "featured_collection_6FgbJX": {
       "type": "featured-collection",
+      "custom_css": [
+        ".collection__view-all {text-align: left; max-width: var(--page-width); margin-inline: auto; padding-inline: 1.5rem;}",
+        "@media screen and (min-width: 990px) {.collection__view-all {padding-inline: 5rem; }}"
+      ],
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
-        "collection": "illuminazione-luci-addobbi-alberi-natale",
+        "collection": "idee-regalo-natale",
         "products_to_show": 12,
-        "title": "Addobbi di Natale",
+        "title": "Idee Regalo Natale",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
@@ -136,20 +150,6 @@
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
-      },
-      "custom_css": [
-        ".collection__view-all {text-align: left; max-width: var(--page-width); margin-inline: auto; padding-inline: 1.5rem;}",
-        "@media screen and (min-width: 990px) {.collection__view-all {padding-inline: 5rem;}}"
-      ]
-    },
-    "custom_liquid_Qk7Lnr": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<div class=\"page-width\">\n  <nav class=\"home-quick-links\" aria-labelledby=\"home-quick-links-title\">\n    <h2 id=\"home-quick-links-title\" class=\"h2\">Cerchi un regalo?</h2>\n    <div>\n      <a href=\"/collections/idee-regalo-natale\" class=\"button button--primary button--small\">Natale</a>\n      <a href=\"/collections/idee-regalo-economiche\" class=\"button button--primary button--small\">Sotto €50</a>\n      <a href=\"/collections/idee-regalo-regali-sotto-100-euro\" class=\"button button--primary button--small\">Sotto €100</a>\n      <a href=\"/collections/idee-regalo-regali-sotto-150-euro\" class=\"button button--primary button--small\">Sotto €150</a>\n      <a href=\"/collections/idee-regalo-regali-per-lei\" class=\"button button--primary button--small\">Per lei</a>\n      <a href=\"/collections/idee-regalo-regali-per-lui\" class=\"button button--primary button--small\">Per lui</a>\n      <a href=\"/collections/idee-regalo-per-genitori\" class=\"button button--primary button--small\">Per i genitori</a>\n    </div>\n  </nav>\n  {% render 'trust-row' %}\n</div>\n<style>\n  .home-quick-links { display: flex; flex-direction: column; gap: 1.6rem; margin: 2.4rem 0 1rem; }\n  .home-quick-links h2 { margin: 0; }\n  .home-quick-links div { display: flex; flex-wrap: wrap; gap: .8rem; }\n  @media screen and (min-width: 990px) {\n    .home-quick-links { flex-direction: row; align-items: center; gap: 2.4rem; }\n  }\n</style>",
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 0
       }
     },
     "separator_UazLhC": {
@@ -206,229 +206,6 @@
         "color_scheme": "scheme-2",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "padding_top": 48,
-        "padding_bottom": 48
-      }
-    },
-    "multicolumn_CUbU6b": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_TCDDWD": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/03_tavola_schiaccianoci_quadrata.webp",
-            "title": "<strong>La tavola di Natale firmata Brandani. </strong>Idee e ispirazioni Brandani per vestire la tavola delle feste →&nbsp;",
-            "text": "",
-            "link_label": "",
-            "link": "/blogs/apparecchiare-con-stile/la-magia-della-tavola-di-natale-firmata-brandani?utm_source=homepage&utm_medium=banner&utm_campaign=articoli-natale&utm_content=tavola-brandani"
-          }
-        },
-        "column_pkBNeY": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/01_regalo_quadrata.webp",
-            "title": "<strong>Regali di Natale per mamma e papà. </strong>&nbsp;Idee regalo per sorprendere i genitori a Natale. &nbsp;→ &nbsp;",
-            "text": "",
-            "link_label": "",
-            "link": "/blogs/regalare-per-stupire/cosa-regalare-ai-genitori-per-natale?utm_source=homepage&utm_medium=banner&utm_campaign=articoli-natale&utm_content=regalo-genitori"
-          }
-        },
-        "column_M3aERX": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/02_tavola_elegante_quadrata.webp",
-            "title": "<strong>La tavola di Natale: idee e consigli. </strong>Consigli per creare un look natalizio inconfondibile. &nbsp;→&nbsp;",
-            "text": "",
-            "link_label": "",
-            "link": "/blogs/apparecchiare-con-stile/come-apparecchiare-la-tavola-di-natale?utm_source=homepage&utm_medium=banner&utm_campaign=articoli-natale&utm_content=tavola-consigli"
-          }
-        },
-        "column_XkYfGh": {
-          "type": "column",
-          "disabled": true,
-          "settings": {
-            "title": "Regalare per stupire",
-            "text": "<p>Idee, storie e ispirazioni per scegliere un regalo che lasci il segno.</p>",
-            "link_label": "Scopri il blog",
-            "link": "https://www.unicoemultiplo.com/blogs/regalare-per-stupire?utm_source=homepage&utm_medium=banner&utm_campaign=articoli-natale&utm_content=blog-regalare-per-stupire"
-          }
-        }
-      },
-      "block_order": [
-        "column_TCDDWD",
-        "column_pkBNeY",
-        "column_M3aERX",
-        "column_XkYfGh"
-      ],
-      "custom_css": [
-        "a {text-decoration: none;}",
-        ".center:has(> .button) {text-align: left;}",
-        "@media screen and (max-width: 749px) {.center:has(> .button) {padding-inline: 1.5rem;}}",
-        "@media screen and (min-width: 750px) and (max-width: 989px) {.center:has(> .button) {padding-inline: 5rem;}}"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Il Natale, tra tavola e regali",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "square",
-        "button_label": "Scopri il blog",
-        "button_link": "shopify://blogs/blog",
-        "columns_desktop": 3,
-        "column_alignment": "left",
-        "background_style": "none",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 80,
-        "padding_bottom": 0
-      }
-    },
-    "rich_text_T6YApy": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_9kTxfi": {
-          "type": "heading",
-          "settings": {
-            "heading": "Turbo Moka Duetto&nbsp;",
-            "heading_size": "h2"
-          }
-        },
-        "caption_dUkFjL": {
-          "type": "caption",
-          "settings": {
-            "caption": "Il caffè dà il meglio. In due.",
-            "text_style": "caption-with-letter-spacing",
-            "text_size": "medium"
-          }
-        },
-        "text_yCWYLF": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Due beccucci, un invito a condividere il momento del caffè.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "heading_9kTxfi",
-        "caption_dUkFjL",
-        "text_yCWYLF"
-      ],
-      "name": "t:sections.rich-text.presets.name",
-      "settings": {
-        "desktop_content_position": "left",
-        "content_alignment": "left",
-        "color_scheme": "",
-        "full_width": true,
-        "padding_top": 80,
-        "padding_bottom": 16
-      }
-    },
-    "collage_dNW4nf": {
-      "type": "collage",
-      "blocks": {
-        "image_jyQnUP": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/set-duetto-e-calipso-salvia-ambientato.webp"
-          }
-        },
-        "product_eAykWe": {
-          "type": "product",
-          "settings": {
-            "product": "turbo-moka-duetto",
-            "second_image": true
-          }
-        },
-        "product_YyKAqm": {
-          "type": "product",
-          "settings": {
-            "product": "turbo-moka-brandani-set-caffe-duetto-con-2-tazzine-calipso-salvia",
-            "second_image": false
-          }
-        }
-      },
-      "block_order": [
-        "image_jyQnUP",
-        "product_eAykWe",
-        "product_YyKAqm"
-      ],
-      "custom_css": [
-        ".media--transparent img {mix-blend-mode: multiply; max-height: 1500px; overflow: hidden;}",
-        ".media,.card {background-color: var(--product-background-color);}"
-      ],
-      "settings": {
-        "heading": "",
-        "heading_size": "h1",
-        "desktop_layout": "left",
-        "mobile_layout": "collage",
-        "card_styles": "product-card-wrapper",
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "separator_jwXVJA": {
-      "type": "separator",
-      "name": "Separator Line",
-      "settings": {
-        "line_thickness": 1
-      },
-      "disabled": true
-    },
-    "image_with_text_storia": {
-      "type": "image-with-text",
-      "blocks": {
-        "caption_storia": {
-          "type": "caption",
-          "settings": {
-            "caption": "DAL 1984 · CIVITANOVA MARCHE",
-            "text_style": "caption-with-letter-spacing",
-            "text_size": "medium"
-          }
-        },
-        "heading_storia": {
-          "type": "heading",
-          "settings": {
-            "heading": "Siamo nati come galleria d'arte",
-            "heading_size": "h2"
-          }
-        },
-        "text_storia": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Nel 1984 Tiziana apre a Civitanova Marche una galleria d'arte: pezzi unici di artisti di talento e multipli d'autore. Da lì viene il nostro nome. Oggi scegliamo con la stessa passione per l'arte e il design gli oggetti per la tavola, la casa e i regali: li trovi online e nel nostro negozio di Via&nbsp;Trento&nbsp;31. <a href=\"https://www.google.com/maps/place/Unico+%26+Multiplo/@43.308747,13.729179,17z/data=!3m1!4b1!4m6!3m5!1s0x13326d80a9120e8b:0xc646791d79cd6480!8m2!3d43.308747!4d13.729179!16s%2Fg%2F11c1wvgp8g?entry=ttu&g_ep=EgoyMDI0MDkxNS4wIKXMDSoASAFQAw%3D%3D\">Vieni a trovarci</a>.</p>",
-            "text_style": "body"
-          }
-        },
-        "button_storia": {
-          "type": "button",
-          "settings": {
-            "button_label": "La nostra storia",
-            "button_link": "/pages/chi-siamo",
-            "button_style_secondary": false
-          }
-        }
-      },
-      "block_order": [
-        "caption_storia",
-        "heading_storia",
-        "text_storia",
-        "button_storia"
-      ],
-      "name": "t:sections.image-with-text.presets.name",
-      "settings": {
-        "image": "shopify://shop_images/unicoemultiplo-galleria-2000x1500.jpg",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "image_first",
-        "image_behavior": "none",
-        "content_layout": "no-overlap",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "mobile_content_alignment": "left",
-        "section_color_scheme": "scheme-2",
-        "color_scheme": "scheme-2",
         "padding_top": 48,
         "padding_bottom": 48
       }
@@ -522,6 +299,63 @@
         "padding_bottom": 36
       }
     },
+    "image_with_text_storia": {
+      "type": "image-with-text",
+      "blocks": {
+        "caption_storia": {
+          "type": "caption",
+          "settings": {
+            "caption": "DAL 1984 · CIVITANOVA MARCHE",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "heading_storia": {
+          "type": "heading",
+          "settings": {
+            "heading": "Siamo nati come galleria d'arte",
+            "heading_size": "h2"
+          }
+        },
+        "text_storia": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Nel 1984 Tiziana apre a Civitanova Marche una galleria d'arte: pezzi unici di artisti di talento e multipli d'autore. Da lì viene il nostro nome. Oggi scegliamo con la stessa passione per l'arte e il design gli oggetti per la tavola, la casa e i regali: li trovi online e nel nostro negozio di Via&nbsp;Trento&nbsp;31. <a href=\"https://www.google.com/maps/place/Unico+%26+Multiplo/@43.308747,13.729179,17z/data=!3m1!4b1!4m6!3m5!1s0x13326d80a9120e8b:0xc646791d79cd6480!8m2!3d43.308747!4d13.729179!16s%2Fg%2F11c1wvgp8g?entry=ttu&g_ep=EgoyMDI0MDkxNS4wIKXMDSoASAFQAw%3D%3D\">Vieni a trovarci</a>.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_storia": {
+          "type": "button",
+          "settings": {
+            "button_label": "La nostra storia",
+            "button_link": "/pages/chi-siamo",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "caption_storia",
+        "heading_storia",
+        "text_storia",
+        "button_storia"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/unicoemultiplo-galleria-2000x1500.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-2",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
     "multicolumn_9TN369": {
       "type": "multicolumn",
       "blocks": {
@@ -604,6 +438,172 @@
         "swipe_on_mobile": true,
         "padding_top": 0,
         "padding_bottom": 0
+      }
+    },
+    "rich_text_T6YApy": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_9kTxfi": {
+          "type": "heading",
+          "settings": {
+            "heading": "Turbo Moka Duetto&nbsp;",
+            "heading_size": "h2"
+          }
+        },
+        "caption_dUkFjL": {
+          "type": "caption",
+          "settings": {
+            "caption": "Il caffè dà il meglio. In due.",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "text_yCWYLF": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Due beccucci, un invito a condividere il momento del caffè.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_9kTxfi",
+        "caption_dUkFjL",
+        "text_yCWYLF"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 80,
+        "padding_bottom": 16
+      }
+    },
+    "collage_dNW4nf": {
+      "type": "collage",
+      "blocks": {
+        "image_jyQnUP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/set-duetto-e-calipso-salvia-ambientato.webp"
+          }
+        },
+        "product_eAykWe": {
+          "type": "product",
+          "settings": {
+            "product": "turbo-moka-duetto",
+            "second_image": true
+          }
+        },
+        "product_YyKAqm": {
+          "type": "product",
+          "settings": {
+            "product": "turbo-moka-brandani-set-caffe-duetto-con-2-tazzine-calipso-salvia",
+            "second_image": false
+          }
+        }
+      },
+      "block_order": [
+        "image_jyQnUP",
+        "product_eAykWe",
+        "product_YyKAqm"
+      ],
+      "custom_css": [
+        ".media--transparent img {mix-blend-mode: multiply; max-height: 1500px; overflow: hidden;}",
+        ".media,.card {background-color: var(--product-background-color);}"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_size": "h1",
+        "desktop_layout": "left",
+        "mobile_layout": "collage",
+        "card_styles": "product-card-wrapper",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_CUbU6b": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_TCDDWD": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/03_tavola_schiaccianoci_quadrata.webp",
+            "title": "<strong>La tavola di Natale firmata Brandani. </strong>Idee e ispirazioni Brandani per vestire la tavola delle feste →&nbsp;",
+            "text": "",
+            "link_label": "",
+            "link": "/blogs/apparecchiare-con-stile/la-magia-della-tavola-di-natale-firmata-brandani?utm_source=homepage&utm_medium=banner&utm_campaign=articoli-natale&utm_content=tavola-brandani"
+          }
+        },
+        "column_pkBNeY": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/01_regalo_quadrata.webp",
+            "title": "<strong>Regali di Natale per mamma e papà. </strong>&nbsp;Idee regalo per sorprendere i genitori a Natale. &nbsp;→ &nbsp;",
+            "text": "",
+            "link_label": "",
+            "link": "/blogs/regalare-per-stupire/cosa-regalare-ai-genitori-per-natale?utm_source=homepage&utm_medium=banner&utm_campaign=articoli-natale&utm_content=regalo-genitori"
+          }
+        },
+        "column_M3aERX": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/02_tavola_elegante_quadrata.webp",
+            "title": "<strong>La tavola di Natale: idee e consigli. </strong>Consigli per creare un look natalizio inconfondibile. &nbsp;→&nbsp;",
+            "text": "",
+            "link_label": "",
+            "link": "/blogs/apparecchiare-con-stile/come-apparecchiare-la-tavola-di-natale?utm_source=homepage&utm_medium=banner&utm_campaign=articoli-natale&utm_content=tavola-consigli"
+          }
+        },
+        "column_XkYfGh": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "title": "Regalare per stupire",
+            "text": "<p>Idee, storie e ispirazioni per scegliere un regalo che lasci il segno.</p>",
+            "link_label": "Scopri il blog",
+            "link": "https://www.unicoemultiplo.com/blogs/regalare-per-stupire?utm_source=homepage&utm_medium=banner&utm_campaign=articoli-natale&utm_content=blog-regalare-per-stupire"
+          }
+        }
+      },
+      "block_order": [
+        "column_TCDDWD",
+        "column_pkBNeY",
+        "column_M3aERX",
+        "column_XkYfGh"
+      ],
+      "custom_css": [
+        "a {text-decoration: none;}",
+        ".center:has(> .button) {text-align: left;}",
+        "@media screen and (max-width: 749px) {.center:has(> .button) {padding-inline: 1.5rem; }}",
+        "@media screen and (min-width: 750px) and (max-width: 989px) {.center:has(> .button) {padding-inline: 5rem; }}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Il Natale, tra tavola e regali",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "Scopri il blog",
+        "button_link": "shopify://blogs/blog",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 80,
+        "padding_bottom": 0
+      }
+    },
+    "separator_jwXVJA": {
+      "type": "separator",
+      "disabled": true,
+      "name": "Separator Line",
+      "settings": {
+        "line_thickness": 1
       }
     },
     "rich_text_3WWRXG": {
@@ -701,8 +701,8 @@
         ".media--transparent img {mix-blend-mode: multiply;}",
         ".multicolumn-card__image-wrapper {margin-left: 0px; margin-right: 0px; padding: 20px; background-color: var(--product-background-color);}",
         ".center:has(> .button) {text-align: left;}",
-        "@media screen and (max-width: 749px) {.center:has(> .button) {padding-inline: 1.5rem;}}",
-        "@media screen and (min-width: 750px) and (max-width: 989px) {.center:has(> .button) {padding-inline: 5rem;}}"
+        "@media screen and (max-width: 749px) {.center:has(> .button) {padding-inline: 1.5rem; }}",
+        "@media screen and (min-width: 750px) and (max-width: 989px) {.center:has(> .button) {padding-inline: 5rem; }}"
       ],
       "settings": {
         "title": "",
@@ -742,6 +742,7 @@
         "heading_ezmVrW",
         "text_hcDaga"
       ],
+      "disabled": true,
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
@@ -749,8 +750,7 @@
         "full_width": true,
         "padding_top": 56,
         "padding_bottom": 0
-      },
-      "disabled": true
+      }
     },
     "multicolumn_ftmdQK": {
       "type": "multicolumn",
@@ -813,6 +813,7 @@
         "column_B9rnKn",
         "column_d79q6b"
       ],
+      "disabled": true,
       "custom_css": [
         "a {color: black; text-decoration: none;}"
       ],
@@ -832,16 +833,15 @@
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
-      },
-      "disabled": true
+      }
     },
     "separator_RxMG4P": {
       "type": "separator",
+      "disabled": true,
       "name": "Separator Line",
       "settings": {
         "line_thickness": 1
-      },
-      "disabled": true
+      }
     },
     "newsletter_6i9tEi": {
       "type": "newsletter",
