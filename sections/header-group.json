@@ -67,7 +67,8 @@
         "mobile.mega-menu__list {display: flex; flex-wrap: wrap;}",
         ".mega-menu__list > li {width: 10em;}",
         ".list-menu__item {font-size: 1.3rem;}",
-        ".list-menu__item .icon-caret {top: calc(50% - 0.4rem);}"
+        ".list-menu__item .icon-caret {top: calc(50% - 0.4rem);}",
+        "#HeaderMenu-idee-regalo,#HeaderDrawer-idee-regalo {background: #cc0033; color: white; border-radius: 8px;}"
       ],
       "settings": {
         "logo_position": "top-left",
@@ -78,14 +79,14 @@
         "show_line_separator": true,
         "color_scheme": "scheme-1",
         "menu_color_scheme": "scheme-1",
+        "campaign_menu_handle": "natale-2026",
+        "campaign_menu_color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336",
         "enable_country_selector": false,
         "enable_language_selector": false,
         "enable_customer_avatar": true,
         "margin_bottom": 0,
         "padding_top": 20,
-        "padding_bottom": 20,
-        "campaign_menu_handle": "natale-2026",
-        "campaign_menu_color_scheme": "scheme-1464a208-fcdd-4ba9-b1e4-de3cd41e6336"
+        "padding_bottom": 20
       }
     },
     "campaign-line": {
